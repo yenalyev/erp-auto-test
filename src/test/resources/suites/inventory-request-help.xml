@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained inventory request help and dialog regression; no JDBC/SSH required. -->
+<suite name="Inventory request help" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Request help and submission">
+        <classes><class name="com.erp.tests.ui.InventoryRequestHelpUiTest"/></classes>
+    </test>
+</suite>

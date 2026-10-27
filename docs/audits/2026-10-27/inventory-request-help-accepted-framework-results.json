@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "ignored": "0",
+    "total": "129",
+    "passed": "129",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "completeness": [
+    {
+      "signature": "allRunnableErpTestsAreRegisteredInRegressionSuite()[pri:0, instance:com.erp.tests.framework.RegressionSuiteCompletenessTest@6b64bf61]",
+      "started-at": "2026-10-27T15:48:07 EET",
+      "name": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "finished-at": "2026-10-27T15:48:08 EET",
+      "duration-ms": "239",
+      "status": "PASS"
+    }
+  ],
+  "configurationFailures": [],
+  "sha256": {
+    "docs/REQ-INV-HELP.md": "0e10d20732ca8d3533db94a1909154dc9f51bf0764662a3260cb17e50ba7d653",
+    "src/main/java/com/erp/pages/InventoryRequestHelpPage.java": "ac9e621a50a761406d445e3751adc1a66d8c4055e8f3535298090ddee020f319",
+    "src/test/java/com/erp/tests/ui/InventoryRequestHelpUiTest.java": "0f616af5323d5396e18259e8cecad4365ecfcc3dbf92c7cabbf453ba2fffecab"
+  }
+}

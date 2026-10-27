@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T15:45:20 EET" name="Inventory request help" finished-at="2026-10-27T15:46:39 EET" duration-ms="79554">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T15:45:20 EET" name="Request help and submission" finished-at="2026-10-27T15:46:39 EET" duration-ms="79554">
+      <class name="com.erp.tests.ui.InventoryRequestHelpUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:13 EET" name="globalSetup" finished-at="2026-10-27T15:45:20 EET" duration-ms="6894" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:20 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:45:32 EET" duration-ms="12513" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:32 EET" name="testSetup" finished-at="2026-10-27T15:45:33 EET" duration-ms="270" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsReasons()[pri:10, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:33 EET" name="helpShowsReasons" finished-at="2026-10-27T15:45:41 EET" duration-ms="7850" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsReasons -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:41 EET" name="verifyIsolation" finished-at="2026-10-27T15:45:44 EET" duration-ms="3064" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsReasons()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:44 EET" name="uiTestTeardown" finished-at="2026-10-27T15:45:44 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:44 EET" name="testTeardown" finished-at="2026-10-27T15:45:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:44 EET" name="testSetup" finished-at="2026-10-27T15:45:44 EET" duration-ms="158" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsRequestGuidance()[pri:20, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:44 EET" name="helpShowsRequestGuidance" finished-at="2026-10-27T15:45:53 EET" duration-ms="8988" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsRequestGuidance -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:53 EET" name="verifyIsolation" finished-at="2026-10-27T15:45:56 EET" duration-ms="3070" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsRequestGuidance()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:56 EET" name="uiTestTeardown" finished-at="2026-10-27T15:45:56 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:56 EET" name="testTeardown" finished-at="2026-10-27T15:45:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:56 EET" name="testSetup" finished-at="2026-10-27T15:45:57 EET" duration-ms="172" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsAdditionalReasonExamples()[pri:30, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:45:57 EET" name="helpShowsAdditionalReasonExamples" finished-at="2026-10-27T15:46:03 EET" duration-ms="6016" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsAdditionalReasonExamples -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:03 EET" name="verifyIsolation" finished-at="2026-10-27T15:46:06 EET" duration-ms="3317" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsAdditionalReasonExamples()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:06 EET" name="uiTestTeardown" finished-at="2026-10-27T15:46:06 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:06 EET" name="testTeardown" finished-at="2026-10-27T15:46:06 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:06 EET" name="testSetup" finished-at="2026-10-27T15:46:06 EET" duration-ms="242" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typedReasonControlsExampleWithoutChangingDraft()[pri:40, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:06 EET" name="typedReasonControlsExampleWithoutChangingDraft" finished-at="2026-10-27T15:46:12 EET" duration-ms="5755" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typedReasonControlsExampleWithoutChangingDraft -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:12 EET" name="verifyIsolation" finished-at="2026-10-27T15:46:15 EET" duration-ms="3097" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.typedReasonControlsExampleWithoutChangingDraft()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:15 EET" name="uiTestTeardown" finished-at="2026-10-27T15:46:15 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:15 EET" name="testTeardown" finished-at="2026-10-27T15:46:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:15 EET" name="testSetup" finished-at="2026-10-27T15:46:16 EET" duration-ms="156" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpPreservesDraftAndCancelIsReadOnly()[pri:50, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:16 EET" name="helpPreservesDraftAndCancelIsReadOnly" finished-at="2026-10-27T15:46:22 EET" duration-ms="6296" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpPreservesDraftAndCancelIsReadOnly -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:22 EET" name="verifyIsolation" finished-at="2026-10-27T15:46:24 EET" duration-ms="2236" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpPreservesDraftAndCancelIsReadOnly()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:24 EET" name="uiTestTeardown" finished-at="2026-10-27T15:46:24 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:24 EET" name="testTeardown" finished-at="2026-10-27T15:46:24 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:24 EET" name="testSetup" finished-at="2026-10-27T15:46:24 EET" duration-ms="236" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="requestValidationAndPersistence()[pri:60, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:24 EET" name="requestValidationAndPersistence" finished-at="2026-10-27T15:46:33 EET" duration-ms="8990" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requestValidationAndPersistence -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:34 EET" name="verifyIsolation" finished-at="2026-10-27T15:46:35 EET" duration-ms="1423" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.requestValidationAndPersistence()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:35 EET" name="uiTestTeardown" finished-at="2026-10-27T15:46:35 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:35 EET" name="testTeardown" finished-at="2026-10-27T15:46:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnedLocations()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:35 EET" name="cleanupOwnedLocations" finished-at="2026-10-27T15:46:39 EET" duration-ms="4217" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnedLocations -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:39 EET" name="classTeardown" finished-at="2026-10-27T15:46:39 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@35650279]" started-at="2026-10-27T15:46:39 EET" name="globalTeardown" finished-at="2026-10-27T15:46:40 EET" duration-ms="369" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.InventoryRequestHelpUiTest -->
+    </test> <!-- Request help and submission -->
+  </suite> <!-- Inventory request help -->
+</testng-results>
