@@ -2326,6 +2326,11 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    EXPORT_RESOURCES_GET(
+            "/api/v1/export-analytics/export-resource", Method.GET,
+            null, "Export resource dictionary XLSX", null, null, null
+    ),
+
     EXPORT_RELOCATIONS_GET(
             "/api/v1/export-analytics/export-relocation",
             Method.GET,

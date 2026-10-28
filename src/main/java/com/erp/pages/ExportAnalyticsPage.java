@@ -62,6 +62,30 @@ public class ExportAnalyticsPage extends BasePage {
         return this;
     }
 
+    public ExportAnalyticsPage selectResourcesExport() {
+        page.getByRole(AriaRole.MAIN).getByRole(AriaRole.COMBOBOX).click();
+        page.getByRole(AriaRole.OPTION,
+                new Page.GetByRoleOptions().setName("Ресурси (Довідник)").setExact(true)).click();
+        return this;
+    }
+
+    public byte[] downloadResourcesWorkbook() throws java.io.IOException {
+        var downloaded = new java.util.concurrent.atomic.AtomicReference<Download>();
+        String path = com.erp.api.endpoints.ApiEndpointDefinition.EXPORT_RESOURCES_GET.getPath();
+        var response = page.waitForResponse(r -> java.net.URI.create(r.url()).getPath().endsWith(path),
+                () -> downloaded.set(page.waitForDownload(() -> exportButton().click())));
+        org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
+        org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
+        org.assertj.core.api.Assertions.assertThat(java.net.URI.create(response.url()).getQuery()).isNull();
+        var download = downloaded.get();
+        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
+        io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                new java.io.ByteArrayInputStream(bytes), "xlsx");
+        return bytes;
+    }
+
     public ExportAnalyticsPage selectRelocationsExport() {
         page.getByRole(AriaRole.MAIN).getByRole(AriaRole.COMBOBOX).click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Переміщення").setExact(true)).click();
