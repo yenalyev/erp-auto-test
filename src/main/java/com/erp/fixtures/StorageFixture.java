@@ -165,6 +165,16 @@ public class StorageFixture extends BaseFixture {
         return created;
     }
 
+    @Step("API: створити ізольовану батьківську локацію «{namePrefix}»")
+    public StorageResponse createRootStorage(String namePrefix) {
+        return createStorage(StorageRequest.builder()
+                .name(StorageDataFactory.uniqueName(namePrefix))
+                .kind(com.erp.enums.StorageKind.LOCATION)
+                .features(Set.of(LocationFeature.RELOCATIONS))
+                .relation(StorageRelation.INTERNAL)
+                .accessMode(StorageAccessMode.FULL_ACCESS).build());
+    }
+
     public void trackForCleanup(Long storageId) {
         if (apiExecutor.getArtifactRegistry().owns(TestArtifactRegistry.Kind.STORAGE, storageId)) {
             storagesToCleanup.add(storageId);
@@ -187,7 +197,9 @@ public class StorageFixture extends BaseFixture {
         if (storagesToCleanup.isEmpty()) {
             return;
         }
-        for (Long storageId : List.copyOf(storagesToCleanup)) {
+        // Registry ordering handles child locations before the parents created for them.
+        for (Long storageId : apiExecutor.getArtifactRegistry().pendingIds(TestArtifactRegistry.Kind.STORAGE)
+                .stream().filter(storagesToCleanup::contains).toList()) {
             if (archiveStorage(role, storageId)) {
                 untrackForCleanup(storageId);
             } else {
