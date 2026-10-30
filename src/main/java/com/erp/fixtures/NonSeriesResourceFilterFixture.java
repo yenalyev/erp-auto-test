@@ -7,10 +7,16 @@ import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.enums.NonSeriesProductionStatus;
 import com.erp.enums.UserRole;
+import com.erp.enums.StorageKind;
+import com.erp.enums.StorageRelation;
+import com.erp.enums.StorageAccessMode;
+import com.erp.enums.LocationFeature;
+import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.models.query.NonSeriesProductionQuery;
 import com.erp.models.request.*;
 import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
+import com.erp.test_context.ContextKey;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Step;
@@ -29,12 +35,16 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     private final ResourceFixture resources;
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
     private final List<NonSeriesProductionResponse> productions = new ArrayList<>();
+    private final List<Long> exportProductIds = new ArrayList<>();
     private final Map<Long, Long> receives = new LinkedHashMap<>();
     public final String marker = "nspfilter-" + UUID.randomUUID().toString().substring(0, 8);
     public final String materialTerm = "Мідь-" + marker;
     public final LocalDate today = LocalDate.now();
     public Long storageId;
     public Long otherStorageId;
+    private Long exportParentId;
+    private Long exportSupplierId;
+    private boolean exportData;
     public ResourceResponse materialA;
     public ResourceResponse materialA2;
     public ResourceResponse materialB;
@@ -55,7 +65,16 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     public void prepare() {
         fetchSharedUnit(1);
         fetchSharedResourceCategory();
-        Long parentId = storages.resolveParentUnit().getId();
+        Long parentId = exportData
+                ? (exportParentId = storages.createStorage(StorageRequest.builder()
+                    .name(StorageDataFactory.uniqueName("nsp-excel-parent-"))
+                    .kind(StorageKind.LOCATION).relation(StorageRelation.INTERNAL)
+                    .features(Set.of(LocationFeature.RELOCATIONS)).accessMode(StorageAccessMode.FULL_ACCESS).build()).getId())
+                : storages.resolveParentUnit().getId();
+        if (exportData) exportSupplierId = storages.createStorage(StorageRequest.builder()
+                .name(StorageDataFactory.uniqueName("nsp-excel-supplier-"))
+                .kind(StorageKind.LOCATION).relation(StorageRelation.EXTERNAL)
+                .features(Set.of(LocationFeature.RELOCATIONS)).accessMode(StorageAccessMode.FULL_ACCESS).build()).getId();
         storageId = storages.createProductionStorage(parentId, "nsp-filter-").getId();
         otherStorageId = storages.createProductionStorage(parentId, "nsp-filter-other-").getId();
         materialA = resource(materialTerm + " дріт-");
@@ -78,6 +97,12 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
                 NonSeriesProductionStatus.IN_PROGRESS, today, usage(materialA));
     }
 
+    @Step("Підготувати експорт: власний батьківський підрозділ, дробова сировина та різні описи")
+    public void prepareExport() {
+        exportData = true;
+        prepare();
+    }
+
     private ResourceResponse resource(String prefix) {
         ResourceResponse result = resources.createUniqueResource(prefix);
         ownedResources.add(result);
@@ -94,7 +119,7 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
                 .batches(List.of(RelocationItemBatchRequest.builder().batchNumber(marker + "-" + resource.getId())
                         .amount(BigDecimal.valueOf(100)).isProduced(false).build())).build()).toList();
         var request = RelocationDataFactory.buildReceiveRequest(
-                RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN),
+                exportData ? exportSupplierId : RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN),
                 location, items, marker);
         Response response = apiExecutor.executeRelocationReceive(request, UserRole.ADMIN);
         validateSuccess(response, "Seed isolated raw materials");
@@ -104,13 +129,41 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     public NonSeriesProductionResponse create(Long location, String product, double amount,
             NonSeriesProductionStatus status, LocalDate date,
             NonSeriesProductionResourceUsageRequest... usages) {
+        return createWithDescription(location, product, amount, status, date, materialTerm, usages);
+    }
+
+    public NonSeriesProductionResponse createWithDescription(Long location, String product, double amount,
+            NonSeriesProductionStatus status, LocalDate date, String description,
+            NonSeriesProductionResourceUsageRequest... usages) {
         var request = NonSeriesProductionDataFactory.buildCreateRequest(location, status, product,
-                        amount, List.of(usages)).toBuilder().start(date).end(today).description(materialTerm).build();
+                        amount, List.of(usages)).toBuilder().start(date).end(today).description(description).build();
+        if (exportData) request = request.toBuilder().product(null).status(null)
+                .productKind(com.erp.enums.NonSeriesProductKind.STOCK)
+                .newProduct(NonSeriesProductRequest.builder().name(product)
+                        .measurementUnitId(testContext.get(ContextKey.SHARED_UNIT_ID))
+                        .categoryId(testContext.get(ContextKey.SHARED_RESOURCE_CATEGORY_ID)).build()).build();
         Response response = apiExecutor.execute(ApiEndpointDefinition.NON_SERIES_PRODUCTION_POST_CREATE,
                 UserRole.ADMIN, request);
         validateSuccess(response, "Create filter fixture record");
         var result = response.as(NonSeriesProductionResponse.class);
         productions.add(result);
+        if (exportData && result.getProductResource() != null) exportProductIds.add(result.getProductResource().getId());
+        if (exportData) {
+            assertThat(response.statusCode()).as("Create export fixture record").isEqualTo(200);
+            Response saved = apiExecutor.execute(ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
+                    UserRole.ADMIN, null, result.getId(), location);
+            validateSuccess(saved, "Re-read export fixture record");
+            result = saved.as(NonSeriesProductionResponse.class);
+            assertThat(result.getAmount()).isEqualByComparingTo(BigDecimal.valueOf(amount));
+            assertThat(Objects.requireNonNullElse(result.getDescription(), ""))
+                    .isEqualTo(Objects.requireNonNullElse(description, ""));
+            assertThat(result.getResourceUsageList()).hasSize(usages.length);
+            for (var usage : usages) {
+                var savedUsage = result.getResourceUsageList().stream()
+                        .filter(u -> u.getResource().getId().equals(usage.getResourceId())).findFirst().orElseThrow();
+                assertThat(savedUsage.getAmount()).isEqualByComparingTo(usage.getAmount());
+            }
+        }
         return result;
     }
 
@@ -180,8 +233,35 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
                         .allSatisfy(amount -> assertThat(amount).isZero());
             } catch (Exception | AssertionError e) { errors.add(e); }
         }
+        if (exportData && errors.isEmpty()) {
+            var inventory = new InventoryFixture(testContext, apiExecutor);
+            for (Long location : Arrays.asList(storageId, otherStorageId)) {
+                if (location == null) continue;
+                try {
+                    var present = inventorySnapshot(location).keySet();
+                    var ownedIds = new ArrayList<>(exportProductIds);
+                    ownedResources.forEach(r -> ownedIds.add(r.getId()));
+                    for (Long id : ownedIds) if (present.contains(id)) inventory.removeResourceFromStorage(location, id, UserRole.ADMIN);
+                    assertThat(inventorySnapshot(location)).as("Owned inventory rows removed").isEmpty();
+                } catch (Exception | AssertionError e) { errors.add(e); }
+            }
+            for (Long id : exportProductIds) {
+                try {
+                    validateSuccess(resources.deactivate(UserRole.ADMIN, id), "Archive owned product");
+                    assertThat(resources.getById(UserRole.ADMIN, id).getActive()).isFalse();
+                } catch (Exception | AssertionError e) { errors.add(e); }
+            }
+        }
         try { storages.deactivateTrackedStorages(UserRole.ADMIN); }
         catch (Exception | AssertionError e) { errors.add(e); }
+        for (Long location : Arrays.asList(storageId, otherStorageId, exportParentId, exportSupplierId)) {
+            if (location == null) continue;
+            try {
+                assertThat(storages.getById(UserRole.ADMIN, location).getActive())
+                        .as("Owned location %s archived, confirmed by GET", location).isFalse();
+                log.info("Cleanup verified: location {} active=false", location);
+            } catch (Exception | AssertionError e) { errors.add(e); }
+        }
         for (var resource : ownedResources) {
             try {
                 Response response = resources.deactivate(UserRole.ADMIN, resource.getId());
@@ -191,6 +271,7 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
                             resource.getId());
                 } else {
                     validateSuccess(response, "Deactivate owned resource");
+                    if (exportData) assertThat(resources.getById(UserRole.ADMIN, resource.getId()).getActive()).isFalse();
                 }
             } catch (Exception | AssertionError e) { errors.add(e); }
         }

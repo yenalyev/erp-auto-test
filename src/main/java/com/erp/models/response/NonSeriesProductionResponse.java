@@ -23,6 +23,7 @@ public class NonSeriesProductionResponse {
     private LocalDate end;
     private Integer workerQty;
     private String product;
+    private SimpleEntityResponse productResource;
     private BigDecimal amount;
     private String description;
     private NonSeriesProductionStatus status;

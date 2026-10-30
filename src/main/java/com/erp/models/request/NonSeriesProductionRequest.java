@@ -18,6 +18,8 @@ import java.util.List;
 @Builder(toBuilder = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class NonSeriesProductionRequest {
+    private com.erp.enums.NonSeriesProductKind productKind;
+    private NonSeriesProductRequest newProduct;
     private LocalDate start;
     private LocalDate end;
     private Integer workerQty;
