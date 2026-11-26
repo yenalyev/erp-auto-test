@@ -37,7 +37,7 @@ public class RelocationEditActionsUiTest extends BaseUITest {
 
     private RelocationFixture relocationFixture;
     private long storageId;
-    private long owner2StorageId;
+    private long secondaryTestLocationId;
     private Long resourceId;
 
     @BeforeClass(alwaysRun = true)
@@ -46,8 +46,8 @@ public class RelocationEditActionsUiTest extends BaseUITest {
         super.baseTestClassSetup();
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         relocationFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
 
         Map<String, String> cookies = getPlaywrightSessionProvider()
@@ -102,10 +102,10 @@ public class RelocationEditActionsUiTest extends BaseUITest {
     public void senderSeesEditOnInTransit() {
         String marker = "in-transit-edit-" + System.currentTimeMillis();
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2StorageId, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, 8.0, marker);
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
 
-        reopenPageWithSession(UserRole.OWNER_1, storageId);
+        reopenPageWithSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.attachScreenshot("TC-UI-REL-018 — in transit");
 
@@ -127,9 +127,9 @@ public class RelocationEditActionsUiTest extends BaseUITest {
     public void recipientDoesNotSeeEditOnInTransit() {
         String marker = "in-transit-recipient-" + System.currentTimeMillis();
         relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2StorageId, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, 8.0, marker);
 
-        reopenPageWithSession(UserRole.OWNER_2, owner2StorageId);
+        reopenPageWithSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.attachScreenshot("TC-UI-REL-019 — recipient in transit");
 
@@ -156,8 +156,8 @@ public class RelocationEditActionsUiTest extends BaseUITest {
     public void finishedSendLeavesInTransitTab() {
         String marker = "in-transit-finished-" + System.currentTimeMillis();
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2StorageId, resourceId, 8.0, marker);
-        relocationFixture.resolve(UserRole.OWNER_2, sent.getId(), owner2StorageId, RelocationState.FINISHED);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, 8.0, marker);
+        relocationFixture.resolve(UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocationId, RelocationState.FINISHED);
 
         reopenPageWithSession(UserRole.ADMIN, storageId);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
@@ -179,7 +179,7 @@ public class RelocationEditActionsUiTest extends BaseUITest {
     public void allLocationsHidesInTransitEdit() {
         String marker = "in-transit-all-loc-" + System.currentTimeMillis();
         relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2StorageId, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, 8.0, marker);
 
         reopenPageWithSession(UserRole.ADMIN, storageId);
         RelocationPage journal = new RelocationPage(page).open();
@@ -214,7 +214,7 @@ public class RelocationEditActionsUiTest extends BaseUITest {
     public void allLocationsDisablesInTransitAccept() {
         String marker = "in-transit-accept-all-" + System.currentTimeMillis();
         relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2StorageId, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, 8.0, marker);
 
         reopenPageWithSession(UserRole.ADMIN, storageId);
         RelocationPage journal = new RelocationPage(page).open();
@@ -255,9 +255,9 @@ public class RelocationEditActionsUiTest extends BaseUITest {
     public void recipientLocationEnablesAccept() {
         String marker = "in-transit-accept-ok-" + System.currentTimeMillis();
         relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2StorageId, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, 8.0, marker);
 
-        reopenPageWithSession(UserRole.OWNER_2, owner2StorageId);
+        reopenPageWithSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.attachScreenshot("TC-UI-REL-023 — recipient location");
 

@@ -76,19 +76,19 @@ public class CrewReturnTest extends CrewApiTestBase {
         if (scenario.flyPoint() != null) scopedLocations.add(scenario.flyPoint());
         UserFixture.BusinessActor actor = users.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.UNIT_KOMIRNIK, scopedLocations);
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, actor.username(), actor.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, actor.username(), actor.password());
         relocationFixture.ensureStock(warehouse.getId(), resourceId, 100.0);
         return scenario;
     }
 
     @AfterMethod(alwaysRun = true)
     public void clearReturnActor() {
-        apiExecutor.restoreDefaultSessionForRole(UserRole.OWNER_1);
+        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @AfterClass(alwaysRun = true)
     public void cleanupReturnActors() {
-        apiExecutor.restoreDefaultSessionForRole(UserRole.OWNER_1);
+        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         if (users != null) users.deactivateTrackedUsers();
         if (locations != null) locations.cleanup();
     }
@@ -104,15 +104,15 @@ public class CrewReturnTest extends CrewApiTestBase {
         Long warehouseId = scenario.memberStorageId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
 
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before return");
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse before return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse before return");
 
         RelocationResponse received = relocationFixture.createCrewReceive(
-                UserRole.OWNER_1, crewId, warehouseId, resourceId, RETURN_AMOUNT);
+                UserRole.PRIMARY_LOCATION_OWNER, crewId, warehouseId, resourceId, RETURN_AMOUNT);
 
         assertThat(received.getState())
                 .as("Повернення від CREW має бути AUTO_FINISHED")
@@ -123,7 +123,7 @@ public class CrewReturnTest extends CrewApiTestBase {
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew after return");
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse after return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse after return");
 
         RelocationStockAssertions.assertDebitedFromSender(
                 beforeCrew, afterCrew, crewId, resourceId, RETURN_AMOUNT,
@@ -145,14 +145,14 @@ public class CrewReturnTest extends CrewApiTestBase {
         Long warehouseId = scenario.memberStorageId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
 
         ProductionStockAssertions.StockSnapshot beforeFp = RelocationStockAssertions.capture(
                 apiExecutor, flyPointId, STOCK_READER, Set.of(resourceId), "fp before return");
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before return");
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse before return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse before return");
 
         assertThat(beforeFp.amountOf(resourceId))
                 .as("після auto-forward залишок має бути на FLY_POINT")
@@ -162,7 +162,7 @@ public class CrewReturnTest extends CrewApiTestBase {
                 .isLessThan(0.01);
 
         RelocationResponse received = relocationFixture.createCrewReceive(
-                UserRole.OWNER_1, crewId, warehouseId, resourceId, RETURN_AMOUNT);
+                UserRole.PRIMARY_LOCATION_OWNER, crewId, warehouseId, resourceId, RETURN_AMOUNT);
 
         assertThat(received.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
@@ -171,7 +171,7 @@ public class CrewReturnTest extends CrewApiTestBase {
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew after return");
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse after return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse after return");
 
         RelocationStockAssertions.assertDebitedFromSender(
                 beforeFp, afterFp, flyPointId, resourceId, RETURN_AMOUNT,
@@ -195,16 +195,16 @@ public class CrewReturnTest extends CrewApiTestBase {
         Long warehouseId = scenario.memberStorageId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
 
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before overstock");
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse before overstock");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse before overstock");
 
         double overAmount = ISSUE_AMOUNT + 1.0;
         Response response = relocationFixture.tryCrewReceive(
-                UserRole.OWNER_1, crewId, warehouseId, resourceId, overAmount);
+                UserRole.PRIMARY_LOCATION_OWNER, crewId, warehouseId, resourceId, overAmount);
 
         assertThat(response.statusCode())
                 .as("повернення більше залишку екіпажу → 400")
@@ -213,7 +213,7 @@ public class CrewReturnTest extends CrewApiTestBase {
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew after overstock");
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse after overstock");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse after overstock");
 
         RelocationStockAssertions.assertUnchanged(
                 beforeCrew, afterCrew, crewId, resourceId, "overstock — CREW без змін");
@@ -233,16 +233,16 @@ public class CrewReturnTest extends CrewApiTestBase {
         Long warehouseId = scenario.memberStorageId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
 
         ProductionStockAssertions.StockSnapshot beforeFp = RelocationStockAssertions.capture(
                 apiExecutor, flyPointId, STOCK_READER, Set.of(resourceId), "fp before overstock");
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse before overstock");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse before overstock");
 
         double overAmount = ISSUE_AMOUNT + 1.0;
         Response response = relocationFixture.tryCrewReceive(
-                UserRole.OWNER_1, crewId, warehouseId, resourceId, overAmount);
+                UserRole.PRIMARY_LOCATION_OWNER, crewId, warehouseId, resourceId, overAmount);
 
         assertThat(response.statusCode())
                 .as("повернення більше залишку точки вильоту → 400")
@@ -251,7 +251,7 @@ public class CrewReturnTest extends CrewApiTestBase {
         ProductionStockAssertions.StockSnapshot afterFp = RelocationStockAssertions.capture(
                 apiExecutor, flyPointId, STOCK_READER, Set.of(resourceId), "fp after overstock");
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse after overstock");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse after overstock");
 
         RelocationStockAssertions.assertUnchanged(
                 beforeFp, afterFp, flyPointId, resourceId, "overstock — FLY_POINT без змін");
@@ -271,21 +271,21 @@ public class CrewReturnTest extends CrewApiTestBase {
         Long warehouseId = scenario.memberStorageId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
 
         ProductionStockAssertions.StockSnapshot beforeFp = RelocationStockAssertions.capture(
                 apiExecutor, flyPointId, STOCK_READER, Set.of(resourceId), "fp before return");
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before return");
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse before return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse before return");
 
         assertThat(beforeCrew.amountOf(resourceId))
                 .as("attached CREW shelf ≈ 0 після auto-forward")
                 .isLessThan(0.01);
 
         RelocationResponse received = relocationFixture.createCrewReceive(
-                UserRole.OWNER_1, crewId, warehouseId, resourceId, RETURN_AMOUNT);
+                UserRole.PRIMARY_LOCATION_OWNER, crewId, warehouseId, resourceId, RETURN_AMOUNT);
         assertThat(received.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
         relocationFixture.deleteRelocation(UserRole.ADMIN, received.getId(), warehouseId);
@@ -295,7 +295,7 @@ public class CrewReturnTest extends CrewApiTestBase {
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew after delete return");
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse after delete return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse after delete return");
 
         RelocationStockAssertions.assertUnchanged(
                 beforeFp, afterFp, flyPointId, resourceId,
@@ -322,15 +322,15 @@ public class CrewReturnTest extends CrewApiTestBase {
         Long warehouseId = scenario.memberStorageId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, warehouseId, crewId, resourceId, ISSUE_AMOUNT);
 
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before return");
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse before return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse before return");
 
         RelocationResponse received = relocationFixture.createCrewReceive(
-                UserRole.OWNER_1, crewId, warehouseId, resourceId, RETURN_AMOUNT);
+                UserRole.PRIMARY_LOCATION_OWNER, crewId, warehouseId, resourceId, RETURN_AMOUNT);
         assertThat(received.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
         relocationFixture.deleteRelocation(UserRole.ADMIN, received.getId(), warehouseId);
@@ -338,7 +338,7 @@ public class CrewReturnTest extends CrewApiTestBase {
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew after delete return");
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1, Set.of(resourceId), "warehouse after delete return");
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER, Set.of(resourceId), "warehouse after delete return");
 
         RelocationStockAssertions.assertUnchanged(
                 beforeCrew, afterCrew, crewId, resourceId,

@@ -17,7 +17,7 @@ public class ProductionJournalFilterUITest extends ProductionJournalFilterUITest
     @Story("Product filter UI vs API")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 відкриває журнал виробництва (/production), вводить підрядок назви продукту
+            PRIMARY_LOCATION_OWNER відкриває журнал виробництва (/production), вводить підрядок назви продукту
             у поле «Продукт» і перевіряє, що відфільтрована UI-таблиця збігається
             з GET /productions?product=… для тих самих параметрів.
             Скріншоти: початковий стан, після очищення, після фільтра, після верифікації.
@@ -33,7 +33,7 @@ public class ProductionJournalFilterUITest extends ProductionJournalFilterUITest
     @Story("Start date filter UI vs API")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 застосовує фільтр «Період» (startDate) на UI і перевіряє відповідність таблиці
+            PRIMARY_LOCATION_OWNER застосовує фільтр «Період» (startDate) на UI і перевіряє відповідність таблиці
             GET /productions?startDate=….
             """)
     public void filterByStartDateUiMatchesApi() {
@@ -47,7 +47,7 @@ public class ProductionJournalFilterUITest extends ProductionJournalFilterUITest
     @Story("End date filter UI vs API")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 задає кінець періоду (same-day range через DateRangePicker) і перевіряє
+            PRIMARY_LOCATION_OWNER задає кінець періоду (same-day range через DateRangePicker) і перевіряє
             відповідність таблиці GET /productions?startDate=&endDate=.
             """)
     public void filterByEndDateUiMatchesApi() {
@@ -61,7 +61,7 @@ public class ProductionJournalFilterUITest extends ProductionJournalFilterUITest
     @Story("Date range filter UI vs API")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 задає діапазон «Період» на один день і перевіряє UI-таблицю
+            PRIMARY_LOCATION_OWNER задає діапазон «Період» на один день і перевіряє UI-таблицю
             проти GET /productions?startDate=&endDate=.
             """)
     public void filterByDateRangeUiMatchesApi() {
@@ -75,7 +75,7 @@ public class ProductionJournalFilterUITest extends ProductionJournalFilterUITest
     @Story("Category filter UI vs API")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 обирає категорію у dropdown «Категорія» і перевіряє UI-таблицю
+            PRIMARY_LOCATION_OWNER обирає категорію у dropdown «Категорія» і перевіряє UI-таблицю
             проти GET /productions?categoryId=….
             """)
     public void filterByCategoryUiMatchesApi() {

@@ -46,7 +46,7 @@ public void testCreateEntity() {
 
 - **Do not use Keycloak REST** (`localhost:8090` password grant) for functional API tests on remote envs
 - Auth = **Playwright headless browser** → `/server/login?redirectUri=` → Keycloak HTML form → session cookies
-- Use `ApiExecutor.execute(..., UserRole.ADMIN|OWNER_1, ...)` — sessions are cached per role
+- Use `ApiExecutor.execute` with a test-created user granted access to the created location. The suite provisions its shared location owners on demand. `UserRole.ADMIN` uses environment credentials.
 - Never hardcode credentials in tests; use `UserRole` + `ConfigProvider`
 
 ## Conventions

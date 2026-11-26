@@ -2,9 +2,8 @@ package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.enums.EquipmentStatus;
-import com.erp.enums.LocationFeature;
-import com.erp.enums.StorageRelation;
 import com.erp.enums.UserRole;
 import com.erp.models.request.EquipmentAssignmentRequest;
 import com.erp.models.request.EquipmentCreateRequest;
@@ -49,7 +48,7 @@ public class EquipmentFixture extends BaseFixture {
         if (testContext.get(ContextKey.EQUIPMENT_ID) != null) {
             return;
         }
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         prepareCategoryContext();
         Long categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
 
@@ -121,32 +120,13 @@ public class EquipmentFixture extends BaseFixture {
         return created;
     }
 
-    /**
-     * A sender is mandatory on create unless the target location has an open equipment inventory
-     * session ({@code EquipmentValidator}). Use the same active external supplier selection as
-     * relocation fixtures; the first SUPPLIER returned by the API is not necessarily permitted to
-     * send equipment to the target location.
-     */
+    /** Uses the scenario supplier when present, or provisions one for the run. */
     private Long resolveSupplierSenderId() {
         Long cached = testContext.get(ContextKey.EQUIPMENT_SUPPLIER_ID);
         if (cached != null) {
             return cached;
         }
-        Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, UserRole.ADMIN);
-        validateSuccess(response, "Get SUPPLIER storage for equipment sender");
-        List<StorageResponse> suppliers =
-                DatabaseIntegrityValidator.extractList(response, StorageResponse.class);
-        Long supplierId = suppliers.stream()
-                .filter(s -> s != null && s.getId() != null)
-                .filter(s -> !Boolean.FALSE.equals(s.getActive()))
-                .filter(s -> StorageRelation.EXTERNAL.name().equals(s.getRelation()))
-                .filter(s -> s.getFeatures() != null
-                        && s.getFeatures().contains(LocationFeature.EQUIPMENT)
-                        && s.getFeatures().contains(LocationFeature.RELOCATIONS))
-                .map(StorageResponse::getId)
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException(
-                        "No active EXTERNAL SUPPLIER with EQUIPMENT and RELOCATIONS features found"));
+        long supplierId = RelocationStockSeeder.resolveSupplierStorageId();
         testContext.set(ContextKey.EQUIPMENT_SUPPLIER_ID, supplierId);
         return supplierId;
     }
@@ -311,7 +291,10 @@ public class EquipmentFixture extends BaseFixture {
     }
 
     public void changeEquipmentStatus(UserRole role, Long equipmentId, EquipmentStatus status) {
-        Response response = changeEquipmentStatusRaw(role, equipmentId, status);
+        Response response = apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_PUT_STATUS, role,
+                EquipmentStatusUpdateRequest.builder().status(status)
+                        .comment(status == EquipmentStatus.RETIRED ? "erp-auto-test: завершення сценарію обладнання" : null)
+                        .build(), equipmentId);
         validateSuccess(response, "Change equipment status");
     }
 

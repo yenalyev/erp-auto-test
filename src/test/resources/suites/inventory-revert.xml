@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Reusable feature suite; publication is performed from verified actual results. -->
+<suite name="Inventory revert" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+    </listeners>
+    <test name="Revert API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.inventory.InventoryRevertApiTest"/>
+            <class name="com.erp.tests.ui.InventoryRevertUiTest"/>
+        </classes>
+    </test>
+</suite>

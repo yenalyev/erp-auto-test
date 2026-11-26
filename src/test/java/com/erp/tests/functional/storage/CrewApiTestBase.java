@@ -19,8 +19,8 @@ public abstract class CrewApiTestBase extends StorageApiTestBase {
     protected RelocationFixture relocationFixture;
     protected ResourceFixture resourceFixture;
     protected InventoryFixture inventoryFixture;
-    protected Long owner1StorageId;
-    protected Long owner2StorageId;
+    protected Long primaryTestLocationId;
+    protected Long secondaryTestLocationId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupStorageApiBase")
     @Step("Підготовка fixtures для crew-тестів")
@@ -29,16 +29,15 @@ public abstract class CrewApiTestBase extends StorageApiTestBase {
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         SchemaRegistry.logSchemaCoverage();
     }
 
-    /** Re-login so JWT picks up freshly created CREWS regions (appendGrantedCrews). */
+    /** Re-authenticate the selected actors with their current bindings after grants change. */
     protected void refreshRoleSessions(UserRole... roles) {
         for (UserRole role : roles) {
-            authService.invalidateSession(role.getUsername(), role.getPassword());
+            apiExecutor.evictSessionForRole(role);
         }
-        apiExecutor.clearSessionCache();
     }
 }

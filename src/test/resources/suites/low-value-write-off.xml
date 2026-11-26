@@ -9,6 +9,7 @@
     <test name="Isolated МШП API and real UI">
         <classes>
             <class name="com.erp.tests.ui.LowValueWriteOffTest"/>
+            <class name="com.erp.tests.ui.LowValueWriteOffFormChangesTest"/>
             <class name="com.erp.tests.ui.LowValueWriteOffEditTest"/>
         </classes>
     </test>

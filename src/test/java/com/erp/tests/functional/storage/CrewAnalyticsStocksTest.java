@@ -69,9 +69,9 @@ public class CrewAnalyticsStocksTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, scenario.memberStorageId(), activeCrewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, scenario.memberStorageId(), activeCrewId, resourceId, ISSUE_AMOUNT);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, scenario.memberStorageId(), archivedCrewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, scenario.memberStorageId(), archivedCrewId, resourceId, ISSUE_AMOUNT);
 
         inventoryFixture.clearStock(archivedCrewId);
         assertThat(storageFixture.deactivate(UserRole.ADMIN, archivedCrewId).statusCode())

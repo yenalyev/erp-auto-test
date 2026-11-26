@@ -35,7 +35,7 @@ public class RbacFixture extends BaseFixture {
         setupSharedResourceList(4);
         new ProductionFixture(testContext, apiExecutor).prepareContext();
         prepareTechMapForUpdate();
-        setupDynamicProductionList(3, UserRole.OWNER_1);
+        setupDynamicProductionList(3, UserRole.PRIMARY_LOCATION_OWNER);
         setupDynamicBusinessUnit();
         prepareStorageRegionRbacContext();
         setupDynamicPlan(2);
@@ -90,7 +90,7 @@ public class RbacFixture extends BaseFixture {
         storageFixture.prepareContext();
         StorageResponse recipient = testContext.get(ContextKey.DYNAMIC_STORAGE);
         if (recipient == null) {
-            recipient = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+            recipient = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         }
         StorageRegionResponse region = new StorageRegionFixture(testContext, apiExecutor)
                 .createRegion(recipient, StorageAccessMode.FULL_ACCESS, "rbac-reg-");
@@ -143,22 +143,22 @@ public class RbacFixture extends BaseFixture {
             RelocationFixture relocationFixture = new RelocationFixture(testContext, apiExecutor);
             relocationFixture.prepareContext();
 
-            Long owner1 = ConfigProvider.getOwner1StorageId();
-            Long owner2 = ConfigProvider.getOwner2StorageId();
+            Long owner1 = ConfigProvider.getPrimaryTestLocationId();
+            Long owner2 = ConfigProvider.getSecondaryTestLocationId();
             Long resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
             Long unitId = testContext.get(ContextKey.RELOCATION_UNIT_STORAGE_ID);
 
             com.erp.models.response.RelocationResponse receive = relocationFixture.createExternalReceive(
-                    UserRole.OWNER_1, owner1, resourceId, 5.0,
+                    UserRole.PRIMARY_LOCATION_OWNER, owner1, resourceId, 5.0,
                     com.erp.data.factories.relocation.RelocationDataFactory.uniqueBatchNumber());
             testContext.set(ContextKey.RELOCATION_ID, receive.getId());
 
             com.erp.models.response.RelocationResponse created = relocationFixture.createSend(
-                    UserRole.OWNER_1, owner1, owner2, resourceId, 2.0);
+                    UserRole.PRIMARY_LOCATION_OWNER, owner1, owner2, resourceId, 2.0);
             testContext.set(ContextKey.RELOCATION_CREATED_ID, created.getId());
 
             com.erp.models.response.RelocationResponse unitSend = relocationFixture.createSend(
-                    UserRole.OWNER_1, owner1, unitId, resourceId, 2.0);
+                    UserRole.PRIMARY_LOCATION_OWNER, owner1, unitId, resourceId, 2.0);
             testContext.set(ContextKey.RELOCATION_AUTO_FINISHED_SEND_ID, unitSend.getId());
 
             EquipmentFixture equipmentFixture = new EquipmentFixture(testContext, apiExecutor);

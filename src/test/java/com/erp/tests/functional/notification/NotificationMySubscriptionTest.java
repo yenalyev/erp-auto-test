@@ -41,7 +41,7 @@ public class NotificationMySubscriptionTest extends BaseFunctionalTest {
         notifications = new NotificationFixture(testContext, apiExecutor);
         users = new UserFixture(testContext, apiExecutor);
         StorageResponse storage = new StorageFixture(testContext, apiExecutor)
-                .getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+                .getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         storageId = storage.getId();
 
         UserFixture.BusinessActor orderAdmin = users.createBusinessActor(
@@ -67,9 +67,9 @@ public class NotificationMySubscriptionTest extends BaseFunctionalTest {
         unsubscribeQuietly(ORDER_ADMIN, NotificationDataFactory.TEMPLATE_ORDER_CREATED);
         unsubscribeQuietly(PRODUCTION_ORDER_ADMIN,
                 NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED);
-        apiExecutor.evictSessionForRole(ORDER_ADMIN);
-        apiExecutor.evictSessionForRole(PRODUCTION_ORDER_ADMIN);
-        apiExecutor.evictSessionForRole(REGULAR_OWNER);
+        apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
+        apiExecutor.restoreDefaultSessionForRole(PRODUCTION_ORDER_ADMIN);
+        apiExecutor.restoreDefaultSessionForRole(REGULAR_OWNER);
         if (users != null) {
             users.deactivateTrackedUsers();
         }

@@ -11,6 +11,8 @@
         <classes>
             <class name="com.erp.tests.functional.analytics.RelocationExportColumnsApiTest"/>
             <class name="com.erp.tests.ui.RelocationExportColumnsUiTest"/>
+            <class name="com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest"/>
+            <class name="com.erp.tests.ui.RelocationBatchTechMapExportUiTest"/>
         </classes>
     </test>
 </suite>

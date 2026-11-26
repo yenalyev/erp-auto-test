@@ -137,7 +137,7 @@ public class CommercialDocumentRequiredFieldsUiTest extends BaseUITest {
         String dateIso = java.time.LocalDate.parse(dateText,
                 java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy")).toString();
         form.attachScreenshot("TC-CD-REQ-UI-004 — ready to save");
-        var response = form.submit(fixture.storageId);
+        var response = form.submit();
         var json = new com.fasterxml.jackson.databind.ObjectMapper();
         Long id;
         try { id = json.readTree(response.body()).get("id").asLong(); }

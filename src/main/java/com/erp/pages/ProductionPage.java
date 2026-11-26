@@ -31,6 +31,7 @@ public class ProductionPage extends BasePage {
     private static final String DISASSEMBLE_BUTTON_TEXT = "Розбір";
     private static final String PRODUCT_LABEL_TEXT = "Продукт";
     private static final String CATEGORY_LABEL_TEXT = "Категорія";
+    private static final String CATEGORY_FILTER_TEST_ID = "production-category-filter";
     private static final String WORK_TYPE_LABEL_TEXT = "Тип робіт";
     private static final String PRODUCT_INPUT_SELECTOR = "input[placeholder='Пошук...']";
     private static final String CLEAR_BUTTON_TEXT = "Очистити";
@@ -46,7 +47,8 @@ public class ProductionPage extends BasePage {
     private static final DateTimeFormatter UI_TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
     private static final Pattern DATE_TIME_PATTERN =
             Pattern.compile("(\\d{2}\\.\\d{2}\\.\\d{4})(?:\\s+(\\d{2}:\\d{2}))?");
-    private static final Pattern AMOUNT_PATTERN = Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*од");
+    private static final Pattern AMOUNT_PATTERN = Pattern.compile(
+            "^([+-]?\\d+(?:[\\p{Z}\\s]\\d{3})*(?:[.,]\\d+)?)\\s*[^\\d\\r\\n]*$");
     private static final String NOTES_COLUMN_HEADER = "Примітки";
     private static final String NOTES_EDIT_BUTTON_LABEL = "Редагувати примітки";
     private static final String NOTES_DIALOG_PLACEHOLDER = "Введіть примітки...";
@@ -279,14 +281,10 @@ public class ProductionPage extends BasePage {
         return dateRangePicker().getToIso();
     }
 
-    /** Visible label on the category dropdown trigger (selected category or placeholder). */
+    /** Selected category shown in the filter chip. */
     public String getSelectedCategoryLabel() {
-        Locator trigger = categoryTrigger();
-        if (trigger.count() == 0) {
-            return "";
-        }
-        String text = trigger.innerText();
-        return text != null ? text.trim().replaceAll("\\s+", " ") : "";
+        return String.join(", ", page.getByTestId(CATEGORY_FILTER_TEST_ID)
+                .locator("[data-slot='combobox-chip']").allInnerTexts()).trim();
     }
 
     public ProductionPage filterByProduct(String productTerm) {
@@ -330,11 +328,12 @@ public class ProductionPage extends BasePage {
 
     public ProductionPage filterByCategory(String categoryName) {
         runJournalFilterAction(() -> {
-            categoryTrigger().click();
-            page.locator("[data-radix-popper-content-wrapper] button")
-                    .filter(new Locator.FilterOptions().setHasText(categoryName))
-                    .first()
-                    .click();
+            Locator input = page.getByTestId(CATEGORY_FILTER_TEST_ID + "-input");
+            input.click();
+            input.fill(categoryName);
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(categoryName).setExact(true))
+                    .and(page.locator("[data-testid^='" + CATEGORY_FILTER_TEST_ID + "-item-']")).click();
+            page.keyboard().press("Escape");
         });
         return this;
     }
@@ -525,13 +524,6 @@ public class ProductionPage extends BasePage {
         return new DateRangePickerComponent(page, uiTimeoutMs());
     }
 
-    private Locator categoryTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(CATEGORY_LABEL_TEXT))
-                .locator("xpath=following::button[1]")
-                .first();
-    }
-
     public record ProductionJournalFilterState(String productTerm,
                                                String categoryName,
                                                LocalDate startDate,
@@ -609,7 +601,7 @@ public class ProductionPage extends BasePage {
         if (!matcher.find()) {
             throw new IllegalStateException("Cannot parse production amount from: " + value);
         }
-        return Double.parseDouble(matcher.group(1).replace(',', '.'));
+        return Double.parseDouble(matcher.group(1).replaceAll("[\\p{Z}\\s]", "").replace(',', '.'));
     }
 
     private record ParsedDateTime(LocalDate date, LocalTime time) {}

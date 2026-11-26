@@ -314,7 +314,7 @@ public class ProductionGroupsUiTest extends BaseUITest {
         Locator flag = page.getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName("Група виробництва"));
         assertThat(flag).not().isChecked(); flag.check();
         planning.clickApi("Зберегти", "PUT", "/storages/" + location.getId());
-        page.waitForURL("**/storage");
+        page.waitForURL("**/storage/" + location.getId());
         navigate("/storage/update/" + location.getId()); assertThat(flag).isChecked();
         planning.openOrder(orderId); planning.tab("1. Що виробити").click();
         page.getByRole(AriaRole.TABPANEL).getByRole(AriaRole.COMBOBOX).first().click();

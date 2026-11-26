@@ -54,7 +54,7 @@ public class GlobalPlanEditAfterTechMapDeactivationTest extends GlobalPlanApiTes
         resourceFixture.fetchSharedUnit(1);
         resourceFixture.fetchSharedResourceCategory();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
 
         String suffix = String.valueOf(System.currentTimeMillis());

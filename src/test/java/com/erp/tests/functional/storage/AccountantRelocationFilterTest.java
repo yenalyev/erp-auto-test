@@ -58,7 +58,7 @@ public class AccountantRelocationFilterTest extends CrewApiTestBase {
     public void ensureStock() {
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.ensureStock(scenario.unit().getId(), resourceId, 50.0);
-        relocationFixture.ensureStock(owner1StorageId, resourceId, 100.0);
+        relocationFixture.ensureStock(primaryTestLocationId, resourceId, 100.0);
     }
 
     @Test(priority = 10)
@@ -86,15 +86,15 @@ public class AccountantRelocationFilterTest extends CrewApiTestBase {
                 UserRole.ADMIN, unitToUnit.getId(), secondUnit.getId(), RelocationState.FINISHED);
 
         RelocationResponse storageToUnit = relocationFixture.createSend(
-                UserRole.OWNER_1,
-                owner1StorageId,
-                owner2StorageId,
+                UserRole.PRIMARY_LOCATION_OWNER,
+                primaryTestLocationId,
+                secondaryTestLocationId,
                 resourceId,
                 SEND_AMOUNT);
         storageToUnit = relocationFixture.resolve(
-                UserRole.OWNER_2, storageToUnit.getId(), owner2StorageId, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, storageToUnit.getId(), secondaryTestLocationId, RelocationState.FINISHED);
 
-        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(owner1StorageId)
+        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(primaryTestLocationId)
                 .toBuilder()
                 .pageSize(100)
                 .build();

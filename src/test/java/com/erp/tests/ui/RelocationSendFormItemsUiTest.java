@@ -55,7 +55,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
         resourceName = resource.getName();
@@ -75,7 +75,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             REQ-WMS-001-01-03 AC-01: у формі «Видача» поле «Список продукції» показує
-            запаси поточного бізнес-юніта (ресурс із залишками на локації Owner1).
+            запаси поточного бізнес-юніта (ресурс із залишками на створеній локації відправника).
             """)
     public void productListShowsBusinessUnitStock() {
         RelocationCreateOutputPage form = openSendForm();
@@ -294,7 +294,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
 
     private void injectOwner1Session() {
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
+                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
                 .split("/")[0];

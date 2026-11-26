@@ -2,7 +2,11 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "PlanAnalyticPage",
   "type": "object",
-  "required": ["content", "page", "totals"],
+  "required": [
+    "content",
+    "page",
+    "totals"
+  ],
   "additionalProperties": true,
   "properties": {
     "content": {
@@ -16,47 +20,128 @@
           "relocated",
           "used",
           "stockTotal",
-          "stockInRoot"
+          "stockInRoot",
+          "usedPm",
+          "usedSbs"
         ],
         "additionalProperties": true,
         "properties": {
-          "resourceId": { "type": "integer" },
-          "resourceName": { "type": "string" },
-          "resourceCategoryId": { "type": ["integer", "null"] },
-          "resourceCategoryName": { "type": ["string", "null"] },
-          "unit": { "type": ["string", "null"] },
-          "produced": { "type": "number" },
-          "relocated": { "type": "number" },
-          "used": { "type": "number" },
-          "stockTotal": { "type": "number" },
-          "stockInRoot": { "type": "number" }
+          "resourceId": {
+            "type": "integer"
+          },
+          "resourceName": {
+            "type": "string"
+          },
+          "resourceCategoryId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "resourceCategoryName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "produced": {
+            "type": "number"
+          },
+          "relocated": {
+            "type": "number"
+          },
+          "used": {
+            "type": "number"
+          },
+          "stockTotal": {
+            "type": "number"
+          },
+          "stockInRoot": {
+            "type": "number"
+          },
+          "usedPm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "usedSbs": {
+            "type": "number",
+            "minimum": 0
+          }
         }
       }
     },
     "page": {
       "type": "object",
-      "required": ["size", "number", "totalElements", "totalPages"],
+      "required": [
+        "size",
+        "number",
+        "totalElements",
+        "totalPages"
+      ],
       "additionalProperties": true,
       "properties": {
-        "size": { "type": "integer" },
-        "number": { "type": "integer" },
-        "totalElements": { "type": "integer" },
-        "totalPages": { "type": "integer" }
+        "size": {
+          "type": "integer"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "totalElements": {
+          "type": "integer"
+        },
+        "totalPages": {
+          "type": "integer"
+        }
       }
     },
     "totals": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["unit", "produced", "relocated", "used", "stockTotal", "stockInRoot"],
+        "required": [
+          "unit",
+          "produced",
+          "relocated",
+          "used",
+          "stockTotal",
+          "stockInRoot",
+          "usedPm",
+          "usedSbs"
+        ],
         "additionalProperties": true,
         "properties": {
-          "unit": { "type": "string" },
-          "produced": { "type": "number" },
-          "relocated": { "type": "number" },
-          "used": { "type": "number" },
-          "stockTotal": { "type": "number" },
-          "stockInRoot": { "type": "number" }
+          "unit": {
+            "type": "string"
+          },
+          "produced": {
+            "type": "number"
+          },
+          "relocated": {
+            "type": "number"
+          },
+          "used": {
+            "type": "number"
+          },
+          "stockTotal": {
+            "type": "number"
+          },
+          "stockInRoot": {
+            "type": "number"
+          },
+          "usedPm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "usedSbs": {
+            "type": "number",
+            "minimum": 0
+          }
         }
       }
     }

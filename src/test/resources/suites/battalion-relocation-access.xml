@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Battalion relocation access" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+    </listeners>
+    <test name="Keeper opens battalion journal with scoped grants">
+        <classes>
+            <class name="com.erp.tests.ui.BattalionRelocationAccessUiTest"/>
+        </classes>
+    </test>
+</suite>

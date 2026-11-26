@@ -47,7 +47,7 @@ public class AssemblyReadinessAlternativeGroupsApiTest extends BaseFunctionalTes
         fixture = new AssemblyReadinessFixture(testContext, apiExecutor);
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @AfterMethod(alwaysRun = true)
@@ -91,12 +91,12 @@ public class AssemblyReadinessAlternativeGroupsApiTest extends BaseFunctionalTes
                 .findFirst()
                 .orElseThrow();
 
-        fixture.seedComponentStock(storageId, UserRole.OWNER_1, Map.of(
+        fixture.seedComponentStock(storageId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 fixedId, 50.0,
                 defaultAltId, 50.0,
                 otherAltId, 50.0));
 
-        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.OWNER_1, storageId);
+        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         AssemblyReadinessResponse row = fixture.findByTechMapId(rows, techMap.getId())
                 .orElseThrow(() -> new AssertionError("Tech map not in assembly-readiness"));
 

@@ -59,8 +59,8 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
     private ProductionFixture productionFixture;
     private AlertFixture alertFixture;
 
-    private Long owner1StorageId;
-    private Long owner2StorageId;
+    private Long primaryTestLocationId;
+    private Long secondaryTestLocationId;
 
     @BeforeClass(alwaysRun = true)
     @Step("Setup environment for Resource Deactivation tests")
@@ -78,8 +78,8 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
 
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
     }
 
     // =========================================================================
@@ -180,11 +180,11 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         try {
             Allure.step("Arrange: seed залишку на owner1 (ensureStock → fallback inventory)", () -> {
                 try {
-                    relocationFixture.ensureStock(owner1StorageId, resourceId, seedAmount);
+                    relocationFixture.ensureStock(primaryTestLocationId, resourceId, seedAmount);
                 } catch (RuntimeException receiveFailed) {
                     log.warn("ensureStock failed, trying inventory conduct: {}", receiveFailed.getMessage());
                     try {
-                        seedStockViaInventory(owner1StorageId, resourceId, seedAmount);
+                        seedStockViaInventory(primaryTestLocationId, resourceId, seedAmount);
                     } catch (RuntimeException inventoryFailed) {
                         throw new AssertionError(
                                 "Не вдалось seed залишку на dev (ensureStock та inventory): "
@@ -192,7 +192,7 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
                     }
                 }
                 double stock = relocationFixture.getResourceStock(
-                        owner1StorageId, resourceId, UserRole.OWNER_1);
+                        primaryTestLocationId, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
                 assertThat(stock)
                         .as("Перед деактивацією ресурс має мати залишок > 0")
                         .isGreaterThan(0);
@@ -211,7 +211,7 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
             Allure.step("Cleanup: прибрати залишок і деактивувати тестовий ресурс", () -> {
                 try {
                     inventoryFixture.removeResourceFromStorage(
-                            owner1StorageId, resourceId, UserRole.ADMIN);
+                            primaryTestLocationId, resourceId, UserRole.ADMIN);
                 } catch (Exception e) {
                     log.warn("Stock cleanup failed for resource {}: {}", resourceId, e.getMessage());
                 }
@@ -230,10 +230,10 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testCannotDeactivateResourceInActiveTechMap() {
         List<ResourceResponse> resources = createResourceTriple("deact-techmap-");
-        techMapFixture.setMode(owner1StorageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
+        techMapFixture.setMode(primaryTestLocationId, StorageTechnologicalMapMode.EDIT_ALLOWED);
 
         TechnologicalMapRequest techMapRequest = TechnologicalMapDataFactory
-                .createProductionTechMap(resources, owner1StorageId)
+                .createProductionTechMap(resources, primaryTestLocationId)
                 .build();
 
         TechnologicalMapResponse techMap = Allure.step("Arrange: створити активну техкарту", () -> {
@@ -270,11 +270,11 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         Allure.step("Arrange: seed залишку (receive → fallback inventory)", () -> {
             relocationFixture.prepareContext();
             try {
-                relocationFixture.seedBatchOnStorage(owner1StorageId, resourceId, seedAmount, batchNumber);
+                relocationFixture.seedBatchOnStorage(primaryTestLocationId, resourceId, seedAmount, batchNumber);
             } catch (RuntimeException receiveFailed) {
                 log.warn("Receive seed failed, trying inventory conduct: {}", receiveFailed.getMessage());
                 try {
-                    seedStockViaInventory(owner1StorageId, resourceId, seedAmount);
+                    seedStockViaInventory(primaryTestLocationId, resourceId, seedAmount);
                     useNamedBatch[0] = false;
                 } catch (RuntimeException inventoryFailed) {
                     throw new AssertionError(
@@ -287,10 +287,10 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
             try {
                 RelocationResponse relocation = useNamedBatch[0]
                         ? relocationFixture.createSendWithBatch(
-                                UserRole.OWNER_1, owner1StorageId, owner2StorageId,
+                                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId,
                                 resourceId, sendAmount, batchNumber, false)
                         : relocationFixture.createSend(
-                                UserRole.OWNER_1, owner1StorageId, owner2StorageId,
+                                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId,
                                 resourceId, sendAmount);
                 assertThat(relocation.getState()).isEqualTo(RelocationState.CREATED);
             } catch (RuntimeException e) {
@@ -315,13 +315,13 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testCannotDeactivateResourceInStockAlert() {
         AlertFixture.AlertSnapshot alertSnapshot = alertFixture.snapshotStorageAlert(
-                owner1StorageId, UserRole.ADMIN);
+                primaryTestLocationId, UserRole.ADMIN);
         ResourceResponse resource = resourceFixture.createUniqueResource("deact-alert-");
 
         try {
             Allure.step("Arrange: створити сповіщення про залишки", () ->
                     alertFixture.createOrUpdateStockAlert(
-                            UserRole.ADMIN, owner1StorageId, resource.getId(), 100.0));
+                            UserRole.ADMIN, primaryTestLocationId, resource.getId(), 100.0));
 
             Response response = Allure.step("Act: спроба деактивації", () ->
                     resourceFixture.deactivate(UserRole.ADMIN, resource.getId()));
@@ -334,10 +334,10 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
             });
         } finally {
             Allure.step("Cleanup: відновити сповіщення, прибрати phantom stock, деактивувати ресурс", () -> {
-                alertFixture.restoreSnapshot(owner1StorageId, UserRole.ADMIN, alertSnapshot);
+                alertFixture.restoreSnapshot(primaryTestLocationId, UserRole.ADMIN, alertSnapshot);
                 try {
                     inventoryFixture.removeResourceFromStorage(
-                            owner1StorageId, resource.getId(), UserRole.ADMIN);
+                            primaryTestLocationId, resource.getId(), UserRole.ADMIN);
                 } catch (Exception e) {
                     log.warn("Phantom stock cleanup failed for resource {}: {}",
                             resource.getId(), e.getMessage());
@@ -373,9 +373,9 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         Long input2 = resources.get(1).getId();
         Long output = resources.get(2).getId();
 
-        techMapFixture.setMode(owner1StorageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
+        techMapFixture.setMode(primaryTestLocationId, StorageTechnologicalMapMode.EDIT_ALLOWED);
         TechnologicalMapRequest techMapRequest = TechnologicalMapDataFactory
-                .createProductionTechMap(resources, owner1StorageId)
+                .createProductionTechMap(resources, primaryTestLocationId)
                 .build();
         Response createTmResponse = apiExecutor.execute(
                 ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.ADMIN, techMapRequest);
@@ -385,18 +385,18 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         try {
             // Exact seed (avoid ensureStock +50 pad) — usage 10+5 for amount=1
             RelocationStockSeeder.receiveFromSupplier(
-                    apiExecutor, UserRole.ADMIN, owner1StorageId, Map.of(input1, 10.0, input2, 5.0));
+                    apiExecutor, UserRole.ADMIN, primaryTestLocationId, Map.of(input1, 10.0, input2, 5.0));
         } catch (RuntimeException e) {
             throw new AssertionError("Не вдалось поповнити залишки для виробництва: " + e.getMessage(), e);
         }
 
         ManufacturingItemResponse production = Allure.step("Arrange: створити запис виробництва", () ->
-                productionFixture.createAs(UserRole.OWNER_1, owner1StorageId, techMap, 1.0,
+                productionFixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, techMap, 1.0,
                         com.erp.data.factories.production.ProductionDataFactory.uniqueBatchNumber()));
 
         Allure.step("Arrange: обнулити leftover input stock перед deactivate", () -> {
-            inventoryFixture.resetResourceStock(owner1StorageId, input1, 0.0, UserRole.ADMIN);
-            inventoryFixture.resetResourceStock(owner1StorageId, input2, 0.0, UserRole.ADMIN);
+            inventoryFixture.resetResourceStock(primaryTestLocationId, input1, 0.0, UserRole.ADMIN);
+            inventoryFixture.resetResourceStock(primaryTestLocationId, input2, 0.0, UserRole.ADMIN);
         });
 
         Allure.step("Arrange: деактивувати техкарту (зняти блокування active tech map)", () -> {
@@ -405,7 +405,7 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
                     UserRole.ADMIN,
                     null,
                     String.valueOf(techMap.getId()),
-                    String.valueOf(owner1StorageId));
+                    String.valueOf(primaryTestLocationId));
             assertThat(deactivateTm.statusCode()).isEqualTo(200);
         });
 
@@ -425,10 +425,10 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         Response deleteResponse = Allure.step("Act: DELETE виробництво з деактивованою складовою", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.PRODUCTION_DELETE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         null,
                         production.getId(),
-                        owner1StorageId));
+                        primaryTestLocationId));
 
         Allure.step("Assert: DELETE відхилено — ресурс деактивований", () -> {
             assertThat(deleteResponse.statusCode()).isEqualTo(400);
@@ -442,12 +442,12 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
         Response updateResponse = Allure.step("Act: PUT оновлення виробництва з деактивованою складовою", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.PRODUCTION_PUT_UPDATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         com.erp.data.factories.production.ProductionDataFactory
                                 .buildCreateRequest(techMap, 2.0, java.time.LocalDate.now(),
                                         com.erp.data.factories.production.ProductionDataFactory.uniqueBatchNumber()),
                         production.getId(),
-                        owner1StorageId));
+                        primaryTestLocationId));
 
         Allure.step("Assert: PUT відхилено — ресурс деактивований", () -> {
             assertThat(updateResponse.statusCode()).isEqualTo(400);

@@ -16,6 +16,7 @@
     <properties>
         <env>dev</env>
         <suite>smoke</suite>
+        <surefire.reportsDirectory>${project.build.directory}/surefire-reports</surefire.reportsDirectory>
         <!-- Java  -->
         <java.version>21</java.version>
         <maven.compiler.source>21</maven.compiler.source>
@@ -342,6 +343,7 @@
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <failIfNoTests>true</failIfNoTests>
+                    <reportsDirectory>${surefire.reportsDirectory}</reportsDirectory>
                     <suiteXmlFiles>
                         <suiteXmlFile>src/test/resources/suites/${suite}.xml</suiteXmlFile>
                     </suiteXmlFiles>

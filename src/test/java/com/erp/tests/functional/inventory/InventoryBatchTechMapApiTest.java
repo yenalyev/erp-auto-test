@@ -70,7 +70,7 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
 
         try {
             isolated = techMapFixture.createIsolatedProductionTechMap(
-                    UserRole.ADMIN, owner1StorageId, "WMS11-API-A");
+                    UserRole.ADMIN, primaryTestLocationId, "WMS11-API-A");
             TechnologicalMapResponse mapA = isolated.getTechMap();
             mapB = techMapFixture.createAlternateActiveTechMap(UserRole.ADMIN, mapA);
             createdResourceIds.add(isolated.getProduct().getId());
@@ -83,7 +83,7 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
                     .as("Друга техкарта створена пізніше та має більший id")
                     .isLessThan(mapB.getId());
             techMapFixture.seedStockForIsolatedTechMap(
-                    productionFixture, owner1StorageId, mapA, 50.0);
+                    productionFixture, primaryTestLocationId, mapA, 50.0);
 
             String batchA = ProductionDataFactory.uniqueBatchNumber();
             String batchB = ProductionDataFactory.uniqueBatchNumber();
@@ -92,23 +92,23 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
             String noMapBatch = ProductionDataFactory.uniqueBatchNumber();
 
             productions.add(productionFixture.createAs(
-                    UserRole.ADMIN, owner1StorageId, mapA, 2.0, batchA));
+                    UserRole.ADMIN, primaryTestLocationId, mapA, 2.0, batchA));
             productions.add(productionFixture.createAs(
-                    UserRole.ADMIN, owner1StorageId, mapB, 3.0, batchB));
+                    UserRole.ADMIN, primaryTestLocationId, mapB, 3.0, batchB));
             ManufacturingItemResponse legacyA = productionFixture.createAs(
-                    UserRole.ADMIN, owner1StorageId, mapA, 1.0, ambiguousBatch);
+                    UserRole.ADMIN, primaryTestLocationId, mapA, 1.0, ambiguousBatch);
             productions.add(legacyA);
             ManufacturingItemResponse legacyB = productionFixture.createAs(
-                    UserRole.ADMIN, owner1StorageId, mapB, 1.0, legacyDonorBatch);
+                    UserRole.ADMIN, primaryTestLocationId, mapB, 1.0, legacyDonorBatch);
             productions.add(legacyB);
             legacyProductionId = legacyB.getId();
             originalLegacyBatchId = rebindProductionBatch(
                     legacyB.getId(), legacyA.getId());
             relocationFixture.createExternalReceive(
-                    UserRole.ADMIN, owner1StorageId, isolated.getProduct().getId(), 4.0, noMapBatch);
+                    UserRole.ADMIN, primaryTestLocationId, isolated.getProduct().getId(), 4.0, noMapBatch);
 
             List<StorageItemBatchResponse> batches = inventoryFixture.getBatchesByResource(
-                    owner1StorageId, isolated.getProduct().getId(), UserRole.OWNER_1);
+                    primaryTestLocationId, isolated.getProduct().getId(), UserRole.PRIMARY_LOCATION_OWNER);
 
             assertBatchTechMap(batches, batchA, mapA);
             assertBatchTechMap(batches, batchB, mapB);
@@ -199,21 +199,21 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
                                  Set<Long> createdResourceIds) {
         for (int i = productions.size() - 1; i >= 0; i--) {
             try {
-                productionFixture.deleteAs(UserRole.ADMIN, productions.get(i).getId(), owner1StorageId);
+                productionFixture.deleteAs(UserRole.ADMIN, productions.get(i).getId(), primaryTestLocationId);
             } catch (RuntimeException e) {
                 log.warn("Cleanup production {} failed: {}", productions.get(i).getId(), e.getMessage());
             }
         }
         for (Long resourceId : createdResourceIds) {
             try {
-                inventoryFixture.removeResourceFromStorage(owner1StorageId, resourceId, UserRole.ADMIN);
+                inventoryFixture.removeResourceFromStorage(primaryTestLocationId, resourceId, UserRole.ADMIN);
             } catch (RuntimeException e) {
                 log.warn("Cleanup stock resource {} failed: {}", resourceId, e.getMessage());
             }
         }
         if (mapB != null) {
             try {
-                techMapFixture.deactivateTechMap(UserRole.ADMIN, mapB.getId(), owner1StorageId);
+                techMapFixture.deactivateTechMap(UserRole.ADMIN, mapB.getId(), primaryTestLocationId);
             } catch (RuntimeException e) {
                 log.warn("Cleanup tech map {} failed: {}", mapB.getId(), e.getMessage());
             }
@@ -221,7 +221,7 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
         if (isolated != null && isolated.getTechMap() != null) {
             try {
                 techMapFixture.deactivateTechMap(
-                        UserRole.ADMIN, isolated.getTechMap().getId(), owner1StorageId);
+                        UserRole.ADMIN, isolated.getTechMap().getId(), primaryTestLocationId);
             } catch (RuntimeException e) {
                 log.warn("Cleanup tech map {} failed: {}",
                         isolated.getTechMap().getId(), e.getMessage());
@@ -235,7 +235,7 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
             }
         }
         try {
-            techMapFixture.setMode(owner1StorageId, StorageTechnologicalMapMode.READ_ONLY);
+            techMapFixture.setMode(primaryTestLocationId, StorageTechnologicalMapMode.READ_ONLY);
         } catch (RuntimeException e) {
             log.warn("Restore READ_ONLY failed: {}", e.getMessage());
         }

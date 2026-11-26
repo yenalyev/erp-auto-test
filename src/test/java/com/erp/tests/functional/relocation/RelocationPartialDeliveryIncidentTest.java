@@ -50,8 +50,8 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
 
     private IncidentFixture incidentFixture;
     private InventoryFixture inventoryFixture;
-    private Long owner1Storage;
-    private Long owner2Storage;
+    private Long primaryTestLocation;
+    private Long secondaryTestLocation;
     private Long resourceId;
     private Long resourceId2;
 
@@ -60,13 +60,13 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         incidentFixture = new IncidentFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         incidentFixture.prepareContext();
-        owner1Storage = ConfigProvider.getOwner1StorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         resourceId2 = resources.size() > 1 ? resources.get(1).getId() : null;
         if (resourceId2 != null) {
-            incidentFixture.relocation().ensureStock(owner1Storage, resourceId2, 200.0);
+            incidentFixture.relocation().ensureStock(primaryTestLocation, resourceId2, 200.0);
         }
     }
 
@@ -86,29 +86,29 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         double expectedWriteOff = sentAmount - delivered;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
 
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(lost).as("Relocation appears in LOST journal").isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
         assertThat(incident.getDescription()).isEqualTo(marker);
 
         IncidentResourceRequest partial = findResource(
                 incident.getResources(), IncidentResourceOperation.PARTIAL_DELIVERY, resourceId);
         assertThat(partial).as("PARTIAL_DELIVERY line present").isNotNull();
-        assertThat(partial.getStorageId()).isEqualTo(owner2Storage);
+        assertThat(partial.getStorageId()).isEqualTo(secondaryTestLocation);
         assertThat(partial.getAmount()).isCloseTo(BigDecimal.valueOf(delivered), within(new BigDecimal("0.01")));
 
         IncidentResourceRequest writeOff = findResource(
                 incident.getResources(), IncidentResourceOperation.WRITE_OFF, resourceId);
         assertThat(writeOff).as("Auto WRITE_OFF remainder on sender").isNotNull();
-        assertThat(writeOff.getStorageId()).isEqualTo(owner1Storage);
+        assertThat(writeOff.getStorageId()).isEqualTo(primaryTestLocation);
         assertThat(writeOff.getAmount())
                 .isCloseTo(BigDecimal.valueOf(expectedWriteOff), within(new BigDecimal("0.01")));
     }
@@ -128,15 +128,15 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         double delivered = 3.0;
         double expectedWriteOff = sentAmount - delivered;
 
-        double senderIncidentBefore = incidentSummaryAmount(owner1Storage, resourceId, UserRole.OWNER_1);
-        double recipientAddedBefore = addedSummaryAmount(owner2Storage, resourceId, UserRole.OWNER_2);
+        double senderIncidentBefore = incidentSummaryAmount(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
+        double recipientAddedBefore = addedSummaryAmount(secondaryTestLocation, resourceId, UserRole.SECONDARY_LOCATION_OWNER);
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
-        Response senderHistory = inventoryFixture.getOperationHistoryToday(owner1Storage, UserRole.OWNER_1);
+        Response senderHistory = inventoryFixture.getOperationHistoryToday(primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(senderHistory.statusCode()).isEqualTo(200);
         assertThat(senderHistory.getBody().asString())
                 .as("INCIDENT_WRITE_OFF on sender for remainder")
@@ -145,7 +145,7 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
                 .as("Sender totalIncidentResources += remainder")
                 .isCloseTo(expectedWriteOff, within(0.01));
 
-        Response recipientHistory = inventoryFixture.getOperationHistoryToday(owner2Storage, UserRole.OWNER_2);
+        Response recipientHistory = inventoryFixture.getOperationHistoryToday(secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER);
         assertThat(recipientHistory.statusCode()).isEqualTo(200);
         assertThat(recipientHistory.getBody().asString())
                 .as("PARTIAL_DELIVERY is recorded as ADDED on delivery storage")
@@ -174,17 +174,17 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         Set<Long> tracked = Set.of(resourceId);
 
         ProductionStockAssertions.StockSnapshot beforeRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ДО partial delivery");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ДО partial delivery");
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
         ProductionStockAssertions.StockSnapshot afterRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ПІСЛЯ partial delivery");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ПІСЛЯ partial delivery");
         RelocationStockAssertions.assertCreditedToRecipient(
-                beforeRecipient, afterRecipient, owner2Storage, resourceId, delivered,
+                beforeRecipient, afterRecipient, secondaryTestLocation, resourceId, delivered,
                 "PARTIAL_DELIVERY must credit delivery storage inventory");
     }
 
@@ -209,43 +209,43 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         double expectedWriteOff = sentAmount - delivered;
         Set<Long> tracked = Set.of(resourceId);
 
-        double incidentBefore = incidentSummaryAmount(owner1Storage, resourceId, UserRole.OWNER_1);
-        double addedBefore = addedSummaryAmount(owner2Storage, resourceId, UserRole.OWNER_2);
+        double incidentBefore = incidentSummaryAmount(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
+        double addedBefore = addedSummaryAmount(secondaryTestLocation, resourceId, UserRole.SECONDARY_LOCATION_OWNER);
         ProductionStockAssertions.StockSnapshot stockBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ДО PD (baseline for delete)");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ДО PD (baseline for delete)");
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
-        assertThat(incidentSummaryAmount(owner1Storage, resourceId, UserRole.OWNER_1) - incidentBefore)
+        assertThat(incidentSummaryAmount(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER) - incidentBefore)
                 .isCloseTo(expectedWriteOff, within(0.01));
 
-        incidentFixture.deleteIncident(UserRole.OWNER_1, sent.getId());
+        incidentFixture.deleteIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
 
         Response getAfterDelete = apiExecutor.execute(
-                ApiEndpointDefinition.INCIDENT_GET_BY_RELOCATION, UserRole.OWNER_1, null,
+                ApiEndpointDefinition.INCIDENT_GET_BY_RELOCATION, UserRole.PRIMARY_LOCATION_OWNER, null,
                 String.valueOf(sent.getId()));
         assertThat(getAfterDelete.statusCode()).isEqualTo(404);
 
         RelocationResponse inTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(inTransit).as("After delete relocation returns to CREATED").isNotNull();
         assertThat(inTransit.getState()).isEqualTo(RelocationState.CREATED);
 
-        assertThat(incidentSummaryAmount(owner1Storage, resourceId, UserRole.OWNER_1))
+        assertThat(incidentSummaryAmount(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER))
                 .as("Delete clears INCIDENT_WRITE_OFF from totalIncidentResources")
                 .isCloseTo(incidentBefore, within(0.01));
 
-        assertThat(addedSummaryAmount(owner2Storage, resourceId, UserRole.OWNER_2))
+        assertThat(addedSummaryAmount(secondaryTestLocation, resourceId, UserRole.SECONDARY_LOCATION_OWNER))
                 .as("Delete must clear ADDED history from PARTIAL_DELIVERY")
                 .isCloseTo(addedBefore, within(0.01));
 
         ProductionStockAssertions.StockSnapshot stockAfterDelete = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ПІСЛЯ delete PD");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ПІСЛЯ delete PD");
         RelocationStockAssertions.assertUnchanged(
-                stockBefore, stockAfterDelete, owner2Storage, resourceId,
+                stockBefore, stockAfterDelete, secondaryTestLocation, resourceId,
                 "delete must roll back recipient inventory credit from PARTIAL_DELIVERY");
     }
 
@@ -262,11 +262,11 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         double amount = 3.0;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, amount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, amount, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, amount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, amount, marker);
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
         assertThat(incident.getResources())
                 .filteredOn(r -> r.getOperation() == IncidentResourceOperation.WRITE_OFF)
                 .as("No WRITE_OFF when everything was delivered")
@@ -283,9 +283,9 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
     public void resolveAfterPartialDeliveryIsRejected() {
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 4.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 4.0, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, 1.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, 1.0, marker);
 
         RelocationUpdateRequest resolveRequest = RelocationUpdateRequest.builder()
                 .state(RelocationState.FINISHED)
@@ -293,7 +293,7 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
                 .description("must fail on LOST after partial delivery")
                 .build();
         Response response = apiExecutor.executeRelocationResolve(
-                sent.getId(), owner2Storage, resolveRequest, UserRole.OWNER_2);
+                sent.getId(), secondaryTestLocation, resolveRequest, UserRole.SECONDARY_LOCATION_OWNER);
 
         assertThat(response.statusCode())
                 .as("Resolve on LOST must be rejected")
@@ -323,25 +323,25 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         Set<Long> tracked = Set.of(resourceId, resourceId2);
 
         ProductionStockAssertions.StockSnapshot beforeRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ДО multi-item PD");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ДО multi-item PD");
 
         RelocationResponse sent = incidentFixture.relocation().createSendMultiItem(
-                UserRole.OWNER_1,
-                owner1Storage,
-                owner2Storage,
+                UserRole.PRIMARY_LOCATION_OWNER,
+                primaryTestLocation,
+                secondaryTestLocation,
                 List.of(
                         RelocationDataFactory.usage(resourceId, sent1),
                         RelocationDataFactory.usage(resourceId2, sent2)),
                 marker);
 
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 sent,
-                owner2Storage,
+                secondaryTestLocation,
                 Map.of(resourceId, delivered1, resourceId2, delivered2),
                 marker);
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
 
         IncidentResourceRequest pd1 = findResource(
                 incident.getResources(), IncidentResourceOperation.PARTIAL_DELIVERY, resourceId);
@@ -360,9 +360,9 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
                 .isCloseTo(BigDecimal.valueOf(sent2 - delivered2), within(new BigDecimal("0.01")));
 
         ProductionStockAssertions.StockSnapshot afterRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ПІСЛЯ multi-item PD");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ПІСЛЯ multi-item PD");
         RelocationStockAssertions.assertStockDelta(
-                beforeRecipient, afterRecipient, owner2Storage,
+                beforeRecipient, afterRecipient, secondaryTestLocation,
                 Map.of(resourceId, delivered1, resourceId2, delivered2),
                 "multi-item PARTIAL_DELIVERY must credit each resource");
     }
@@ -388,30 +388,30 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         Set<Long> tracked = Set.of(resourceId);
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
 
         ProductionStockAssertions.StockSnapshot beforePd = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ send / ДО PD to sender");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ send / ДО PD to sender");
 
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner1Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, primaryTestLocation, resourceId, delivered, marker);
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
         IncidentResourceRequest partial = findResource(
                 incident.getResources(), IncidentResourceOperation.PARTIAL_DELIVERY, resourceId);
-        assertThat(partial.getStorageId()).isEqualTo(owner1Storage);
+        assertThat(partial.getStorageId()).isEqualTo(primaryTestLocation);
         assertThat(partial.getAmount()).isCloseTo(BigDecimal.valueOf(delivered), within(new BigDecimal("0.01")));
 
         IncidentResourceRequest writeOff = findResource(
                 incident.getResources(), IncidentResourceOperation.WRITE_OFF, resourceId);
-        assertThat(writeOff.getStorageId()).isEqualTo(owner1Storage);
+        assertThat(writeOff.getStorageId()).isEqualTo(primaryTestLocation);
         assertThat(writeOff.getAmount())
                 .isCloseTo(BigDecimal.valueOf(expectedWriteOff), within(new BigDecimal("0.01")));
 
         ProductionStockAssertions.StockSnapshot afterPd = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ PD to sender");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ PD to sender");
         RelocationStockAssertions.assertCreditedToRecipient(
-                beforePd, afterPd, owner1Storage, resourceId, delivered,
+                beforePd, afterPd, primaryTestLocation, resourceId, delivered,
                 "PARTIAL_DELIVERY to sender must credit sender inventory by delivered");
     }
 
@@ -433,27 +433,27 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         Set<Long> tracked = Set.of(resourceId);
 
         ProductionStockAssertions.StockSnapshot beforeRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ДО exceeding PD");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ДО exceeding PD");
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
 
         Response response = incidentFixture.createPartialDeliveryIncidentRaw(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
         assertThat(response.statusCode())
                 .as("delivered > sent must be rejected")
                 .isGreaterThanOrEqualTo(400);
 
         RelocationResponse stillInTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(stillInTransit).as("Relocation stays CREATED after rejected PD").isNotNull();
         assertThat(stillInTransit.getState()).isEqualTo(RelocationState.CREATED);
 
         ProductionStockAssertions.StockSnapshot afterRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ПІСЛЯ rejected exceeding PD");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ПІСЛЯ rejected exceeding PD");
         RelocationStockAssertions.assertUnchanged(
-                beforeRecipient, afterRecipient, owner2Storage, resourceId,
+                beforeRecipient, afterRecipient, secondaryTestLocation, resourceId,
                 "rejected PD must not change recipient inventory");
     }
 
@@ -473,22 +473,22 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
         double delivered = -1.0;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
 
         Response response = incidentFixture.createPartialDeliveryIncidentRaw(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
         assertThat(response.statusCode())
                 .as("negative delivered must be rejected")
                 .isGreaterThanOrEqualTo(400);
 
         RelocationResponse stillInTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(stillInTransit).as("Relocation stays CREATED after negative PD").isNotNull();
         assertThat(stillInTransit.getState()).isEqualTo(RelocationState.CREATED);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(lost).as("Must not appear in LOST after rejected negative PD").isNull();
     }
 

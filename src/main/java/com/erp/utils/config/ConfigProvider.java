@@ -1,6 +1,9 @@
 package com.erp.utils.config;
 
 import lombok.extern.slf4j.Slf4j;
+import com.erp.enums.UserRole;
+
+import static com.erp.utils.config.RuntimeTestData.Location.*;
 import org.aeonbits.owner.ConfigFactory;
 
 @Slf4j
@@ -24,7 +27,7 @@ public class ConfigProvider {
         log.info("Base URL (frontend): {}", config.baseUrl());
         log.info("Backend URL (API): {}", getBackendUrl());
         log.info("Keycloak URL: {}", config.keycloakUrl());
-        log.info("Auth Username: {}", config.authUsername());
+        log.info("Auth Username: {}", getAdminUsername());
         if (config.botApiTestsEnabled()) {
             log.info("Bot OAuth: tokenUrl={}, clientId={}, secretConfigured={}",
                     config.botOAuthTokenUrl(),
@@ -71,11 +74,11 @@ public class ConfigProvider {
     }
 
     public static String getAuthUsername() {
-        return config.authUsername();
+        return getAdminUsername();
     }
 
     public static String getAuthPassword() {
-        return config.authPassword();
+        return getAdminPassword();
     }
 
     // Database methods
@@ -132,71 +135,18 @@ public class ConfigProvider {
     // User credentials
     public static String getAdminUsername()  { return config.adminUsername(); }
     public static String getAdminPassword()  { return config.adminPassword(); }
-    public static String getOwner1Username() { return config.owner1Username(); }
-    public static String getOwner1Password() { return config.owner1Password(); }
-    public static String getOwner2Username() { return config.owner2Username(); }
-    public static String getOwner2Password() { return config.owner2Password(); }
-    public static String getOwner3Username() { return config.owner3Username(); }
-    public static String getOwner3Password() { return config.owner3Password(); }
-    public static String getResourceViewerUsername() { return config.resourceViewerUsername(); }
-    public static String getResourceViewerPassword() { return config.resourceViewerPassword(); }
-    public static String getAccountantUsername() { return config.accountantUsername(); }
-    public static String getAccountantPassword() { return config.accountantPassword(); }
-    public static String getLogistUsername() { return config.logistUsername(); }
-    public static String getLogistPassword() { return config.logistPassword(); }
-    public static String getCrewManagerUsername() { return config.crewManagerUsername(); }
-    public static String getCrewManagerPassword() { return config.crewManagerPassword(); }
-    public static String getCrewReadUsername() { return config.crewReadUsername(); }
-    public static String getCrewReadPassword() { return config.crewReadPassword(); }
-    public static String getCrewWriteUsername() { return config.crewWriteUsername(); }
-    public static String getCrewWritePassword() { return config.crewWritePassword(); }
-    public static String getProjectAdminUsername() { return config.projectAdminUsername(); }
-    public static String getProjectAdminPassword() { return config.projectAdminPassword(); }
-    public static String getProjectManagerUsername() { return config.projectManagerUsername(); }
-    public static String getProjectManagerPassword() { return config.projectManagerPassword(); }
-    public static String getLocationMixedUsername() { return config.locationMixedUsername(); }
-    public static String getLocationMixedPassword() { return config.locationMixedPassword(); }
-    public static String getUnitAnalystUsername() { return config.unitAnalystUsername(); }
-    public static String getUnitAnalystPassword() { return config.unitAnalystPassword(); }
+    // Compatibility accessors resolve fresh suite-owned data, never stand configuration.
 
-    // Storage IDs per owner
-    public static long getOwner1StorageId()     { return config.owner1StorageId(); }
-    public static long getOwner2StorageId()     { return config.owner2StorageId(); }
-    public static long getUnitStorageId()       { return config.unitStorageId(); }
-    public static long getIncorrectStorageId()  { return config.incorrectStorageId(); }
-    public static long getLocationMixedRo2StorageId() { return config.locationMixedRo2StorageId(); }
-
-    /**
-     * Configured requester UNIT id for orders; {@code 0} = resolve in {@code OrderFixture}.
-     */
-    public static long getOrderRequesterStorageId() {
-        return config.orderRequesterStorageId();
-    }
-
-    public static String getOrderRequesterUnitName() {
-        String name = config.orderRequesterUnitName();
-        return name == null ? "" : name.trim();
-    }
-
-    /** Order gathering storage; 0 → owner2 storage. */
-    public static long getOrderGatheringStorageId() {
-        long id = config.orderGatheringStorageId();
-        return id > 0 ? id : config.owner2StorageId();
-    }
-
-    public static String getOrderGatheringUsername() {
-        String username = config.orderGatheringUsername();
-        return username == null || username.isBlank() ? config.owner2Username() : username;
-    }
-
-    public static String getOrderGatheringPassword() {
-        String password = config.orderGatheringPassword();
-        return password == null || password.isBlank() ? config.owner2Password() : password;
-    }
-
-    public static long getOrderAvailabilityRootStorageId() {
-        return config.orderAvailabilityRootStorageId();
-    }
+    /** The ID returned by the admin API when the current run creates its primary test location. */
+    public static long getPrimaryTestLocationId() { return RuntimeTestData.location(PRIMARY_TEST_LOCATION); }
+    /** The ID returned by the admin API when the current run creates its secondary test location. */
+    public static long getSecondaryTestLocationId() { return RuntimeTestData.location(SECONDARY_TEST_LOCATION); }
+    public static long getUnitStorageId() { return RuntimeTestData.location(UNIT); }
+    public static long getIncorrectStorageId() { return -1L; }
+    public static long getLocationMixedRo2StorageId() { return RuntimeTestData.location(MIXED_READ_ONLY); }
+    public static long getOrderRequesterStorageId() { return RuntimeTestData.location(REQUESTER); }
+    public static long getOrderGatheringStorageId() { return RuntimeTestData.location(GATHERING); }
+    public static long getOrderAvailabilityRootStorageId() { return RuntimeTestData.location(ORDER_AVAILABILITY_ROOT); }
 
     public static String getGoogleSheetsSpreadsheetId() {
         return config.googleSheetsSpreadsheetId();

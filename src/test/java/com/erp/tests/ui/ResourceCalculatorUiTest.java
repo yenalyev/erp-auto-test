@@ -46,7 +46,7 @@ public class ResourceCalculatorUiTest extends BaseUITest {
         fixture = new ResourceCalculatorFixture(testContext, apiExecutor);
         fixture.prepareContext();
         storageFixture = new StorageFixture(testContext, apiExecutor);
-        ownerStorageId = ConfigProvider.getOwner1StorageId();
+        ownerStorageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @AfterMethod(alwaysRun = true)

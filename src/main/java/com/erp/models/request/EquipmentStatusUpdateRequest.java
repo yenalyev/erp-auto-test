@@ -14,4 +14,5 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class EquipmentStatusUpdateRequest {
     private EquipmentStatus status;
+    private String comment;
 }

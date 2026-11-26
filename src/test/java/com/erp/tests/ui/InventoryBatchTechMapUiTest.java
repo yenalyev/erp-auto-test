@@ -41,7 +41,7 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         injectWorkspaceView(UserRole.ADMIN, storageId);
     }
@@ -51,7 +51,7 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
     @Story("Tech map column and missing value")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            У попапі «Партії ресурсу» колонка «Техкарта» стоїть одразу після «Номер партії».
+            У попапі «Партії ресурсу» колонки йдуть у порядку «Номер партії», «Бухгалтерська назва», «Техкарта».
             Назва техкарти відображається в рядку партії та може переноситися; для партії без
             техкарти відображається «-». Оскільки є дві групи, над таблицею є відповідні чіпи
             із залишком та одиницею вимірювання ресурсу.
@@ -63,9 +63,7 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
 
         UnitManagementPage stock = openBatchDialog("WMS11-LONG");
 
-        assertThat(stock.isTechMapHeaderImmediatelyAfterBatchNumber())
-                .as("«Техкарта» має йти одразу після «Номер партії»")
-                .isTrue();
+        assertThat(stock.getBatchTableHeaders()).containsSequence("Номер партії", "Бухгалтерська назва", "Техкарта");
         assertThat(stock.getBatchTechMapText("WMS11-LONG")).isEqualTo(LONG_MAP_NAME);
         assertThat(stock.isBatchTechMapNameWrappable("WMS11-LONG"))
                 .as("Довга назва техкарти має white-space: normal")

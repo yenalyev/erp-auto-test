@@ -32,6 +32,14 @@ public class RequestBodyFactory {
             new EnumMap<>(ApiEndpointDefinition.class);
 
     static {
+        // Proposals must replay a scenario-owned full client snapshot, never global/shared data.
+        for (ApiEndpointDefinition endpoint : List.of(
+                ApiEndpointDefinition.RESOURCE_CHANGE_CREATE, ApiEndpointDefinition.TECH_MAP_CHANGE_CREATE,
+                ApiEndpointDefinition.RESOURCE_CHANGE_APPLY, ApiEndpointDefinition.TECH_MAP_CHANGE_APPLY,
+                ApiEndpointDefinition.RESOURCE_CHANGE_REJECT, ApiEndpointDefinition.TECH_MAP_CHANGE_REJECT)) {
+            register(endpoint, context -> { throw new IllegalStateException(
+                    "Entity change requests require explicit scenario-owned proposal/decision payload"); });
+        }
         // Реєструємо стратегії для Resource, TechMaps, Storages, .....
         ResourceRequestBodyFactory.registerStrategies();
         MeasurementUnitResponseBodyFactory.registerStrategies();

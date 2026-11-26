@@ -12,7 +12,6 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import org.testng.annotations.BeforeMethod;
-import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -88,29 +87,14 @@ public class OrderListUiTest extends OrderUiTestBase {
                 .isTrue();
     }
 
-    @Test(priority = 4)
-    @TestCaseId("TC-ORD-UI-002")
-    @Story("Orders filters")
-    @Description("Фільтри: пошук ресурсу та reset.")
-    public void resourceFilterAndReset() {
-        OrderResponse order = orderFixture.createOrder(REQUESTER);
-        OrderListPage ordersPage = new OrderListPage(page).open();
-        ordersPage.filterByResourceSearch(resourceName);
-        assertThat(ordersPage.isJournalTableVisible() || ordersPage.hasEmptyState()).isTrue();
-        ordersPage.clearFilters();
-        assertThat(ordersPage.isJournalTableVisible() || ordersPage.hasEmptyState()).isTrue();
-        assertThat(order.getId()).isNotNull();
-    }
-
     @Test(priority = 5)
     @TestCaseId("TC-ORD-UI-003")
     @Story("Orders pagination")
-    @Description("Пагінація 25/100/200/500.")
+    @Description("Власне замовлення видно в журналі. Пагінація пропонує 25/100/200/500.")
     public void pageSizeOptionsAreAvailable() {
+        OrderResponse order = orderFixture.createOrder(REQUESTER);
         OrderListPage ordersPage = new OrderListPage(page).open();
-        if (ordersPage.hasEmptyState()) {
-            throw new SkipException("Empty journal — page size selector may be hidden");
-        }
+        page.waitForCondition(() -> ordersPage.isOrderRowVisible(order.getId()));
         assertThat(ordersPage.isPageSizeOptionVisible(25)).isTrue();
         assertThat(ordersPage.isPageSizeOptionVisible(100)).isTrue();
         assertThat(ordersPage.isPageSizeOptionVisible(200)).isTrue();

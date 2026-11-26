@@ -14,9 +14,16 @@ public final class RelocationExportColumnsAssertions {
     private RelocationExportColumnsAssertions() { }
     public static final String SHEET = "Переміщення";
     public static final List<String> HEADERS = List.of("ID", "Надіслано", "Отримано", "Відправник",
-            "Група відправника", "Отримувач", "Група отримувача", "Тип отримувача", "Категорія",
-            "Назва", "Кількість", "Одиниця виміру", "Накладна", "Статус", "Примітки", "Постачальник",
+            "Група відправника", "Отримувач", "Група отримувача", "Тип отримувача",
+            "Категорія", "Назва", "Кількість", "Од. виміру", "Накладна", "Статус", "Примітки", "Постачальник",
             "Тип БЧ", "Тип Носія", "Завод", "Вага");
+
+    public static List<String> headers(boolean batches, boolean global) {
+        var result = new ArrayList<>(HEADERS.subList(0, 16));
+        if (batches) result.addAll(12, List.of("Партія", "Тех карта"));
+        if (global) result.addAll(HEADERS.subList(16, 20));
+        return List.copyOf(result);
+    }
 
     public static List<List<String>> rows(byte[] bytes) {
         var sheets = XlsxWorkbookReader.sheets(bytes);

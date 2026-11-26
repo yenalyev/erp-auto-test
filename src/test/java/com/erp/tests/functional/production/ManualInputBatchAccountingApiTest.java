@@ -15,6 +15,7 @@ import com.erp.enums.ProjectProductionType;
 import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.ProductionFixture;
+import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.ProjectProductionFixture;
 import com.erp.fixtures.ResourceFixture;
@@ -113,11 +114,11 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    @Step("Підготовка середовища для тестів виробництва")
    public void setupProductionTest() {
       this.storageFixture = new StorageFixture(this.testContext, this.apiExecutor);
-      StorageResponse storage = this.storageFixture.createProductionStorage(ConfigProvider.getOwner1StorageId(), "prd-isolated-");
+      StorageResponse storage = this.storageFixture.createProductionStorage(ConfigProvider.getPrimaryTestLocationId(), "prd-isolated-");
       this.storageId = storage.getId();
       this.userFixture = new UserFixture(this.testContext, this.apiExecutor);
       UserFixture.BusinessActor owner = this.userFixture.createBusinessActor(getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
-      this.apiExecutor.setSessionForRole(UserRole.OWNER_1, owner.username(), owner.password());
+      this.apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, owner.username(), owner.password());
       this.productionFixture = new ProductionFixture(this.testContext, this.apiExecutor);
       this.productionFixture.prepareContext(this.storageId);
       this.techMap = (TechnologicalMapResponse)this.testContext.get(ContextKey.PRODUCTION_TECH_MAP);
@@ -165,7 +166,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       }
 
       if (this.apiExecutor != null) {
-         this.apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+         this.apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
       }
 
       if (this.userFixture != null) {
@@ -194,17 +195,17 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    @Description("Перемикач ресурсу зберігається для конкретної локації; фільтр повертає MANUAL/FIFO")
    @Severity(SeverityLevel.CRITICAL)
    public void batchSelectionIsScopedToLocationAndFiltersResources() {
-      Long otherStorageId = ConfigProvider.getOwner1StorageId();
+      Long otherStorageId = ConfigProvider.getPrimaryTestLocationId();
       Assertions.assertThat(this.selectedResourceIds(this.storageId)).doesNotContain(new Long[]{this.inputResourceId1});
 
       try {
-         Response ownerEnabled = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.OWNER_1, new ResourceBatchSelectionRequest(true), this.storageId, this.inputResourceId1);
+         Response ownerEnabled = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.PRIMARY_LOCATION_OWNER, new ResourceBatchSelectionRequest(true), this.storageId, this.inputResourceId1);
          ((AbstractIntegerAssert)Assertions.assertThat(ownerEnabled.statusCode()).as("Location manager can enable manual selection", new Object[0])).isBetween(200, 299);
          Assertions.assertThat(this.selectedResourceIds(this.storageId)).contains(new Long[]{this.inputResourceId1});
          Assertions.assertThat(this.selectedResourceIds(otherStorageId)).doesNotContain(new Long[]{this.inputResourceId1});
          Response denied = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.ANONYMOUS, new ResourceBatchSelectionRequest(false), this.storageId, this.inputResourceId1);
          Assertions.assertThat(denied.statusCode()).isIn(new Object[]{401, 403});
-         Response otherOwnerDenied = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.OWNER_2, new ResourceBatchSelectionRequest(false), this.storageId, this.inputResourceId1);
+         Response otherOwnerDenied = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.SECONDARY_LOCATION_OWNER, new ResourceBatchSelectionRequest(false), this.storageId, this.inputResourceId1);
          Assertions.assertThat(otherOwnerDenied.statusCode()).isEqualTo(403);
          Assertions.assertThat(this.selectedResourceIds(this.storageId)).contains(new Long[]{this.inputResourceId1});
          Assertions.assertThat(this.resourceIdsByBatchSelection(true, this.inputResourceId1)).contains(new Long[]{this.inputResourceId1});
@@ -239,26 +240,26 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       long journalBefore = this.getProductionListSize();
       ManufacturingListRequest disallowed = ProductionDataFactory.buildCreateRequest(this.techMap, (double)1.0F);
       ((ResourceUsageRequest)((ManufacturingItemRequest)disallowed.getItems().getFirst()).getInputs().stream().filter((input) -> this.inputResourceId1.equals(input.getResourceId())).findFirst().orElseThrow()).setBatchUuid(selected.getBatchUuid());
-      Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, disallowed, this.storageId).statusCode()).isEqualTo(400);
+      Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, disallowed, this.storageId).statusCode()).isEqualTo(400);
 
       try {
          this.setBatchSelection(this.inputResourceId1, true);
          ManufacturingListRequest missing = ProductionDataFactory.buildCreateRequest(this.techMap, (double)1.0F);
-         Response rejected = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, missing, this.storageId);
+         Response rejected = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, missing, this.storageId);
          Assertions.assertThat(rejected.statusCode()).isEqualTo(400);
          Assertions.assertThat(rejected.jsonPath().getString("errors[0].field")).contains(new CharSequence[]{"batchUuid"});
          Assertions.assertThat(this.getProductionListSize()).isEqualTo(journalBefore);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(selectedBefore, Assertions.within(0.01));
          ManufacturingListRequest nonexistent = ProductionDataFactory.buildCreateRequest(this.techMap, (double)1.0F);
          ((ResourceUsageRequest)((ManufacturingItemRequest)nonexistent.getItems().getFirst()).getInputs().stream().filter((input) -> this.inputResourceId1.equals(input.getResourceId())).findFirst().orElseThrow()).setBatchUuid(UUID.randomUUID());
-         Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, nonexistent, this.storageId).statusCode()).isEqualTo(400);
+         Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, nonexistent, this.storageId).statusCode()).isEqualTo(400);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(selectedBefore, Assertions.within(0.01));
          ManufacturingListRequest valid = ProductionDataFactory.buildCreateRequest(this.techMap, (double)1.0F);
          ((ResourceUsageRequest)((ManufacturingItemRequest)valid.getItems().getFirst()).getInputs().stream().filter((input) -> this.inputResourceId1.equals(input.getResourceId())).findFirst().orElseThrow()).setBatchUuid(selected.getBatchUuid());
-         Response created = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, valid, this.storageId);
+         Response created = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, valid, this.storageId);
          Assertions.assertThat(created.statusCode()).isEqualTo(200);
          Assertions.assertThat(this.getProductionListSize()).isEqualTo(journalBefore + 1L);
-         StorageItemBatchResponse after = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.OWNER_1, this.inputResourceId1, false, namedBatch).stream().filter((b) -> selected.getBatchUuid().equals(b.getBatchUuid())).findFirst().orElseThrow();
+         StorageItemBatchResponse after = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.PRIMARY_LOCATION_OWNER, this.inputResourceId1, false, namedBatch).stream().filter((b) -> selected.getBatchUuid().equals(b.getBatchUuid())).findFirst().orElseThrow();
          Assertions.assertThat(after.getAmount()).isCloseTo(selectedBefore - required, Assertions.within(0.01));
          String productBatch = valid.getItems().getFirst().getBatchNumber();
          BatchInspectionResponse inspection = new InventoryFixture(this.testContext, this.apiExecutor)
@@ -396,13 +397,13 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    public void relocationConsumesSelectedBatchAndReceivesItAtDestination() {
       StorageItemBatchResponse older = this.seedNamedInputBatch("rel-old-" + String.valueOf(UUID.randomUUID()), 10);
       StorageItemBatchResponse younger = this.seedNamedInputBatch("rel-new-" + String.valueOf(UUID.randomUUID()), 10);
-      Long destinationId = ConfigProvider.getOwner1StorageId();
+      Long destinationId = ConfigProvider.getPrimaryTestLocationId();
       double olderBefore = this.batchAmount(older.getBatchUuid());
       double youngerBefore = this.batchAmount(younger.getBatchUuid());
 
       try {
          this.setBatchSelection(this.inputResourceId1, true);
-         Response send = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.OWNER_1, RelocationDataFactory.buildSendWithBatch(this.storageId, destinationId, this.inputResourceId1, (double)6.0F, younger.getBatchUuid(), younger.getBatchNumber(), false));
+         Response send = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.PRIMARY_LOCATION_OWNER, RelocationDataFactory.buildSendWithBatch(this.storageId, destinationId, this.inputResourceId1, (double)6.0F, younger.getBatchUuid(), younger.getBatchNumber(), false));
          Assertions.assertThat(send.statusCode()).isBetween(200, 299);
          RelocationResponse relocation = (RelocationResponse)send.as(RelocationResponse.class);
          Assertions.assertThat(((RelocationItemResponse)relocation.getItems().getFirst()).getBatches()).anyMatch((b) -> younger.getBatchUuid().equals(b.getBatchUuid()));
@@ -412,7 +413,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
          Assertions.assertThat(resolved.statusCode()).isBetween(200, 299);
          Assertions.assertThat(ProductionStockAssertions.queryBatches(this.apiExecutor, destinationId, UserRole.ADMIN, this.inputResourceId1, false, younger.getBatchNumber())).anyMatch((b) -> younger.getBatchUuid().equals(b.getBatchUuid()));
          Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.ADMIN, new ResourceBatchSelectionRequest(true), destinationId, this.inputResourceId1).statusCode()).isBetween(200, 299);
-         Response secondSend = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.OWNER_1, RelocationDataFactory.buildSendWithBatch(this.storageId, destinationId, this.inputResourceId1, (double)2.0F, younger.getBatchUuid(), younger.getBatchNumber(), false));
+         Response secondSend = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.PRIMARY_LOCATION_OWNER, RelocationDataFactory.buildSendWithBatch(this.storageId, destinationId, this.inputResourceId1, (double)2.0F, younger.getBatchUuid(), younger.getBatchNumber(), false));
          Assertions.assertThat(secondSend.statusCode()).isBetween(200, 299);
          Assertions.assertThat(this.batchAmount(younger.getBatchUuid())).isCloseTo(youngerBefore - (double)8.0F, Assertions.within(0.01));
          Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_PUT_RESOLVE, UserRole.ADMIN, RelocationUpdateRequest.builder().state(RelocationState.FINISHED).receivedDate(LocalDate.now()).build(), secondSend.jsonPath().getLong("id"), destinationId).statusCode()).isBetween(200, 299);
@@ -441,7 +442,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       try {
          this.setBatchSelection(this.inputResourceId1, true);
          DefectRequest request = DefectDataFactory.buildStorageExplicitBatchesDefect(this.storageId, this.inputResourceId1, 3.0, List.of(DefectDataFactory.batch(younger.getBatchUuid(), younger.getBatchNumber(), false, 3.0)));
-         Response created = this.apiExecutor.executeDefectCreate(request, UserRole.OWNER_1);
+         Response created = this.apiExecutor.executeDefectCreate(request, UserRole.PRIMARY_LOCATION_OWNER);
          ((AbstractIntegerAssert)Assertions.assertThat(created.statusCode()).as("Warehouse defect response: %s", new Object[]{created.asString()})).isBetween(200, 299);
          DefectResponse defect = (DefectResponse)created.as(DefectResponse.class);
          defectId = defect.getId();
@@ -451,7 +452,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       } finally {
          try {
             if (defectId != null) {
-               Response deleted = this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.OWNER_1, (Object)null, defectId, this.storageId);
+               Response deleted = this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.PRIMARY_LOCATION_OWNER, (Object)null, defectId, this.storageId);
                Assertions.assertThat(deleted.statusCode()).isBetween(200, 299);
                Assertions.assertThat(this.batchAmount(older.getBatchUuid())).isCloseTo(olderBefore, Assertions.within(0.01));
                Assertions.assertThat(this.batchAmount(younger.getBatchUuid())).isCloseTo(youngerBefore, Assertions.within(0.01));
@@ -479,7 +480,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       try {
          this.setBatchSelection(this.inputResourceId1, true);
          DefectRequest request = DefectDataFactory.buildStorageExplicitBatchesDefect(this.storageId, this.inputResourceId1, 3.0, List.of(DefectDataFactory.batch(unknown.getBatchUuid(), unknown.getBatchNumber(), false, 3.0)));
-         Response created = this.apiExecutor.executeDefectCreate(request, UserRole.OWNER_1);
+         Response created = this.apiExecutor.executeDefectCreate(request, UserRole.PRIMARY_LOCATION_OWNER);
          ((AbstractIntegerAssert)Assertions.assertThat(created.statusCode()).as(created.asString(), new Object[0])).isBetween(200, 299);
          defectId = created.jsonPath().getLong("id");
          Assertions.assertThat(created.jsonPath().getString("defectBatches[0].batchUuid")).isEqualTo(unknown.getBatchUuid().toString());
@@ -488,7 +489,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       } finally {
          try {
             if (defectId != null) {
-               Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.OWNER_1, (Object)null, defectId, this.storageId).statusCode()).isBetween(200, 299);
+               Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.PRIMARY_LOCATION_OWNER, (Object)null, defectId, this.storageId).statusCode()).isBetween(200, 299);
                Assertions.assertThat(this.batchAmount(known.getBatchUuid())).isCloseTo(knownBefore, Assertions.within(0.01));
                Assertions.assertThat(this.batchAmount(unknown.getBatchUuid())).isCloseTo(unknownBefore, Assertions.within(0.01));
             }
@@ -512,25 +513,25 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
 
       try {
          this.setBatchSelection(this.inputResourceId1, true);
-         Response relocation = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.OWNER_1, RelocationDataFactory.buildSendRequest(this.storageId, ConfigProvider.getOwner1StorageId(), this.inputResourceId1, (double)1.0F));
+         Response relocation = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.PRIMARY_LOCATION_OWNER, RelocationDataFactory.buildSendRequest(this.storageId, ConfigProvider.getPrimaryTestLocationId(), this.inputResourceId1, (double)1.0F));
          try {
             checks.assertThat(relocation.statusCode()).as("Relocation without selected batch").isBetween(400, 499);
             this.assertInputBatchAmountsUnchanged(checks, before, "Immediately after relocation, before cleanup");
          } finally {
             if (relocation.statusCode() >= 200 && relocation.statusCode() < 300) {
-               Response cancelled = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_PUT_RESOLVE, UserRole.ADMIN, RelocationUpdateRequest.builder().state(RelocationState.CANCELLED).build(), relocation.jsonPath().getLong("id"), ConfigProvider.getOwner1StorageId());
+               Response cancelled = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_PUT_RESOLVE, UserRole.ADMIN, RelocationUpdateRequest.builder().state(RelocationState.CANCELLED).build(), relocation.jsonPath().getLong("id"), ConfigProvider.getPrimaryTestLocationId());
                checks.assertThat(cancelled.statusCode()).as("Cancel unexpectedly accepted relocation").isBetween(200, 299);
             }
          }
 
          Map<UUID, Double> beforeDefect = this.inputBatchAmounts();
-         Response defect = this.apiExecutor.executeDefectCreate(DefectDataFactory.buildStorageFifoDefect(this.storageId, this.inputResourceId1, (double)1.0F), UserRole.OWNER_1);
+         Response defect = this.apiExecutor.executeDefectCreate(DefectDataFactory.buildStorageFifoDefect(this.storageId, this.inputResourceId1, (double)1.0F), UserRole.PRIMARY_LOCATION_OWNER);
          try {
             checks.assertThat(defect.statusCode()).as("Warehouse defect without selected batch").isBetween(400, 499);
             this.assertInputBatchAmountsUnchanged(checks, beforeDefect, "Immediately after warehouse defect, before cleanup");
          } finally {
             if (defect.statusCode() >= 200 && defect.statusCode() < 300) {
-               Response deleted = this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.OWNER_1, (Object)null, defect.jsonPath().getLong("id"), this.storageId);
+               Response deleted = this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.PRIMARY_LOCATION_OWNER, (Object)null, defect.jsonPath().getLong("id"), this.storageId);
                checks.assertThat(deleted.statusCode()).as("Delete unexpectedly accepted warehouse defect").isBetween(200, 299);
             }
          }
@@ -558,11 +559,11 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
          this.setBatchSelection(this.inputResourceId1, true);
 
          for(UUID invalid : List.of(UUID.randomUUID(), foreign.getBatchUuid())) {
-            Response rejected = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, invalid, (UUID)null), this.storageId);
+            Response rejected = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, invalid, (UUID)null), this.storageId);
             ((AbstractIntegerAssert)Assertions.assertThat(rejected.statusCode()).as("Invalid raw batch " + String.valueOf(invalid), new Object[0])).isBetween(400, 499);
          }
 
-         Response overdraw = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)2.0F, selected.getBatchUuid(), (UUID)null), this.storageId);
+         Response overdraw = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)2.0F, selected.getBatchUuid(), (UUID)null), this.storageId);
          Assertions.assertThat(overdraw.statusCode()).isBetween(400, 499);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(selectedBefore, Assertions.within(0.01));
          Assertions.assertThat(this.getProductionListSize()).isEqualTo(countBefore);
@@ -580,9 +581,9 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    public void relocationAndDefectRejectInvalidBatchBreakdowns() {
       StorageItemBatchResponse selected = this.seedNamedInputBatch("invalid-split-" + String.valueOf(UUID.randomUUID()), 20);
       double before = this.batchAmount(selected.getBatchUuid());
-      Long destinationId = ConfigProvider.getOwner1StorageId();
+      Long destinationId = ConfigProvider.getPrimaryTestLocationId();
       String foreignName = "foreign-location-" + String.valueOf(UUID.randomUUID());
-      RelocationInputRequest destinationReceipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), destinationId, this.inputResourceId1, (double)10.0F, foreignName);
+      RelocationInputRequest destinationReceipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), destinationId, this.inputResourceId1, (double)10.0F, foreignName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(destinationReceipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
       UUID foreignLocationUuid = ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, destinationId, UserRole.ADMIN, this.inputResourceId1, false, foreignName).getFirst()).getBatchUuid();
       List<RelocationItemBatchRequest> invalidBatches = List.of(RelocationItemBatchRequest.builder().batchUuid(selected.getBatchUuid()).batchNumber(selected.getBatchNumber()).isProduced(false).amount(BigDecimal.valueOf(6L)).build(), RelocationItemBatchRequest.builder().batchUuid(selected.getBatchUuid()).batchNumber(selected.getBatchNumber()).isProduced(false).amount(BigDecimal.valueOf(8L)).build(), RelocationItemBatchRequest.builder().batchUuid(selected.getBatchUuid()).batchNumber(selected.getBatchNumber()).isProduced(false).amount(BigDecimal.ZERO).build(), RelocationItemBatchRequest.builder().batchUuid(selected.getBatchUuid()).batchNumber(selected.getBatchNumber()).isProduced(false).amount(BigDecimal.valueOf(-1L)).build(), RelocationItemBatchRequest.builder().batchUuid(UUID.randomUUID()).batchNumber(selected.getBatchNumber()).isProduced(false).amount(BigDecimal.valueOf(7L)).build(), RelocationItemBatchRequest.builder().batchUuid(foreignLocationUuid).batchNumber(foreignName).isProduced(false).amount(BigDecimal.valueOf(7L)).build());
@@ -593,7 +594,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
 
          for(RelocationItemBatchRequest invalid : invalidBatches) {
             RelocationOutputRequest transfer = RelocationDataFactory.buildSendWithBatches(this.storageId, destinationId, this.inputResourceId1, (double)7.0F, List.of(invalid));
-            Response response = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.OWNER_1, transfer);
+            Response response = this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, UserRole.PRIMARY_LOCATION_OWNER, transfer);
             if (response.statusCode() >= 200 && response.statusCode() < 300) {
                this.apiExecutor.execute(ApiEndpointDefinition.RELOCATION_PUT_RESOLVE, UserRole.ADMIN, RelocationUpdateRequest.builder().state(RelocationState.CANCELLED).build(), response.jsonPath().getLong("id"), destinationId);
             }
@@ -602,9 +603,9 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
          }
 
          for(RelocationItemBatchRequest invalid : invalidBatches) {
-            Response response = this.apiExecutor.executeDefectCreate(DefectDataFactory.buildStorageExplicitBatchesDefect(this.storageId, this.inputResourceId1, 7.0, List.of(DefectBatchItem.builder().batchUuid(invalid.getBatchUuid()).batchNumber(invalid.getBatchNumber()).isProduced(false).amount(invalid.getAmount()).build())), UserRole.OWNER_1);
+            Response response = this.apiExecutor.executeDefectCreate(DefectDataFactory.buildStorageExplicitBatchesDefect(this.storageId, this.inputResourceId1, 7.0, List.of(DefectBatchItem.builder().batchUuid(invalid.getBatchUuid()).batchNumber(invalid.getBatchNumber()).isProduced(false).amount(invalid.getAmount()).build())), UserRole.PRIMARY_LOCATION_OWNER);
             if (response.statusCode() >= 200 && response.statusCode() < 300) {
-               this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.OWNER_1, (Object)null, response.jsonPath().getLong("id"), this.storageId);
+               this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.PRIMARY_LOCATION_OWNER, (Object)null, response.jsonPath().getLong("id"), this.storageId);
             }
 
             ((IntegerAssert)checks.assertThat(response.statusCode()).as("Defect batch amount=" + String.valueOf(invalid.getAmount()), new Object[0])).isBetween(400, 499);
@@ -630,13 +631,13 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
 
       try {
          this.setBatchSelection(this.inputResourceId1, true);
-         Response missingManual = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, (UUID)null, (UUID)null), this.storageId);
+         Response missingManual = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, (UUID)null, (UUID)null), this.storageId);
          Assertions.assertThat(missingManual.statusCode()).isBetween(400, 499);
-         Response explicitFifo = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, selected.getBatchUuid(), ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputResourceId2, false, (String)null).getFirst()).getBatchUuid()), this.storageId);
+         Response explicitFifo = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, selected.getBatchUuid(), ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputResourceId2, false, (String)null).getFirst()).getBatchUuid()), this.storageId);
          Assertions.assertThat(explicitFifo.statusCode()).isBetween(400, 499);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(before, Assertions.within(0.01));
          Assertions.assertThat(this.getProductionListSize()).isEqualTo(countBefore);
-         Response valid = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, selected.getBatchUuid(), (UUID)null), this.storageId);
+         Response valid = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, selected.getBatchUuid(), (UUID)null), this.storageId);
          Assertions.assertThat(valid.statusCode()).isEqualTo(200);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(before - (double)10.0F, Assertions.within(0.01));
          Assertions.assertThat(this.getProductionListSize()).isEqualTo(countBefore + 1L);
@@ -660,7 +661,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       try {
          this.setBatchSelection(this.inputResourceId1, true);
          this.setBatchSelection(this.inputResourceId2, true);
-         Response created = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, first.getBatchUuid(), second.getBatchUuid()), this.storageId);
+         Response created = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, first.getBatchUuid(), second.getBatchUuid()), this.storageId);
          ((AbstractIntegerAssert)Assertions.assertThat(created.statusCode()).as(created.asString(), new Object[0])).isEqualTo(200);
          Assertions.assertThat(this.batchAmount(first.getBatchUuid())).isLessThan(firstBefore);
          double secondAfter = ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputResourceId2, false, (String)null).stream().filter((batch) -> second.getBatchUuid().equals(batch.getBatchUuid())).findFirst().orElseThrow()).getAmount();
@@ -684,10 +685,10 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       try {
          this.setBatchSelection(this.inputResourceId1, true);
          ManufacturingListRequest stale = this.serialRequest((double)2.0F, selected.getBatchUuid(), (UUID)null);
-         Response first = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, selected.getBatchUuid(), (UUID)null), this.storageId);
+         Response first = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, selected.getBatchUuid(), (UUID)null), this.storageId);
          Assertions.assertThat(first.statusCode()).isEqualTo(200);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo((double)10.0F, Assertions.within(0.01));
-         Response rejected = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, stale, this.storageId);
+         Response rejected = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, stale, this.storageId);
          Assertions.assertThat(rejected.statusCode()).isBetween(400, 499);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo((double)10.0F, Assertions.within(0.01));
          Assertions.assertThat(this.getProductionListSize()).isEqualTo(countBefore + 1L);
@@ -705,18 +706,18 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    public void fifoManualFifoSwitchPreservesEarlierBatchDebits() {
       StorageItemBatchResponse selected = this.seedNamedInputBatch("mode-" + String.valueOf(UUID.randomUUID()), 30);
       double before = this.batchAmount(selected.getBatchUuid());
-      Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, (UUID)null, (UUID)null), this.storageId).statusCode()).isEqualTo(200);
+      Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, (UUID)null, (UUID)null), this.storageId).statusCode()).isEqualTo(200);
       Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(before, Assertions.within(0.01));
 
       try {
          this.setBatchSelection(this.inputResourceId1, true);
-         Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, selected.getBatchUuid(), (UUID)null), this.storageId).statusCode()).isEqualTo(200);
+         Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, selected.getBatchUuid(), (UUID)null), this.storageId).statusCode()).isEqualTo(200);
          Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(before - (double)10.0F, Assertions.within(0.01));
       } finally {
          this.setBatchSelection(this.inputResourceId1, false);
       }
 
-      Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, (UUID)null, (UUID)null), this.storageId).statusCode()).isEqualTo(200);
+      Assertions.assertThat(this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, (UUID)null, (UUID)null), this.storageId).statusCode()).isEqualTo(200);
       Assertions.assertThat(this.batchAmount(selected.getBatchUuid())).isCloseTo(before - (double)10.0F, Assertions.within(0.01));
       Assertions.assertThat(this.selectedResourceIds(this.storageId)).doesNotContain(new Long[]{this.inputResourceId1});
    }
@@ -729,16 +730,16 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    public void repeatedBatchNumberKeepsStableUuidAndDebitsIt() {
       String sharedName = "same-name-" + String.valueOf(UUID.randomUUID());
       StorageItemBatchResponse first = this.seedNamedInputBatch(sharedName, 20);
-      RelocationInputRequest repeat = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), this.storageId, this.inputResourceId1, (double)20.0F, sharedName);
+      RelocationInputRequest repeat = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), this.storageId, this.inputResourceId1, (double)20.0F, sharedName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(repeat, UserRole.ADMIN).statusCode()).isBetween(200, 299);
-      List<StorageItemBatchResponse> matches = ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.OWNER_1, this.inputResourceId1, false, sharedName);
+      List<StorageItemBatchResponse> matches = ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.PRIMARY_LOCATION_OWNER, this.inputResourceId1, false, sharedName);
       ((ListAssert)Assertions.assertThat(matches).filteredOn((b) -> sharedName.equals(b.getBatchNumber()))).hasSize(1);
       Assertions.assertThat(((StorageItemBatchResponse)matches.getFirst()).getBatchUuid()).isEqualTo(first.getBatchUuid());
       double before = this.batchAmount(first.getBatchUuid());
 
       try {
          this.setBatchSelection(this.inputResourceId1, true);
-         Response created = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.OWNER_1, this.serialRequest((double)1.0F, first.getBatchUuid(), (UUID)null), this.storageId);
+         Response created = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.PRIMARY_LOCATION_OWNER, this.serialRequest((double)1.0F, first.getBatchUuid(), (UUID)null), this.storageId);
          Assertions.assertThat(created.statusCode()).isEqualTo(200);
          Assertions.assertThat(this.batchAmount(first.getBatchUuid())).isCloseTo(before - (double)10.0F, Assertions.within(0.01));
       } finally {
@@ -813,24 +814,24 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       try {
          this.setBatchSelection(this.inputResourceId1, true);
          DefectRequest request = DefectDataFactory.buildStorageExplicitBatchesDefect(this.storageId, this.inputResourceId1, 3.0, List.of(DefectDataFactory.batch(first.getBatchUuid(), first.getBatchNumber(), false, 3.0)));
-         Response created = this.apiExecutor.executeDefectCreate(request, UserRole.OWNER_1);
+         Response created = this.apiExecutor.executeDefectCreate(request, UserRole.PRIMARY_LOCATION_OWNER);
          ((AbstractIntegerAssert)Assertions.assertThat(created.statusCode()).as("Defect create: %s", new Object[]{created.asString()})).isBetween(200, 299);
          defectId = created.jsonPath().getLong("id");
          Assertions.assertThat(this.batchAmount(first.getBatchUuid())).isCloseTo(firstBefore - (double)3.0F, Assertions.within(0.01));
          request.setAmount(BigDecimal.valueOf(4L));
          request.setDefectBatches(List.of(DefectDataFactory.batch(second.getBatchUuid(), second.getBatchNumber(), false, (double)4.0F)));
-         Response edited = this.apiExecutor.executeDefectUpdate(defectId, request, UserRole.OWNER_1);
+         Response edited = this.apiExecutor.executeDefectUpdate(defectId, request, UserRole.PRIMARY_LOCATION_OWNER);
          Assertions.assertThat(edited.statusCode()).isBetween(200, 299);
          Assertions.assertThat(this.batchAmount(first.getBatchUuid())).isCloseTo(firstBefore, Assertions.within(0.01));
          Assertions.assertThat(this.batchAmount(second.getBatchUuid())).isCloseTo(secondBefore - (double)4.0F, Assertions.within(0.01));
          request.setDefectBatches(List.of(DefectDataFactory.batch(UUID.randomUUID(), "missing", false, (double)4.0F)));
-         Response rejected = this.apiExecutor.executeDefectUpdate(defectId, request, UserRole.OWNER_1);
+         Response rejected = this.apiExecutor.executeDefectUpdate(defectId, request, UserRole.PRIMARY_LOCATION_OWNER);
          Assertions.assertThat(rejected.statusCode()).isBetween(400, 499);
          Assertions.assertThat(this.batchAmount(second.getBatchUuid())).isCloseTo(secondBefore - (double)4.0F, Assertions.within(0.01));
       } finally {
          try {
             if (defectId != null) {
-               this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.OWNER_1, (Object)null, defectId, this.storageId);
+               this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.PRIMARY_LOCATION_OWNER, (Object)null, defectId, this.storageId);
             }
          } finally {
             this.setBatchSelection(this.inputResourceId1, false);
@@ -882,9 +883,9 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    @Description("PUT send without batches is rejected before stock changes; an explicit original UUID edits the debit")
    public void relocationEditRequiresExplicitSenderBatchAfterModeSwitch() {
       seedNamedInputBatch("edit-send-" + UUID.randomUUID(), 20);
-      Long destinationId = ConfigProvider.getOwner1StorageId();
+      Long destinationId = ConfigProvider.getPrimaryTestLocationId();
       Response sendResponse = apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND,
-              UserRole.OWNER_1,
+              UserRole.PRIMARY_LOCATION_OWNER,
               RelocationDataFactory.buildSendRequest(storageId, destinationId, inputResourceId1, 2.0));
       Assertions.assertThat(sendResponse.statusCode()).as(sendResponse.asString()).isBetween(200, 299);
       RelocationResponse sent = sendResponse.as(RelocationResponse.class);
@@ -921,7 +922,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    @Description("PUT defect requires the previously consumed batch UUID and leaves stock unchanged on rejection")
    public void fifoStorageDefectEditRequiresOriginalBatchUuidAfterModeSwitch() {
       DefectRequest fifo = DefectDataFactory.buildStorageFifoDefect(storageId, inputResourceId1, 2.0);
-      Response created = apiExecutor.executeDefectCreate(fifo, UserRole.OWNER_1);
+      Response created = apiExecutor.executeDefectCreate(fifo, UserRole.PRIMARY_LOCATION_OWNER);
       Assertions.assertThat(created.statusCode()).as(created.asString()).isBetween(200, 299);
       long defectId = created.jsonPath().getLong("id");
       UUID originalUuid = UUID.fromString(created.jsonPath().getString("defectBatches[0].batchUuid"));
@@ -929,13 +930,13 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       double afterCreate = batchAmount(originalUuid);
       try {
          setBatchSelection(inputResourceId1, true);
-         Response rejected = apiExecutor.executeDefectUpdate(defectId, fifo, UserRole.OWNER_1);
+         Response rejected = apiExecutor.executeDefectUpdate(defectId, fifo, UserRole.PRIMARY_LOCATION_OWNER);
          Assertions.assertThat(rejected.statusCode()).as(rejected.asString()).isBetween(400, 499);
          Assertions.assertThat(batchAmount(originalUuid)).isCloseTo(afterCreate, Assertions.within(0.01));
 
          DefectRequest exact = fifo.toBuilder().isProduced(true).defectBatches(List.of(
                  DefectDataFactory.batch(originalUuid, originalNumber, false, 2.0))).build();
-         Response accepted = apiExecutor.executeDefectUpdate(defectId, exact, UserRole.OWNER_1);
+         Response accepted = apiExecutor.executeDefectUpdate(defectId, exact, UserRole.PRIMARY_LOCATION_OWNER);
          Assertions.assertThat(accepted.statusCode()).as(accepted.asString()).isBetween(200, 299);
          Assertions.assertThat(accepted.jsonPath().getString("defectBatches[0].batchUuid"))
                  .isEqualTo(originalUuid.toString());
@@ -956,7 +957,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       StorageItemBatchResponse second = seedNamedInputBatch("split-send-b-" + UUID.randomUUID(), 20);
       double firstBefore = batchAmount(first.getBatchUuid());
       double secondBefore = batchAmount(second.getBatchUuid());
-      Long destinationId = ConfigProvider.getOwner1StorageId();
+      Long destinationId = ConfigProvider.getPrimaryTestLocationId();
       List<RelocationItemBatchRequest> batches = List.of(
               RelocationItemBatchRequest.builder().batchUuid(first.getBatchUuid())
                       .batchNumber(first.getBatchNumber()).amount(BigDecimal.valueOf(2))
@@ -967,7 +968,7 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
       try {
          setBatchSelection(inputResourceId1, true);
          Response sent = apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND,
-                 UserRole.OWNER_1, RelocationDataFactory.buildSendWithBatches(
+                 UserRole.PRIMARY_LOCATION_OWNER, RelocationDataFactory.buildSendWithBatches(
                          storageId, destinationId, inputResourceId1, 5.0, batches));
          Assertions.assertThat(sent.statusCode()).as(sent.asString()).isBetween(200, 299);
          Assertions.assertThat(batchAmount(first.getBatchUuid())).isCloseTo(firstBefore - 2.0, Assertions.within(0.01));
@@ -1005,13 +1006,13 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
                  storageId, inputResourceId1, 5.0, List.of(
                  DefectDataFactory.batch(first.getBatchUuid(), first.getBatchNumber(), false, 2.0),
                  DefectDataFactory.batch(second.getBatchUuid(), second.getBatchNumber(), false, 3.0)));
-         Response created = apiExecutor.executeDefectCreate(request, UserRole.OWNER_1);
+         Response created = apiExecutor.executeDefectCreate(request, UserRole.PRIMARY_LOCATION_OWNER);
          Assertions.assertThat(created.statusCode()).as(created.asString()).isBetween(200, 299);
          defectId = created.jsonPath().getLong("id");
          Assertions.assertThat(batchAmount(first.getBatchUuid())).isCloseTo(firstBefore - 2.0, Assertions.within(0.01));
          Assertions.assertThat(batchAmount(second.getBatchUuid())).isCloseTo(secondBefore - 3.0, Assertions.within(0.01));
          Response deleted = apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE,
-                 UserRole.OWNER_1, null, defectId, storageId);
+                 UserRole.PRIMARY_LOCATION_OWNER, null, defectId, storageId);
          Assertions.assertThat(deleted.statusCode()).as(deleted.asString()).isBetween(200, 299);
          defectId = null;
          Assertions.assertThat(batchAmount(first.getBatchUuid())).isCloseTo(firstBefore, Assertions.within(0.01));
@@ -1033,29 +1034,27 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    }
 
    private StorageItemBatchResponse seedNamedInputBatch(String name, int quantity) {
-      Set<UUID> existing = (Set)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.OWNER_1, this.inputResourceId1, false, name).stream().map(StorageItemBatchResponse::getBatchUuid).collect(Collectors.toSet());
+      Set<UUID> existing = (Set)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.PRIMARY_LOCATION_OWNER, this.inputResourceId1, false, name).stream().map(StorageItemBatchResponse::getBatchUuid).collect(Collectors.toSet());
       BigDecimal amount = BigDecimal.valueOf((long)quantity);
-      RelocationInputRequest receipt = ((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)RelocationInputRequest.builder().senderId(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN))).recipientId(this.storageId)).date(LocalDate.now())).invoiceNumber(name).description("erp-auto-test manual batch selection")).items(List.of(ResourceUsageRequest.builder().resourceId(this.inputResourceId1).amount(amount).batches(List.of(RelocationItemBatchRequest.builder().batchNumber(name).amount(amount).isProduced(false).build())).build()))).build();
+      RelocationInputRequest receipt = ((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)RelocationInputRequest.builder().senderId(RelocationStockSeeder.resolveSupplierStorageId())).recipientId(this.storageId)).date(LocalDate.now())).invoiceNumber(name).description("erp-auto-test manual batch selection")).items(List.of(ResourceUsageRequest.builder().resourceId(this.inputResourceId1).amount(amount).batches(List.of(RelocationItemBatchRequest.builder().batchNumber(name).amount(amount).isProduced(false).build())).build()))).build();
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
-      StorageItemBatchResponse selected = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.OWNER_1, this.inputResourceId1, false, name).stream().filter((b) -> name.equals(b.getBatchNumber()) && !existing.contains(b.getBatchUuid())).findFirst().orElseThrow();
+      StorageItemBatchResponse selected = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.PRIMARY_LOCATION_OWNER, this.inputResourceId1, false, name).stream().filter((b) -> name.equals(b.getBatchNumber()) && !existing.contains(b.getBatchUuid())).findFirst().orElseThrow();
       Assertions.assertThat(selected.getBatchUuid()).isNotNull();
       return selected;
    }
 
    private StorageItemBatchResponse seedUnknownInputBatch() {
-      BigDecimal amount = BigDecimal.TEN;
-      RelocationInputRequest receipt = ((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)RelocationInputRequest.builder().senderId(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN))).recipientId(this.storageId)).date(LocalDate.now())).invoiceNumber("unknown-" + String.valueOf(UUID.randomUUID())).description("erp-auto-test unknown-origin stock")).items(List.of(ResourceUsageRequest.builder().resourceId(this.inputResourceId1).amount(amount).batches(List.of(RelocationItemBatchRequest.builder().amount(amount).isProduced(false).build())).build()))).build();
-      Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
-      return (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.OWNER_1, this.inputResourceId1, false, (String)null).stream().filter((batch) -> "Партія невідомого походження".equals(batch.getBatchNumber()) && batch.getAmount() > (double)0.0F).findFirst().orElseThrow();
+      return new RelocationFixture(this.testContext, this.apiExecutor)
+              .seedUnknownOriginBatch(this.storageId, this.inputResourceId1, 10.0);
    }
 
    private double batchAmount(UUID batchUuid) {
-      return ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.OWNER_1, this.inputResourceId1, false, (String)null).stream().filter((b) -> batchUuid.equals(b.getBatchUuid())).findFirst().orElseThrow()).getAmount();
+      return ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.PRIMARY_LOCATION_OWNER, this.inputResourceId1, false, (String)null).stream().filter((b) -> batchUuid.equals(b.getBatchUuid())).findFirst().orElseThrow()).getAmount();
    }
 
    private Map<UUID, Double> inputBatchAmounts() {
       return ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId,
-         UserRole.OWNER_1, this.inputResourceId1, null, null).stream()
+         UserRole.PRIMARY_LOCATION_OWNER, this.inputResourceId1, null, null).stream()
          .collect(Collectors.toMap(StorageItemBatchResponse::getBatchUuid, StorageItemBatchResponse::getAmount));
    }
 
@@ -1073,20 +1072,20 @@ public class ManualInputBatchAccountingApiTest extends BaseFunctionalTest {
    }
 
    private void setBatchSelection(Long resourceId, boolean enabled) {
-      Response response = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.OWNER_1, new ResourceBatchSelectionRequest(enabled), this.storageId, resourceId);
+      Response response = this.apiExecutor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.PRIMARY_LOCATION_OWNER, new ResourceBatchSelectionRequest(enabled), this.storageId, resourceId);
       Assertions.assertThat(response.statusCode()).isBetween(200, 299);
    }
 
    private List<Long> resourceIdsByBatchSelection(boolean enabled, Long resourceId) {
       String exactName = (new ResourceFixture(this.testContext, this.apiExecutor)).getById(UserRole.ADMIN, resourceId).getName();
-      Response response = this.apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_GET_ALL, UserRole.OWNER_1, Map.of("storageId", this.storageId, "batchSelection", enabled, "name", exactName, "page", 0, "size", 100), new Object[0]);
+      Response response = this.apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_GET_ALL, UserRole.PRIMARY_LOCATION_OWNER, Map.of("storageId", this.storageId, "batchSelection", enabled, "name", exactName, "page", 0, "size", 100), new Object[0]);
       Assertions.assertThat(response.statusCode()).isEqualTo(200);
       List<Number> ids = response.jsonPath().getList("content.id", Number.class);
       return ids.stream().map(Number::longValue).toList();
    }
 
    private long getProductionListSize() {
-      Response listResponse = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_GET_PAGE_BY_STORE_ID, UserRole.OWNER_1, String.valueOf(this.storageId));
+      Response listResponse = this.apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_GET_PAGE_BY_STORE_ID, UserRole.PRIMARY_LOCATION_OWNER, String.valueOf(this.storageId));
       return DatabaseIntegrityValidator.extractPageTotalElements(listResponse);
    }
 

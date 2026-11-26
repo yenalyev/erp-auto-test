@@ -10,7 +10,7 @@ public class SessionUnauthorizedRetryTest {
     @Test
     public void namedRoleRetriesOn401() {
         assertThat(SessionUnauthorizedRetry.shouldRelogin(UserRole.ADMIN, 401)).isTrue();
-        assertThat(SessionUnauthorizedRetry.shouldRelogin(UserRole.OWNER_1, 401)).isTrue();
+        assertThat(SessionUnauthorizedRetry.shouldRelogin(UserRole.PRIMARY_LOCATION_OWNER, 401)).isTrue();
     }
 
     @Test

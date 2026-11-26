@@ -1,6 +1,7 @@
 package com.erp.tests.functional.order;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.data.factories.order.OrderDataFactory;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.BookingState;
 import com.erp.enums.OrderState;
@@ -89,7 +90,7 @@ public class OrderLifecycleApiTest extends OrderApiTestBase {
         Response requesterDenied = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_PUT_CANCEL,
                 REQUESTER,
-                null,
+                OrderDataFactory.buildCommentRequest("Перевірка права на скасування тестового замовлення"),
                 order.getId(),
                 requesterStorageId);
         assertThat(requesterDenied.statusCode()).isEqualTo(403);

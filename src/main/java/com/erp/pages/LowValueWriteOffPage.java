@@ -22,6 +22,17 @@ public class LowValueWriteOffPage {
     public Locator submit() { return page.getByTestId("low-value-write-off-submit"); }
     public Locator row(long id) { return page.getByTestId("low-value-write-off-row-" + id); }
     public Locator search() { return page.getByTestId("low-value-write-off-filter-resource-name"); }
+    public Locator reason() {
+        return page.getByTestId("low-value-write-off-reason");
+    }
+    public Locator notes() { return page.getByLabel("Примітки", new Page.GetByLabelOptions().setExact(true)); }
+
+    public void assertRemovedPartyFields() {
+        for (String name : List.of("sendingPersonName", "sendingPersonRank", "receivingPersonName", "receivingPersonRank"))
+            assertThat(page.locator("input[name='" + name + "']")).hasCount(0);
+        assertThat(page.locator("label").filter(new Locator.FilterOptions().setHasText(
+                java.util.regex.Pattern.compile("^(Видав|Прийняв|Звання(?: \\(хто (?:видав|прийняв)\\))?)\\s*\\*?$")))).hasCount(0);
+    }
 
     public void selectResource(String name) {
         Locator input = page.getByPlaceholder("Оберіть ресурс...").last();

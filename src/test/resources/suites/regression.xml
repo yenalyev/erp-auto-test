@@ -9,8 +9,8 @@
     - parallel="none" — tests run sequentially in document order.
     - ResourceDeactivationTest (TC-RES-015 alerts) runs before Inventory API/UI
       so alert teardown does not affect залишки tests on the same storage.
-    - StorageRegionTest → Owner2ScopePreflightTest → StorageVisibilityTest → RelocationVisibility*
-      (shared owner2 storage; preflight FAILS if OWNER_2 JWT has extra BUs).
+    - StorageRegionTest → GeneratedOwnerScopePreflightTest → StorageVisibilityTest → RelocationVisibility*
+      (the preflight verifies scope on a generated owner; the visibility tests arrange their own data).
     - DB-seeded cases (TC-DEF-030, TC-FAITA-IMPL-002, TC-FLY-WO-001, TC-RVW-BOM-032) are
       isolated in the db-dependent suite; they require use.database=true and reachable JDBC.
       Run: mvn test -Dsuite=db-dependent -Denv=…
@@ -49,8 +49,12 @@
     <test name="Dictionary API">
         <classes>
             <class name="com.erp.tests.functional.access.AccessManagementApiTest"/>
+            <class name="com.erp.tests.functional.access.UserPasswordResetApiTest"/>
             <class name="com.erp.tests.functional.measurement_unit.MeasurementUnitTest"/>
             <class name="com.erp.tests.functional.resource.ResourceTest"/>
+            <class name="com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest"/>
+            <class name="com.erp.tests.functional.change_request.EntityChangeRequestApiTest"/>
+            <class name="com.erp.tests.functional.resource.ProductWeightApiTest"/>
             <class name="com.erp.tests.functional.resource.ResourceExcelExportApiTest"/>
             <class name="com.erp.tests.functional.resource.ResourceModifiedSortApiTest"/>
             <class name="com.erp.tests.functional.resource.ResourceImageApiTest"/>
@@ -65,8 +69,11 @@
             <class name="com.erp.tests.functional.storage.StorageFieldLengthValidationTest"/>
             <class name="com.erp.tests.functional.storage.StorageDeactivationTest"/>
             <class name="com.erp.tests.functional.storage.StorageRegionTest"/>
+            <class name="com.erp.tests.functional.storage.StorageRegionArchiveTest"/>
+            <class name="com.erp.tests.ui.StorageRegionArchiveUiTest"/>
+            <class name="com.erp.tests.ui.StorageRegionArchiveMarkingUiTest"/>
             <class name="com.erp.tests.functional.storage.SystemAllResourcesRegionTest"/>
-            <class name="com.erp.tests.functional.storage.Owner2ScopePreflightTest"/>
+            <class name="com.erp.tests.functional.storage.GeneratedOwnerScopePreflightTest"/>
             <class name="com.erp.tests.functional.storage.StorageVisibilityTest"/>
             <class name="com.erp.tests.functional.storage.StorageNamesEndpointTest"/>
             <class name="com.erp.tests.functional.storage.StorageResourceVisibilityTest"/>
@@ -89,8 +96,10 @@
             <class name="com.erp.tests.functional.storage.RoleStorageSelectorApiTest"/>
             <class name="com.erp.tests.functional.storage.AccountantRelocationFilterTest"/>
             <class name="com.erp.tests.functional.storage.CrewWriteOffTest"/>
-            <class name="com.erp.tests.functional.storage.ManualBatchCrewReceiveApiTest"/>
             <class name="com.erp.tests.functional.storage.FaitaCrewSyncContractTest"/>
+            <class name="com.erp.tests.functional.storage.CrewMovesApiTest"/>
+            <class name="com.erp.tests.functional.storage.CrewMovesContractTest"/>
+            <class name="com.erp.tests.functional.storage.CrewMovesSourceE2eTest"/>
             <class name="com.erp.tests.functional.storage.FaitaCrewSyncE2eTest"/>
             <class name="com.erp.tests.functional.storage.FaitaInitiatorWriteOffTest"/>
             <class name="com.erp.tests.functional.storage.FaitaSpotterWriteOffTest"/>
@@ -122,6 +131,8 @@
 
     <test name="Technological Maps API">
         <classes>
+            <class name="com.erp.tests.functional.tech_map.TechMapMultiOutputApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapAdjacentApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapDeactivationPlanGuardTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapValidationTest"/>
@@ -129,7 +140,10 @@
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapAlternativeGroupsTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapHierarchyApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapResourceCalculatorApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapPdfApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapGraphApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechMapCategoryFilterApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapCukrarniaEditApiTest"/>
         </classes>
     </test>
 
@@ -140,19 +154,27 @@
             <class name="com.erp.tests.functional.production.ProductionHashtagApiTest"/>
             <class name="com.erp.tests.functional.production.ProductionAlternativeInputsTest"/>
             <class name="com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest"/>
+            <class name="com.erp.tests.functional.production.ProductionAlternativeBatchApiTest"/>
+            <class name="com.erp.tests.functional.production.ProductionRawBatchValidationApiTest"/>
+            <class name="com.erp.tests.functional.production.ProductionEmptyInputsApiTest"/>
             <class name="com.erp.tests.functional.production.ManualInputBatchAccountingApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionOrderApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionGroupApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest"/>
+            <class name="com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest"/>
             <class name="com.erp.tests.functional.shift.ShiftCrudApiTest"/>
             <class name="com.erp.tests.functional.analytics.AnalyticsAuditApiTest"/>
             <class name="com.erp.tests.functional.analytics.PlanAnalyticApiTest"/>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest"/>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest"/>
             <class name="com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest"/>
+            <class name="com.erp.tests.functional.analytics.ForBossReportApiTest"/>
             <class name="com.erp.tests.functional.assembly_readiness.AssemblyReadinessApiTest"/>
             <class name="com.erp.tests.functional.assembly_readiness.AssemblyReadinessComponentTechMapsApiTest"/>
             <class name="com.erp.tests.functional.assembly_readiness.AssemblyReadinessAlternativeGroupsApiTest"/>
             <class name="com.erp.tests.functional.statistics.PlanStatisticsAlternativeGroupsApiTest"/>
             <class name="com.erp.tests.functional.statistics.PlanNeededResourcesApiTest"/>
+            <class name="com.erp.tests.functional.statistics.PlanProductSelectionApiTest"/>
             <class name="com.erp.tests.functional.statistics.PlanExecutionImprovementApiTest"/>
         </classes>
     </test>
@@ -160,6 +182,10 @@
     <test name="Non-Series Production API">
         <classes>
             <class name="com.erp.tests.functional.non_series_production.NonSeriesProductionTest"/>
+            <class name="com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest"/>
+            <class name="com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest"/>
+            <class name="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+            <class name="com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest"/>
             <class name="com.erp.tests.functional.non_series_production.NonSeriesResourceFilterApiTest"/>
             <class name="com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest"/>
         </classes>
@@ -195,11 +221,13 @@
         <classes>
             <class name="com.erp.tests.ui.DefectUITest"/>
             <class name="com.erp.tests.ui.DefectHierarchyUiTest"/>
+            <class name="com.erp.tests.ui.DefectExcelExportUiTest"/>
         </classes>
     </test>
 
     <test name="Relocation API">
         <classes>
+            <class name="com.erp.tests.functional.relocation.BattalionInternalRequestApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationReceivedDateTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationOperationHistoryCommentTest"/>
@@ -211,40 +239,52 @@
             <class name="com.erp.tests.functional.relocation.RelocationUsedBatchEditTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationOneDayLimitTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationJournalSortApiTest"/>
+            <class name="com.erp.tests.functional.relocation.RelocationFiltersApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationSupplierFiltersApiTest"/>
             <class name="com.erp.tests.functional.relocation.CommercialDocumentRequiredFieldsApiTest"/>
+            <class name="com.erp.tests.functional.relocation.LogisticsAccessApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationTotalsApiTest"/>
             <class name="com.erp.tests.functional.relocation.EquipmentRelocationTest"/>
-            <class name="com.erp.tests.functional.equipment.EquipmentUnitHistoryApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationIncidentTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationPartialDeliveryIncidentTest"/>
             <class name="com.erp.tests.functional.relocation.ResourceBundleTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentSelectorContractTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentInventoryCreateTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentQuantityApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentCategoryCrudApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentDictionaryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentCommentApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentUnitHistoryApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertCrudApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertOwnerSaveApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertStockHighlightApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertStorageTypeApiTest"/>
             <class name="com.erp.tests.functional.invoice.InvoiceGenerateApiTest"/>
+            <class name="com.erp.tests.functional.invoice.InvoiceImportApiTest"/>
         </classes>
     </test>
 
     <test name="Inventory API">
         <classes>
             <class name="com.erp.tests.functional.inventory.InventoryNameFilterApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryProcessExportApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryCommentMigrationTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryRevertApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventorySessionApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConductApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConcurrentIssueApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryCommentApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryStockApiTest"/>
+            <class name="com.erp.tests.functional.analytics.RemainderExportColumnsApiTest"/>
+            <class name="com.erp.tests.functional.analytics.RemainderExportDateApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryBatchTechMapApiTest"/>
             <class name="com.erp.tests.functional.inventory.BatchInspectorApiTest"/>
             <class name="com.erp.tests.functional.inventory.StorageRelationInventoryTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryHierarchyApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryMultiLocationExportApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryExcelExportApiTest"/>
         </classes>
     </test>
 
@@ -289,6 +329,7 @@
             <class name="com.erp.tests.ui.WorkspaceSelectorUiTest"/>
             <class name="com.erp.tests.ui.AccountantCabinetUITest"/>
             <class name="com.erp.tests.ui.UsersAdminAccessUiTest"/>
+            <class name="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest"/>
             <class name="com.erp.tests.ui.UnitAnalyticsUiTest"/>
         </classes>
     </test>
@@ -296,23 +337,34 @@
     <test name="UI Production">
         <classes>
             <class name="com.erp.tests.ui.ProductionUITest"/>
+            <class name="com.erp.tests.ui.ProductionLocationColumnUiTest"/>
             <class name="com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest"/>
+            <class name="com.erp.tests.ui.ProductionAlternativeBatchUiTest"/>
+            <class name="com.erp.tests.ui.ProductionRawBatchValidationUiTest"/>
+            <class name="com.erp.tests.ui.ProductionEmptyInputsUiTest"/>
             <class name="com.erp.tests.ui.ManualInputBatchAccountingUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleJournalUiTest"/>
+            <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ProductionGroupsUiTest"/>
             <class name="com.erp.tests.ui.ProductionJournalFilterUITest"/>
             <class name="com.erp.tests.ui.ProductionJournalDatePickerUiTest"/>
             <class name="com.erp.tests.ui.ProductionHashtagUITest"/>
             <class name="com.erp.tests.ui.AssemblyReadinessUiTest"/>
             <class name="com.erp.tests.ui.OperationHistoryUiTest"/>
+            <class name="com.erp.tests.ui.NonSeriesHistoryCommentUiTest"/>
+            <class name="com.erp.tests.ui.OperationHistoryTabsUiTest"/>
+            <class name="com.erp.tests.ui.OperationHistoryTabsAccessUiTest"/>
             <class name="com.erp.tests.ui.RelocationOperationHistoryCommentUiTest"/>
             <class name="com.erp.tests.ui.OperationHistoryCardsVisibilityUiTest"/>
             <class name="com.erp.tests.ui.EquipmentHistoryOnOperationsUiTest"/>
             <class name="com.erp.tests.ui.CoverageGapUiSmokeTest"/>
             <class name="com.erp.tests.ui.ProductionAnalyticsUiTest"/>
             <class name="com.erp.tests.ui.PlanAnalyticsUiTest"/>
+            <class name="com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest"/>
             <class name="com.erp.tests.ui.PlanAnalyticsExcelExportUiTest"/>
+            <class name="com.erp.tests.ui.ForBossReportUiTest"/>
+            <class name="com.erp.tests.ui.ForBossReportExportAvailabilityUiTest"/>
             <class name="com.erp.tests.ui.PlanExecutionImprovementUiTest"/>
         </classes>
     </test>
@@ -320,6 +372,8 @@
     <test name="UI Non-Series Production">
         <classes>
             <class name="com.erp.tests.ui.NonSeriesProductionUITest"/>
+            <class name="com.erp.tests.ui.NonSeriesOutputUiTest"/>
+            <class name="com.erp.tests.ui.NonSeriesTransferUiTest"/>
             <class name="com.erp.tests.ui.NonSeriesResourceFilterUiTest"/>
             <class name="com.erp.tests.ui.NonSeriesExcelExportUiTest"/>
         </classes>
@@ -330,7 +384,10 @@
             <class name="com.erp.tests.ui.ResourceAutocompleteUiTest"/>
             <class name="com.erp.tests.ui.ResourcePhotoUiTest"/>
             <class name="com.erp.tests.ui.ResourceModifiedSortUiTest"/>
+            <class name="com.erp.tests.ui.ResourceInvoiceNamesUiTest"/>
             <class name="com.erp.tests.ui.ResourceExcelExportUiTest"/>
+            <class name="com.erp.tests.ui.ProductWeightUiTest"/>
+            <class name="com.erp.tests.ui.InvoiceImportUiTest"/>
             <class name="com.erp.tests.ui.ResourceViewerUiTest"/>
             <class name="com.erp.tests.ui.ResourceViewerNamedListsUiTest"/>
         </classes>
@@ -345,6 +402,8 @@
             <class name="com.erp.tests.ui.RelocationLocationSelectorsUiTest"/>
             <class name="com.erp.tests.ui.RelocationRegionAliasFeatureUiTest"/>
             <class name="com.erp.tests.ui.RelocationBatchAccountingUiTest"/>
+            <class name="com.erp.tests.ui.RelocationAmountSeparatorsUiTest"/>
+            <class name="com.erp.tests.ui.RelocationAmountSeparatorsUiTest"/>
             <class name="com.erp.tests.ui.RelocationBatchTechMapExportUiTest"/>
             <class name="com.erp.tests.ui.RelocationExportColumnsUiTest"/>
             <class name="com.erp.tests.ui.RelocationResponsiveUiTest"/>
@@ -352,15 +411,18 @@
             <class name="com.erp.tests.ui.RelocationEditActionsUiTest"/>
             <class name="com.erp.tests.ui.RelocationSupplierDefectEditUiTest"/>
             <class name="com.erp.tests.ui.BattalionRelocationEditUiTest"/>
+            <class name="com.erp.tests.ui.BattalionInternalRequestUiTest"/>
+            <class name="com.erp.tests.ui.BattalionRelocationAccessUiTest"/>
+            <class name="com.erp.tests.ui.FlyPointRelocationVisibilityUiTest"/>
             <class name="com.erp.tests.ui.RelocationJournalFilterSortUITest"/>
+            <class name="com.erp.tests.ui.RelocationFiltersUiTest"/>
+            <class name="com.erp.tests.ui.RelocationSidebarLocationUiTest"/>
+            <class name="com.erp.tests.ui.RelocationEditReturnFiltersUiTest"/>
             <class name="com.erp.tests.ui.RelocationSupplierFiltersUiTest"/>
             <class name="com.erp.tests.ui.CommercialDocumentRequiredFieldsUiTest"/>
-            <class name="com.erp.tests.ui.LogisticsJournalUiTest">
-                <methods>
-                    <include name="logisticsTotalsFollowTabsAndFilters"/>
-                    <include name="relocationTotalsFollowTabs"/>
-                </methods>
-            </class>
+            <class name="com.erp.tests.ui.RelocationFilterVisibilityUiTest"/>
+            <class name="com.erp.tests.ui.LogisticsAccessUiTest"/>
+            <class name="com.erp.tests.ui.LogisticsJournalUiTest"/>
             <class name="com.erp.tests.ui.RelocationSendRecipientUiTest"/>
             <class name="com.erp.tests.ui.RelocationInvoiceVisibilityUiTest"/>
             <class name="com.erp.tests.ui.RelocationVisibilityUiTest"/>
@@ -379,34 +441,52 @@
         <classes>
             <class name="com.erp.tests.ui.EquipmentAssigneeFilterUITest"/>
             <class name="com.erp.tests.ui.EquipmentCreateUITest"/>
+            <class name="com.erp.tests.ui.EquipmentQuantityUiTest"/>
             <class name="com.erp.tests.ui.EquipmentKindHintUiTest"/>
             <class name="com.erp.tests.ui.EquipmentGroupSortUITest"/>
             <class name="com.erp.tests.ui.EquipmentDictionaryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentModelArchiveUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentCommentUiTest"/>
             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
         </classes>
     </test>
 
     <test name="UI Inventory">
         <classes>
+            <class name="com.erp.tests.ui.InventoryRevertUiTest"/>
             <class name="com.erp.tests.ui.InventoryNameFilterUiTest"/>
+            <class name="com.erp.tests.ui.InventoryAdminUiTest"/>
+            <class name="com.erp.tests.ui.BattalionInventoryVisibilityUiTest"/>
             <class name="com.erp.tests.ui.LowValueWriteOffTest"/>
+            <class name="com.erp.tests.ui.LowValueWriteOffFormChangesTest"/>
+            <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest"/>
             <class name="com.erp.tests.ui.LowValueWriteOffEditTest"/>
+            <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
             <class name="com.erp.tests.ui.InventoryRequestHelpUiTest"/>
+            <class name="com.erp.tests.ui.InventoryProcessExportUiTest"/>
             <class name="com.erp.tests.ui.InventoryUiTest"/>
+            <class name="com.erp.tests.ui.RemainderExportColumnsUiTest"/>
+            <class name="com.erp.tests.ui.RemainderExportDateUiTest"/>
             <class name="com.erp.tests.ui.InventoryConcurrentIssueUiTest"/>
             <class name="com.erp.tests.ui.InventoryBatchTechMapUiTest"/>
             <class name="com.erp.tests.ui.BatchInspectorUiTest"/>
+            <class name="com.erp.tests.ui.BatchInspectorAccessTest"/>
             <class name="com.erp.tests.ui.InventoryMultiLocationExportUiTest"/>
+            <class name="com.erp.tests.ui.InventoryExcelExportUiTest"/>
             <class name="com.erp.tests.ui.InventoryCommentUiTest"/>
+            <class name="com.erp.tests.ui.InventoryLeafStockUiTest"/>
             <class name="com.erp.tests.ui.InventoryHierarchyUiTest"/>
             <class name="com.erp.tests.ui.AlertStockHighlightUiTest"/>
             <class name="com.erp.tests.ui.AlertStorageTypeUiTest"/>
             <class name="com.erp.tests.ui.AlertOwnerSaveUiTest"/>
             <class name="com.erp.tests.ui.CrewResourceVisibilityUiTest"/>
             <class name="com.erp.tests.ui.CrewFlyPointInventoryUiTest"/>
+            <class name="com.erp.tests.ui.CrewInventoryAccessUiTest"/>
             <class name="com.erp.tests.ui.FaitaResourcesUiTest"/>
             <class name="com.erp.tests.ui.FaitaCrewSyncPositionUiTest"/>
+            <class name="com.erp.tests.ui.CrewMovesUiTest"/>
+            <class name="com.erp.tests.ui.CrewMovesNavigationUiTest"/>
             <class name="com.erp.tests.ui.FlyPointDashboardLoadingUiTest"/>
             <class name="com.erp.tests.ui.FlyPointsUiTest"/>
             <class name="com.erp.tests.ui.FlyPointArchivingUiTest"/>
@@ -419,6 +499,8 @@
     <test name="UI Orders">
         <classes>
             <class name="com.erp.tests.ui.OrderListUiTest"/>
+            <class name="com.erp.tests.ui.OrderFiltersTest"/>
+            <class name="com.erp.tests.ui.OrderMergeTest"/>
             <class name="com.erp.tests.ui.OrderCreateEditUiTest"/>
             <class name="com.erp.tests.ui.OrderDetailUiTest"/>
             <class name="com.erp.tests.ui.OrderBookingUiTest"/>
@@ -429,16 +511,19 @@
 
     <test name="UI Global Plans">
         <classes>
+            <class name="com.erp.tests.ui.TechMapPlansUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlansUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanPivotUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanCreateUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanInsightsUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanEditAddOutputUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanRequirementsUiTest"/>
+            <class name="com.erp.tests.ui.GlobalPlanImprovementsUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanDeleteUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanEditAmountUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanHistoricalTechMapUiTest"/>
             <class name="com.erp.tests.ui.GlobalPlanTechMapEditUiTest"/>
+            <class name="com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest"/>
             <class name="com.erp.tests.ui.GlobalPlanTechMapHintsUiTest"/>
             <class name="com.erp.tests.ui.PlanExecutionUiTest"/>
             <class name="com.erp.tests.ui.PlanDisassembleUiTest"/>
@@ -449,13 +534,20 @@
     <test name="UI Technological Maps">
         <classes>
             <class name="com.erp.tests.ui.TechnologicalMapValidationUITest"/>
+            <class name="com.erp.tests.ui.TechMapMultiOutputUiTest"/>
+            <class name="com.erp.tests.ui.TechMapAdjacentUiTest"/>
             <class name="com.erp.tests.ui.TechnologicalMapSearchUITest"/>
-            <class name="com.erp.tests.ui.TechMapCategoryFilterUiTest"/>
             <class name="com.erp.tests.ui.TechnologicalMapHashtagUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapAlternativeGroupsUITest"/>
             <class name="com.erp.tests.ui.ProductionAlternativeInputsUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapHierarchyUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapWorkspaceActionsUiTest"/>
+            <class name="com.erp.tests.ui.TechMapCukrarniaEditUiTest"/>
+            <class name="com.erp.tests.ui.EntityChangeRequestUiTest"/>
+            <class name="com.erp.tests.ui.ResourceRequestRowUiTest"/>
+            <class name="com.erp.tests.ui.TechMapPdfUiTest"/>
+            <class name="com.erp.tests.ui.TechMapGraphUiTest"/>
+            <class name="com.erp.tests.ui.TechMapCategoryFilterUiTest"/>
             <class name="com.erp.tests.ui.ResourceCalculatorUiTest"/>
         </classes>
     </test>
@@ -488,9 +580,24 @@
     <test name="UI User Management">
         <classes>
             <class name="com.erp.tests.ui.UsersAdminUiTest"/>
+            <class name="com.erp.tests.ui.UserPasswordResetUiTest"/>
             <class name="com.erp.tests.ui.UsersLocationPermissionsUiTest"/>
             <class name="com.erp.tests.ui.LocationPermissionsUiTest"/>
         </classes>
     </test>
 
+    <test name="FAITA expense mapping dictionaries (JDBC required)">
+        <classes>
+            <class name="com.erp.tests.functional.storage.FaitaExpenseMappingDbTest"/>
+            <class name="com.erp.tests.functional.storage.FaitaExpenseMappingApiTest"/>
+            <class name="com.erp.tests.ui.FaitaExpenseMappingUiTest"/>
+            <class name="com.erp.tests.ui.FaitaMappingCategoryUiTest"/>
+            <class name="com.erp.tests.ui.FaitaMappingQuickOptionsUiTest"/>
+        </classes>
+    </test>
+    <test name="Flat category filters">
+        <classes>
+            <class name="com.erp.tests.ui.FlatCategoryFiltersUiTest"/>
+        </classes>
+    </test>
 </suite>

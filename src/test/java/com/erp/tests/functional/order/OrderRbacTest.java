@@ -172,7 +172,7 @@ public class OrderRbacTest extends OrderApiTestBase {
         Response cancelDenied = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_PUT_CANCEL,
                 GATHERER,
-                null,
+                OrderDataFactory.buildCommentRequest("Перевірка права на скасування тестового замовлення"),
                 order.getId(),
                 requesterStorageId);
 

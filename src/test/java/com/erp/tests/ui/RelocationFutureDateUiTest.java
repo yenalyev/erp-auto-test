@@ -25,7 +25,7 @@ public class RelocationFutureDateUiTest extends BaseUITest {
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
-        injectWorkspaceView(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        injectWorkspaceView(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
     }
 
     @Test

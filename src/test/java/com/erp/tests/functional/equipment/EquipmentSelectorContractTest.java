@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class EquipmentSelectorContractTest extends StorageApiTestBase {
 
     private EquipmentFixture equipmentFixture;
-    private Long owner1StorageId;
+    private Long primaryTestLocationId;
     private Long categoryId;
     private Long supplierId;
 
@@ -43,7 +43,7 @@ public class EquipmentSelectorContractTest extends StorageApiTestBase {
         relocationFixture.prepareContext();
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         equipmentFixture.prepareContext();
-        owner1StorageId = com.erp.utils.config.ConfigProvider.getOwner1StorageId();
+        primaryTestLocationId = com.erp.utils.config.ConfigProvider.getPrimaryTestLocationId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
         supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
         SchemaRegistry.logSchemaCoverage();
@@ -75,24 +75,24 @@ public class EquipmentSelectorContractTest extends StorageApiTestBase {
     @TestCaseId("TC-EQ-SEL-002")
     @Description("""
             Що перевіряємо: створення обладнання з EXTERNAL sender (supplier) — позитивний шлях форми.
-            Тестові дані: recipient=owner1StorageId (INTERNAL), senderStorageId=supplier з fixture,
+            Тестові дані: recipient=primaryTestLocationId (INTERNAL), senderStorageId=supplier з fixture,
             categoryId з fixture, унікальні name/inventoryNumber/serialNumber.
-            Очікування: HTTP 201, equipment.storage.id = owner1StorageId.
+            Очікування: HTTP 201, equipment.storage.id = primaryTestLocationId.
             """)
     @Severity(SeverityLevel.CRITICAL)
     public void testCreateEquipmentFromExternalSupplier() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1StorageId, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocationId, supplierId, categoryId);
 
         assertThat(equipment.getId()).isNotNull();
-        assertThat(equipment.getStorage().getId()).isEqualTo(owner1StorageId);
+        assertThat(equipment.getStorage().getId()).isEqualTo(primaryTestLocationId);
     }
 
     @Test(priority = 30)
     @TestCaseId("TC-EQ-SEL-003")
     @Description("""
             Що перевіряємо: INTERNAL STORAGE не може бути senderStorageId (валідація type, не relation).
-            Тестові дані: INTERNAL child STORAGE як sender, owner1StorageId як recipient,
+            Тестові дані: INTERNAL child STORAGE як sender, primaryTestLocationId як recipient,
             multipart EquipmentCreateRequest з одним item.
             Очікування: HTTP 400, field=senderStorageId, повідомлення про заборону джерела.
             """)
@@ -103,7 +103,7 @@ public class EquipmentSelectorContractTest extends StorageApiTestBase {
 
         String suffix = String.valueOf(System.currentTimeMillis() % 1_000_000);
         EquipmentCreateRequest request = EquipmentCreateRequest.builder()
-                .storageId(owner1StorageId)
+                .storageId(primaryTestLocationId)
                 .senderStorageId(internalSender.getId())
                 .items(List.of(EquipmentRequest.builder()
                         .name("erp-invalid-sender-" + suffix)

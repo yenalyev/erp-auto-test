@@ -28,13 +28,13 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_STR_NAMES_001 = """
             Що перевіряємо: контракт GET /storages/names?isActive=true (dropdown «Кому відправляю»).
-            Тестові дані: сесія OWNER_1; без додаткового setup.
+            Тестові дані: сесія PRIMARY_LOCATION_OWNER; без додаткового setup.
             Очікуваний результат: HTTP 200; JSON schema; кожен елемент має id + непорожній name.
             """ + ON_FAIL_API;
 
     public static final String TC_STR_NAMES_002 = """
             Що перевіряємо: унікальність storage.id у /storages/names?isActive=true (без дублікатів для Combobox).
-            Тестові дані: сесія OWNER_1; повний список active names.
+            Тестові дані: сесія PRIMARY_LOCATION_OWNER; повний список active names.
             Очікуваний результат: size(unique ids) == size(list); список duplicateLabels порожній.
             """ + ON_FAIL_API;
 
@@ -66,7 +66,7 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_STR_RES_005 = """
             Що перевіряємо: auto-grant ресурсу після internal relocation receive на RESTRICTED unit.
-            Тестові дані: ресурс поза областю; receive з owner1 storage на restricted unit.
+            Тестові дані: ресурс поза областю. Отримання зі створеного складу на окремий підрозділ REGIONS.
             Очікуваний результат: після receive ресурс з'являється в autocomplete storageId=unit.
             """ + ON_FAIL_API;
 
@@ -145,13 +145,13 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_STR_RES_RBAC_001 = """
-            Що перевіряємо: OWNER_2 не керує ресурсами області RESOURCES.
+            Що перевіряємо: SECONDARY_LOCATION_OWNER не керує ресурсами області RESOURCES.
             Тестові дані: region accessMode=RESOURCES; resource для PUT/DELETE.
             Очікуваний результат: PUT та DELETE .../regions/{id}/resources → HTTP 403.
             """ + ON_FAIL_API;
 
     public static final String TC_STR_REG_RBAC_001 = """
-            Що перевіряємо: OWNER_2 не керує областями видимості локацій.
+            Що перевіряємо: SECONDARY_LOCATION_OWNER не керує областями видимості локацій.
             Тестові дані: recipient storage; region створена ADMIN; request POST/PUT.
             Очікуваний результат: POST/PUT/DELETE /storages/regions → HTTP 403.
             """ + ON_FAIL_API;
@@ -178,20 +178,21 @@ public final class StorageRegionsAllureDescriptions {
     // --- Relocation visibility API ---
 
     public static final String TC_REL_VIS_001 = """
-            Що перевіряємо: send у межах області видимості (OWNER_2 member) → CREATED, stock −N.
-            Тестові дані: OWNER_2 REGIONS; region FULL_ACCESS з in-scope recipient; SEND_AMOUNT=5.
+            Що перевіряємо: send у межах області видимості (SECONDARY_LOCATION_OWNER member) → CREATED, stock −N.
+            Тестові дані: SECONDARY_LOCATION_OWNER REGIONS; region FULL_ACCESS з in-scope recipient; SEND_AMOUNT=5.
             Очікуваний результат: POST send → 200, state=CREATED; stock sender зменшився на N.
             """ + ON_FAIL_STOCK;
 
     public static final String TC_REL_VIS_002 = """
-            Що перевіряємо: location guard — send на outsider поза /names → 4xx, stock без змін.
-            Тестові дані: outsider storage не в жодній області OWNER_2; recipient.id=outsider.
-            Очікуваний результат: HTTP 4xx; stock sender до == після.
-            """ + ON_FAIL_STOCK;
+            Що перевіряємо: видачу на одержувача поза /names за окремим правом на джерелі.
+            Тестові дані: та сама видача від читача та від власника з relocation.create.
+            Очікуваний результат: читач отримує 403 без зміни залишків. Власник створює видачу та списує рівно видану кількість.
+            """;
 
     public static final String TC_REL_VIS_003 = """
             Що перевіряємо: resolve FINISHED отримувачем у області після in-scope send.
-            Тестові дані: ADMIN send з in-scope sender; OWNER_2 resolve на owner2 storage.
+            Тестові дані: ADMIN створює видачу від дозволеного відправника. Свіжий власник підтверджує
+            її з ID свого створеного підрозділу REGIONS.
             Очікуваний результат: state=FINISHED; stock recipient +N.
             """ + ON_FAIL_STOCK;
 
@@ -209,21 +210,21 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_REL_VIS_005 = """
             Що перевіряємо: REGIONS alias у /names; send на in-scope локацію дозволено.
-            Тестові дані: region REGIONS; member OWNER_2; in-scope recipient.
+            Тестові дані: region REGIONS; member SECONDARY_LOCATION_OWNER; in-scope recipient.
             Очікуваний результат: /names містить ім'я області; send → 200 CREATED.
             """ + ON_FAIL_API;
 
     public static final String TC_REL_VIS_007 = """
             Що перевіряємо: explicit grant дозволяє send на granted локацію.
-            Тестові дані: PUT /storages/{visible}/locations?locations={viewer}; stock на OWNER_2.
+            Тестові дані: PUT /storages/{visible}/locations?locations={viewer}; stock на SECONDARY_LOCATION_OWNER.
             Очікуваний результат: /names показує реальне ім'я; send → CREATED.
             """ + ON_FAIL_API;
 
     public static final String TC_REL_VIS_008 = """
-            Що перевіряємо: після revoke explicit grant повторний send → 4xx.
-            Тестові дані: grant → send OK → revoke grant → повторний send на ту ж локацію.
-            Очікуваний результат: HTTP 4xx на другому send.
-            """ + ON_FAIL_STOCK;
+            Що перевіряємо: відкликання читання одержувача не забирає окреме право видачі з джерела.
+            Тестові дані: надати видимість одержувача, видати, відкликати видимість, повторити видачу.
+            Очікуваний результат: одержувач зникає з /names, повторна видача списує рівно видану кількість.
+            """;
 
     public static final String TC_REL_VIS_010 = """
             Що перевіряємо: send ресурсом з області RESOURCES → 200.
@@ -232,10 +233,10 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_REL_VIS_011 = """
-            Що перевіряємо: resource guard — send ресурсом поза областю RESOURCES → 4xx.
-            Тестові дані: hidden resource не в autocomplete; inScope у області.
-            Очікуваний результат: HTTP 4xx (UI autocomplete вже фільтрує).
-            """ + ON_FAIL_STOCK;
+            Що перевіряємо: із правом видачі можна відправити ресурс поза областю читання одержувача.
+            Тестові дані: ресурс є на джерелі та відсутній в autocomplete одержувача.
+            Очікуваний результат: видачу створено для заданого одержувача, видану кількість списано з джерела.
+            """;
 
     // --- CREW regions ---
 
@@ -314,8 +315,8 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_STOCK;
 
     public static final String TC_CREW_REL_005 = """
-            Що перевіряємо: OWNER_2 не може send на crew поза CREWS region.
-            Тестові дані: crew з OWNER_1 сценарію; сесія OWNER_2.
+            Що перевіряємо: SECONDARY_LOCATION_OWNER не може send на crew поза CREWS region.
+            Тестові дані: crew з PRIMARY_LOCATION_OWNER сценарію; сесія SECONDARY_LOCATION_OWNER.
             Очікуваний результат: HTTP 403 або 404; stock без змін.
             """ + ON_FAIL_API;
 
@@ -339,14 +340,16 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_CREW_REL_009 = """
             Що перевіряємо: UNIT→CREW relocation відсутній у GET /relocations для ACCOUNTANT.
-            Тестові дані: send+finish UNIT→crew під OWNER_1; query як ACCOUNTANT.
+            Тестові дані: send+finish UNIT→crew під PRIMARY_LOCATION_OWNER; query як ACCOUNTANT.
             Очікуваний результат: relocation.id не в результатах (бізнес-контракт логістики).
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_REL_010 = """
             Що перевіряємо: отримувач (CREW) не може resolve FINISHED — лише відправник.
-            Тестові дані: send → CREATED; resolveRaw зі storageId=crew.
-            Очікуваний результат: HTTP 4xx; після resolve відправником — FINISHED.
+            Тестові дані: згенерований власник складу оформлює видачу на створений екіпаж. Окремий свіжий користувач
+            із роллю «Екіпажі: перегляд» має область лише на цьому екіпажі та викликає resolve зі storageId екіпажу.
+            Очікуваний результат: видача має стан CREATED. Підтвердження отримувача повертає HTTP 4xx.
+            Підтвердження відправника переводить видачу в FINISHED.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_REL_011 = """
@@ -402,13 +405,15 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_CREW_RET_001 = """
             Що перевіряємо: повернення від unattached CREW на склад (POST /relocations/receive).
-            Тестові дані: prepareSingleCrewScenario; видача UNIT→CREW FINISHED; RETURN_AMOUNT < stock.
+            ADMIN створює склад, його власника та неприкріплений екіпаж і готує запас видачею на екіпаж.
+            Власник складу оформлює повернення з RETURN_AMOUNT < stock.
             Очікуваний результат: AUTO_FINISHED; CREW −N; склад локації +N.
             """ + ON_FAIL_STOCK;
 
     public static final String TC_CREW_RET_002 = """
             Що перевіряємо: повернення від attached CREW — списання з FLY_POINT (ланцюг FP→CREW→склад).
-            Тестові дані: prepareAttachedCrewScenario; після видачі stock на FP, CREW ≈ 0.
+            ADMIN створює окремі склад, точку, прикріплений екіпаж і власника складу.
+            Після підготовчої видачі запас обліковується на точці. Власник складу оформлює повернення.
             Очікуваний результат: AUTO_FINISHED; FLY_POINT −N; склад +N; CREW знову ≈ 0.
             """ + ON_FAIL_STOCK;
 
@@ -438,7 +443,8 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_FLY_WO_001 = """
             Що перевіряємо: complete write-off для attached CREW списує з parent FLY_POINT, не з CREW.
-            Тестові дані: attached CREW; stock на FLY_POINT після видачі; DB seed PENDING write-off; PUT complete.
+            ADMIN готує запас на створеній точці через видачу на створений прикріплений екіпаж.
+            JDBC готує PENDING write-off для цього екіпажу. Тест виконує PUT complete для створеного запису.
             Очікуваний результат: CREW stock unchanged; FLY_POINT −WRITE_OFF_AMOUNT.
             """ + ON_FAIL_STOCK;
 
@@ -574,35 +580,35 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_007 = """
-            Що перевіряємо: OWNER_1 (Business_Unit_Owner) без inventory-list::{crew}::read —
+            Що перевіряємо: PRIMARY_LOCATION_OWNER (Business_Unit_Owner) без inventory-list::{crew}::read —
             GET /storages/{crewId}/inventory для unattached CREW у області CREWS (AC-04).
-            Тестові дані: prepareSingleCrewScenario (member=OWNER_1, location=unit, crew під unit) + видача;
+            Тестові дані: prepareSingleCrewScenario (member=PRIMARY_LOCATION_OWNER, location=unit, crew під unit) + видача;
             query як UI: searchTerm, page=0, size=100, sort=weight,desc + resource.name,asc.
             Очікуваний результат: HTTP 403 (STOCK-звіт для Owner — окремо TC-CREW-INV-001; direct read — Crew-Manager TC-007b).
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_007B = """
             Що перевіряємо: Crew-Manager (argument, UNIT) читає GET /storages/{crewId}/inventory після видачі.
-            Тестові дані: CREWS member=unit.storage.id; crew.id після send від OWNER_1.
+            Тестові дані: CREWS member=unit.storage.id; crew.id після send від PRIMARY_LOCATION_OWNER.
             Очікуваний результат: HTTP 200; stock≈ISSUE_AMOUNT (inventory-list::{crew}::read).
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_008 = """
-            Що перевіряємо: OWNER_2 поза областю CREWS — доступ до inventory екіпажу заборонено.
-            Тестові дані: crew з OWNER_1 сценарію (закріплений за локацією OWNER_1); сесія OWNER_2.
+            Що перевіряємо: SECONDARY_LOCATION_OWNER поза областю CREWS — доступ до inventory екіпажу заборонено.
+            Тестові дані: crew з PRIMARY_LOCATION_OWNER сценарію (закріплений за локацією PRIMARY_LOCATION_OWNER); сесія SECONDARY_LOCATION_OWNER.
             Очікуваний результат: HTTP 403 або 404.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_008B = """
-            Що перевіряємо: OWNER_1 — GET /storages/{crewId}/inventory для екіпажу, не закріпленого
-            за локацією (UNIT+CREW без області CREWS / без member OWNER_1).
-            Тестові дані: окремий unit+crew без createRegion(CREWS); сесія OWNER_1 після refresh.
+            Що перевіряємо: PRIMARY_LOCATION_OWNER — GET /storages/{crewId}/inventory для екіпажу, не закріпленого
+            за локацією (UNIT+CREW без області CREWS / без member PRIMARY_LOCATION_OWNER).
+            Тестові дані: окремий unit+crew без createRegion(CREWS); сесія PRIMARY_LOCATION_OWNER після refresh.
             Очікуваний результат: HTTP 403.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_006 = """
             Що перевіряємо: STOCK-звіт /crews/stocks = direct GET /storages/{crewId}/inventory (Crew-Manager).
-            Тестові дані: той самий crew/resource після видачі OWNER_1.
+            Тестові дані: той самий crew/resource після видачі PRIMARY_LOCATION_OWNER.
             Очікуваний результат: amount у звіті == direct stock (±0.01) під CREW_MANAGER.
             """ + ON_FAIL_API;
 
@@ -613,9 +619,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_009 = """
-            Що перевіряємо: PUT /storages/{crewId}/inventory/status open — ADMIN ✓, OWNER_2 ✗.
+            Що перевіряємо: PUT /storages/{crewId}/inventory/status open — ADMIN ✓, SECONDARY_LOCATION_OWNER ✗.
             Тестові дані: crew з CREWS region.
-            Очікуваний результат: ADMIN → 200 open=true; OWNER_2 → 403.
+            Очікуваний результат: ADMIN → 200 open=true; SECONDARY_LOCATION_OWNER → 403.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_010 = """
@@ -628,21 +634,22 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_UI_REL_010 = """
             Що перевіряємо: UI dropdown «Кому відправляю» = GET /names без дублікатів (TC-STR-REG-034).
-            Тестові дані: OWNER_2 member у 3 областях; спільна location у всіх regions.
+            Тестові дані: створені підрозділ REGIONS та власник із доступом до нього.
+            Підрозділ є учасником трьох нових областей. В усі три області додаємо ту саму створену локацію.
             Очікуваний результат: API — 1 entry для shared id; UI — 1 label; опції ⊆ API names.
             """ + ON_FAIL_UI;
 
     public static final String TC_UI_REL_016 = """
             Що перевіряємо: у формі «Видача» рядки «Список продукції» пронумеровані (1., 2., …).
-            Хто виконує: OWNER_1 (UI).
+            Хто виконує: PRIMARY_LOCATION_OWNER (UI).
             Тестові дані: /relocation/create-output; вибір ресурсу → «Додати позицію».
             Очікуваний результат: початково «1.»; після додавання позиції — «1.» і «2.».
             """ + ON_FAIL_UI;
 
     public static final String TC_UI_REL_017 = """
             Що перевіряємо: кнопка згорнути/розгорнути «Доступні партії (N)» на рядку видачі.
-            Хто виконує: OWNER_1 (UI).
-            Тестові дані: external receive isProduced=true (named batch) на складі OWNER_1;
+            Хто виконує: PRIMARY_LOCATION_OWNER (UI).
+            Тестові дані: external receive isProduced=true (named batch) на складі PRIMARY_LOCATION_OWNER;
             вибір ресурсу у формі «Видача».
             Очікуваний результат: за замовчуванням розгорнуто (чіп видимий); після кліку — згорнуто
             (чіп прихований, chevron -rotate-90); повторний клік — знову розгорнуто.
@@ -650,18 +657,16 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_UI_REL_011 = """
             Що перевіряємо: відправник type=STORAGE — generateInvoice=true, № у journal API, download PDF/DOCX.
-            Хто виконує: ADMIN (ephemeral child STORAGE у FULL_ACCESS region; OWNER_2 не має JWT read для child).
-            Тестові дані: OWNER_2 REGIONS; child STORAGE + recipient у locations; POST /send?generateInvoice=true.
+            Хто виконує: ADMIN (ephemeral child STORAGE у FULL_ACCESS region; SECONDARY_LOCATION_OWNER не має JWT read для child).
+            Тестові дані: SECONDARY_LOCATION_OWNER REGIONS; child STORAGE + recipient у locations; POST /send?generateInvoice=true.
             Очікуваний результат: canGenerateInvoice=true; invoiceNumber у «В дорозі»/«Видано»; GET /invoice download >100 bytes.
             """ + ON_FAIL_API;
 
     public static final String TC_UI_REL_012 = """
             Що перевіряємо: отримувач завантажує накладну з вкладки «Отримано».
-            Хто виконує:
-            — API setup (region, stock, POST /send?generateInvoice=true): ADMIN;
-            — API (journal «В дорозі», resolve FINISHED, journal «Отримано»): OWNER_2 (bar);
-            — UI (Playwright, журнал «Отримано», download): OWNER_2, workspace=selectedStorageId=recipient (owner2 storage).
-            Тестові дані: send ephemeral STORAGE → owner2 unit у FULL_ACCESS region; generateInvoice=true.
+            ADMIN створює окремий підрозділ REGIONS, його власника, склад-відправник та область FULL_ACCESS.
+            ADMIN готує запас і створює видачу з generateInvoice=true до підрозділу.
+            Свіжий власник підтверджує отримання й відкриває журнал «Отримано» в UI зі своїм підрозділом.
             Очікуваний результат: invoiceNumber у received history; UI download успішний.
             """ + ON_FAIL_UI;
 
@@ -673,12 +678,10 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_UI_REL_014 = """
-            Що перевіряємо: відправник UNIT (ПМ БАР) завантажує накладну з UI журналу «В дорозі» та «Видано».
-            Хто виконує:
-            — API setup (region, stock, POST /send?generateInvoice=true): OWNER_2 (bar), sender=owner2 unit;
-            — UI (Playwright, журнал, download): OWNER_2, workspace=selectedStorageId=owner2 (13);
-            — API assert (journal, /invoice/exists, resolve FINISHED): OWNER_2 + ADMIN (resolve отримувачем).
-            Тестові дані: FULL_ACCESS region; видача з ПМ БАР → ephemeral recipient у locations; generateInvoice=true.
+            Що перевіряємо: відправник завантажує накладну з UI журналів «В дорозі» та «Видано».
+            Створюємо підрозділ REGIONS, його власника, локацію отримувача та область FULL_ACCESS.
+            Власник створює видачу з generateInvoice=true, відкриває журнали й завантажує накладну.
+            ADMIN підтверджує отримання від імені створеної локації отримувача.
             Очікуваний результат: canGenerateInvoice=true; № у журналі; клік → Playwright download PDF/DOCX >100 bytes.
             """ + ON_FAIL_UI;
 
@@ -689,9 +692,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_UI;
 
     public static final String TC_WMS_REG_RES_016 = """
-            Що перевіряємо: RESTRICTED OWNER_2 — autocomplete «Список продукції» на формі видачі
+            Що перевіряємо: RESTRICTED SECONDARY_LOCATION_OWNER — autocomplete «Список продукції» на формі видачі
             показує лише in-scope ресурси області RESOURCES.
-            Тестові дані: OWNER_2 REGIONS; RESOURCES region з granted; hidden поза областю; stock на обох.
+            Тестові дані: SECONDARY_LOCATION_OWNER REGIONS; RESOURCES region з granted; hidden поза областю; stock на обох.
             Очікуваний результат: granted у options; hidden відсутній.
             """ + ON_FAIL_UI;
 
@@ -705,7 +708,7 @@ public final class StorageRegionsAllureDescriptions {
             Що перевіряємо: UI send на REGIONS alias → recipient.id = anchor.
             Створюємо переміщення на аліас регіону. Перевіряємо що наші залишки зменшилися, переміщення 
             створилося саме на якірну локацію.
-            Тестові дані: stock на OWNER_2; alias у dropdown; форма видачі з маркером TC-UI-REL-VIS-003.
+            Тестові дані: stock на SECONDARY_LOCATION_OWNER; alias у dropdown; форма видачі з маркером TC-UI-REL-VIS-003.
             Очікуваний результат: POST /relocations/send → 200; sent.recipient.id = anchor.id;
             залишки на інших (non-anchor) локаціях області без змін; на anchor — без змін до resolve (CREATED).
             """ + ON_FAIL_UI;
@@ -713,8 +716,8 @@ public final class StorageRegionsAllureDescriptions {
     public static final String TC_UI_CREW_012 = """
             Що перевіряємо: у «Видано» колонка «До» показує реальну назву екіпажу поза областю видимості.
             Хто виконує:
-            — API setup (CREWS scenario, stock, send OWNER_2 → crew): ADMIN / OWNER_2;
-            — UI (Playwright, вкладка «Видано»): OWNER_2, accessMode=REGIONS, crew не в scope.
+            — API setup (CREWS scenario, stock, send SECONDARY_LOCATION_OWNER → crew): ADMIN / SECONDARY_LOCATION_OWNER;
+            — UI (Playwright, вкладка «Видано»): SECONDARY_LOCATION_OWNER, accessMode=REGIONS, crew не в scope.
             Тестові дані: prepareSingleCrewScenario; marker у description; recipient=CREW.
             Очікуваний результат: recipientName = crew.name; не «_приховано_».
             """ + ON_FAIL_UI;
@@ -722,8 +725,8 @@ public final class StorageRegionsAllureDescriptions {
     public static final String TC_UI_CREW_013 = """
             Що перевіряємо: у «Отримано» колонка «Від» показує реальну назву екіпажу поза областю видимості.
             Хто виконує:
-            — API setup (stock на crew, send crew → OWNER_2, resolve FINISHED): ADMIN / OWNER_2;
-            — UI (Playwright, вкладка «Отримано»): OWNER_2, accessMode=REGIONS, crew не в scope.
+            — API setup (stock на crew, send crew → SECONDARY_LOCATION_OWNER, resolve FINISHED): ADMIN / SECONDARY_LOCATION_OWNER;
+            — UI (Playwright, вкладка «Отримано»): SECONDARY_LOCATION_OWNER, accessMode=REGIONS, crew не в scope.
             Тестові дані: prepareSingleCrewScenario; marker у description; sender=CREW.
             Очікуваний результат: senderName = crew.name; не «_приховано_».
             """ + ON_FAIL_UI;
@@ -731,8 +734,8 @@ public final class StorageRegionsAllureDescriptions {
     public static final String TC_UI_CREW_014 = """
             Що перевіряємо: контраст — non-CREW outsider у «Отримано» маскується як «_приховано_».
             Хто виконує:
-            — API setup (outsider STORAGE, send → OWNER_2, resolve FINISHED): ADMIN / OWNER_2;
-            — UI (Playwright, вкладка «Отримано»): OWNER_2, accessMode=REGIONS.
+            — API setup (outsider STORAGE, send → SECONDARY_LOCATION_OWNER, resolve FINISHED): ADMIN / SECONDARY_LOCATION_OWNER;
+            — UI (Playwright, вкладка «Отримано»): SECONDARY_LOCATION_OWNER, accessMode=REGIONS.
             Тестові дані: ephemeral STORAGE поза scope; marker у description.
             Очікуваний результат: senderName = «_приховано_»; реальне outsider.name відсутнє.
             """ + ON_FAIL_UI;
@@ -741,7 +744,7 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_FLY_INV_001 = """
             Що перевіряємо: ADMIN відкриває/закриває inventory session на FLY_POINT.
-            Тестові дані: prepareFlyPointScenario + stock після send.
+            ADMIN створює тестову точку вильоту та готує її запас видачею.
             Очікуваний результат: open=true після open; open=false після close.
             """ + ON_FAIL_API;
 
@@ -757,7 +760,8 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_FLY_INV_004 = """
-            Що перевіряємо: OWNER_2 (outsider) не може open/PUT inventory на FLY_POINT OWNER_1.
+            Що перевіряємо: створений власник сторонньої локації не може відкрити сесію або змінити запас
+            на створеній тестовій точці вильоту.
             Очікуваний результат: 403/404 на status і conduct.
             """ + ON_FAIL_API;
 
@@ -883,11 +887,11 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_UI;
 
     public static final String TC_UI_CREW_022 = """
-            Матриця UI-RBAC-01: OWNER_2 без inventory-status — немає Open/Close на FP deep-link.
+            Матриця UI-RBAC-01: SECONDARY_LOCATION_OWNER без inventory-status — немає Open/Close на FP deep-link.
             """ + ON_FAIL_UI;
 
     public static final String TC_UI_CREW_023 = """
-            Матриця UI-RBAC-02: OWNER_2 без inventory update — немає/disabled Провести на FP deep-link.
+            Матриця UI-RBAC-02: SECONDARY_LOCATION_OWNER без inventory update — немає/disabled Провести на FP deep-link.
             """ + ON_FAIL_UI;
 
     public static final String TC_UI_CREW_024 = """
@@ -898,7 +902,7 @@ public final class StorageRegionsAllureDescriptions {
     public static final String TC_CREW_ANL_001 = """
             Що перевіряємо: аналітика екіпажів — залишки на екіпажах приховують архівні (деактивовані) CREW за замовчуванням.
             Клієнт: tk-ui StocksTab → GET /api/v1/crews/stocks з active=true (default «Активні»).
-            Arrange: UNIT + CREWS region; активний CREW і архівний CREW (після видачі stock обнулено — DELETE не дозволяє archive з ненульовим stock).
+            ADMIN створює підрозділ, область CREWS і два екіпажі. Після видачі обнуляє запас одного екіпажу та архівує його.
             Очікуваний результат:
             — active=true: рядки лише активного екіпажу;
             — active=false: лише архівного;
@@ -907,9 +911,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_RBAC_001 = """
-            Crew-Read-ROLE + CREWS region member (unit.storage.id):
+            Свіжий користувач із роллю «Екіпажі: перегляд» має доступ до створеного батальйону, учасника області CREWS.
             GET /api/v1/crews/locations повертає location id батальйону з області.
-            Arrange: prepareSingleCrewScenarioForMembers(member=unit.storage.id).
+            ADMIN створює область і готує запас екіпажу через видачу.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_RBAC_002 = """
@@ -918,9 +922,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_RBAC_003 = """
-            Crew-Read-ROLE: GET /api/v1/crews/stocks?parentId={unitId}&active=true
-            після видачі UNIT→CREW показує CREW з ресурсом; чужий parentId → 403.
-            JWT: var_business_unit_id=unit.storage.id; perm_crews-stocks::view.
+            ADMIN готує запас створеного екіпажу видачею. Користувач із роллю «Екіпажі: перегляд» на створеному
+            батальйоні читає GET /api/v1/crews/stocks?parentId={unitId}&active=true.
+            Запит показує екіпаж із ресурсом. Запит для сторонньої локації повертає 403.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_RBAC_004 = """
@@ -971,6 +975,7 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_FLY_DASH_001 = """
             Що перевіряємо: GET /api/v1/fly-points/stocks?parentId={unit} після видачі на FLY_POINT.
+            ADMIN створює підрозділ і точку вильоту та готує запас на точці через видачу.
             Клієнт: tk-ui StocksTab → flyPointsApi.listUnitStocks.
             Очікуваний результат: HTTP 200; вкладена модель містить flyPoint + resource + amount.
             """ + ON_FAIL_API;

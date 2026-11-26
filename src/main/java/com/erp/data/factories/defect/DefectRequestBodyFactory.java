@@ -8,7 +8,7 @@ import static com.erp.data.RequestBodyFactory.register;
 
 /**
  * RBAC request-body strategies for defect endpoints.
- * Bodies are scoped to OWNER_1's storage so that OWNER_2 is correctly denied (403).
+ * Bodies are scoped to PRIMARY_LOCATION_OWNER's storage so that SECONDARY_LOCATION_OWNER is correctly denied (403).
  */
 public class DefectRequestBodyFactory {
 
@@ -19,7 +19,7 @@ public class DefectRequestBodyFactory {
                 throw new IllegalStateException("DEFECT_RESOURCE_ID required for defect create body generation");
             }
             return DefectDataFactory.buildStorageFifoDefect(
-                    ConfigProvider.getOwner1StorageId(), resourceId, 1.0);
+                    ConfigProvider.getPrimaryTestLocationId(), resourceId, 1.0);
         });
 
         register(ApiEndpointDefinition.DEFECT_POST_WRITE_OFF, context -> {
@@ -28,7 +28,7 @@ public class DefectRequestBodyFactory {
                 throw new IllegalStateException("DEFECT_ID required for defect write-off body generation");
             }
             return DefectDataFactory.buildWriteOff(
-                    defectId, ConfigProvider.getOwner1StorageId(), 1.0, "erp-auto-test rbac write-off");
+                    defectId, ConfigProvider.getPrimaryTestLocationId(), 1.0, "erp-auto-test rbac write-off");
         });
     }
 }

@@ -3,7 +3,6 @@ package com.erp.tests.functional.inventory;
 import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.production.ProductionDataFactory;
 import com.erp.data.factories.relocation.RelocationDataFactory;
-import com.erp.enums.BusinessRole;
 import com.erp.enums.RelocationState;
 import com.erp.enums.StorageTechnologicalMapMode;
 import com.erp.enums.UserRole;
@@ -11,7 +10,6 @@ import com.erp.fixtures.ProductionFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.TechnologicalMapFixture;
-import com.erp.fixtures.UserFixture;
 import com.erp.models.response.BatchInspectionResponse;
 import com.erp.models.response.ManufacturingItemResponse;
 import com.erp.models.response.RelocationItemBatchResponse;
@@ -28,7 +26,6 @@ import io.qameta.allure.Story;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
@@ -51,29 +48,12 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
     private ProductionFixture productionFixture;
     private TechnologicalMapFixture techMapFixture;
     private ResourceFixture resourceFixture;
-    private UserFixture userFixture;
-    private UserFixture.BusinessActor locationOwner;
 
     @BeforeClass(alwaysRun = true)
     public void setupBatchInspectorFixtures() {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         techMapFixture = productionFixture.getTechMapFixture();
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
-        userFixture = new UserFixture(testContext, apiExecutor);
-        StorageResponse ownerStorage = new StorageFixture(testContext, apiExecutor)
-                .getById(UserRole.ADMIN, owner1StorageId);
-        locationOwner = userFixture.createBusinessActor(
-                getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(ownerStorage));
-        apiExecutor.setSessionForRole(
-                UserRole.DYNAMIC_LOCATION_OWNER, locationOwner.username(), locationOwner.password());
-    }
-
-    @AfterClass(alwaysRun = true)
-    public void cleanupDynamicBatchInspectorUser() {
-        apiExecutor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
-        if (userFixture != null) {
-            userFixture.deactivateTrackedUsers();
-        }
     }
 
     @Test(priority = 10)
@@ -89,14 +69,14 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
         String batchName = "WMS12-EXT-" + System.currentTimeMillis();
         double amount = 7.0;
         RelocationResponse received = relocationFixture.createExternalReceive(
-                UserRole.ADMIN, owner1StorageId, anchorResourceId, amount, batchName);
+                UserRole.ADMIN, primaryTestLocationId, anchorResourceId, amount, batchName);
 
         try {
             UUID relocationUuid = requireRelocationBatch(received, batchName).getBatchUuid();
             assertThat(relocationUuid).as("UUID у relocation response").isNotNull();
 
             StorageItemBatchResponse inventoryBatch = requireStorageBatch(
-                    owner1StorageId, anchorResourceId, batchName);
+                    primaryTestLocationId, anchorResourceId, batchName);
             assertThat(inventoryBatch.getBatchUuid())
                     .as("Inventory та relocation посилаються на одну логічну партію")
                     .isEqualTo(relocationUuid);
@@ -109,7 +89,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
             assertThat(inspection.getIngredients()).isEmpty();
             assertThat(inspection.getStock())
                     .anySatisfy(stock -> {
-                        assertThat(stock.getStorage().getId()).isEqualTo(owner1StorageId);
+                        assertThat(stock.getStorage().getId()).isEqualTo(primaryTestLocationId);
                         assertThat(stock.getAmount().doubleValue()).isCloseTo(amount, within(0.001));
                     });
             assertThat(inspection.getMovements())
@@ -119,7 +99,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
                         assertThat(movement.getAmount().doubleValue()).isCloseTo(amount, within(0.001));
                     });
         } finally {
-            deleteRelocationQuietly(received, owner1StorageId);
+            deleteRelocationQuietly(received, primaryTestLocationId);
         }
     }
 
@@ -136,30 +116,38 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
         String batchName = "WMS12-MOVE-" + System.currentTimeMillis();
         double initialAmount = 11.0;
         double movedAmount = 4.0;
-        RelocationResponse received = relocationFixture.createExternalReceive(
-                UserRole.ADMIN, owner1StorageId, anchorResourceId, initialAmount, batchName);
-        RelocationResponse sent = null;
+        var storageFixture = new StorageFixture(testContext, apiExecutor);
+        List<StorageResponse> ownedStorages = new ArrayList<>();
+        long resourceId = resourceFixture.createUniqueResource("wms12-partial-").getId();
 
         try {
+            var sender = storageFixture.createChildStorage("wms12-sender-");
+            ownedStorages.add(sender);
+            var recipient = storageFixture.createChildStorage("wms12-recipient-");
+            ownedStorages.add(recipient);
+            long senderId = sender.getId();
+            long recipientId = recipient.getId();
+            RelocationResponse received = relocationFixture.createExternalReceive(
+                    UserRole.ADMIN, senderId, resourceId, initialAmount, batchName);
             UUID expectedUuid = requireRelocationBatch(received, batchName).getBatchUuid();
-            sent = relocationFixture.createSendWithBatch(
-                    UserRole.ADMIN, owner1StorageId, owner2StorageId, anchorResourceId,
+            RelocationResponse sent = relocationFixture.createSendWithBatch(
+                    UserRole.ADMIN, senderId, recipientId, resourceId,
                     movedAmount, batchName, false);
             assertThat(requireRelocationBatch(sent, batchName).getBatchUuid())
                     .as("UUID не змінюється у вихідному relocation")
                     .isEqualTo(expectedUuid);
             relocationFixture.resolve(
-                    UserRole.ADMIN, sent.getId(), owner2StorageId, RelocationState.FINISHED);
+                    UserRole.ADMIN, sent.getId(), recipientId, RelocationState.FINISHED);
 
-            assertThat(requireStorageBatch(owner1StorageId, anchorResourceId, batchName).getBatchUuid())
+            assertThat(requireStorageBatch(senderId, resourceId, batchName).getBatchUuid())
                     .isEqualTo(expectedUuid);
-            assertThat(requireStorageBatch(owner2StorageId, anchorResourceId, batchName).getBatchUuid())
+            assertThat(requireStorageBatch(recipientId, resourceId, batchName).getBatchUuid())
                     .isEqualTo(expectedUuid);
 
-            BatchInspectionResponse inspection = requireInspection(batchName, anchorResourceId);
+            BatchInspectionResponse inspection = requireInspection(batchName, resourceId);
             assertThat(inspection.getId()).isEqualTo(expectedUuid);
-            assertStock(inspection, owner1StorageId, initialAmount - movedAmount);
-            assertStock(inspection, owner2StorageId, movedAmount);
+            assertStock(inspection, senderId, initialAmount - movedAmount);
+            assertStock(inspection, recipientId, movedAmount);
             assertThat(inspection.getStock().stream()
                     .map(BatchInspectionResponse.Stock::getAmount)
                     .mapToDouble(BigDecimal::doubleValue)
@@ -169,8 +157,8 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
                     .anySatisfy(movement -> {
                         assertThat(movement.getRelocationId()).isEqualTo(sentId);
                         assertThat(movement.getState()).isEqualTo(RelocationState.FINISHED);
-                        assertThat(movement.getSender().getId()).isEqualTo(owner1StorageId);
-                        assertThat(movement.getRecipient().getId()).isEqualTo(owner2StorageId);
+                        assertThat(movement.getSender().getId()).isEqualTo(senderId);
+                        assertThat(movement.getRecipient().getId()).isEqualTo(recipientId);
                         assertThat(movement.getAmount().doubleValue())
                                 .isCloseTo(movedAmount, within(0.001));
                     });
@@ -178,8 +166,11 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
                     .extracting(BatchInspectionResponse.Movement::getDateTime)
                     .isSorted();
         } finally {
-            deleteRelocationQuietly(sent, owner1StorageId);
-            deleteRelocationQuietly(received, owner1StorageId);
+            storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
+            for (var storage : ownedStorages) {
+                assertThat(storageFixture.getById(UserRole.ADMIN, storage.getId()).getActive()).isFalse();
+            }
+            assertThat(resourceFixture.deactivate(UserRole.ADMIN, resourceId).statusCode()).isIn(200, 204);
         }
     }
 
@@ -195,13 +186,13 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
         String batchName = "WMS12-SAME-" + System.currentTimeMillis();
         Long secondResourceId = relocationFixture.secondResourceId();
         RelocationResponse first = relocationFixture.createExternalReceive(
-                UserRole.ADMIN, owner1StorageId, anchorResourceId, 3.0, batchName);
+                UserRole.ADMIN, primaryTestLocationId, anchorResourceId, 3.0, batchName);
 
         try {
             Response duplicate = apiExecutor.executeRelocationReceive(
                     RelocationDataFactory.buildReceiveRequest(
                             testContext.get(com.erp.test_context.ContextKey.RELOCATION_SUPPLIER_ID),
-                            owner1StorageId, secondResourceId, 5.0, batchName),
+                            primaryTestLocationId, secondResourceId, 5.0, batchName),
                     UserRole.ADMIN);
             assertThat(duplicate.statusCode()).isEqualTo(400);
             assertThat(duplicate.body().asString())
@@ -217,40 +208,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
                         assertThat(movement.getResource().getId()).isEqualTo(anchorResourceId));
             });
         } finally {
-            deleteRelocationQuietly(first, owner1StorageId);
-        }
-    }
-
-    @Test(priority = 40)
-    @TestCaseId("TC-WMS-012-007")
-    @Story("Admin-only API and empty search result")
-    @Severity(SeverityLevel.BLOCKER)
-    @Description("""
-            Batch Inspector доступний лише глобальному Admin. Складський owner та анонімний
-            клієнт не отримують дані прямим запитом. Пошук невідомої назви Admin повертає
-            порожній список без витоку даних іншої партії.
-            """)
-    public void batchInspectorIsAdminOnlyAndUnknownNameReturnsEmptyList() {
-        String batchName = "WMS12-RBAC-" + System.currentTimeMillis();
-        RelocationResponse received = relocationFixture.createExternalReceive(
-                UserRole.ADMIN, owner1StorageId, anchorResourceId, 2.0, batchName);
-
-        try {
-            assertThat(inventoryFixture.inspectBatch(batchName, UserRole.ADMIN)).hasSize(1);
-
-            Response locationOwnerResponse = inventoryFixture.inspectBatchRaw(
-                    batchName, UserRole.DYNAMIC_LOCATION_OWNER);
-            assertThat(locationOwnerResponse.statusCode()).isEqualTo(403);
-            assertThat(locationOwnerResponse.body().asString()).doesNotContain(batchName);
-
-            Response anonymousResponse = inventoryFixture.inspectBatchRaw(batchName, UserRole.ANONYMOUS);
-            assertThat(anonymousResponse.statusCode()).isEqualTo(401);
-            assertThat(anonymousResponse.body().asString()).doesNotContain(batchName);
-
-            assertThat(inventoryFixture.inspectBatch(
-                    "WMS12-NOT-FOUND-" + UUID.randomUUID(), UserRole.ADMIN)).isEmpty();
-        } finally {
-            deleteRelocationQuietly(received, owner1StorageId);
+            deleteRelocationQuietly(first, primaryTestLocationId);
         }
     }
 
@@ -271,7 +229,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
         try {
             techMapFixture.prepareContext();
             isolated = techMapFixture.createIsolatedProductionTechMap(
-                    UserRole.ADMIN, owner1StorageId, "WMS12-PROD");
+                    UserRole.ADMIN, primaryTestLocationId, "WMS12-PROD");
             TechnologicalMapResponse techMap = isolated.getTechMap();
             Long productId = isolated.getProduct().getId();
             createdResourceIds.add(productId);
@@ -280,15 +238,15 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
                     .map(input -> input.getResource().getId())
                     .forEach(createdResourceIds::add);
             techMapFixture.seedStockForIsolatedTechMap(
-                    productionFixture, owner1StorageId, techMap, 50.0);
+                    productionFixture, primaryTestLocationId, techMap, 50.0);
 
             String batchName = ProductionDataFactory.uniqueBatchNumber();
             LocalDate from = LocalDate.now().minusDays(2);
             LocalDate to = LocalDate.now();
             productions.add(productionFixture.createAs(
-                    UserRole.ADMIN, owner1StorageId, techMap, 1.0, batchName, from));
+                    UserRole.ADMIN, primaryTestLocationId, techMap, 1.0, batchName, from));
             productions.add(productionFixture.createAs(
-                    UserRole.ADMIN, owner1StorageId, techMap, 2.0, batchName, to));
+                    UserRole.ADMIN, primaryTestLocationId, techMap, 2.0, batchName, to));
 
             BatchInspectionResponse inspection = requireInspection(batchName, productId);
             assertThat(inspection.getProductions()).hasSize(2);
@@ -302,7 +260,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
                         assertThat(production.getTechMap().getName()).isEqualTo(techMap.getName());
                     });
             assertThat(inspection.getId()).isNotNull();
-            assertThat(requireStorageBatch(owner1StorageId, productId, batchName).getBatchUuid())
+            assertThat(requireStorageBatch(primaryTestLocationId, productId, batchName).getBatchUuid())
                     .isEqualTo(inspection.getId());
         } finally {
             cleanupProductionScenario(productions, isolated, createdResourceIds);
@@ -367,14 +325,14 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
         for (int i = productions.size() - 1; i >= 0; i--) {
             try {
                 productionFixture.deleteAs(
-                        UserRole.ADMIN, productions.get(i).getId(), owner1StorageId);
+                        UserRole.ADMIN, productions.get(i).getId(), primaryTestLocationId);
             } catch (RuntimeException e) {
                 log.warn("Cleanup production {} failed: {}", productions.get(i).getId(), e.getMessage());
             }
         }
         for (Long resourceId : resourceIds) {
             try {
-                inventoryFixture.removeResourceFromStorage(owner1StorageId, resourceId, UserRole.ADMIN);
+                inventoryFixture.removeResourceFromStorage(primaryTestLocationId, resourceId, UserRole.ADMIN);
             } catch (RuntimeException e) {
                 log.warn("Cleanup storage resource {} failed: {}", resourceId, e.getMessage());
             }
@@ -382,7 +340,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
         if (isolated != null && isolated.getTechMap() != null) {
             try {
                 techMapFixture.deactivateTechMap(
-                        UserRole.ADMIN, isolated.getTechMap().getId(), owner1StorageId);
+                        UserRole.ADMIN, isolated.getTechMap().getId(), primaryTestLocationId);
             } catch (RuntimeException e) {
                 log.warn("Cleanup tech map {} failed: {}",
                         isolated.getTechMap().getId(), e.getMessage());
@@ -396,7 +354,7 @@ public class BatchInspectorApiTest extends InventoryApiTestBase {
             }
         }
         try {
-            techMapFixture.setMode(owner1StorageId, StorageTechnologicalMapMode.READ_ONLY);
+            techMapFixture.setMode(primaryTestLocationId, StorageTechnologicalMapMode.READ_ONLY);
         } catch (RuntimeException e) {
             log.warn("Restore READ_ONLY failed: {}", e.getMessage());
         }

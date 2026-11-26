@@ -2,13 +2,13 @@
 
 План: [REQ-EQU-HINT.md](REQ-EQU-HINT.md). 8 автоматизованих UI-кейсів; 1 ручний DRAFT. Регресія TC-UI-EQ-002 належить існуючій фічі REQ-EQU-002, також запускається у suite equipment-kind-hint.
 
+Спільна підготовка. На dev ERP у Chromium з `use.database=false` адміністратор створює тестову локацію й тимчасового відповідального з правами внесення обладнання на цій локації. Сценарій адміністратора відкриває ту саму тестову локацію. Після прогону фікстура деактивує створеного користувача й архівує локацію.
+
 ## TC-EQ-HINT-UI-001 — Відповідальний бачить підказку до введення даних
 
 AC-01; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#ownerSeesAdviceBeforeEnteringEquipment. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1, локація OWNER_1; порожня форма.
+Дані: тимчасовий відповідальний, його тестова локація й порожня форма.
 
 1. Відкрити /equipment/create у робочій локації. Очікування: Видно «Нове обладнання», першу картку та правило виключення засобів захисту, побутових засобів і пакування.
 2. Перевірити початковий стан підказки. Очікування: Кнопка «Більше...» видима, aria-expanded=false; обидва приклади та контакт приховані.
@@ -19,9 +19,7 @@ AC-01; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#ownerSeesAdviceBeforeEntering
 
 AC-01; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#adminCanReadExamplesAndContact. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: ADMIN, локація OWNER_1; порожня форма.
+Дані: ADMIN, створена тестова локація й порожня форма.
 
 1. Відкрити форму і перевірити початкову згорнуту підказку. Очікування: Видно правило та «Більше...», aria-expanded=false.
 2. Натиснути «Більше...». Очікування: Видно правило; «Захисні окуляри - Засоби захисту, не обладнання»; «Ноутбук HP ZBook Power G7 - Обладнання»; «У разі сумнівів або неясності зверніться до адміністратора Цукерочки.»; «Згорнути» має aria-expanded=true.
@@ -32,9 +30,7 @@ AC-01; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#adminCanReadExamplesAndContac
 
 AC-02; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#ownerReadsApprovedClassificationText. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1; повний текст підказки, погоджений користувачем 19.10.2026.
+Дані: тимчасовий відповідальний, повний текст підказки, погоджений користувачем 19.10.2026.
 
 1. Відкрити форму, розгорнути підказку та прочитати весь текст. Очікування: Присутні правило, приклади та контакт.
 2. Звірити всі пункти списків і абзаци з погодженим текстом. Очікування: Рівно три пункти: «Засоби захисту та засоби побутового користування, пакування і т.д. не входять в обладнання», «Захисні окуляри - Засоби захисту, не обладнання», «Ноутбук HP ZBook Power G7 - Обладнання». Абзаци: «Приклад:» та «У разі сумнівів або неясності зверніться до адміністратора Цукерочки.». Кнопка «Згорнути». Додаткове пояснення внесення в ресурси не вимагається.
@@ -45,9 +41,7 @@ AC-02; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#ownerReadsApprovedClassificat
 
 AC-03; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#repeatedTogglingPreservesInputAndDoesNotSubmit. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1; назва Ноутбук HP ZBook Power G7 — перевірка без збереження; інвентарний HINT-UNSAVED-001; Без серійного номера.
+Дані: тимчасовий відповідальний, назва Ноутбук HP ZBook Power G7 — перевірка без збереження; інвентарний HINT-UNSAVED-001; Без серійного номера.
 
 1. Заповнити назву, інвентарний номер і відмітити відсутність серійного номера. Почати запис POST/PUT/PATCH/DELETE до equipment, resources та relocations API. Очікування: Дані введено; форма не збережена. Телеметрія analytics/page-view не є записом обладнання.
 2. Тричі розгорнути і згорнути підказку, перевіряючи текст та aria-expanded. Очікування: Кожен перехід показує правильний стан.
@@ -59,9 +53,7 @@ AC-03; ACTIVE; HIGH/MAJOR. EquipmentKindHintUiTest#repeatedTogglingPreservesInpu
 
 AC-03; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#batchItemsHaveIndependentAdvice. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1; дві порожні картки.
+Дані: тимчасовий відповідальний, дві порожні картки.
 
 1. Розгорнути підказку першої картки, додати ще одну позицію. Очікування: Нова картка має власну згорнуту підказку.
 2. За потреби відкрити першу картку; розгорнути обидві підказки. Очікування: Обидві містять повний правильний текст. Після перемонтування картки стан її підказки дозволено скинути.
@@ -73,9 +65,7 @@ AC-03; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#batchItemsHaveIndependentAd
 
 AC-03; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#keyboardActivatesBothAdviceControls. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1; клавіатура Enter та Space.
+Дані: тимчасовий відповідальний, клавіатура Enter та Space.
 
 1. Встановити фокус на «Більше...» та натиснути Enter. Очікування: Кнопка фокусується; підказка розгорнута, aria-expanded=true, повний текст видимий.
 2. Встановити фокус на «Згорнути» та натиснути Space. Очікування: Підказка згорнута, aria-expanded=false; запитів запису немає.
@@ -86,9 +76,7 @@ AC-03; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#keyboardActivatesBothAdvice
 
 AC-04; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#expandedAdviceIsReadableAtDesktopAndNarrowViewport. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1; Chromium; viewport 1280×844 та 390×844.
+Дані: тимчасовий відповідальний, Chromium; viewport 1280×844 та 390×844.
 
 1. Для кожного viewport розгорнути підказку. Очікування: Правило, обидва приклади та контакт видимі.
 2. Перевірити геометрію блоку та переповнення кожного текстового елемента; зробити скріншот. Очікування: Блок у межах ширини viewport; scrollWidth не перевищує clientWidth більш ніж на 1 px; весь текст можна прочитати.
@@ -100,9 +88,7 @@ AC-04; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#expandedAdviceIsReadableAtD
 
 AC-03; ACTIVE; MEDIUM/MINOR. EquipmentKindHintUiTest#cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.
 
-Передумови: Доступний dev ERP, чинні облікові записи ADMIN/OWNER_1 і локація OWNER_1; Chromium; use.database=false.
-
-Дані: OWNER_1; порожня форма; підказка розгорнута.
+Дані: тимчасовий відповідальний, порожня форма; підказка розгорнута.
 
 1. Розгорнути підказку, перевірити повний текст і натиснути «Скасувати». Очікування: Відкрито /equipment; POST/PUT/PATCH/DELETE до API не надсилались.
 2. Знову відкрити /equipment/create. Очікування: Підказка повернулась у початковий згорнутий стан із правильним правилом.

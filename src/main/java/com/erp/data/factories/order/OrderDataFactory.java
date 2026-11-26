@@ -12,13 +12,17 @@ import com.erp.models.request.ResourceUsageRequest;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public final class OrderDataFactory {
-
     private OrderDataFactory() {
+    }
+
+    public static LocalDate defaultNeedBy() {
+        return LocalDate.now(ZoneId.of("Europe/Kyiv")).plusDays(7);
     }
 
     public static OrderLineRequest line(Long resourceId, double quantity) {
@@ -31,6 +35,7 @@ public final class OrderDataFactory {
     public static OrderRequest buildOrderRequest(Long storageId, Long resourceId, double quantity) {
         return OrderRequest.builder()
                 .storageId(storageId)
+                .needBy(defaultNeedBy())
                 .lines(List.of(line(resourceId, quantity)))
                 .build();
     }
@@ -40,6 +45,7 @@ public final class OrderDataFactory {
         resourceQuantities.forEach((resourceId, qty) -> lines.add(line(resourceId, qty)));
         return OrderRequest.builder()
                 .storageId(storageId)
+                .needBy(defaultNeedBy())
                 .lines(lines)
                 .build();
     }

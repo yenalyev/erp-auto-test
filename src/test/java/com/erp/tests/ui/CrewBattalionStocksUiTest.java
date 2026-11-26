@@ -87,7 +87,7 @@ public class CrewBattalionStocksUiTest extends BaseUITest {
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 50.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resource.getId(),

@@ -50,7 +50,7 @@ public class InventoryMultiLocationExportUiTest extends BaseUITest {
     private ResourceResponse resourceA;
     private ResourceResponse resourceB;
     private ResourceResponse decoyResource;
-    private static final UserRole OWNER = UserRole.OWNER_2;
+    private static final UserRole OWNER = UserRole.SECONDARY_LOCATION_OWNER;
     private static final double STOCK_A = 11.0;
     private static final double STOCK_B = 17.0;
 

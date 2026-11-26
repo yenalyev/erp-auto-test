@@ -1,15 +1,11 @@
 package com.erp.data.factories.relocation;
 
 import com.erp.api.clients.ApiExecutor;
-import com.erp.api.endpoints.ApiEndpointDefinition;
-import com.erp.enums.LocationFeature;
-import com.erp.enums.StorageRelation;
 import com.erp.enums.UserRole;
 import com.erp.models.request.RelocationInputRequest;
 import com.erp.models.request.RelocationItemBatchRequest;
 import com.erp.models.request.ResourceUsageRequest;
-import com.erp.models.response.StorageResponse;
-import com.erp.utils.helpers.DatabaseIntegrityValidator;
+import com.erp.utils.config.RuntimeTestData;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import lombok.experimental.UtilityClass;
@@ -34,7 +30,17 @@ public class RelocationStockSeeder {
                                            UserRole role,
                                            Long recipientStorageId,
                                            Map<Long, Double> amountsByResourceId) {
-        Long supplierId = resolveSupplierStorageId(apiExecutor, role);
+        Long supplierId = resolveSupplierStorageId();
+
+        receiveFromSupplier(apiExecutor, role, supplierId, recipientStorageId, amountsByResourceId);
+    }
+
+    /** Explicit source for scenarios whose external and internal locations are all isolated. */
+    public static void receiveFromSupplier(ApiExecutor apiExecutor,
+                                           UserRole role,
+                                           Long supplierId,
+                                           Long recipientStorageId,
+                                           Map<Long, Double> amountsByResourceId) {
 
         List<ResourceUsageRequest> items = amountsByResourceId.entrySet().stream()
                 .map(e -> toUsageRequest(e.getKey(), e.getValue()))
@@ -59,7 +65,6 @@ public class RelocationStockSeeder {
         }
     }
 
-    @Step("Resolve SUPPLIER storage id")
     private static ResourceUsageRequest toUsageRequest(Long resourceId, Double amount) {
         BigDecimal qty = BigDecimal.valueOf(amount);
         String batchNumber = "seed-" + resourceId;
@@ -74,30 +79,8 @@ public class RelocationStockSeeder {
                 .build();
     }
 
-    public static Long resolveSupplierStorageId(ApiExecutor apiExecutor, UserRole role) {
-        Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, role);
-        if (response.statusCode() == 403 && role != UserRole.ADMIN) {
-            // Supplier discovery is fixture setup. Some business roles cannot list
-            // suppliers, even when the test operation itself is permitted.
-            response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, UserRole.ADMIN);
-        }
-        if (response.statusCode() != 200) {
-            throw new IllegalStateException("Cannot resolve supplier location as " + role
-                    + " (HTTP " + response.statusCode() + "): "
-                    + response.getBody().asString().substring(
-                            0, Math.min(200, response.getBody().asString().length())));
-        }
-        List<StorageResponse> storages = DatabaseIntegrityValidator.extractList(response, StorageResponse.class);
-        return storages.stream()
-                .filter(s -> s != null && s.getId() != null)
-                .filter(s -> s.getFeatures() != null
-                        && s.getFeatures().contains(LocationFeature.RELOCATIONS))
-                .filter(s -> StorageRelation.EXTERNAL.name().equals(s.getRelation()))
-                .filter(s -> !Boolean.FALSE.equals(s.getActive()))
-                .map(StorageResponse::getId)
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException(
-                        "No active EXTERNAL SUPPLIER storage with RELOCATIONS feature found. "
-                                + "Cannot seed stock via relocation receive."));
+    @Step("Отримати ID створеного для прогону постачальника")
+    public static long resolveSupplierStorageId() {
+        return RuntimeTestData.location(RuntimeTestData.Location.EXTERNAL_SUPPLIER);
     }
 }

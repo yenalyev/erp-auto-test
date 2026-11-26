@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained unit analytics domain suite: source restriction, display, order and nearby regression. -->
+<suite name="Unit analytics" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Unit analytics API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest"/>
+            <class name="com.erp.tests.ui.UnitAnalyticsUiTest"/>
+        </classes>
+    </test>
+</suite>

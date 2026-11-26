@@ -59,12 +59,12 @@ public class FlyPointInventoryTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 flyPointId,
                 resourceId,
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.OWNER_2);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.SECONDARY_LOCATION_OWNER);
         inventoryFixture.ensureClosed(flyPointId);
     }
 
@@ -130,7 +130,7 @@ public class FlyPointInventoryTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_FLY_INV_004)
     @Severity(SeverityLevel.CRITICAL)
     public void outsiderCannotOpenOrConductInventoryOnFlyPoint() {
-        Response owner2Open = inventoryFixture.putStatus(flyPointId, UserRole.OWNER_2, true);
+        Response owner2Open = inventoryFixture.putStatus(flyPointId, UserRole.SECONDARY_LOCATION_OWNER, true);
         assertThat(owner2Open.statusCode()).isIn(403, 404);
 
         inventoryFixture.openSession(flyPointId);
@@ -139,7 +139,7 @@ public class FlyPointInventoryTest extends CrewApiTestBase {
             InventoryRequest request = InventoryDataFactory.mergeWithExisting(
                     items, Map.of(resourceId, ISSUE_AMOUNT + 2.0));
             Response conduct = inventoryFixture.conductInventoryRaw(
-                    flyPointId, UserRole.OWNER_2, request);
+                    flyPointId, UserRole.SECONDARY_LOCATION_OWNER, request);
             assertThat(conduct.statusCode()).isIn(403, 404);
         } finally {
             inventoryFixture.closeSession(flyPointId);

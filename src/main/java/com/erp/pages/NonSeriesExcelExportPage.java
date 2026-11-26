@@ -1,6 +1,6 @@
 package com.erp.pages;
 
-import com.erp.pages.components.DateRangePickerComponent;
+import com.erp.pages.components.AppliedDateRangePickerComponent;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Allure;
@@ -37,7 +37,7 @@ public class NonSeriesExcelExportPage extends NonSeriesProductionListPage {
     }
 
     public void dates(LocalDate from, LocalDate to) {
-        new DateRangePickerComponent(exportPage, uiTimeoutMs()).setRange(from, to);
+        new AppliedDateRangePickerComponent(exportPage, uiTimeoutMs()).setRange(from, to);
     }
 
     public void clear() {

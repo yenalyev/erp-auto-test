@@ -66,7 +66,7 @@ public class CrewFlyPointInventoryTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(crewScenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 crewScenario.memberStorageId(),
                 crewId,
                 resourceId,
@@ -104,7 +104,7 @@ public class CrewFlyPointInventoryTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,
@@ -149,7 +149,7 @@ public class CrewFlyPointInventoryTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 flyPointId,
                 resourceId,
@@ -203,7 +203,7 @@ public class CrewFlyPointInventoryTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,
@@ -241,7 +241,7 @@ public class CrewFlyPointInventoryTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,

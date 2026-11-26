@@ -48,16 +48,16 @@ public class UsersAdminAccessUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-USR-ACC-002")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1 не бачить пункт «Користувачі та ролі» у sidebar")
+    @Description("Керівник створеної локації не бачить пункт «Користувачі та ролі» у sidebar")
     public void ownerDoesNotSeeUsersSidebarItem() {
-        prepareSession(UserRole.OWNER_1);
+        prepareSession(UserRole.PRIMARY_LOCATION_OWNER);
         openProductionWithSidebar();
 
         AppSidebarPage sidebar = new AppSidebarPage(page);
 
         assertThat(sidebar.isSidebarVisible()).isTrue();
         assertThat(sidebar.isDictionaryItemVisible(SIDEBAR_ITEM))
-                .as("OWNER_1 не має бачити «Користувачі та ролі»")
+                .as("Керівник створеної локації не має бачити «Користувачі та ролі»")
                 .isFalse();
         sidebar.attachScreenshot("TC-UI-USR-ACC-002 — owner sidebar");
     }
@@ -65,7 +65,7 @@ public class UsersAdminAccessUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-USR-ACC-003")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("ACCOUNTANT не бачить пункт «Користувачі та ролі» у sidebar")
+    @Description("Створений бухгалтер не бачить пункт «Користувачі та ролі» в бічному меню.")
     public void accountantDoesNotSeeUsersSidebarItem() {
         prepareSession(UserRole.ACCOUNTANT);
         openProductionWithSidebar();
@@ -82,9 +82,9 @@ public class UsersAdminAccessUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-USR-ACC-004")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1 отримує 403 при прямому переході на /users")
+    @Description("Керівник створеної локації отримує 403 при прямому переході на /users")
     public void ownerDirectUsersRouteIsForbidden() {
-        prepareSession(UserRole.OWNER_1);
+        prepareSession(UserRole.PRIMARY_LOCATION_OWNER);
 
         AccessForbiddenPage forbidden = new AccessForbiddenPage(page).open(UsersAdminPage.LIST_PATH);
 
@@ -95,9 +95,9 @@ public class UsersAdminAccessUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-USR-ACC-005")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1 отримує 403 при прямому переході на /users/create")
+    @Description("Керівник створеної локації отримує 403 при прямому переході на /users/create")
     public void ownerDirectCreateRouteIsForbidden() {
-        prepareSession(UserRole.OWNER_1);
+        prepareSession(UserRole.PRIMARY_LOCATION_OWNER);
 
         AccessForbiddenPage forbidden = new AccessForbiddenPage(page).open(UsersAdminPage.CREATE_PATH);
 

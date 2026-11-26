@@ -6,6 +6,8 @@ import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.StorageFixture;
+import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.models.request.RelocationInputEditRequest;
 import com.erp.models.request.RelocationOutputEditRequest;
 import com.erp.models.request.RelocationOutputRequest;
@@ -20,6 +22,7 @@ import com.erp.utils.helpers.RelocationStockAssertions;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -37,8 +40,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class RelocationExtendedTest extends BaseFunctionalTest {
 
     private RelocationFixture fixture;
-    private Long owner1Storage;
-    private Long owner2Storage;
+    private StorageFixture supplierFixture;
+    private Long primaryTestLocation;
+    private Long secondaryTestLocation;
     private Long supplierId;
     private Long unitStorageId;
     private Long resourceId;
@@ -48,9 +52,10 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setupExtendedRelocationTests() {
         fixture = new RelocationFixture(testContext, apiExecutor);
+        supplierFixture = new StorageFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        owner1Storage = ConfigProvider.getOwner1StorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
         unitStorageId = testContext.get(ContextKey.RELOCATION_UNIT_STORAGE_ID);
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
@@ -58,10 +63,17 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         secondResourceId = fixture.secondResourceId();
     }
 
+    @AfterClass(alwaysRun = true)
+    public void cleanupCreatedSuppliers() {
+        if (supplierFixture != null && !TestArtifactCleanup.shouldSkipApiCleanup()) {
+            supplierFixture.deactivateTrackedStorages(UserRole.ADMIN);
+        }
+    }
+
     @BeforeMethod(alwaysRun = true)
     public void ensureStock() {
-        fixture.ensureStock(owner1Storage, resourceId, 200.0);
-        fixture.ensureStock(owner1Storage, secondResourceId, 100.0);
+        fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
+        fixture.ensureStock(primaryTestLocation, secondResourceId, 100.0);
     }
 
     // --- A: filters ---
@@ -72,8 +84,8 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testGetRelocationsByCategory() {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.RELOCATION_GET_PAGE,
-                UserRole.OWNER_1,
-                Map.of("senderIds", owner1Storage, "category", categoryId, "size", 10));
+                UserRole.PRIMARY_LOCATION_OWNER,
+                Map.of("senderIds", primaryTestLocation, "category", categoryId, "size", 10));
         assertThat(response.statusCode()).isEqualTo(200);
     }
 
@@ -83,8 +95,8 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testGetRelocationsByProductIds() {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.RELOCATION_GET_PAGE,
-                UserRole.OWNER_1,
-                Map.of("senderIds", owner1Storage, "productIds", resourceId, "size", 10));
+                UserRole.PRIMARY_LOCATION_OWNER,
+                Map.of("senderIds", primaryTestLocation, "productIds", resourceId, "size", 10));
         assertThat(response.statusCode()).isEqualTo(200);
     }
 
@@ -94,8 +106,8 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testExportRelocations() {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.RELOCATION_GET_EXPORT,
-                UserRole.OWNER_1,
-                Map.of("senderIds", owner1Storage));
+                UserRole.PRIMARY_LOCATION_OWNER,
+                Map.of("senderIds", primaryTestLocation));
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.contentType()).contains("octet-stream");
         assertThat(response.asByteArray().length).isPositive();
@@ -108,49 +120,49 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Send FIFO without explicit batches")
     public void testSendFifoWithoutNamedBatches() {
         String batchA = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 15.0, batchA);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 15.0, batchA);
         double sendAmount = 8.0;
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО FIFO send");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО FIFO send");
 
         RelocationResponse created = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sendAmount);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sendAmount);
         assertThat(created.getState()).isEqualTo(RelocationState.CREATED);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ FIFO send");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ FIFO send");
         RelocationStockAssertions.assertDebitedFromSender(
-                before, after, owner1Storage, resourceId, sendAmount, "FIFO send");
+                before, after, primaryTestLocation, resourceId, sendAmount, "FIFO send");
     }
 
     @Test(priority = 14)
     @TestCaseId({"TC-REL-014", "TC-WMS-001-003"})
     @Story("Send insufficient stock")
     public void testSendInsufficientStockRejected() {
-        double current = fixture.getResourceStock(owner1Storage, resourceId, UserRole.OWNER_1);
+        double current = fixture.getResourceStock(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
         double excessive = current + 5000.0;
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot senderBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "відправник ДО");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "відправник ДО");
         ProductionStockAssertions.StockSnapshot recipientBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "отримувач ДО");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "отримувач ДО");
 
         RelocationOutputRequest request = RelocationDataFactory.buildSendRequest(
-                owner1Storage, owner2Storage, resourceId, excessive);
-        Response response = fixture.sendRaw(UserRole.OWNER_1, request);
+                primaryTestLocation, secondaryTestLocation, resourceId, excessive);
+        Response response = fixture.sendRaw(UserRole.PRIMARY_LOCATION_OWNER, request);
         assertThat(response.statusCode()).isEqualTo(400);
 
         ProductionStockAssertions.StockSnapshot senderAfter = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "відправник ПІСЛЯ");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "відправник ПІСЛЯ");
         ProductionStockAssertions.StockSnapshot recipientAfter = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "отримувач ПІСЛЯ");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "отримувач ПІСЛЯ");
         RelocationStockAssertions.assertUnchanged(
-                senderBefore, senderAfter, owner1Storage, resourceId, "insufficient send");
+                senderBefore, senderAfter, primaryTestLocation, resourceId, "insufficient send");
         RelocationStockAssertions.assertUnchanged(
-                recipientBefore, recipientAfter, owner2Storage, resourceId, "insufficient send");
+                recipientBefore, recipientAfter, secondaryTestLocation, resourceId, "insufficient send");
     }
 
     // --- D: resolve extended ---
@@ -163,17 +175,17 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО cancel/return");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО cancel/return");
 
         RelocationResponse returned = fixture.cancelThenReturn(
-                UserRole.OWNER_1, UserRole.OWNER_2,
-                owner1Storage, owner2Storage, resourceId, amount);
+                UserRole.PRIMARY_LOCATION_OWNER, UserRole.SECONDARY_LOCATION_OWNER,
+                primaryTestLocation, secondaryTestLocation, resourceId, amount);
         assertThat(returned.getState()).isEqualTo(RelocationState.RETURNED);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ return");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ return");
         RelocationStockAssertions.assertUnchanged(
-                before, after, owner1Storage, resourceId, "stock restored after RETURNED");
+                before, after, primaryTestLocation, resourceId, "stock restored after RETURNED");
     }
 
     @Test(priority = 32)
@@ -181,12 +193,12 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Resolve in final state")
     public void testResolveFinalStateReturns400() {
         RelocationResponse receive = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, 5.0,
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 5.0,
                 RelocationDataFactory.uniqueBatchNumber());
         assertThat(receive.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
         Response response = fixture.resolveRaw(
-                UserRole.OWNER_1, receive.getId(), owner1Storage, RelocationState.FINISHED);
+                UserRole.PRIMARY_LOCATION_OWNER, receive.getId(), primaryTestLocation, RelocationState.FINISHED);
         assertThat(response.statusCode()).isEqualTo(400);
     }
 
@@ -200,27 +212,27 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, initial);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, initial);
         assertThat(sent.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
-        double current = fixture.getResourceStock(owner1Storage, resourceId, UserRole.OWNER_1);
+        double current = fixture.getResourceStock(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
         if (current > 1.0) {
-            fixture.createSend(UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, current - 0.5);
+            fixture.createSend(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, current - 0.5);
         }
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО failed edit");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО failed edit");
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, initial + 5000.0, "too much");
         Response response = fixture.editSendRaw(
-                UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+                UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
         assertThat(response.statusCode()).isEqualTo(400);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ failed edit");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ failed edit");
         RelocationStockAssertions.assertUnchanged(
-                before, after, owner1Storage, resourceId, "edit increase rejected");
+                before, after, primaryTestLocation, resourceId, "edit increase rejected");
     }
 
     @Test(priority = 43)
@@ -229,14 +241,14 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testEditSendChangeRecipient() {
         double amount = 6.0;
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, amount);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, amount);
         assertThat(sent.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
-                resourceId, amount, "new recipient", owner2Storage);
+                resourceId, amount, "new recipient", secondaryTestLocation);
         RelocationResponse updated = fixture.editSend(
-                UserRole.ADMIN, sent.getId(), owner1Storage, edit);
-        assertThat(updated.getRecipient().getId()).isEqualTo(owner2Storage);
+                UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
+        assertThat(updated.getRecipient().getId()).isEqualTo(secondaryTestLocation);
     }
 
     @Test(priority = 44)
@@ -244,14 +256,14 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Edit send immutable sender")
     public void testEditSendChangeSenderRejected() {
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, 4.0);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, 4.0);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, 4.0, "bad sender").toBuilder()
-                .senderId(owner2Storage)
+                .senderId(secondaryTestLocation)
                 .build();
         Response response = fixture.editSendRaw(
-                UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+                UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
         assertThat(response.statusCode()).isEqualTo(400);
     }
 
@@ -260,7 +272,7 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Edit send person fields")
     public void testEditSendPersonFields() {
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, 5.0);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, 5.0);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, 5.0, "person update").toBuilder()
@@ -270,7 +282,7 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
                 .receivingPersonRank("Майор")
                 .build();
         RelocationResponse updated = fixture.editSend(
-                UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+                UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
         assertThat(updated.getDescription()).isEqualTo("person update");
     }
 
@@ -283,7 +295,7 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.NORMAL)
     public void testEditSendPersistsIssuerNameAndRank() {
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, 5.0);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, 5.0);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, 5.0, "TC-EDIT_REL-004").toBuilder()
@@ -291,7 +303,7 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
                 .sendingPersonRank("сержант")
                 .build();
         RelocationResponse updated = fixture.editSend(
-                UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+                UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
         assertThat(updated.getDescription()).isEqualTo("TC-EDIT_REL-004");
         if (updated.getSendingPersonName() != null) {
             assertThat(updated.getSendingPersonName()).isEqualTo("Іван Тестовий");
@@ -304,12 +316,12 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Edit send without invoice")
     public void testEditSendWithoutInvoiceDoesNotCreateInvoice() {
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, 3.0);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, 3.0);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, 3.0, "no invoice");
         RelocationResponse updated = fixture.editSend(
-                UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+                UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
         assertThat(updated.getDescription()).isEqualTo("no invoice");
         assertThat(updated.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
     }
@@ -319,33 +331,34 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Test(priority = 51)
     @TestCaseId("TC-REL-051")
     @Story("Edit receive change supplier")
+    @Description("Receive a batch from the generated supplier, then edit the receipt to use another generated supplier. Compare stock before and after the edit.")
     public void testEditReceiveChangeSupplier() {
-        List<Long> suppliers = fixture.listSupplierIds(UserRole.ADMIN);
-        assertThat(suppliers).isNotEmpty();
+        Long altSupplier = supplierFixture.createSupplierStorage("rel-edit-alt-supplier-").getId();
+        assertThat(fixture.listSupplierIds(UserRole.ADMIN)).contains(supplierId, altSupplier);
 
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         double amount = 10.0;
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, amount, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, amount, batchNumber);
+        assertThat(created.getSender().getId()).isEqualTo(supplierId).isNotEqualTo(altSupplier);
 
         ProductionStockAssertions.StockSnapshot stockBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.ADMIN, tracked, "ДО supplier change");
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, tracked, "ДО supplier change");
 
-        Long altSupplier = suppliers.size() > 1 ? suppliers.get(1) : suppliers.getFirst();
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, amount, batchNumber, "supplier swap").toBuilder()
                 .senderId(altSupplier)
                 .build();
         RelocationResponse updated = fixture.editExternalReceive(
-                UserRole.ADMIN, created.getId(), owner1Storage, edit);
+                UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
         assertThat(updated.getSender().getId()).isEqualTo(altSupplier);
 
         ProductionStockAssertions.StockSnapshot stockAfter = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.ADMIN, tracked, "ПІСЛЯ supplier change");
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, tracked, "ПІСЛЯ supplier change");
         RelocationStockAssertions.assertUnchanged(
-                stockBefore, stockAfter, owner1Storage, resourceId, "recipient stock on supplier change");
+                stockBefore, stockAfter, primaryTestLocation, resourceId, "recipient stock on supplier change");
     }
 
     @Test(priority = 52)
@@ -354,14 +367,14 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testEditReceiveChangeRecipientRejected() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, 8.0, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 8.0, batchNumber);
 
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, 8.0, batchNumber, "bad recipient").toBuilder()
-                .recipientId(owner2Storage)
+                .recipientId(secondaryTestLocation)
                 .build();
         Response response = fixture.editReceiveRaw(
-                UserRole.ADMIN, created.getId(), owner1Storage, edit);
+                UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
         assertThat(response.statusCode()).isEqualTo(400);
     }
 
@@ -371,14 +384,14 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testEditReceiveRemoveInvoiceFileFlag() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, 7.0, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 7.0, batchNumber);
 
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, 7.0, batchNumber, "remove file flag").toBuilder()
                 .removeInvoiceFile(true)
                 .build();
         RelocationResponse updated = fixture.editExternalReceive(
-                UserRole.ADMIN, created.getId(), owner1Storage, edit);
+                UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
         assertThat(updated.getHasExternalInvoicePhoto()).isFalse();
     }
 
@@ -397,9 +410,9 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, initialAmount, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, initialAmount, batchNumber);
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.ADMIN, tracked, "до edit receive");
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, tracked, "до edit receive");
 
         String newInvoice = "INV-EDIT-REL-008-" + System.currentTimeMillis() % 1_000_000;
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
@@ -408,13 +421,13 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
                 .date(java.time.LocalDate.now().minusDays(1))
                 .build();
         RelocationResponse updated = fixture.editExternalReceive(
-                UserRole.ADMIN, created.getId(), owner1Storage, edit);
+                UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
 
         assertThat(updated.getInvoiceNumber()).isEqualTo(newInvoice);
         assertThat(updated.getDescription()).contains("TC-EDIT_REL-008");
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.ADMIN, tracked, "після edit receive");
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, tracked, "після edit receive");
         double delta = after.amountOf(resourceId) - before.amountOf(resourceId);
         assertThat(delta)
                 .as("залишок зріс на різницю amount (%.0f→%.0f)", initialAmount, updatedAmount)
@@ -432,23 +445,23 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, amount, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, amount, batchNumber);
 
-        fixture.createSend(UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, amount);
+        fixture.createSend(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, amount);
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО failed delete");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО failed delete");
 
         Response response = fixture.deleteRelocationRaw(
-                UserRole.ADMIN, created.getId(), owner1Storage);
+                UserRole.ADMIN, created.getId(), primaryTestLocation);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ delete attempt");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ delete attempt");
 
         assertThat(response.statusCode()).isIn(200, 204, 400);
         if (response.statusCode() == 400) {
             RelocationStockAssertions.assertUnchanged(
-                    before, after, owner1Storage, resourceId, "delete rejected when stock moved");
+                    before, after, primaryTestLocation, resourceId, "delete rejected when stock moved");
         }
     }
 
@@ -458,10 +471,10 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testDeleteWrongStorageReturns403() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, 6.0, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 6.0, batchNumber);
 
         Response response = fixture.deleteRelocationRaw(
-                UserRole.OWNER_1, created.getId(), owner2Storage);
+                UserRole.PRIMARY_LOCATION_OWNER, created.getId(), secondaryTestLocation);
         assertThat(response.statusCode()).isIn(403, 401);
     }
 
@@ -470,21 +483,22 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Test(priority = 56)
     @TestCaseId("TC-REL-056")
     @Story("Admin change supplier on external receive")
+    @Description("The generated owner records an external receipt from the generated supplier. ADMIN changes the sender to a second generated supplier.")
     public void testAdminChangeSupplierOnExternalReceive() {
-        List<Long> suppliers = fixture.listSupplierIds(UserRole.ADMIN);
-        assertThat(suppliers).isNotEmpty();
+        Long altSupplier = supplierFixture.createSupplierStorage("rel-admin-alt-supplier-").getId();
+        assertThat(fixture.listSupplierIds(UserRole.ADMIN)).contains(supplierId, altSupplier);
 
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, 9.0, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 9.0, batchNumber);
+        assertThat(created.getSender().getId()).isEqualTo(supplierId).isNotEqualTo(altSupplier);
 
-        Long altSupplier = suppliers.size() > 1 ? suppliers.get(1) : suppliers.getFirst();
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, 9.0, batchNumber, "admin supplier swap").toBuilder()
                 .senderId(altSupplier)
                 .build();
         RelocationResponse updated = fixture.editExternalReceive(
-                UserRole.ADMIN, created.getId(), owner1Storage, edit);
+                UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
         assertThat(updated.getSender().getId()).isEqualTo(altSupplier);
     }
 
@@ -498,20 +512,20 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot baseline = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.ADMIN, tracked, "baseline ДО setup");
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, tracked, "baseline ДО setup");
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, initial, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, initial, batchNumber);
 
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, edited, batchNumber, "increase before delete");
-        fixture.editExternalReceive(UserRole.ADMIN, created.getId(), owner1Storage, edit);
-        fixture.deleteRelocation(UserRole.ADMIN, created.getId(), owner1Storage);
+        fixture.editExternalReceive(UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
+        fixture.deleteRelocation(UserRole.ADMIN, created.getId(), primaryTestLocation);
 
         ProductionStockAssertions.StockSnapshot afterDelete = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.ADMIN, tracked, "ПІСЛЯ delete");
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, tracked, "ПІСЛЯ delete");
         RelocationStockAssertions.assertUnchanged(
-                baseline, afterDelete, owner1Storage, resourceId, "net zero after edit+delete");
+                baseline, afterDelete, primaryTestLocation, resourceId, "net zero after edit+delete");
     }
 
     // --- Batch deep ---
@@ -522,20 +536,20 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testBatchNamedPlusFifoFallback() {
         String batchA = "B01-A-" + System.currentTimeMillis();
         String batchB = "B01-B-" + System.currentTimeMillis();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 3.0, batchA);
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 17.0, batchB);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 3.0, batchA);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 17.0, batchB);
 
         double sendAmount = 10.0;
         Set<Long> tracked = fixture.trackedResource(resourceId);
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО B01 send");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО B01 send");
 
-        fixture.createSend(UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sendAmount);
+        fixture.createSend(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sendAmount);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ B01 send");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ B01 send");
         RelocationStockAssertions.assertDebitedFromSender(
-                before, after, owner1Storage, resourceId, sendAmount, "B01 total debit");
+                before, after, primaryTestLocation, resourceId, sendAmount, "B01 total debit");
     }
 
     @Test(priority = 71)
@@ -543,16 +557,16 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("isProduced on send → FINISHED")
     public void testBatchIsProducedOnFinishedResolve() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 12.0, batchNumber);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 12.0, batchNumber);
         double sendAmount = 6.0;
 
         RelocationResponse sent = fixture.createSendWithBatch(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId,
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId,
                 sendAmount, batchNumber, true);
-        fixture.resolve(UserRole.OWNER_2, sent.getId(), owner2Storage, RelocationState.FINISHED);
+        fixture.resolve(UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         RelocationBatchAssertions.BatchSnapshot batchOnRecipient = RelocationBatchAssertions.captureBatch(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, resourceId, batchNumber, true, "B02 produced");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, resourceId, batchNumber, true, "B02 produced");
         assertThat(batchOnRecipient.amount()).isCloseTo(sendAmount, org.assertj.core.data.Offset.offset(0.01));
     }
 
@@ -562,21 +576,21 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     public void testBatchTwoLineItems() {
         String batch1 = RelocationDataFactory.uniqueBatchNumber();
         String batch2 = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 5.0, batch1);
-        fixture.ensureStock(owner1Storage, secondResourceId, 50.0);
-        fixture.seedBatchOnStorage(owner1Storage, secondResourceId, 5.0, batch2);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 5.0, batch1);
+        fixture.ensureStock(primaryTestLocation, secondResourceId, 50.0);
+        fixture.seedBatchOnStorage(primaryTestLocation, secondResourceId, 5.0, batch2);
 
         RelocationOutputRequest request = RelocationDataFactory.buildSendMultiItem(
-                owner1Storage, owner2Storage,
+                primaryTestLocation, secondaryTestLocation,
                 List.of(
                         RelocationDataFactory.usageWithBatch(resourceId, 3.0,
-                                ProductionStockAssertions.requireBatchUuid(apiExecutor, owner1Storage,
-                                        UserRole.OWNER_1, resourceId, batch1, false), batch1, false),
+                                ProductionStockAssertions.requireBatchUuid(apiExecutor, primaryTestLocation,
+                                        UserRole.PRIMARY_LOCATION_OWNER, resourceId, batch1, false), batch1, false),
                         RelocationDataFactory.usageWithBatch(secondResourceId, 2.0,
-                                ProductionStockAssertions.requireBatchUuid(apiExecutor, owner1Storage,
-                                        UserRole.OWNER_1, secondResourceId, batch2, false), batch2, false)));
+                                ProductionStockAssertions.requireBatchUuid(apiExecutor, primaryTestLocation,
+                                        UserRole.PRIMARY_LOCATION_OWNER, secondResourceId, batch2, false), batch2, false)));
 
-        Response response = fixture.sendRaw(UserRole.OWNER_1, request);
+        Response response = fixture.sendRaw(UserRole.PRIMARY_LOCATION_OWNER, request);
         assertThat(response.statusCode()).isBetween(200, 299);
     }
 
@@ -590,26 +604,26 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, initial, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, initial, batchNumber);
 
         ProductionStockAssertions.StockSnapshot stockBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "B04 ДО stock");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "B04 ДО stock");
         RelocationBatchAssertions.BatchSnapshot batchBefore = RelocationBatchAssertions.captureBatch(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, resourceId, batchNumber, false, "B04 ДО");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "B04 ДО");
 
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, edited, batchNumber, "B04 batch edit");
-        fixture.editExternalReceive(UserRole.ADMIN, created.getId(), owner1Storage, edit);
+        fixture.editExternalReceive(UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
 
         RelocationBatchAssertions.BatchSnapshot batchAfter = RelocationBatchAssertions.captureBatch(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, resourceId, batchNumber, false, "B04 ПІСЛЯ");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "B04 ПІСЛЯ");
         RelocationBatchAssertions.assertBatchDebited(
                 batchBefore, batchAfter, initial - edited, "B04 batch delta");
 
         ProductionStockAssertions.StockSnapshot stockAfter = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "B04 ПІСЛЯ stock");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "B04 ПІСЛЯ stock");
         RelocationStockAssertions.assertDebitedFromSender(
-                stockBefore, stockAfter, owner1Storage, resourceId, initial - edited, "B04 stock delta");
+                stockBefore, stockAfter, primaryTestLocation, resourceId, initial - edited, "B04 stock delta");
     }
 
     @Test(priority = 74)
@@ -620,12 +634,12 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, owner1Storage, resourceId, amount, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, amount, batchNumber);
 
-        fixture.deleteRelocation(UserRole.ADMIN, created.getId(), owner1Storage);
+        fixture.deleteRelocation(UserRole.ADMIN, created.getId(), primaryTestLocation);
 
         RelocationBatchAssertions.assertBatchAbsent(
-                apiExecutor, owner1Storage, UserRole.ADMIN, resourceId, batchNumber, false);
+                apiExecutor, primaryTestLocation, UserRole.ADMIN, resourceId, batchNumber, false);
     }
 
     @Test(priority = 75)
@@ -633,10 +647,10 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Edit send batch composition")
     public void testBatchEditSendComposition() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 20.0, batchNumber);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 20.0, batchNumber);
 
         RelocationResponse sent = fixture.createSendWithBatch(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, resourceId, 8.0, batchNumber, false);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, resourceId, 8.0, batchNumber, false);
         assertThat(sent.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
@@ -644,10 +658,10 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
                 .items(List.of(RelocationDataFactory.usageWithBatch(resourceId, 5.0,
                         sent.getItems().getFirst().getBatches().getFirst().getBatchUuid(), batchNumber, false)))
                 .build();
-        fixture.editSend(UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+        fixture.editSend(UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
 
         RelocationBatchAssertions.BatchSnapshot after = RelocationBatchAssertions.captureBatch(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, resourceId, batchNumber, false, "B06 ПІСЛЯ");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "B06 ПІСЛЯ");
         assertThat(after.amount()).isGreaterThan(0.0);
     }
 
@@ -656,19 +670,19 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("Resolve FINISHED creates recipient batch")
     public void testBatchResolveFinishedCreatesRecipientBatch() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 10.0, batchNumber);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 10.0, batchNumber);
         double sendAmount = 4.0;
 
         RelocationBatchAssertions.BatchSnapshot recipientBefore = RelocationBatchAssertions.captureBatch(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, resourceId, batchNumber, false, "B07 ДО");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, resourceId, batchNumber, false, "B07 ДО");
 
         RelocationResponse sent = fixture.createSendWithBatch(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId,
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId,
                 sendAmount, batchNumber, false);
-        fixture.resolve(UserRole.OWNER_2, sent.getId(), owner2Storage, RelocationState.FINISHED);
+        fixture.resolve(UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         RelocationBatchAssertions.BatchSnapshot recipientAfter = RelocationBatchAssertions.captureBatch(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, resourceId, batchNumber, false, "B07 ПІСЛЯ");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, resourceId, batchNumber, false, "B07 ПІСЛЯ");
         RelocationBatchAssertions.assertBatchCredited(
                 recipientBefore, recipientAfter, sendAmount, "B07 batch on FINISHED");
     }

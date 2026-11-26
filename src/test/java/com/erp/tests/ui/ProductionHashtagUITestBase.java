@@ -33,10 +33,10 @@ abstract class ProductionHashtagUITestBase extends BaseUITest {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         techMapFixture = productionFixture.getTechMapFixture();
         techMapFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
 
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
+                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
                 .split("/")[0];
@@ -64,7 +64,7 @@ abstract class ProductionHashtagUITestBase extends BaseUITest {
 
     protected ManufacturingItemResponse createProduction(TechnologicalMapFixture.IsolatedTechMapContext isolated) {
         return productionFixture.createAs(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 storageId,
                 isolated.getTechMap(),
                 PRODUCTION_AMOUNT,

@@ -1,11 +1,13 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.FaitaResourceFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.StorageFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.response.ResourceResponse;
 import com.erp.pages.RelocationCreateInputPage;
 import com.erp.pages.RelocationPage;
@@ -17,6 +19,7 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import org.assertj.core.api.SoftAssertions;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -34,12 +37,16 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
     private final List<Long> reconciliationIds = new ArrayList<>();
 
     private FaitaResourceFixture reconciliationFixture;
+    private UserFixture users;
     private long storageId;
     private String resourceName;
+    private String secondResourceName;
     private String supplierName;
     private String accountingName;
     private String secondAccountingName;
     private String normalizedAccountingName;
+    private String sharedAccountingName;
+    private String normalizedSharedAccountingName;
 
     @BeforeClass(alwaysRun = true)
     @Override
@@ -50,15 +57,29 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
         ResourceFixture resourceFixture = new ResourceFixture(testContext, apiExecutor);
         relocationFixture.prepareContext();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        StorageFixture storageFixture = new StorageFixture(testContext, apiExecutor);
+        users = new UserFixture(testContext, apiExecutor);
+        UserFixture.BusinessActor actor = users.createBusinessActor(
+                getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
+                List.of(storageFixture.getById(UserRole.ADMIN, storageId)),
+                List.of("location.read", "resource.read", "inventory.read",
+                        "relocation.read", "relocation.create"));
+        apiExecutor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, actor.username(), actor.password());
         List<ResourceResponse> resources = resourceFixture.autocompleteForStorage(
-                UserRole.OWNER_1, storageId, "", false);
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, "", false);
         assertThat(resources)
-                .as("Owner1 storage має повертати хоча б один ресурс в autocomplete")
+                .as("Тестовий склад має повертати хоча б один ресурс в autocomplete")
                 .isNotEmpty();
         ResourceResponse resource = resources.getFirst();
         resourceName = resource.getName();
-        supplierName = new StorageFixture(testContext, apiExecutor)
+        ResourceResponse secondResource = resources.stream()
+                .filter(candidate -> !candidate.getId().equals(resource.getId()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(
+                        "Для перевірки дубля назви між ресурсами потрібні два доступні ресурси"));
+        secondResourceName = secondResource.getName();
+        supplierName = storageFixture
                 .getById(UserRole.ADMIN, testContext.get(ContextKey.RELOCATION_SUPPLIER_ID))
                 .getName();
         accountingName = "UI бухгалтерська назва "
@@ -75,9 +96,20 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
         reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
                 reconciliationFixture.newExternalId("ui-acc-normalized-"),
                 normalizedAccountingName, resource.getId()));
+        sharedAccountingName = "UI спільна бухгалтерська назва "
+                + UUID.randomUUID().toString().substring(0, 8);
+        reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
+                reconciliationFixture.newExternalId("ui-acc-shared-"),
+                sharedAccountingName, resource.getId(), secondResource.getId()));
+        normalizedSharedAccountingName = "  "
+                + sharedAccountingName.toUpperCase(java.util.Locale.ROOT) + "  ";
+        reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
+                reconciliationFixture.newExternalId("ui-acc-shared-normalized-"),
+                normalizedSharedAccountingName, secondResource.getId()));
 
-        injectSessionCookies(cachedSessionCookies(UserRole.OWNER_1), sessionCookieDomain());
-        injectWorkspaceView(UserRole.OWNER_1, storageId);
+        injectSessionCookies(authService.getSessionForUser(actor.username(), actor.password()),
+                sessionCookieDomain());
+        injectWorkspaceView(actor.username(), storageId);
     }
 
     @AfterClass(alwaysRun = true)
@@ -85,14 +117,18 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
         if (reconciliationFixture != null) {
             reconciliationFixture.deleteReconciliationsQuietly(reconciliationIds);
         }
+        apiExecutor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
+        if (users != null) {
+            users.deactivateTrackedUsers();
+        }
     }
 
     @Test(priority = 10)
     @TestCaseId("TC-REL-ACC-UI-001")
-    @Story("Receive form limits displayed amounts to two decimal places")
+    @Story("The row amount retains more than two decimal places")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Порожня сума та два десяткові знаки дозволені; введене 1.234 поле показує як 1.23.")
-    public void accountingFieldsAreShownWithTwoDecimalAmountConstraint() {
+    @Description("Порожня сума допустима. Поле показує введені 1.234 і дозволяє підтвердити форму.")
+    public void rowAmountKeepsThreeDecimalPlaces() {
         RelocationCreateInputPage form = openReceiveForm()
                 .selectSourceByName(supplierName)
                 .selectResourceByName(resourceName)
@@ -109,71 +145,49 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
                 .isTrue();
         form.fillPaidAmount(0, "1.234");
         assertThat(form.paidAmountValue(0))
-                .as("Поле обмежує відображення суми двома десятковими знаками")
-                .isEqualTo("1.23");
+                .as("Поле зберігає введені десяткові знаки")
+                .isEqualTo("1.234");
         assertThat(form.isSubmitEnabled())
-                .as("Після нормалізації введення форму можна підтвердити")
+                .as("Форму з 1.234 можна підтвердити")
                 .isTrue();
         form.attachScreenshot("TC-REL-ACC-UI-001 — accounting fields");
     }
 
     @Test(priority = 20)
     @TestCaseId("TC-REL-ACC-UI-002")
-    @Story("Duplicate accounting name for the same resource is blocked")
-    @Severity(SeverityLevel.BLOCKER)
-    public void duplicateAccountingNameShowsErrorAndDisablesSubmit() {
-        RelocationCreateInputPage form = openReceiveForm()
-                .selectSourceByName(supplierName)
-                .selectResourceByName(0, resourceName)
-                .fillQuantity(0, "2")
-                .selectAccountingName(0, accountingName);
-        assertThat(form.isSubmitEnabled())
-                .as("Один валідний рядок можна підтвердити")
-                .isTrue();
-        form.clickAddPosition()
-                .selectResourceByName(1, resourceName)
-                .fillQuantity(1, "3")
-                .selectAccountingName(1, accountingName);
-
-        assertThat(form.productRowCount()).isEqualTo(2);
-        assertThat(form.isDuplicateAccountingErrorVisible())
-                .as("UI показує помилку для дубльованої бухгалтерської назви")
-                .isTrue();
-        assertThat(form.isSubmitEnabled())
-                .as("Форму з дубльованим resource + accountingName не можна підтвердити")
-                .isFalse();
-        form.attachScreenshot("TC-REL-ACC-UI-002 — duplicate accounting name");
+    @Story("The receive form accepts both accounting rows with matching names")
+    @Severity(SeverityLevel.CRITICAL)
+    public void sameResourceAllowsIdenticalAccountingNames() {
+        assertDuplicateRowsAllowed(accountingName, resourceName, accountingName);
     }
 
     @Test(priority = 21)
     @TestCaseId("TC-REL-ACC-UI-003")
-    @Story("Accounting names are compared after trimming and case folding")
-    @Severity(SeverityLevel.BLOCKER)
-    public void normalizedDuplicateAccountingNameShowsErrorAndDisablesSubmit() {
-        RelocationCreateInputPage form = openReceiveForm()
-                .selectSourceByName(supplierName)
-                .selectResourceByName(0, resourceName)
-                .fillQuantity(0, "2")
-                .selectAccountingName(0, accountingName);
-        assertThat(form.isSubmitEnabled())
-                .as("Один валідний рядок можна підтвердити")
-                .isTrue();
-        form.clickAddPosition()
-                .selectResourceByName(1, resourceName)
-                .fillQuantity(1, "3")
-                .selectAccountingNameExact(1, normalizedAccountingName);
+    @Story("The receive form accepts both accounting rows with matching names")
+    @Severity(SeverityLevel.CRITICAL)
+    public void sameResourceAllowsNormalizedMatchingAccountingNames() {
+        assertDuplicateRowsAllowed(accountingName, resourceName, normalizedAccountingName);
+    }
 
-        assertThat(form.isDuplicateAccountingErrorVisible())
-                .as("Назви з різним регістром і крайніми пробілами є дублікатом")
-                .isTrue();
-        assertThat(form.isSubmitEnabled()).isFalse();
-        assertThat(form.productRowCount()).isEqualTo(2);
-        form.attachScreenshot("TC-REL-ACC-UI-003 — normalized duplicate");
+    @Test(priority = 22)
+    @TestCaseId("TC-REL-ACC-004")
+    @Story("The receive form accepts both accounting rows with matching names")
+    @Severity(SeverityLevel.CRITICAL)
+    public void differentResourcesAllowIdenticalAccountingNames() {
+        assertDuplicateRowsAllowed(sharedAccountingName, secondResourceName, sharedAccountingName);
+    }
+
+    @Test(priority = 23)
+    @TestCaseId("TC-REL-ACC-004")
+    @Story("The receive form accepts both accounting rows with matching names")
+    @Severity(SeverityLevel.CRITICAL)
+    public void differentResourcesAllowNormalizedMatchingAccountingNames() {
+        assertDuplicateRowsAllowed(sharedAccountingName, secondResourceName, normalizedSharedAccountingName);
     }
 
     @Test(priority = 30)
     @TestCaseId("TC-REL-ACC-UI-004")
-    @Story("Receive form hides paid total while all amounts are empty")
+    @Story("Receive form hides the paid total field while all amounts are empty")
     @Severity(SeverityLevel.CRITICAL)
     public void totalCostIsHiddenWhenAllAmountsAreEmpty() {
         RelocationCreateInputPage form = openReceiveForm()
@@ -189,6 +203,7 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
         assertThat(form.isPaidTotalVisible())
                 .as("Підсумок прихований, поки всі суми порожні")
                 .isFalse();
+        assertThat(form.isPaidTotalLabelVisible()).isFalse();
         assertThat(form.isSubmitEnabled())
                 .as("Обидві порожні суми є допустимими")
                 .isTrue();
@@ -196,7 +211,7 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
 
     @Test(priority = 31)
     @TestCaseId("TC-REL-ACC-UI-004")
-    @Story("Explicit zero shows the paid total")
+    @Story("Explicit zero shows the paid total field")
     @Severity(SeverityLevel.CRITICAL)
     public void explicitZeroShowsTotalCost() {
         RelocationCreateInputPage form = openReceiveForm()
@@ -208,16 +223,18 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
         assertThat(form.isPaidTotalVisible())
                 .as("Введене 0.00 є сумою і має показувати підсумок")
                 .isTrue();
+        assertThat(form.isPaidTotalLabelVisible()).isTrue();
         assertThat(form.paidTotalValue()).isEqualTo("0.00");
         form.fillPaidAmount(0, "");
         assertThat(form.isPaidTotalVisible())
-                .as("Після очищення єдиної суми верхнє поле зникає")
+                .as("Після очищення єдиної суми поле зникає")
                 .isFalse();
+        assertThat(form.isPaidTotalLabelVisible()).isFalse();
     }
 
     @Test(priority = 32)
     @TestCaseId({"TC-REL-ACC-010", "TC-REL-ACC-UI-004"})
-    @Story("Paid total sums entered full costs and ignores empty amounts")
+    @Story("Total cost sums entered full costs and ignores empty amounts")
     @Severity(SeverityLevel.CRITICAL)
     public void totalCostSumsFullAmountsWithoutMultiplyingByQuantity() {
         RelocationCreateInputPage form = openReceiveForm()
@@ -268,6 +285,23 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
         form.attachScreenshot("TC-REL-ACC-UI-004 — empty amount ignored");
     }
 
+    @Test(priority = 34)
+    @TestCaseId("TC-REL-ACC-UI-004")
+    @Story("Total cost always shows two decimal places")
+    @Severity(SeverityLevel.CRITICAL)
+    public void totalCostFormatsWholeAmountWithTwoDecimalPlaces() {
+        RelocationCreateInputPage form = openReceiveForm()
+                .selectSourceByName(supplierName)
+                .selectResourceByName(resourceName)
+                .fillQuantity(0, "3")
+                .fillPaidAmount(0, "7");
+
+        assertThat(form.isPaidTotalVisible()).isTrue();
+        assertThat(form.paidTotalValue())
+                .as("Повна вартість 7 при кількості 3 має відображатися як 7.00")
+                .isEqualTo("7.00");
+    }
+
     @Test(priority = 40)
     @TestCaseId("TC-REL-ACC-020")
     @Story("Accounting controls use Ukrainian labels and stable decimal format")
@@ -277,13 +311,34 @@ public class RelocationBatchAccountingUiTest extends BaseUITest {
                 .fillQuantity(0, "1")
                 .fillPaidAmount(0, "1234.50");
 
-        assertThat(form.paidAmountPlaceholder(0)).isEqualTo("Оплачено");
+        assertThat(form.paidAmountPlaceholder(0)).isEqualTo("Сума");
         assertThat(form.paidAmountValue(0)).isEqualTo("1234.50");
         form.openAccountingSelect(0);
         assertThat(form.isAccountingSearchPlaceholderVisible())
                 .as("Поле вибору бухгалтерської назви має український placeholder")
                 .isTrue();
         form.attachScreenshot("TC-REL-ACC-020 — localized accounting controls");
+    }
+
+    private void assertDuplicateRowsAllowed(String firstName, String secondResource, String secondName) {
+        RelocationCreateInputPage form = openReceiveForm()
+                .selectSourceByName(supplierName)
+                .selectResourceByName(0, resourceName)
+                .fillQuantity(0, "2")
+                .selectAccountingName(0, firstName)
+                .clickAddPosition()
+                .selectResourceByName(1, secondResource)
+                .fillQuantity(1, "3")
+                .selectAccountingNameExact(1, secondName);
+
+        form.attachScreenshot("Два рядки з однаковою бухгалтерською назвою");
+        assertThat(form.productRowCount()).isEqualTo(2);
+        SoftAssertions.assertSoftly(softly -> {
+            softly.assertThat(form.isDuplicateAccountingErrorVisible())
+                    .as("Збіг бухгалтерської назви не є помилкою").isFalse();
+            softly.assertThat(form.isSubmitEnabled())
+                    .as("Обидва рядки можна підтвердити").isTrue();
+        });
     }
 
     private RelocationCreateInputPage openReceiveForm() {

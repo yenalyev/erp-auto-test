@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 core.FEATURE_ID = "REQ-NSP-EXCEL"
 core.FEATURE_PARENT_ID = "REQ-NON-SER-MAN"
 core.FEATURE_TITLE = "Несерійне виробництво — експорт в Excel"
-core.FEATURE_DESCRIPTION = "Активні фільтри журналу визначають повну вибірку Excel; зміна та очищення фільтрів оновлюють наступний файл."
+core.FEATURE_DESCRIPTION = "Повна вибірка Excel за фільтрами; кількість на одиницю, загальна кількість = норма × об'єм та опис виробництва."
 core.FEATURE_MODULE = "NSP"
 core.FEATURE_PRIORITY = "HIGH"
 core.DOCUMENTATION_PATH = ROOT / "docs/REQ-NSP-EXCEL.md"
@@ -45,19 +45,22 @@ for match in re.finditer(r"^### (TC-NSP-XLSX-(API|UI)-\d+) — ([^\n]+)\n(.*?)(?
                        "Документація: docs/REQ-NSP-EXCEL.md. Suites: non-series-production, regression; "
                        + ("ui." if layer == "UI" else "functional."),
         "preconditions": "Dev ERP, авторизована браузерна сесія ADMIN; успішна NonSeriesResourceFilterFixture "
-                         "з двома власними локаціями, трьома матеріалами й шістьма виробничими записами. "
-                         "Власні операції видаляються, локації архівуються після класу.",
-        "testData": "Основна локація: Альфа/2/IN_PROGRESS/сьогодні/Мідь; Бета/3/DONE/сьогодні/Мідь+Мідь2+Сталь; "
+                         "з власними батьківською локацією, постачальником, двома production-локаціями, "
+                         "трьома матеріалами й шістьма виробничими записами через newProduct. "
+                         "Власні операції й складські рядки видаляються, ресурси й локації архівуються з повторним GET.",
+        "testData": "Основна локація: Альфа/2/сьогодні/Мідь; Бета/3/сьогодні/Мідь+Мідь2+Сталь; "
                     "назва Мідь/5/сьогодні/тільки Сталь; без сировини/7/сьогодні; Раніше/11/сьогодні-10/Мідь. "
-                    "Сусідня локація: 13/Мідь. UI-004 додає 21 власний виріб по 1 од. Імена унікальні.",
+                    "Сусідня локація: 13/Мідь. Норми сировини 1.25, 0.125, 2.5. "
+                    "Описи: українська, лапки, <>&, newline, null і empty. "
+                    "API-009 додає об'єм 3.5 і 1 при нормі 1.25. UI-004 додає 21 власний виріб по 1 од. Імена унікальні.",
         "expectedResult": expected, "steps": steps,
         "tags": "non-series-production,excel,filters,automated",
         "apiAutomationIds": [test_id] if layer == "API" else [],
         "uiAutomationIds": [test_id] if layer == "UI" else [],
     })
 
-assert len(core.CASES) == 11
-assert len(core.ACCEPTANCE_CRITERIA) == 7
+assert len(core.CASES) == 16
+assert len(core.ACCEPTANCE_CRITERIA) == 10
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--export":
@@ -68,6 +71,6 @@ if __name__ == "__main__":
             "criteria": [{"acKey": key, "text": text} for key, text in core.ACCEPTANCE_CRITERIA],
             "cases": core.CASES,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
-        print("Exported 7 criteria and 11 automated cases")
+        print("Exported 10 criteria and 16 automated cases")
     else:
         raise SystemExit(core.main())

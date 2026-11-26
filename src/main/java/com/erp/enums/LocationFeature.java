@@ -9,5 +9,6 @@ public enum LocationFeature {
     TASKS,
     CREWS,
     ORDER_HUB,
-    PRODUCTION_GROUP
+    PRODUCTION_GROUP,
+    LOCATION_REQUESTS
 }

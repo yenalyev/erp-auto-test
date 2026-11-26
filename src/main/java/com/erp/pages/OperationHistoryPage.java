@@ -21,7 +21,7 @@ public class OperationHistoryPage extends BasePage {
 
     public static final String EQUIPMENT_SENT_CARD = "Відправлено (Обладнання)";
     public static final String EQUIPMENT_RECEIVED_CARD = "Отримано (Обладнання)";
-    public static final String EQUIPMENT_PRODUCED_CARD = "Обладнання (виготовлено)";
+    public static final String EQUIPMENT_PRODUCED_CARD = "Виготовлено";
     public static final String EQUIPMENT_OP_SENT = "Відправлено";
     public static final String EQUIPMENT_OP_PRODUCED = "Виготовлено";
 
@@ -246,33 +246,21 @@ public class OperationHistoryPage extends BasePage {
         return empty.count() > 0 && empty.first().isVisible();
     }
 
-    /**
-     * Checks the summary-card checkbox that filters the resource table by operation type.
-     * Waits until either the resource row is visible or the empty state appears.
-     */
-    public OperationHistoryPage filterBySummaryCard(String cardTitle, String resourceName) {
-        Locator checkbox = summaryCard(cardTitle)
-                .locator("[role='checkbox'], button[role='checkbox'], input[type='checkbox']")
-                .first();
-        checkbox.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(uiTimeoutMs()));
-        if (!isChecked(checkbox)) {
-            checkbox.click();
+    public OperationHistoryPage filterUsedOperations(String resourceName) {
+        new OperationHistoryTabsPage(page).select(OperationHistoryTabsPage.RESOURCES);
+        Locator filter = page.getByTestId("operation-history-resources-operation-filter");
+        Locator selected = filter.getByText("Використано", new Locator.GetByTextOptions().setExact(true));
+        if (!selected.isVisible()) {
+            filter.click();
+            page.getByTestId("operation-history-resources-operation-filter-item-used").click();
+            page.keyboard().press("Escape");
         }
+        selected.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         page.waitForCondition(
                 () -> isResourceTableEmptyStateVisible()
-                        || tableHasResourceOperation(resourceName, cardTitle),
+                        || tableHasResourceOperation(resourceName, "Використано"),
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
-    }
-
-    private static boolean isChecked(Locator checkbox) {
-        String state = checkbox.getAttribute("data-state");
-        if (state != null) {
-            return "checked".equals(state);
-        }
-        return checkbox.isChecked();
     }
 
     private Locator resourceTable() {

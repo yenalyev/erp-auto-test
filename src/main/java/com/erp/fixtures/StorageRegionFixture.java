@@ -375,7 +375,7 @@ public class StorageRegionFixture extends BaseFixture {
     /** Incoming grants are filtered by suite ownership before any revoke is attempted. */
     private Set<Long> collectExplicitGrantCandidates(Long viewerStorageId, StorageFixture storageFixture) {
         Set<Long> candidateIds = new LinkedHashSet<>();
-        storageFixture.getNames(UserRole.OWNER_2, true, null).stream()
+        storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null).stream()
                 .filter(storage -> apiExecutor.getArtifactRegistry().owns(TestArtifactRegistry.Kind.STORAGE, storage.getId()))
                 .filter(storage -> !Objects.equals(storage.getId(), viewerStorageId))
                 .map(StorageResponse::getId)
@@ -384,7 +384,7 @@ public class StorageRegionFixture extends BaseFixture {
     }
 
     private void logRemainingViewerVisibility(Long viewerStorageId, StorageFixture storageFixture) {
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         List<Long> ids = names.stream().map(StorageResponse::getId).toList();
         if (ids.size() == 1 && Objects.equals(ids.getFirst(), viewerStorageId)) {
             log.info("Purge: viewer {} sees only own storage in /names", viewerStorageId);

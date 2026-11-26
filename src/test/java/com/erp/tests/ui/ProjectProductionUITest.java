@@ -57,17 +57,17 @@ public class ProjectProductionUITest extends BaseUITest {
         fixture = new ProjectProductionFixture(testContext, apiExecutor);
         fixture.prepareContext();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         categoryId = testContext.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
         categoryName = testContext.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_NAME);
         modelName = testContext.get(ContextKey.PROJECT_EQUIPMENT_MODEL_NAME);
         resourceName = testContext.get(ContextKey.PROJECT_RESOURCE_NAME);
 
-        Map<String, String> cookies = cachedSessionCookies(UserRole.OWNER_1);
+        Map<String, String> cookies = cachedSessionCookies(UserRole.PRIMARY_LOCATION_OWNER);
         String domain = sessionCookieDomain();
         injectSessionCookies(cookies, domain);
-        injectWorkspaceView(UserRole.OWNER_1, storageId);
-        log.info("OWNER_1 session injected — domain: {}, storageId: {}", domain, storageId);
+        injectWorkspaceView(UserRole.PRIMARY_LOCATION_OWNER, storageId);
+        log.info("Generated location owner session injected — domain: {}, storageId: {}", domain, storageId);
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -87,7 +87,7 @@ public class ProjectProductionUITest extends BaseUITest {
     @Story("Create CREATION with stage and resource")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 створює проєктне виробництво (CREATION) через UI:
+            PRIMARY_LOCATION_OWNER створює проєктне виробництво (CREATION) через UI:
             категорія обладнання + модель + SN + етап 100% з ресурсом (amountNeeded).
             Запис з'являється в журналі.
             """)
@@ -170,7 +170,7 @@ public class ProjectProductionUITest extends BaseUITest {
     @Story("Finish project from edit form")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 відкриває існуюче виробництво з етапом 100%% і натискає «Завершити проєкт».
+            PRIMARY_LOCATION_OWNER відкриває існуюче виробництво з етапом 100%% і натискає «Завершити проєкт».
             У журналі статус стає «Завершено».
             """)
     public void finishProjectFromEditForm() {
@@ -242,7 +242,7 @@ public class ProjectProductionUITest extends BaseUITest {
     @Story("Create production from template via UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            OWNER_1 створює виробництво зі шаблону через кнопку «Створити виробництво» на списку шаблонів.
+            PRIMARY_LOCATION_OWNER створює виробництво зі шаблону через кнопку «Створити виробництво» на списку шаблонів.
             """)
     public void createProductionFromTemplateUi() {
         ProjectProductionTemplateRequest tplRequest = ProjectProductionDataFactory.buildTemplateCreateRequest(

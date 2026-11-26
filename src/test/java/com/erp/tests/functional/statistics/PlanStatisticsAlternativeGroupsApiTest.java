@@ -49,7 +49,7 @@ public class PlanStatisticsAlternativeGroupsApiTest extends BaseFunctionalTest {
     public void setup() {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @AfterMethod(alwaysRun = true)
@@ -64,7 +64,7 @@ public class PlanStatisticsAlternativeGroupsApiTest extends BaseFunctionalTest {
         plansToCleanup.clear();
         for (Long techMapId : techMapsToCleanup) {
             try {
-                techMapFixture.deactivateTechMap(UserRole.OWNER_1, techMapId, storageId);
+                techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, techMapId, storageId);
             } catch (Exception e) {
                 log.warn("Tech map cleanup failed for {}: {}", techMapId, e.getMessage());
             }

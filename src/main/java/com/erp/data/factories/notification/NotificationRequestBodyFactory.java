@@ -26,7 +26,7 @@ public final class NotificationRequestBodyFactory {
 
         register(ApiEndpointDefinition.NOTIFICATION_SUBSCRIPTION_SAVE, context -> {
             Integer recipientId = context.get(ContextKey.NOTIFICATION_RECIPIENT_ID);
-            Long storageId = context.get(ContextKey.OWNER_1_STORAGE_ID);
+            Long storageId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
             return NotificationDataFactory.subscription(
                     recipientId,
                     NotificationDataFactory.TEMPLATE_STOCK_RED,

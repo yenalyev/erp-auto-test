@@ -63,17 +63,16 @@ public class NonSeriesResourceFilterApiTest extends BaseFunctionalTest {
 
     @Test
     @TestCaseId("TC-NSP-RF-API-003")
-    @Description("Як у tk-ui, resourceSearch комбінується через AND з productSearch, statuses, startDate/endDate. "
+    @Description("Як у tk-ui, resourceSearch комбінується через AND з productSearch, startDate/endDate. "
             + "Список та /total використовують однакові фільтри; межі періоду включні.")
     public void intersectsProductStatusAndDateFilters() {
         var query = fixture.query(fixture.materialTerm);
         fixture.expect(query.toBuilder().productSearch(fixture.alpha.getProduct()).build(), 2, fixture.alpha);
         fixture.expect(query.toBuilder().productSearch(fixture.decoy.getProduct()).build(), 0);
-        fixture.expect(query.toBuilder().statuses(List.of(NonSeriesProductionStatus.DONE)).build(), 3, fixture.both);
         fixture.expect(query.toBuilder().startDate(fixture.today).endDate(fixture.today).build(),
                 5, fixture.alpha, fixture.both);
         fixture.expect(query.toBuilder().productSearch(fixture.both.getProduct())
-                .statuses(List.of(NonSeriesProductionStatus.DONE)).startDate(fixture.today)
+                .startDate(fixture.today)
                 .endDate(fixture.today).build(), 3, fixture.both);
         fixture.expect(query.toBuilder().startDate(fixture.today.minusDays(10))
                 .endDate(fixture.today.minusDays(10)).build(), 11, fixture.older);

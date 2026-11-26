@@ -202,6 +202,11 @@ public class InventoryEditPage extends BasePage {
         return page.locator("[role='alert']").isVisible();
     }
 
+    public InventoryEditPage waitForSaveError() {
+        page.getByRole(AriaRole.ALERT).waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        return this;
+    }
+
     public InventoryEditPage waitForConflicts() {
         page.getByTestId("inventory-conflicts").waitFor();
         return this;

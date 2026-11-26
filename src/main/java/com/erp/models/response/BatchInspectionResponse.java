@@ -40,6 +40,7 @@ public class BatchInspectionResponse {
     @AllArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Production {
+        private Boolean nonSeries;
         private Long id;
         private LocalDate date;
         private SimpleEntityResponse storage;

@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class NonSeriesExportContractTest {
     private NonSeriesProductionResponse product() {
         return NonSeriesProductionResponse.builder().id(1L).product("Контроль").start(LocalDate.of(2026, 10, 15))
-                .amount(new BigDecimal("3.5")).workerQty(2).status(NonSeriesProductionStatus.DONE)
+                .amount(new BigDecimal("3.5")).workerQty(2).status(NonSeriesProductionStatus.DONE).description("Ґанок <>&\"\nОпис")
                 .storage(SimpleEntityResponse.builder().id(10L).name("Цех").build())
                 .resourceUsageList(List.of(NonSeriesProductionResourceUsageResponse.builder()
                         .resource(SimpleEntityResponse.builder().id(20L).name("Мідь").build())
@@ -38,9 +38,11 @@ public class NonSeriesExportContractTest {
             else row.createCell(3).setCellValue(3.5);
             row.createCell(4).setCellValue(mutation.equals("wrong material") ? "Сталь" : "Мідь");
             row.createCell(5).setCellValue(1.25);
-            row.createCell(6).setCellValue("кг");
-            row.createCell(7).setCellValue(2);
-            row.createCell(8).setCellValue("Завершено");
+            row.createCell(6).setCellValue(mutation.equals("wrong total") ? 1.25 : 4.375);
+            row.createCell(7).setCellValue("кг");
+            row.createCell(8).setCellValue(2);
+            row.createCell(9).setCellValue(mutation.equals("wrong description") ? "Інший" : "Ґанок <>&\"\nОпис");
+            if (mutation.equals("old header")) header.getCell(5).setCellValue("Кількість раніше");
             book.write(bytes);
             return bytes.toByteArray();
         }
@@ -63,5 +65,23 @@ public class NonSeriesExportContractTest {
     @Test public void rejectsTextInsteadOfNumber() throws Exception {
         byte[] bytes = workbook("text volume");
         assertThatThrownBy(() -> NonSeriesExportAssertions.assertMatches(bytes, List.of(product()))).isInstanceOf(AssertionError.class);
+    }
+
+    @Test public void rejectsUnmultipliedQuantity() throws Exception {
+        byte[] bytes = workbook("wrong total");
+        assertThatThrownBy(() -> NonSeriesExportAssertions.assertTotalQuantities(bytes, List.of(product())))
+                .isInstanceOf(AssertionError.class);
+    }
+
+    @Test public void rejectsWrongDescription() throws Exception {
+        byte[] bytes = workbook("wrong description");
+        assertThatThrownBy(() -> NonSeriesExportAssertions.assertDescriptions(bytes, List.of(product())))
+                .isInstanceOf(AssertionError.class);
+    }
+
+    @Test public void rejectsMissingPerUnitHeader() throws Exception {
+        byte[] bytes = workbook("old header");
+        assertThatThrownBy(() -> NonSeriesExportAssertions.assertPerUnitQuantities(bytes, List.of(product())))
+                .isInstanceOf(AssertionError.class);
     }
 }

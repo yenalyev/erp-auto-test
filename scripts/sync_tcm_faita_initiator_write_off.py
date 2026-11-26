@@ -53,7 +53,7 @@ def case(
         "testType": "UI" if ui else "FUNCTIONAL",
         "preconditions": (
             "Ізольовані точка вильоту, екіпаж, ресурс ERP та FLIGHT-зіставлення. "
-            + ("Для автотесту потрібні dev ERP, use.database=true і ADMIN/OWNER_1."
+            + ("Для автотесту потрібні dev ERP і use.database=true. ADMIN створює тестові локації й користувача з грантом на склад сценарію."
                if automated else "Дані FAITA та правила постачальника відповідають сценарію.")
         ),
         "expectedResult": expected,

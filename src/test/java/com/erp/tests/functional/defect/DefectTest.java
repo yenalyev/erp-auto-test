@@ -69,7 +69,7 @@ public class DefectTest extends BaseFunctionalTest {
 
     private DefectFixture fixture;
     private Long storageId;
-    private Long owner2Storage;
+    private Long secondaryTestLocation;
     private Long defectResourceId;
     private Long input1;
     private Long input2;
@@ -81,7 +81,7 @@ public class DefectTest extends BaseFunctionalTest {
         fixture.prepareIsolatedContext(getPlaywrightSessionProvider());
 
         storageId = fixture.getStorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         defectResourceId = fixture.defectResourceId();
 
         List<Long> inputs = testContext.get(ContextKey.PRODUCTION_INPUT_RESOURCE_IDS);
@@ -119,7 +119,7 @@ public class DefectTest extends BaseFunctionalTest {
         for (int i = 0; i < 3; i++) {
             DefectRequest req = DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 1.0)
                     .toBuilder().date(today.minusDays(i)).build();
-            fixture.createAs(UserRole.OWNER_1, req);
+            fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, req);
         }
 
         List<DefectResponse> list = fixture.listDefects(
@@ -156,11 +156,11 @@ public class DefectTest extends BaseFunctionalTest {
         fixture.createExternalReceipt(openResource, 20.0, "wo-filter-open-" + System.currentTimeMillis());
         fixture.createExternalReceipt(writtenResource, 20.0, "wo-filter-done-" + System.currentTimeMillis());
 
-        DefectResponse openDefect = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse openDefect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, openResource, 5.0));
-        DefectResponse toWriteOff = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse toWriteOff = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, writtenResource, 5.0));
-        fixture.writeOffAs(UserRole.OWNER_1,
+        fixture.writeOffAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(toWriteOff, storageId, 5.0, "TC-DEF-001b full write-off"));
 
         Allure.step("isWriteOff=true — лише повністю списані (amount=0)", () -> {
@@ -220,7 +220,7 @@ public class DefectTest extends BaseFunctionalTest {
                 .doesNotContain(receipt.getId());
 
         // Створюємо брак за цим отриманням
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, receipt.getId(), 4.0, LocalDate.now()));
 
         List<Long> afterDefect = linkedRelocations(resource, LocalDate.now());
@@ -248,7 +248,7 @@ public class DefectTest extends BaseFunctionalTest {
         double defectAmount = round2(produced * 0.4);
         double stockBefore = fixture.resourceStock(outRes);
 
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), defectAmount, LocalDate.now()));
 
         assertThat(created.getType()).isEqualTo(DefectType.PRODUCTION);
@@ -281,12 +281,12 @@ public class DefectTest extends BaseFunctionalTest {
         double produced = capturedBatchAmount(outRes, batch, "після виробництва");
         double stockBefore = fixture.resourceStock(outRes);
 
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), produced, LocalDate.now()));
 
         DefectStockAssertions.assertStockDebited(stockBefore, fixture.resourceStock(outRes), produced,
                 "ГП після браку на всю партію");
-        ProductionBatchAssertions.assertProducedBatchAbsent(apiExecutor, storageId, UserRole.OWNER_1, outRes, batch);
+        ProductionBatchAssertions.assertProducedBatchAbsent(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outRes, batch);
     }
 
     @Test(priority = 40)
@@ -303,19 +303,19 @@ public class DefectTest extends BaseFunctionalTest {
         double firstDefect = round2(produced * 0.6);
         double reducedDefect = round2(produced * 0.3);
 
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), firstDefect, LocalDate.now()));
         assertThat(capturedBatchAmount(outRes, batch, "після створення браку"))
                 .isCloseTo(produced - firstDefect, within(0.01));
 
-        fixture.updateAs(UserRole.OWNER_1, created.getId(),
+        fixture.updateAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId(),
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), reducedDefect, LocalDate.now()));
 
         Allure.step("Партія збільшилась на величину зменшення браку, нова партія не створена", () -> {
             assertThat(capturedBatchAmount(outRes, batch, "після зменшення браку"))
                     .isCloseTo(produced - reducedDefect, within(0.01));
             List<StorageItemBatchResponse> batches = DefectStockAssertions.producedBatches(
-                    apiExecutor, storageId, UserRole.OWNER_1, outRes, "перевірка кількості партій");
+                    apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outRes, "перевірка кількості партій");
             long sameNumber = batches.stream().filter(b -> batch.equals(b.getBatchNumber())).count();
             assertThat(sameNumber).as("Має бути рівно одна партія з номером «%s»", batch).isEqualTo(1);
         });
@@ -333,21 +333,21 @@ public class DefectTest extends BaseFunctionalTest {
         ManufacturingItemResponse prod = fixture.createProduction(4.0, batch);
 
         StorageItemBatchResponse originalBatch = ProductionBatchAssertions.findProducedBatch(
-                        apiExecutor, storageId, UserRole.OWNER_1, outRes, batch)
+                        apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outRes, batch)
                 .orElseThrow(() -> new AssertionError("Партію «" + batch + "» не знайдено після виробництва"));
         double produced = originalBatch.getAmount() != null ? originalBatch.getAmount() : 0.0;
         Instant originalBatchDate = originalBatch.getDate();
         assertThat(originalBatchDate).as("дата створення партії до браку").isNotNull();
 
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), produced, LocalDate.now()));
-        ProductionBatchAssertions.assertProducedBatchAbsent(apiExecutor, storageId, UserRole.OWNER_1, outRes, batch);
+        ProductionBatchAssertions.assertProducedBatchAbsent(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outRes, batch);
 
-        fixture.deleteAs(UserRole.OWNER_1, created.getId());
+        fixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
 
         Allure.step("Партія відновлена з isProduced = true і тією самою датою створення", () -> {
             List<StorageItemBatchResponse> batches = DefectStockAssertions.producedBatches(
-                    apiExecutor, storageId, UserRole.OWNER_1, outRes, "після скасування браку");
+                    apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outRes, "після скасування браку");
             StorageItemBatchResponse restored = batches.stream()
                     .filter(b -> batch.equals(b.getBatchNumber()))
                     .findFirst()
@@ -375,7 +375,7 @@ public class DefectTest extends BaseFunctionalTest {
         fixture.sendFromBatch(fixture.unitStorageId(), outRes, round2(produced * 0.5), batch, true);
         double stockBefore = fixture.resourceStock(outRes);
 
-        Response resp = fixture.createRaw(UserRole.OWNER_1,
+        Response resp = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), produced, LocalDate.now()));
 
         Allure.step("Запис про брак не створено (партія частково використана)", () -> {
@@ -403,10 +403,10 @@ public class DefectTest extends BaseFunctionalTest {
         fixture.createExternalReceipt(resource, 10.0, b2);
         fixture.createExternalReceipt(resource, 10.0, b3);
 
-        fixture.createAs(UserRole.OWNER_1, DefectDataFactory.buildStorageFifoDefect(storageId, resource, 15.0));
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, DefectDataFactory.buildStorageFifoDefect(storageId, resource, 15.0));
 
         List<StorageItemBatchResponse> batches = DefectStockAssertions.nonProducedBatches(
-                apiExecutor, storageId, UserRole.OWNER_1, resource, "після браку (FIFO)");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resource, "після браку (FIFO)");
 
         Allure.step("Списано batch1 повністю і частину batch2 (FIFO)", () -> {
             assertThat(DefectStockAssertions.batchAmount(batches, b1)).as("batch1").isCloseTo(0.0, within(0.01));
@@ -433,14 +433,14 @@ public class DefectTest extends BaseFunctionalTest {
         fixture.createExternalReceipt(resource, 10.0, b3);
 
         List<String> orderBefore = DefectStockAssertions.batchOrder(DefectStockAssertions.nonProducedBatches(
-                apiExecutor, storageId, UserRole.OWNER_1, resource, "до браку"));
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resource, "до браку"));
 
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, resource, 15.0));
-        fixture.deleteAs(UserRole.OWNER_1, created.getId());
+        fixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
 
         List<StorageItemBatchResponse> after = DefectStockAssertions.nonProducedBatches(
-                apiExecutor, storageId, UserRole.OWNER_1, resource, "після скасування браку");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resource, "після скасування браку");
 
         Allure.step("Обсяги партій повністю відновлено", () -> {
             assertThat(DefectStockAssertions.batchAmount(after, b1)).as("batch1").isCloseTo(10.0, within(0.01));
@@ -472,9 +472,9 @@ public class DefectTest extends BaseFunctionalTest {
                 storageId, outRes, defectAmount,
                 List.of(DefectDataFactory.batch(
                         com.erp.utils.helpers.ProductionStockAssertions.requireBatchUuid(
-                                apiExecutor, storageId, UserRole.OWNER_1, outRes, batch, true),
+                                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outRes, batch, true),
                         batch, true, defectAmount)));
-        fixture.createAs(UserRole.OWNER_1, req);
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, req);
 
         DefectStockAssertions.assertStockDebited(stockBefore, fixture.resourceStock(outRes), defectAmount,
                 "склад/власне виробництво");
@@ -494,18 +494,18 @@ public class DefectTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testDeleteDefectRestoresStock() {
         double stockBefore = fixture.resourceStock(defectResourceId);
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 5.0));
 
         DefectStockAssertions.assertStockDebited(stockBefore, fixture.resourceStock(defectResourceId), 5.0,
                 "після створення браку");
 
-        fixture.deleteAs(UserRole.OWNER_1, created.getId());
+        fixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
 
         DefectStockAssertions.assertStockRestored(stockBefore, fixture.resourceStock(defectResourceId),
                 "після видалення браку");
 
-        Response getById = fixture.getByIdRaw(UserRole.OWNER_1, created.getId());
+        Response getById = fixture.getByIdRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         assertThat(getById.statusCode()).as("Видалений брак не повертається").isNotEqualTo(200);
     }
 
@@ -524,7 +524,7 @@ public class DefectTest extends BaseFunctionalTest {
         RelocationResponse receipt = fixture.createExternalReceipt(resource, 10.0, batch);
         double stockBefore = fixture.resourceStock(resource);
 
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, receipt.getId(), 4.0, LocalDate.now()));
 
         assertThat(created.getType()).isEqualTo(DefectType.RELOCATION);
@@ -548,7 +548,7 @@ public class DefectTest extends BaseFunctionalTest {
         double stockABefore = fixture.resourceStock(resourceA);
         double stockBBefore = fixture.resourceStock(resourceB);
 
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resourceA, receipt.getId(), 4.0, LocalDate.now()));
 
         DefectStockAssertions.assertStockDebited(stockABefore, fixture.resourceStock(resourceA), 4.0,
@@ -572,14 +572,14 @@ public class DefectTest extends BaseFunctionalTest {
         double stockBefore = fixture.resourceStock(resource);
         assertThat(stockBefore).isCloseTo(4.0, within(0.01));
 
-        Response tooMuch = fixture.createRaw(UserRole.OWNER_1,
+        Response tooMuch = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, receipt.getId(), 10.0, LocalDate.now()));
         Allure.step("Брак на всю партію не створено (частину використано)", () -> {
             assertThat(tooMuch.statusCode()).isNotEqualTo(200);
             assertThat(fixture.resourceStock(resource)).isCloseTo(stockBefore, within(0.01));
         });
 
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, receipt.getId(), 4.0, LocalDate.now()));
         Allure.step("Брак на невикористану частину (4 од.) створено", () ->
                 assertThat(fixture.resourceStock(resource)).isCloseTo(0.0, within(0.01)));
@@ -606,7 +606,7 @@ public class DefectTest extends BaseFunctionalTest {
         RelocationResponse target = fixture.createExternalReceipt(resource, 10.0, newerBatch);
 
         double totalBefore = fixture.resourceStock(resource);
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, target.getId(), 4.0, LocalDate.now()));
 
         Allure.step("Загальний залишок зменшився на величину браку (4 од.)", () ->
@@ -614,7 +614,7 @@ public class DefectTest extends BaseFunctionalTest {
                         "брак за обраним переміщенням"));
 
         List<StorageItemBatchResponse> batches = DefectStockAssertions.nonProducedBatches(
-                apiExecutor, storageId, UserRole.OWNER_1, resource, "після браку за переміщенням");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resource, "після браку за переміщенням");
         double older = DefectStockAssertions.batchAmount(batches, olderBatch);
         double newer = DefectStockAssertions.batchAmount(batches, newerBatch);
         Allure.step("Списання з партії обраного отримання (не global FIFO)", () -> {
@@ -640,7 +640,7 @@ public class DefectTest extends BaseFunctionalTest {
         fixture.sendFromBatch(fixture.unitStorageId(), resource, 10.0, batch, false);
         double stockBefore = fixture.resourceStock(resource);
 
-        Response resp = fixture.createRaw(UserRole.OWNER_1,
+        Response resp = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, receipt.getId(), 5.0, LocalDate.now()));
 
         Allure.step("Брак не створено — партія вже використана", () -> {
@@ -680,7 +680,7 @@ public class DefectTest extends BaseFunctionalTest {
         NonSeriesProductionFixture nspFixture = new NonSeriesProductionFixture(testContext, apiExecutor);
         Allure.step("Створити несерійне виробництво «В роботі» з повною витратою batch1", () -> {
             nspFixture.createAs(
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     storageId,
                     NonSeriesProductionStatus.IN_PROGRESS,
                     NonSeriesProductionDataFactory.uniqueProductName(),
@@ -701,7 +701,7 @@ public class DefectTest extends BaseFunctionalTest {
 
         double stockBefore = fixture.resourceStock(resource);
         Response resp = Allure.step("Спробувати створити брак RELOCATION на receipt batch1", () ->
-                fixture.createRaw(UserRole.OWNER_1,
+                fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                         DefectDataFactory.buildRelocationDefect(
                                 storageId, resource, receiptBatch1.getId(), 5.0, LocalDate.now())));
 
@@ -723,17 +723,17 @@ public class DefectTest extends BaseFunctionalTest {
     @Description("AC-01 (REQ-DEF-005): можна повністю списати брак — Кількість=0, Списано=весь обсяг")
     @Severity(SeverityLevel.CRITICAL)
     public void testFullyWriteOffDefect() {
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 6.0));
 
         DefectWriteOffRequest wo = DefectDataFactory.buildWriteOffForDefect(
                 created, storageId, 6.0, "erp-auto-test full write-off");
-        Response woRaw = fixture.writeOffRaw(UserRole.OWNER_1, wo);
+        Response woRaw = fixture.writeOffRaw(UserRole.PRIMARY_LOCATION_OWNER, wo);
         assertThat(woRaw.statusCode()).as("write-off має повертати 200").isEqualTo(200);
         DefectWriteOffResponse woResp = woRaw.as(DefectWriteOffResponse.class);
         assertThat(woResp.getAmount().doubleValue()).isCloseTo(6.0, within(0.01));
 
-        DefectResponse after = fixture.getById(UserRole.OWNER_1, created.getId());
+        DefectResponse after = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         Allure.step("Кількість браку = 0, Списано = весь обсяг", () -> {
             assertThat(after.getAmount().doubleValue()).as("залишок браку").isCloseTo(0.0, within(0.01));
             assertThat(after.getWriteOffAmount().doubleValue()).as("списано").isCloseTo(6.0, within(0.01));
@@ -755,10 +755,10 @@ public class DefectTest extends BaseFunctionalTest {
         ManufacturingItemResponse prod = fixture.createProduction(5.0, batch);
         double produced = capturedBatchAmount(outRes, batch, "після виробництва");
 
-        RelocationResponse sent = fixture.sendFromBatch(owner2Storage, outRes, produced, batch, true);
+        RelocationResponse sent = fixture.sendFromBatch(secondaryTestLocation, outRes, produced, batch, true);
         assertThat(sent.getState()).isIn(RelocationState.CREATED, RelocationState.AUTO_FINISHED);
 
-        Response resp = fixture.createRaw(UserRole.OWNER_1,
+        Response resp = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), produced, LocalDate.now()));
         Allure.step("Брак на партію в дорозі відхилено", () ->
                 assertThat(resp.statusCode()).as("body=%s", safeBody(resp)).isGreaterThanOrEqualTo(400));
@@ -776,9 +776,9 @@ public class DefectTest extends BaseFunctionalTest {
         double produced = capturedBatchAmount(outRes, batch, "після виробництва");
 
         fixture.sendAndFinishAtRecipient(
-                UserRole.OWNER_2, owner2Storage, outRes, produced, batch, true);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation, outRes, produced, batch, true);
 
-        Response resp = fixture.createRaw(UserRole.OWNER_1,
+        Response resp = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), produced, LocalDate.now()));
         Allure.step("Брак на вже відправлену партію відхилено", () ->
                 assertThat(resp.statusCode()).as("body=%s", safeBody(resp)).isGreaterThanOrEqualTo(400));
@@ -799,19 +799,19 @@ public class DefectTest extends BaseFunctionalTest {
 
         Allure.step("@Owner: виробництво і брак на межі вікна (дата " + twoDaysAgo + ") дозволені", () -> {
             ManufacturingItemResponse withinWindow = fixture.createProductionAs(
-                    UserRole.OWNER_1, 4.0, batchWithin, twoDaysAgo);
+                    UserRole.PRIMARY_LOCATION_OWNER, 4.0, batchWithin, twoDaysAgo);
             double produced = capturedBatchAmount(outRes, batchWithin, "після виробництва Owner now-2");
             double defectAmount = round2(produced * 0.5);
-            DefectResponse ownerOk = fixture.createAs(UserRole.OWNER_1,
+            DefectResponse ownerOk = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                     DefectDataFactory.buildProductionDefect(
                             storageId, outRes, withinWindow.getId(), defectAmount, twoDaysAgo));
             assertThat(ownerOk.getType()).isEqualTo(DefectType.PRODUCTION);
             assertThat(ownerOk.getDate()).isEqualTo(twoDaysAgo);
-            fixture.deleteAs(UserRole.OWNER_1, ownerOk.getId());
+            fixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, ownerOk.getId());
         });
 
         Response ownerBackdatedProduction = fixture.createProductionRaw(
-                UserRole.OWNER_1, 4.0, batchOld + "-owner-blocked", threeDaysAgo);
+                UserRole.PRIMARY_LOCATION_OWNER, 4.0, batchOld + "-owner-blocked", threeDaysAgo);
         Allure.step("@Owner: POST /productions, дата " + threeDaysAgo, () ->
                 assertThat(ownerBackdatedProduction.statusCode())
                         .as("Owner, виробництво 3-денної давнини")
@@ -832,7 +832,7 @@ public class DefectTest extends BaseFunctionalTest {
         });
         fixture.deleteAs(UserRole.ADMIN, adminDefect.getId());
 
-        Response ownerDefect = fixture.createRaw(UserRole.OWNER_1, defectRequest);
+        Response ownerDefect = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER, defectRequest);
         try {
             Allure.step("@Owner: POST /defects, дата " + threeDaysAgo, () ->
                     assertThat(ownerDefect.statusCode())
@@ -852,19 +852,22 @@ public class DefectTest extends BaseFunctionalTest {
             + "@Admin може. Arrange: backdate defect.created_at у БД (потрібен use.database=true).")
     @Severity(SeverityLevel.NORMAL)
     public void testOwnerCannotDeleteDefectOlderThanTwoDays() {
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        if (getDbHelper() == null) {
+            throw new SkipException("TC-DEF-030 потребує БД для backdate defect.created_at");
+        }
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 3.0));
 
         Instant olderThanWindow = Instant.now().minus(3, ChronoUnit.DAYS);
         backdateDefectCreatedAt(created.getId(), olderThanWindow);
 
-        Response ownerDelete = fixture.deleteRaw(UserRole.OWNER_1, created.getId());
+        Response ownerDelete = fixture.deleteRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         Allure.step("@Owner: DELETE браку з created_at старше 2 днів відхилено", () ->
                 assertThat(ownerDelete.statusCode())
                         .as("body=%s", safeBody(ownerDelete))
                         .isGreaterThanOrEqualTo(400));
 
-        Response stillExists = fixture.getByIdRaw(UserRole.OWNER_1, created.getId());
+        Response stillExists = fixture.getByIdRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         assertThat(stillExists.statusCode())
                 .as("запис браку має лишитись після відхиленого DELETE Owner")
                 .isEqualTo(200);
@@ -872,7 +875,7 @@ public class DefectTest extends BaseFunctionalTest {
         Allure.step("@Admin: DELETE того ж браку дозволено", () ->
                 fixture.deleteAs(UserRole.ADMIN, created.getId()));
 
-        Response gone = fixture.getByIdRaw(UserRole.OWNER_1, created.getId());
+        Response gone = fixture.getByIdRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         assertThat(gone.statusCode()).as("після DELETE Admin брак відсутній").isNotEqualTo(200);
     }
 
@@ -882,14 +885,14 @@ public class DefectTest extends BaseFunctionalTest {
     @Description("REQ-DEF-001 AC-07: видалення браку після часткового списання має бути заборонено")
     @Severity(SeverityLevel.NORMAL)
     public void testCannotDeleteDefectWithWriteOffs() {
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 6.0));
 
-        Response woResp = fixture.writeOffRaw(UserRole.OWNER_1,
+        Response woResp = fixture.writeOffRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(created, storageId, 3.0, "partial write-off"));
         assertThat(woResp.statusCode()).as("write-off setup").isEqualTo(200);
 
-        Response deleteResp = fixture.deleteRaw(UserRole.OWNER_1, created.getId());
+        Response deleteResp = fixture.deleteRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         Allure.step("DELETE браку зі списанням відхилено", () ->
                 assertThat(deleteResp.statusCode()).as("body=%s", safeBody(deleteResp)).isGreaterThanOrEqualTo(400));
     }
@@ -903,9 +906,9 @@ public class DefectTest extends BaseFunctionalTest {
         Long resource = fixture.createFreshResource();
         fixture.createExternalReceipt(resource, 10.0, "send-src-" + System.currentTimeMillis());
         RelocationResponse send = fixture.getRelocationFixture().createSend(
-                UserRole.OWNER_1, storageId, owner2Storage, resource, 5.0);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resource, 5.0);
 
-        Response resp = fixture.createRaw(UserRole.OWNER_1,
+        Response resp = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(storageId, resource, send.getId(), 3.0, LocalDate.now()));
         Allure.step("Брак за відправленням (не отриманням) відхилено", () ->
                 assertThat(resp.statusCode()).as("body=%s", safeBody(resp)).isGreaterThanOrEqualTo(400));
@@ -923,7 +926,7 @@ public class DefectTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.NORMAL)
     public void testInTransitNotOfferedForDefect() {
         StorageResponse receiver = fixture.getIsolatedStorageFixture().createStorage(
-                StorageDataFactory.childStorage(ConfigProvider.getOwner1StorageId(), "defect-api-recv-")
+                StorageDataFactory.childStorage(ConfigProvider.getPrimaryTestLocationId(), "defect-api-recv-")
                         .accessMode(StorageAccessMode.REGIONS)
                         .build());
         UserFixture.BusinessActor recipientActor = fixture.getIsolatedUserFixture().createBusinessActor(
@@ -932,48 +935,47 @@ public class DefectTest extends BaseFunctionalTest {
         Long resource = fixture.createFreshResource();
         fixture.createExternalReceipt(resource, 10.0, "transit-" + System.currentTimeMillis());
         RelocationResponse send = fixture.getRelocationFixture().createSend(
-                UserRole.OWNER_1, storageId, receiver.getId(), resource, 5.0);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, receiver.getId(), resource, 5.0);
         assertThat(send.getState()).isEqualTo(RelocationState.CREATED);
 
-        apiExecutor.setSessionForRole(UserRole.OWNER_2, recipientActor.username(), recipientActor.password());
+        apiExecutor.setSessionForRole(UserRole.SECONDARY_LOCATION_OWNER, recipientActor.username(), recipientActor.password());
         try {
-            UserMeResponse recipient = new UserFixture(testContext, apiExecutor).getMe(UserRole.OWNER_2);
+            UserMeResponse recipient = new UserFixture(testContext, apiExecutor).getMe(UserRole.SECONDARY_LOCATION_OWNER);
             assertThat(recipient.getAllowedStorageIds())
                     .as("отримувач має доступ до власної локації, але не до відправника")
                     .contains(receiver.getId())
                     .doesNotContain(storageId);
 
             double stockBefore = fixture.getRelocationFixture().getResourceStock(
-                    receiver.getId(), resource, UserRole.OWNER_2);
+                    receiver.getId(), resource, UserRole.SECONDARY_LOCATION_OWNER);
             DefectQuery receiverDefects = DefectQuery.builder()
                     .storageId(receiver.getId()).pageSize(100).build();
-            int countBefore = fixture.listDefectsAs(UserRole.OWNER_2, receiverDefects).size();
+            int countBefore = fixture.listDefectsAs(UserRole.SECONDARY_LOCATION_OWNER, receiverDefects).size();
 
-            Response resp = fixture.createRaw(UserRole.OWNER_2,
+            Response resp = fixture.createRaw(UserRole.SECONDARY_LOCATION_OWNER,
                     DefectDataFactory.buildRelocationDefect(
                             receiver.getId(), resource, send.getId(), 3.0, LocalDate.now()));
             Allure.step("До отримання брак за переміщенням CREATED відхилено", () -> {
                 assertThat(resp.statusCode()).as("body=%s", safeBody(resp)).isBetween(400, 499);
                 assertThat(fixture.getRelocationFixture().getResourceStock(
-                        receiver.getId(), resource, UserRole.OWNER_2))
+                        receiver.getId(), resource, UserRole.SECONDARY_LOCATION_OWNER))
                         .as("залишок отримувача не змінився")
                         .isCloseTo(stockBefore, within(0.01));
-                assertThat(fixture.listDefectsAs(UserRole.OWNER_2, receiverDefects))
+                assertThat(fixture.listDefectsAs(UserRole.SECONDARY_LOCATION_OWNER, receiverDefects))
                         .as("новий запис про брак не створено")
                         .hasSize(countBefore);
             });
 
             RelocationResponse received = fixture.getRelocationFixture().resolve(
-                    UserRole.OWNER_2, send.getId(), receiver.getId(), RelocationState.FINISHED);
+                    UserRole.SECONDARY_LOCATION_OWNER, send.getId(), receiver.getId(), RelocationState.FINISHED);
             assertThat(received.getState()).isEqualTo(RelocationState.FINISHED);
-            Response afterReceipt = fixture.createRaw(UserRole.OWNER_2,
+            Response afterReceipt = fixture.createRaw(UserRole.SECONDARY_LOCATION_OWNER,
                     DefectDataFactory.buildRelocationDefect(
                             receiver.getId(), resource, send.getId(), 3.0, LocalDate.now()));
             Allure.step("Після отримання той самий користувач може створити брак", () ->
                     assertThat(afterReceipt.statusCode()).as("body=%s", safeBody(afterReceipt)).isEqualTo(200));
         } finally {
-            apiExecutor.setSessionForRole(
-                    UserRole.OWNER_2, UserRole.OWNER_2.getUsername(), UserRole.OWNER_2.getPassword());
+            apiExecutor.restoreDefaultSessionForRole(UserRole.SECONDARY_LOCATION_OWNER);
         }
     }
 
@@ -983,10 +985,10 @@ public class DefectTest extends BaseFunctionalTest {
     @Description("REQ-DEF-005: списання більше залишку браку за один крок має бути відхилене")
     @Severity(SeverityLevel.NORMAL)
     public void testCannotWriteOffMoreThanCreatedSingle() {
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 6.0));
 
-        Response woResp = fixture.writeOffRaw(UserRole.OWNER_1,
+        Response woResp = fixture.writeOffRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(created, storageId, 10.0, "over limit"));
         Allure.step("Списання понад залишок відхилено", () ->
                 assertThat(woResp.statusCode()).as("body=%s", safeBody(woResp)).isGreaterThanOrEqualTo(400));
@@ -998,14 +1000,14 @@ public class DefectTest extends BaseFunctionalTest {
     @Description("REQ-DEF-005: кумулятивне списання понад залишок браку має бути відхилене")
     @Severity(SeverityLevel.NORMAL)
     public void testCannotWriteOffMoreThanCreatedStepwise() {
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 6.0));
 
-        Response first = fixture.writeOffRaw(UserRole.OWNER_1,
+        Response first = fixture.writeOffRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(created, storageId, 4.0, "step 1"));
         assertThat(first.statusCode()).as("перше списання").isEqualTo(200);
 
-        Response second = fixture.writeOffRaw(UserRole.OWNER_1,
+        Response second = fixture.writeOffRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(created, storageId, 3.0, "step 2 over limit"));
         Allure.step("Друге списання понад залишок відхилено", () ->
                 assertThat(second.statusCode()).as("body=%s", safeBody(second)).isGreaterThanOrEqualTo(400));
@@ -1024,7 +1026,7 @@ public class DefectTest extends BaseFunctionalTest {
 
         RelocationResponse returned = fixture.sendToUnitAndReturn(resource, 8.0, batch);
 
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationFromUnitDefect(
                         storageId, resource, returned.getId(), 4.0, LocalDate.now()));
         assertThat(created.getType()).isEqualTo(DefectType.RELOCATION_FROM_UNIT);
@@ -1039,14 +1041,14 @@ public class DefectTest extends BaseFunctionalTest {
     @Description("REQ-DEF-001 AC-07: видалення повністю списаного браку має бути заборонено")
     @Severity(SeverityLevel.NORMAL)
     public void testCannotDeleteWrittenOffDefect() {
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, defectResourceId, 5.0));
 
-        Response woResp = fixture.writeOffRaw(UserRole.OWNER_1,
+        Response woResp = fixture.writeOffRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(created, storageId, 5.0, "full write-off"));
         assertThat(woResp.statusCode()).as("повне списання").isEqualTo(200);
 
-        Response deleteResp = fixture.deleteRaw(UserRole.OWNER_1, created.getId());
+        Response deleteResp = fixture.deleteRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId());
         Allure.step("DELETE повністю списаного браку відхилено", () ->
                 assertThat(deleteResp.statusCode()).as("body=%s", safeBody(deleteResp)).isGreaterThanOrEqualTo(400));
     }
@@ -1063,9 +1065,9 @@ public class DefectTest extends BaseFunctionalTest {
         double produced = capturedBatchAmount(outRes, batch, "після виробництва");
 
         fixture.sendAndFinishAtRecipient(
-                UserRole.OWNER_2, owner2Storage, outRes, produced, batch, true);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation, outRes, produced, batch, true);
 
-        Response resp = fixture.createRaw(UserRole.OWNER_1,
+        Response resp = fixture.createRaw(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), produced, LocalDate.now()));
         Allure.step("Брак на відправлену партію відхилено", () ->
                 assertThat(resp.statusCode()).as("body=%s", safeBody(resp)).isGreaterThanOrEqualTo(400));
@@ -1089,7 +1091,7 @@ public class DefectTest extends BaseFunctionalTest {
         double illegalAmount = Math.max(1.0, Math.floor(defectAmount) - 1.0);
         assertThat(illegalAmount).as("illegal amount має бути < defect").isLessThan(defectAmount);
 
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), defectAmount, LocalDate.now()));
 
         double stockBefore = fixture.resourceStock(outRes);
@@ -1098,7 +1100,7 @@ public class DefectTest extends BaseFunctionalTest {
         Response updateResponse = Allure.step(
                 String.format("PUT production amount=%.0f (< defect=%.2f)", illegalAmount, defectAmount), () ->
                         fixture.getProductionFixture().updateRaw(
-                                UserRole.OWNER_1,
+                                UserRole.PRIMARY_LOCATION_OWNER,
                                 prod.getId(),
                                 storageId,
                                 fixture.techMap(),
@@ -1135,7 +1137,7 @@ public class DefectTest extends BaseFunctionalTest {
         double produced = capturedBatchAmount(outRes, batch, "після виробництва");
         double defectAmount = round2(produced * 0.5);
 
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildProductionDefect(storageId, outRes, prod.getId(), defectAmount, LocalDate.now()));
 
         double stockBefore = fixture.resourceStock(outRes);
@@ -1145,7 +1147,7 @@ public class DefectTest extends BaseFunctionalTest {
         Response rejected = Allure.step(
                 String.format("PUT production amount=%.0f (< defect=%.2f)", belowDefect, defectAmount), () ->
                         fixture.getProductionFixture().updateRaw(
-                                UserRole.OWNER_1, prod.getId(), storageId, fixture.techMap(), belowDefect, batch));
+                                UserRole.PRIMARY_LOCATION_OWNER, prod.getId(), storageId, fixture.techMap(), belowDefect, batch));
 
         Allure.step("PUT amount < defect відхилено", () ->
                 assertThat(rejected.statusCode()).as("body=%s", safeBody(rejected)).isBetween(400, 499));
@@ -1163,11 +1165,11 @@ public class DefectTest extends BaseFunctionalTest {
 
     private double capturedBatchAmount(Long outputResourceId, String batchNumber, String phase) {
         return ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber, phase).amount();
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber, phase).amount();
     }
 
     private List<Long> linkedRelocations(Long resourceId, LocalDate date) {
-        Response resp = fixture.getLinkedRelocationIdsRaw(UserRole.OWNER_1, resourceId, date);
+        Response resp = fixture.getLinkedRelocationIdsRaw(UserRole.PRIMARY_LOCATION_OWNER, resourceId, date);
         assertThat(resp.statusCode()).as("linked-relocation-ids має повертати 200, body=%s", safeBody(resp))
                 .isEqualTo(200);
         List<Long> ids = resp.jsonPath().getList("", Long.class);
@@ -1185,7 +1187,7 @@ public class DefectTest extends BaseFunctionalTest {
 
     private ManufacturingItemResponse getProductionById(Long productionId) {
         Response response = apiExecutor.execute(
-                ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.OWNER_1, null, productionId, storageId);
+                ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.PRIMARY_LOCATION_OWNER, null, productionId, storageId);
         return response.as(ManufacturingItemResponse.class);
     }
 
@@ -1198,11 +1200,6 @@ public class DefectTest extends BaseFunctionalTest {
      * Requires DB connectivity ({@code use.database=true} / local profile).
      */
     private void backdateDefectCreatedAt(Long defectId, Instant createdAt) {
-        if (getDbHelper() == null) {
-            throw new SkipException(
-                    "TC-DEF-030 потребує БД для backdate defect.created_at "
-                            + "(увімкніть use.database=true або запустіть з -Denv=local)");
-        }
         Allure.step("DB: UPDATE defect SET created_at=" + createdAt + " WHERE id=" + defectId, () -> {
             String sql = "UPDATE defect SET created_at = ? WHERE id = ?";
             try (PreparedStatement ps = getDbHelper().getConnection().prepareStatement(sql)) {

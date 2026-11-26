@@ -46,6 +46,7 @@
     <test name="Crew / Fly Point Inventory UI">
         <classes>
             <class name="com.erp.tests.ui.CrewFlyPointInventoryUiTest"/>
+            <class name="com.erp.tests.ui.CrewInventoryAccessUiTest"/>
             <class name="com.erp.tests.ui.FlyPointDashboardLoadingUiTest"/>
             <class name="com.erp.tests.ui.CrewBattalionStocksUiTest"/>
         </classes>

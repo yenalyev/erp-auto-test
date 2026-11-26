@@ -39,7 +39,7 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
     private static final String RESOURCE_PREFIX = "fly-fp2fp-";
     private static final double ISSUE_AMOUNT = 12.0;
     private static final UserRole STOCK_READER = UserRole.ADMIN;
-    /** Send from FLY_POINT requires {@code relocation::{sender}::create}; OWNER_1 has it on warehouse only. */
+    /** Send from FLY_POINT requires {@code relocation::{sender}::create}; PRIMARY_LOCATION_OWNER has it on warehouse only. */
     private static final UserRole FP_SENDER = UserRole.ADMIN;
 
     private Long resourceId;
@@ -54,13 +54,13 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
 
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void ensureWarehouseStock() {
-        relocationFixture.ensureStock(owner1StorageId, resourceId, 100.0);
-        refreshRoleSessions(UserRole.OWNER_1);
+        relocationFixture.ensureStock(primaryTestLocationId, resourceId, 100.0);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @Test(priority = 10)
@@ -69,7 +69,7 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testSendBetweenFlyPointsCreatedThenFinishedBySender() {
         CrewRegionScenario scenario = crewFixture.prepareTwoFlyPointsScenario("fp2fp-ok-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         Long fpA = scenario.flyPoint().getId();
         Long fpB = scenario.flyPointB().getId();
@@ -78,7 +78,7 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
         seedStockOnFlyPoint(fpA);
 
         ProductionStockAssertions.StockSnapshot beforeWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1,
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER,
                 Set.of(resourceId), "warehouse before FP→FP");
         ProductionStockAssertions.StockSnapshot beforeFpA = RelocationStockAssertions.capture(
                 apiExecutor, fpA, STOCK_READER,
@@ -103,7 +103,7 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
 
         ProductionStockAssertions.StockSnapshot afterWarehouse = RelocationStockAssertions.capture(
-                apiExecutor, warehouseId, UserRole.OWNER_1,
+                apiExecutor, warehouseId, UserRole.PRIMARY_LOCATION_OWNER,
                 Set.of(resourceId), "warehouse after finish");
         ProductionStockAssertions.StockSnapshot afterFpA = RelocationStockAssertions.capture(
                 apiExecutor, fpA, STOCK_READER,
@@ -132,7 +132,7 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
         StorageResponse crew = storageFixture.createCrewStorage(
                 scenario.unit().getId(), "fp2fp-neg-crew-");
         regionFixture.addRegionLocations(scenario.region().getId(), crew.getId());
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         Long fpA = scenario.flyPoint().getId();
         Long unitId = scenario.unit().getId();
@@ -240,7 +240,7 @@ public class FlyPointToFlyPointRelocationTest extends CrewApiTestBase {
     private void seedStockOnFlyPoint(Long flyPointId) {
         relocationFixture.createSendAndFinishBySender(
                 UserRole.ADMIN,
-                owner1StorageId,
+                primaryTestLocationId,
                 flyPointId,
                 resourceId,
                 ISSUE_AMOUNT);

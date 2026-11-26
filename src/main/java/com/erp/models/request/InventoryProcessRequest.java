@@ -14,4 +14,5 @@ import lombok.NoArgsConstructor;
 public class InventoryProcessRequest {
     private Long storageId;
     private String comment;
+    private String reason;
 }

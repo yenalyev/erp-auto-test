@@ -1,0 +1,25 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Existing storage-type matrix: invocation 3 = CREW, 4 = FLY_POINT. -->
+<suite name="Alerts child locations" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Child location alerts API">
+        <classes>
+            <class name="com.erp.tests.functional.alert.AlertStorageTypeApiTest">
+                <methods>
+                    <include name="alertPersistsForEveryInventoryStorageType" invocation-numbers="3 4"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Child location alerts UI">
+        <classes>
+            <class name="com.erp.tests.ui.AlertStorageTypeUiTest">
+                <methods>
+                    <include name="alertsPageShowsThresholdForEveryStorageType" invocation-numbers="3 4"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

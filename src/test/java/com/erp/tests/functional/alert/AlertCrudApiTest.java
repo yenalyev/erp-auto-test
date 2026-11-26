@@ -38,7 +38,7 @@ public class AlertCrudApiTest extends BaseFunctionalTest {
     public void setupAlertTests() {
         fixture = new AlertFixture(testContext, apiExecutor);
         new ResourceFixture(testContext, apiExecutor).prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         resourceId = resources.getFirst().getId();
         snapshot = fixture.snapshotStorageAlert(storageId, UserRole.ADMIN);

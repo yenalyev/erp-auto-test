@@ -50,12 +50,26 @@
     },
     "usage": {
       "type": "object",
-      "required": ["id", "name", "amount", "components"],
+      "required": ["id", "name", "components"],
+      "anyOf": [{"required": ["outputs"]}, {"required": ["amount"]}],
       "additionalProperties": true,
       "properties": {
         "id": { "type": "number" },
         "name": { "type": "string" },
         "amount": { "type": "number" },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["resource", "amount"],
+            "properties": {
+              "resource": { "$ref": "#/definitions/simpleEntity" },
+              "unit": { "type": ["string", "null"] },
+              "amount": { "type": "number" }
+            }
+          }
+        },
         "unit": { "type": ["string", "null"] },
         "storages": {
           "type": "array",

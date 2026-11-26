@@ -2,17 +2,24 @@ package com.erp.tests.functional.inventory;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.inventory.InventoryDataFactory;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.StorageFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.request.InventoryRequest;
 import com.erp.models.response.InventoryProcessResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.StorageItemResponse;
+import com.erp.models.response.StorageResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.Test;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.DataProvider;
 
 import java.util.List;
 import java.util.Map;
@@ -25,6 +32,28 @@ import static org.assertj.core.api.Assertions.within;
 @Feature("REQ-WMS-003 Conduct")
 public class InventoryConductApiTest extends InventoryApiTestBase {
 
+    private UserFixture ownerFixture;
+    private UserFixture.BusinessActor inventoryOwner;
+
+    @BeforeClass(alwaysRun = true)
+    public void assignLocationOwnerWithInventoryWriteAccess() {
+        ownerFixture = new UserFixture(testContext, apiExecutor);
+        StorageResponse storage = new StorageFixture(testContext, apiExecutor)
+                .getById(UserRole.ADMIN, primaryTestLocationId);
+        UserFixture.BusinessActor owner = ownerFixture.createBusinessActor(
+                getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
+        inventoryOwner = owner;
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, owner.username(), owner.password());
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanupLocationOwner() {
+        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
+        if (ownerFixture != null) {
+            ownerFixture.deactivateTrackedUsers();
+        }
+    }
+
     @Test(priority = 10)
     @TestCaseId("TC-WMS-003-005")
     @Story("Owner can conduct when session open")
@@ -32,20 +61,20 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     public void ownerCanConductWhenSessionOpen() {
         String reason = "Підозра на розбіжність залишку";
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                owner1StorageId, UserRole.OWNER_1, reason);
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, reason);
         inventoryFixture.approveInventory(
-                owner1StorageId, UserRole.ADMIN, "Погоджено для звірки");
-        double stock = inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.OWNER_1);
+                primaryTestLocationId, UserRole.ADMIN, "Погоджено для звірки");
+        double stock = inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(stock).isGreaterThan(0);
 
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.OWNER_1);
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(
                         items, Map.of(anchorResourceId, stock + 1.0)).toBuilder()
                 .comment("Фактичний залишок підтверджено")
                 .build();
-        inventoryFixture.conductInventory(owner1StorageId, UserRole.OWNER_1, request);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, request);
 
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.OWNER_1).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER).getState())
                 .isEqualTo("CLOSED");
         InventoryProcessResponse completed = inventoryFixture.requireInventoryProcess(
                 requested.getId(), UserRole.ADMIN);
@@ -65,43 +94,44 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void ownerCannotSubmitCompletedInventoryTwice() {
         inventoryFixture.requestInventory(
-                owner1StorageId, UserRole.OWNER_1, "Разова контрольна звірка");
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Разова контрольна звірка");
         inventoryFixture.approveInventory(
-                owner1StorageId, UserRole.ADMIN, "Погоджено");
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.OWNER_1);
+                primaryTestLocationId, UserRole.ADMIN, "Погоджено");
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(items, Map.of()).toBuilder()
                 .comment("Результат першого проведення")
                 .build();
 
-        inventoryFixture.conductInventory(owner1StorageId, UserRole.OWNER_1, request);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, request);
         Response repeated = inventoryFixture.conductInventoryRaw(
-                owner1StorageId, UserRole.OWNER_1, request);
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, request);
 
         assertThat(repeated.statusCode()).isEqualTo(403);
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.OWNER_1).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER).getState())
                 .isEqualTo("CLOSED");
     }
 
     @Test(priority = 18)
     @TestCaseId("TC-INV-PROC-007")
-    @Story("Completed inventory history stores before, delta and after amounts")
+    @Story("Completed inventory history stores changed resource and delta")
     @Severity(SeverityLevel.CRITICAL)
-    public void completedInventoryHistoryStoresBeforeDeltaAndAfter() {
+    @Description("Історія зберігає ідентичність ресурсу, залишки до й після та різницю для змінених ресурсів.")
+    public void completedInventoryHistoryStoresResourceDelta() {
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                owner1StorageId, UserRole.OWNER_1, "Перевірка історії результату");
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Перевірка історії результату");
         inventoryFixture.approveInventory(
-                owner1StorageId, UserRole.ADMIN, "Погоджено для перевірки історії");
+                primaryTestLocationId, UserRole.ADMIN, "Погоджено для перевірки історії");
         double before = inventoryFixture.getResourceStock(
-                owner1StorageId, anchorResourceId, UserRole.OWNER_1);
+                primaryTestLocationId, anchorResourceId, UserRole.PRIMARY_LOCATION_OWNER);
         double after = before + 3.0;
         List<StorageItemResponse> items = inventoryFixture.listItems(
-                owner1StorageId, UserRole.OWNER_1);
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(
                         items, Map.of(anchorResourceId, after)).toBuilder()
                 .comment("Збережено результат звірки")
                 .build();
 
-        inventoryFixture.conductInventory(owner1StorageId, UserRole.OWNER_1, request);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, request);
         InventoryProcessResponse completed = inventoryFixture.requireInventoryProcess(
                 requested.getId(), UserRole.ADMIN);
         com.fasterxml.jackson.databind.JsonNode resourceDiff = completed.getDiff().findValue("resourceId");
@@ -112,17 +142,109 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
                 .orElseThrow(() -> new AssertionError(
                         "No diff row for resource " + anchorResourceId + ": " + completed.getDiff()));
 
-        assertThat(row.hasNonNull("beforeAmount"))
-                .as("Result row must contain 'було' (beforeAmount): %s", row)
-                .isTrue();
+        assertThat(row.path("resourceName").asText()).isNotBlank();
         assertThat(row.path("diffAmount").asDouble())
-                .as("Result row must contain 'що змінилося'")
+                .as("Історія зберігає різницю фактичного й попереднього залишків")
                 .isCloseTo(3.0, within(0.01));
-        assertThat(row.hasNonNull("afterAmount"))
-                .as("Result row must contain 'стало' (afterAmount): %s", row)
-                .isTrue();
+        assertThat(row.path("beforeAmount").isNumber()).isTrue();
+        assertThat(row.path("afterAmount").isNumber()).isTrue();
         assertThat(row.path("beforeAmount").asDouble()).isCloseTo(before, within(0.01));
         assertThat(row.path("afterAmount").asDouble()).isCloseTo(after, within(0.01));
+    }
+
+    @DataProvider(name = "completionComments")
+    public Object[][] completionComments() {
+        return new Object[][] {
+                {UserRole.PRIMARY_LOCATION_OWNER, "Фактичний перерахунок\nРядок 2: <b>текст</b> & 'лапки'", "Фактичний перерахунок\nРядок 2: <b>текст</b> & 'лапки'"},
+                {UserRole.ADMIN, "я".repeat(1000), "я".repeat(1000)},
+                {UserRole.PRIMARY_LOCATION_OWNER, null, null},
+                {UserRole.ADMIN, "   ", null}
+        };
+    }
+
+    @Test(priority = 19, dataProvider = "completionComments")
+    @TestCaseId("TC-INV-CLOSED-001")
+    @Story("Completion comment and author persist independently for each process")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("""
+            Клієнт надсилає PUT /storages/{id}/inventory: повний resources snapshot з GET,
+            одна змінена кількість і comment. GET списку CLOSED повертає completedComment
+            та фактичного виконавця; requestedComment/resolutionComment не підміняються.
+            Наступне проведення на тій самій локації не змінює попередній запис.
+            """)
+    public void completedCommentAndAuthorAreIsolated(UserRole role, String comment, String expected) {
+        InventoryProcessResponse first = inventoryFixture.requestInventory(
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Причина запиту");
+        InventoryProcessResponse approved = inventoryFixture.approveInventory(
+                primaryTestLocationId, UserRole.ADMIN, "Коментар погодження");
+        List<StorageItemResponse> before = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
+        double amount = inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN);
+        inventoryFixture.conductInventory(primaryTestLocationId, role,
+                InventoryDataFactory.mergeWithExisting(before, Map.of(anchorResourceId, amount + 1))
+                        .toBuilder().comment(comment).build());
+
+        InventoryProcessResponse completed = closedProcess(first.getId());
+        assertThat(completed.getCompletedComment()).isEqualTo(expected);
+        assertThat(completed.getCompletedBy()).isEqualTo(
+                role == UserRole.PRIMARY_LOCATION_OWNER ? inventoryOwner.username() : UserRole.ADMIN.getUsername());
+        assertThat(completed.getRequestedComment()).isEqualTo(first.getRequestedComment());
+        assertThat(completed.getRequestedBy()).isEqualTo(first.getRequestedBy());
+        assertThat(completed.getResolutionComment()).isEqualTo(approved.getResolutionComment());
+        assertThat(completed.getResolutionBy()).isEqualTo(approved.getResolutionBy());
+        assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN))
+                .isCloseTo(amount + 1, within(0.01));
+        Map<Long, Double> expectedStock = new java.util.TreeMap<>();
+        before.forEach(item -> expectedStock.put(item.getResource().getId(), item.getAmount()));
+        expectedStock.put(anchorResourceId, amount + 1);
+        Map<Long, Double> actualStock = new java.util.TreeMap<>();
+        inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN)
+                .forEach(item -> actualStock.put(item.getResource().getId(), item.getAmount()));
+        assertThat(actualStock).as("Повний snapshot: змінено лише обраний ресурс").isEqualTo(expectedStock);
+
+        InventoryProcessResponse second = inventoryFixture.requestInventory(
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Наступна перевірка");
+        inventoryFixture.approveInventory(primaryTestLocationId, UserRole.ADMIN, null);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.ADMIN,
+                InventoryDataFactory.mergeWithExisting(
+                        inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN),
+                        Map.of(anchorResourceId, amount + 2))
+                        .toBuilder().comment("Інший коментар").build());
+        assertThat(closedProcess(second.getId()).getCompletedComment()).isEqualTo("Інший коментар");
+        assertThat(closedProcess(first.getId())).usingRecursiveComparison().isEqualTo(completed);
+    }
+
+    @Test(priority = 19)
+    @TestCaseId("TC-INV-CLOSED-002")
+    @Story("Rejection and manual close do not invent completion details")
+    @Severity(SeverityLevel.NORMAL)
+    public void rejectedAndManuallyClosedProcessesHaveNoCompletionComment() {
+        InventoryProcessResponse rejected = inventoryFixture.requestInventory(
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Причина відхиленого запиту");
+        inventoryFixture.rejectInventory(primaryTestLocationId, UserRole.ADMIN, "Пояснення відхилення");
+        InventoryProcessResponse rejectedAfter = inventoryFixture.requireInventoryProcess(rejected.getId(), UserRole.ADMIN);
+        assertThat(rejectedAfter.getState()).isEqualTo("REJECTED");
+        assertThat(rejectedAfter.getCompletedComment()).isNull();
+        assertThat(rejectedAfter.getCompletedBy()).isNull();
+        assertThat(rejectedAfter.getResolutionComment()).isEqualTo("Пояснення відхилення");
+
+        InventoryProcessResponse manual = inventoryFixture.requestInventory(
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Запит для ручного закриття");
+        inventoryFixture.approveInventory(primaryTestLocationId, UserRole.ADMIN, "Рішення адміністратора");
+        inventoryFixture.closeSession(primaryTestLocationId);
+        InventoryProcessResponse closed = closedProcess(manual.getId());
+        assertThat(closed.getCompletedComment()).isNull();
+        assertThat(closed.getCompletedBy()).isNull();
+        assertThat(closed.getResolutionComment()).isEqualTo("Рішення адміністратора");
+        assertThat(inventoryFixture.requireInventoryProcess(rejected.getId(), UserRole.ADMIN))
+                .usingRecursiveComparison().isEqualTo(rejectedAfter);
+    }
+
+    private InventoryProcessResponse closedProcess(long processId) {
+        return inventoryFixture.listInventoryProcesses(UserRole.ADMIN, Map.of(
+                        "states", "CLOSED", "parentStorageId", primaryTestLocationId,
+                        "page", 0, "size", 100, "sort", "requestedAt,desc")).stream()
+                .filter(process -> process.getId().equals(processId))
+                .findFirst().orElseThrow(() -> new AssertionError("Closed process not found: " + processId));
     }
 
     @Test(priority = 20)
@@ -130,13 +252,13 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Story("Owner updates resource amount")
     @Severity(SeverityLevel.CRITICAL)
     public void ownerUpdatesResourceAmount() {
-        inventoryFixture.openSession(owner1StorageId);
-        double before = inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.OWNER_1);
+        inventoryFixture.openSession(primaryTestLocationId);
+        double before = inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.PRIMARY_LOCATION_OWNER);
         double target = before + 5.0;
 
-        inventoryFixture.setResourceAmount(owner1StorageId, UserRole.OWNER_1, anchorResourceId, target);
+        inventoryFixture.setResourceAmount(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, anchorResourceId, target);
 
-        assertThat(inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.OWNER_1))
+        assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.PRIMARY_LOCATION_OWNER))
                 .isCloseTo(target, within(0.01));
     }
 
@@ -146,20 +268,20 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Від’ємний фактичний залишок під час інвентаризації відхиляється; обліковий залишок не змінюється.")
     public void negativeInventoryAmountIsRejected() {
-        inventoryFixture.openSession(owner1StorageId);
+        inventoryFixture.openSession(primaryTestLocationId);
         double before = inventoryFixture.getResourceStock(
-                owner1StorageId, anchorResourceId, UserRole.ADMIN);
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.ADMIN);
+                primaryTestLocationId, anchorResourceId, UserRole.ADMIN);
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(
                 items, Map.of(anchorResourceId, -1.0));
 
         Response response = inventoryFixture.conductInventoryRaw(
-                owner1StorageId, UserRole.ADMIN, request);
+                primaryTestLocationId, UserRole.ADMIN, request);
         assertThat(response.statusCode()).isEqualTo(400);
-        assertThat(inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.ADMIN))
+        assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN))
                 .as("Відхилена інвентаризація не змінює залишок")
                 .isCloseTo(before, within(0.01));
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.ADMIN).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
                 .isEqualTo("OPEN");
     }
 
@@ -170,20 +292,20 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     public void adminUpdatesResourceAmount() {
         String reason = "Адміністративна звірка";
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                owner1StorageId, UserRole.ADMIN, reason);
+                primaryTestLocationId, UserRole.ADMIN, reason);
         inventoryFixture.approveInventory(
-                owner1StorageId, UserRole.ADMIN, "Відкрито адміністратором");
-        double before = inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.ADMIN);
+                primaryTestLocationId, UserRole.ADMIN, "Відкрито адміністратором");
+        double before = inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN);
         double target = Math.max(1.0, before - 2.0);
 
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.ADMIN);
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(
                 items, Map.of(anchorResourceId, target)).toBuilder()
                 .comment("Результат адміністративної звірки")
                 .build();
-        inventoryFixture.conductInventory(owner1StorageId, UserRole.ADMIN, request);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.ADMIN, request);
 
-        assertThat(inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.ADMIN))
+        assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN))
                 .isCloseTo(target, within(0.01));
         InventoryProcessResponse completed = inventoryFixture.requireInventoryProcess(
                 requested.getId(), UserRole.ADMIN);
@@ -198,12 +320,12 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Story("Conduct blocked when session closed")
     @Severity(SeverityLevel.CRITICAL)
     public void conductBlockedWhenSessionClosed() {
-        double amount = inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.OWNER_1);
+        double amount = inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.PRIMARY_LOCATION_OWNER);
         InventoryRequest request = InventoryDataFactory.seedAmounts(
                 Map.of(anchorResourceId, amount + 1.0));
 
         Response response = inventoryFixture.conductInventoryRaw(
-                owner1StorageId, UserRole.OWNER_1, request);
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, request);
         assertThat(response.statusCode()).isEqualTo(403);
     }
 
@@ -212,19 +334,19 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Story("Add resource not previously on storage")
     @Severity(SeverityLevel.CRITICAL)
     public void addResourceNotOnStorage() {
-        inventoryFixture.openSession(owner1StorageId);
+        inventoryFixture.openSession(primaryTestLocationId);
         List<ResourceResponse> catalog = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         ResourceResponse newResource = inventoryFixture.pickResourceNotOnStorage(
-                owner1StorageId, UserRole.ADMIN, catalog);
+                primaryTestLocationId, UserRole.ADMIN, catalog);
 
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.ADMIN);
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(
                 items, Map.of(newResource.getId(), 5.0));
-        inventoryFixture.conductInventory(owner1StorageId, UserRole.ADMIN, request);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.ADMIN, request);
 
         trackStorageResourceForCleanup(newResource.getId());
 
-        assertThat(inventoryFixture.getResourceStock(owner1StorageId, newResource.getId(), UserRole.ADMIN))
+        assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, newResource.getId(), UserRole.ADMIN))
                 .isCloseTo(5.0, within(0.01));
     }
 
@@ -233,14 +355,14 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Story("Remove resource from storage via inventory")
     @Severity(SeverityLevel.CRITICAL)
     public void removeResourceFromStorage() {
-        inventoryFixture.openSession(owner1StorageId);
-        relocationFixture.ensureStock(owner1StorageId, anchorResourceId, 10.0);
+        inventoryFixture.openSession(primaryTestLocationId);
+        relocationFixture.ensureStock(primaryTestLocationId, anchorResourceId, 10.0);
 
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.ADMIN);
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
         InventoryRequest request = InventoryDataFactory.copyExcept(items, anchorResourceId);
-        inventoryFixture.conductInventory(owner1StorageId, UserRole.ADMIN, request);
+        inventoryFixture.conductInventory(primaryTestLocationId, UserRole.ADMIN, request);
 
-        assertThat(inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.ADMIN))
+        assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN))
                 .isCloseTo(0.0, within(0.01));
     }
 
@@ -249,12 +371,12 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Story("Owner 2 cannot conduct on Owner 1 storage")
     @Severity(SeverityLevel.CRITICAL)
     public void owner2CannotConductOnOwner1Storage() {
-        inventoryFixture.openSession(owner1StorageId);
-        List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, UserRole.ADMIN);
+        inventoryFixture.openSession(primaryTestLocationId);
+        List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
         InventoryRequest request = InventoryDataFactory.mergeWithExisting(items, Map.of());
 
         Response response = inventoryFixture.conductInventoryRaw(
-                owner1StorageId, UserRole.OWNER_2, request);
+                primaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER, request);
         assertThat(response.statusCode()).isEqualTo(403);
     }
 }

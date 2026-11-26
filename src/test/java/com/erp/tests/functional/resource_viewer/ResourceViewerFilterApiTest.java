@@ -23,6 +23,8 @@ import com.erp.models.response.ResourceCategoryResponse;
 import com.erp.models.response.ResourceRelocationSumViewerResponse;
 import com.erp.models.response.ResourceRelocationViewerResponse;
 import com.erp.models.response.ResourceResponse;
+import com.erp.models.response.ResourceViewerReceiverGroupResponse;
+import com.erp.models.response.StorageHierarchyResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
@@ -502,8 +504,8 @@ public class ResourceViewerFilterApiTest extends BaseFunctionalTest {
     @Description("""
             UI за замовчуванням фільтрує CREATED / FINISHED / AUTO_FINISHED.
             1) Активна видача видима з UI states і невидима з states=CANCELLED|RETURNED.
-            2) Якщо вдається перевести в RETURNED (API CREATED→cancel або DB ordinal) —
-               з UI states рядок зникає з journal/sums.
+            2) API переходить з CREATED у CANCELLED, потім у RETURNED.
+               В обох станах видачі немає в журналі та сумах UI states.
             """)
     public void testCancelledAndReturnedExcludedByUiStates() {
         String suffix = uniqueSuffix();
@@ -512,6 +514,7 @@ public class ResourceViewerFilterApiTest extends BaseFunctionalTest {
 
         RelocationResponse sent = relocationFixture.createSend(
                 UserRole.ADMIN, productionStorageId, receiverUnitId, alcohol.getId(), RELOCATE_AMOUNT);
+        assertThat(sent.getState()).as("Видача в дорозі перед скасуванням").isEqualTo(RelocationState.CREATED);
 
         Map<String, Object> uiParams = viewerParams(List.of(alcohol.getId()));
         uiParams.put("states", UI_ACTIVE_STATES);
@@ -531,141 +534,96 @@ public class ResourceViewerFilterApiTest extends BaseFunctionalTest {
                 .as("активна видача не потрапляє у фільтр CANCELLED|RETURNED")
                 .doesNotContain(sent.getId());
 
-        if (!tryForceRelocationReturned(sent)) {
-            Allure.step("Lifecycle RETURNED недоступний без БД (state=" + sent.getState() + ") — "
-                    + "перевірено лише фільтр states");
-            return;
-        }
+        RelocationResponse cancelled = relocationFixture.resolve(
+                UserRole.ADMIN, sent.getId(), receiverUnitId, RelocationState.CANCELLED);
+        assertThat(cancelled.getState()).isEqualTo(RelocationState.CANCELLED);
+        assertTerminalRelocationExcluded(uiParams, sent, alcohol.getId(), RelocationState.CANCELLED, 1);
 
-        // BomKey кешує за фільтром — змінюємо end після DB/API mutate.
+        RelocationResponse returned = relocationFixture.resolve(
+                UserRole.ADMIN, sent.getId(), productionStorageId, RelocationState.RETURNED);
+        assertThat(returned.getState()).isEqualTo(RelocationState.RETURNED);
+        assertTerminalRelocationExcluded(uiParams, sent, alcohol.getId(), RelocationState.RETURNED, 2);
+    }
+
+    private void assertTerminalRelocationExcluded(Map<String, Object> uiParams, RelocationResponse sent,
+                                                   Long resourceId, RelocationState state, int extraDays) {
+        // BomKey кешує за фільтром. Кожному стану відповідає окрема межа періоду.
         Map<String, Object> afterParams = new HashMap<>(uiParams);
-        afterParams.put("end", LocalDate.now().plusDays(1).toString());
+        afterParams.put("end", LocalDate.now().plusDays(extraDays).toString());
 
         assertThat(fetchJournal(afterParams).stream().map(ResourceRelocationViewerResponse::getRelocationId).toList())
-                .as("після RETURNED немає в journal з UI states")
+                .as("після %s немає в journal з UI states", state)
                 .doesNotContain(sent.getId());
-        assertThat(amountOf(fetchSums(afterParams), alcohol.getId()))
-                .as("після RETURNED сума 0 з UI states")
+        assertThat(amountOf(fetchSums(afterParams), resourceId))
+                .as("після %s сума 0 з UI states", state)
                 .isCloseTo(0.0, within(0.001));
     }
 
     @Test(priority = 70)
     @TestCaseId("TC-RVW-API-016")
-    @Story("Receiver groups ПМ 414 / СБС / Інші")
+    @Story("Receiver tree groups match the journal")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("""
-            UI чекбокси шлють unit414Pm / unitSbsExcept414Pm / unitsOther (назви з business_unit_filter).
-            Видача на типовий UNIT (не ПМ 414 / не СБС): видно з unitsOther=Інші;
-            не видно лише з unit414Pm або unitSbsExcept414Pm.
-            """)
+    @Description("Корені дерева шлють unit414Pm / unitSbsExcept414Pm / unitsOther. Контрольний отримувач належить групі з актуального дерева, без припущення що це Інші")
     public void testReceiverUnitGroupFilters() {
-        String suffix = uniqueSuffix();
-        ResourceResponse alcohol = resourceFixture.createUniqueResource("RVW-UG-" + suffix);
-        relocationFixture.ensureStock(productionStorageId, alcohol.getId(), STOCK_PAD);
+        ResourceResponse resource = resourceFixture.createUniqueResource("RVW-UG-" + uniqueSuffix());
+        relocationFixture.ensureStock(productionStorageId, resource.getId(), STOCK_PAD);
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.ADMIN, productionStorageId, receiverUnitId, alcohol.getId(), RELOCATE_AMOUNT);
-
-        Map<String, Object> otherOnly = new HashMap<>();
-        otherOnly.put("resourceIds", List.of(alcohol.getId()));
-        otherOnly.put("unitsOther", FILTER_OTHER);
-
-        List<Long> otherIds = fetchJournal(otherOnly).stream()
-                .map(ResourceRelocationViewerResponse::getRelocationId)
-                .toList();
-        if (!otherIds.contains(sent.getId())) {
-            throw new SkipException(
-                    "receiverUnitId=" + receiverUnitId + " не входить у фільтр «Інші» "
-                            + "(перевірте business_unit_filter / дерево ПМ 414·СБС)");
+                UserRole.ADMIN, productionStorageId, receiverUnitId, resource.getId(), RELOCATE_AMOUNT);
+        String matchingGroup = receiverUnitGroup();
+        for (var group : receiverGroupParameters().entrySet()) {
+            Map<String, Object> params = new HashMap<>();
+            params.put("resourceIds", List.of(resource.getId()));
+            params.put(group.getValue(), group.getKey());
+            var ids = fetchJournal(params).stream().map(ResourceRelocationViewerResponse::getRelocationId).toList();
+            if (group.getKey().equals(matchingGroup)) {
+                assertThat(ids).as(group.getKey()).containsExactly(sent.getId());
+                assertThat(amountOf(fetchSums(params), resource.getId())).isCloseTo(RELOCATE_AMOUNT, within(0.001));
+            } else {
+                assertThat(ids).as(group.getKey()).isEmpty();
+                assertThat(amountOf(fetchSums(params), resource.getId())).isZero();
+            }
         }
-        assertThat(amountOf(fetchSums(otherOnly), alcohol.getId()))
-                .as("unitsOther=Інші включає видачу на типовий UNIT")
-                .isCloseTo(RELOCATE_AMOUNT, within(0.001));
-
-        Map<String, Object> pmOnly = new HashMap<>();
-        pmOnly.put("resourceIds", List.of(alcohol.getId()));
-        pmOnly.put("unit414Pm", FILTER_PM_414);
-        assertThat(fetchJournal(pmOnly).stream().map(ResourceRelocationViewerResponse::getRelocationId).toList())
-                .as("unit414Pm=ПМ 414 не включає типовий UNIT поза ПМ 414")
-                .doesNotContain(sent.getId());
-
-        Map<String, Object> sbsOnly = new HashMap<>();
-        sbsOnly.put("resourceIds", List.of(alcohol.getId()));
-        sbsOnly.put("unitSbsExcept414Pm", FILTER_SBS_EXCEPT_PM);
-        assertThat(fetchJournal(sbsOnly).stream().map(ResourceRelocationViewerResponse::getRelocationId).toList())
-                .as("unitSbsExcept414Pm не включає типовий UNIT поза СБС")
-                .doesNotContain(sent.getId());
     }
 
     @Test(priority = 71)
     @TestCaseId("TC-RVW-API-017")
-    @Story("receiverIds AND unit414Pm intersection")
+    @Story("Receiver IDs and unit groups are combined")
     @Severity(SeverityLevel.NORMAL)
-    @Description("""
-            Явний receiverIds + unit414Pm → AND (перетин). Якщо UNIT не в ПМ 414 —
-            порожній journal (guard NON_MATCHING_RECEIVER), навіть коли unitsOther сам показує рух.
-            """)
-    public void testReceiverIdsAndUnit414PmIntersection() {
-        String suffix = uniqueSuffix();
-        ResourceResponse alcohol = resourceFixture.createUniqueResource("RVW-AND-" + suffix);
-        relocationFixture.ensureStock(productionStorageId, alcohol.getId(), STOCK_PAD);
+    @Description("Явний receiverIds і корінь іншої групи об’єднуються (OR), як при спільному виборі в дереві; група сама не включає контрольне переміщення")
+    public void testReceiverIdsAndUnitGroupsAreCombined() {
+        ResourceResponse resource = resourceFixture.createUniqueResource("RVW-UNION-" + uniqueSuffix());
+        relocationFixture.ensureStock(productionStorageId, resource.getId(), STOCK_PAD);
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.ADMIN, productionStorageId, receiverUnitId, alcohol.getId(), RELOCATE_AMOUNT);
-
-        Map<String, Object> withOther = new HashMap<>();
-        withOther.put("resourceIds", List.of(alcohol.getId()));
-        withOther.put("receiverIds", receiverUnitId);
-        withOther.put("unitsOther", FILTER_OTHER);
-        List<Long> visible = fetchJournal(withOther).stream()
-                .map(ResourceRelocationViewerResponse::getRelocationId)
-                .toList();
-        if (!visible.contains(sent.getId())) {
-            throw new SkipException(
-                    "receiverUnitId=" + receiverUnitId + " не в «Інші» — AND-кейс з ПМ 414 нерелевантний");
-        }
-
-        Map<String, Object> andPm = new HashMap<>();
-        andPm.put("resourceIds", List.of(alcohol.getId()));
-        andPm.put("receiverIds", receiverUnitId);
-        andPm.put("unit414Pm", FILTER_PM_414);
-        assertThat(fetchJournal(andPm))
-                .as("receiverIds∩ПМ 414 порожній для UNIT поза ПМ 414")
-                .isEmpty();
-        assertThat(amountOf(fetchSums(andPm), alcohol.getId())).isCloseTo(0.0, within(0.001));
+                UserRole.ADMIN, productionStorageId, receiverUnitId, resource.getId(), RELOCATE_AMOUNT);
+        String matchingGroup = receiverUnitGroup();
+        var otherGroup = receiverGroupParameters().entrySet().stream()
+                .filter(e -> !e.getKey().equals(matchingGroup)).findFirst().orElseThrow();
+        Map<String, Object> params = new HashMap<>();
+        params.put("resourceIds", List.of(resource.getId()));
+        params.put(otherGroup.getValue(), otherGroup.getKey());
+        assertThat(fetchJournal(params)).as("інша група без явного отримувача").isEmpty();
+        params.put("receiverIds", receiverUnitId);
+        assertThat(fetchJournal(params)).extracting(ResourceRelocationViewerResponse::getRelocationId)
+                .as("група OR явний отримувач").containsExactly(sent.getId());
+        assertThat(amountOf(fetchSums(params), resource.getId())).isCloseTo(RELOCATE_AMOUNT, within(0.001));
     }
 
-    /**
-     * @return {@code true} if relocation was moved to RETURNED (API or DB); {@code false} if skipped.
-     */
-    private boolean tryForceRelocationReturned(RelocationResponse sent) {
-        if (sent.getState() == RelocationState.CREATED || sent.getState() == RelocationState.CANCELLED) {
-            Allure.step("API: CANCELLED → RETURNED для relocation " + sent.getId(), () -> {
-                if (sent.getState() == RelocationState.CREATED) {
-                    relocationFixture.resolve(
-                            UserRole.ADMIN, sent.getId(), receiverUnitId, RelocationState.CANCELLED);
-                }
-                relocationFixture.resolve(
-                        UserRole.ADMIN, sent.getId(), productionStorageId, RelocationState.RETURNED);
-            });
-            return true;
-        }
-        if (getDbHelper() == null) {
-            return false;
-        }
-        // Hibernate maps Relocation.state without @Enumerated → ORDINAL (smallint).
-        Allure.step("DB: UPDATE relocation.state=RETURNED(ordinal) id=" + sent.getId(), () -> {
-            String sql = "UPDATE relocation SET state = ? WHERE id = ?";
-            try (PreparedStatement ps = getDbHelper().getConnection().prepareStatement(sql)) {
-                ps.setInt(1, RelocationState.RETURNED.ordinal());
-                ps.setLong(2, sent.getId());
-                assertThat(ps.executeUpdate())
-                        .as("оновлено relocation id=%s", sent.getId())
-                        .isEqualTo(1);
-            } catch (SQLException e) {
-                throw new IllegalStateException(
-                        "Не вдалося оновити state relocation id=" + sent.getId() + ": " + e.getMessage(), e);
-            }
-        });
-        return true;
+    private Map<String, String> receiverGroupParameters() {
+        return Map.of(FILTER_PM_414, "unit414Pm", FILTER_SBS_EXCEPT_PM, "unitSbsExcept414Pm", FILTER_OTHER, "unitsOther");
+    }
+
+    private String receiverUnitGroup() {
+        Response response = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_VIEWER_RECEIVERS_GET, UserRole.RESOURCE_VIEWER);
+        assertThat(response.statusCode()).isEqualTo(200);
+        var groups = response.jsonPath().getList("", ResourceViewerReceiverGroupResponse.class).stream()
+                .filter(g -> containsReceiver(g.getStorages(), receiverUnitId)).map(ResourceViewerReceiverGroupResponse::getName).toList();
+        assertThat(groups).as("контрольний отримувач належить одній групі дерева").hasSize(1);
+        return groups.getFirst();
+    }
+
+    private boolean containsReceiver(List<StorageHierarchyResponse> nodes, Long id) {
+        return nodes.stream().anyMatch(n -> id.equals(n.getId())
+                || (n.getChildren() != null && containsReceiver(n.getChildren(), id)));
     }
 
     private TechnologicalMapResponse createMap(

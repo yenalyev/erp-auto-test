@@ -232,10 +232,19 @@ public class PlanExecutionPage extends BasePage {
         if (isTogglePressed(option)) {
             return this;
         }
-        page.waitForResponse(
-                r -> r.url().contains("/statistics/needed-resources") && "POST".equals(r.request().method()),
-                option::click);
+        var mode = Pattern.compile("\"includeProduced\"\\s*:\\s*" + enabled + "\\b");
+        var response = page.waitForResponse(r -> r.url().contains("/statistics/needed-resources")
+                && "POST".equals(r.request().method()) && r.request().postData() != null
+                && mode.matcher(r.request().postData()).find(), option::click);
+        org.assertj.core.api.Assertions.assertThat(response.status()).as("Requested needed-resources calculation").isEqualTo(200);
         return waitForNeededSettled();
+    }
+
+    public PlanExecutionPage waitForNeededAmount(String resourceName, double amount) {
+        page.waitForCondition(() -> isNeededRowVisible(resourceName)
+                        && Double.compare(getNeededAmount(resourceName), amount) == 0,
+                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        return this;
     }
 
     public PlanExecutionPage setOnlyShortages(boolean enabled) {
@@ -251,11 +260,9 @@ public class PlanExecutionPage extends BasePage {
     }
 
     public PlanExecutionPage selectNeededCategory(String categoryName) {
-        page.getByPlaceholder("Категорії").click();
-        page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(categoryName))
-                .first()
-                .click();
-        page.keyboard().press("Escape");
+        Locator input = page.getByTestId("category-multi-select-input").first();
+        findCategoryInTree(input, categoryName).click();
+        input.press("Escape");
         return waitForNeededSettled();
     }
 
@@ -570,6 +577,13 @@ public class PlanExecutionPage extends BasePage {
         return this;
     }
 
+    public PlanExecutionPage collapseOutOfPlanSection() {
+        Locator toggle = outOfPlanToggle();
+        if ("true".equals(toggle.getAttribute("aria-expanded"))) toggle.click();
+        page.waitForCondition(() -> "false".equals(outOfPlanToggle().getAttribute("aria-expanded")));
+        return this;
+    }
+
     public boolean isOutOfPlanProductRowVisible(String productName) {
         Locator row = outOfPlanTable().locator("tbody tr")
                 .filter(new Locator.FilterOptions().setHasText(productName));
@@ -612,18 +626,26 @@ public class PlanExecutionPage extends BasePage {
 
     /** Applies one or more values in the execution-page category multiselect. */
     public PlanExecutionPage selectExecutionCategories(String... categoryNames) {
-        Locator input = page.getByPlaceholder("Категорії").first();
-        input.click();
+        Locator input = page.getByTestId("category-multi-select-input").first();
         for (String categoryName : categoryNames) {
+            Locator item = findCategoryInTree(input, categoryName);
             page.waitForResponse(
                     r -> r.url().contains("/statistics/execution") && "POST".equals(r.request().method()),
-                    () -> page.getByRole(AriaRole.OPTION,
-                            new Page.GetByRoleOptions().setName(categoryName).setExact(true)).click());
+                    item::click);
         }
+        input.press("Escape");
         waitForExecutionDataSettled();
         // The fetch is complete before React commits the filtered table/empty state.
         page.waitForTimeout(300);
         return this;
+    }
+
+    private Locator findCategoryInTree(Locator input, String categoryName) {
+        input.click();
+        input.fill(categoryName);
+        return page.locator("[data-testid^='category-multi-select-item-']")
+                .filter(new Locator.FilterOptions()
+                        .setHas(page.getByText(categoryName, new Page.GetByTextOptions().setExact(true))));
     }
 
     public PlanExecutionPage searchExecutionProduct(String value) {

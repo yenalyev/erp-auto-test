@@ -28,11 +28,11 @@ FEAT_LOC = "REQ-REGION-001"
 FEAT_RES = "REQ-REGION-002"
 
 PRE_ADMIN = "@Admin залогінений. Середовище dev/staging."
-PRE_OWNER2 = (
-    "@Owner 2 залогінений. Підрозділ owner2.storage.id з accessMode=REGIONS (RESTRICTED). "
-    "У шапці SPA обрана локація Owner 2."
+PRE_REGIONAL_OWNER = (
+    "ADMIN створює підрозділ з accessMode=REGIONS (RESTRICTED) і тимчасового керівника з грантом на цей підрозділ. "
+    "Увійти тимчасовим керівником і обрати створений підрозділ у SPA."
 )
-PRE_OWNER1 = "@Owner 1 залогінений. Підрозділ з accessMode=FULL_ACCESS."
+PRE_FULL_ACCESS_OWNER = "ADMIN створює підрозділ з accessMode=FULL_ACCESS і тимчасового керівника з грантом на цей підрозділ. Увійти створеним керівником."
 
 
 def vis(
@@ -160,12 +160,12 @@ def location_region_cases() -> list[Case]:
             "TC-STR-REG-RBAC-001", FEAT_LOC, "AC-09",
             "RBAC — Owner не керує областями видимості",
             "POST/PUT/DELETE /storages/regions під @Owner → 403.",
-            priority="CRITICAL", preconditions=PRE_OWNER2, role_name=ROLE_OWNER,
+            priority="CRITICAL", preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER,
             tags="visibility-regions,rbac,negative", layer=None,
             steps=[
-                ("POST /storages/regions під Owner 2", "HTTP 403"),
-                ("PUT /storages/regions/{id} під Owner 2", "HTTP 403"),
-                ("DELETE /storages/regions/{id} під Owner 2", "HTTP 403"),
+                ("POST /storages/regions від тимчасового керівника REGIONS", "HTTP 403"),
+                ("PUT /storages/regions/{id} від тимчасового керівника REGIONS", "HTTP 403"),
+                ("DELETE /storages/regions/{id} від тимчасового керівника REGIONS", "HTTP 403"),
             ],
         ),
         vis(
@@ -212,31 +212,31 @@ def location_region_cases() -> list[Case]:
         vis(
             "TC-STR-REG-022", FEAT_LOC, "AC-13",
             "RESTRICTED без областей — лише себе в /names",
-            "GET /storages/names?isActive=true для Owner 2 без regions.",
+            "GET /storages/names?isActive=true для тимчасового керівника підрозділу REGIONS без областей.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("Purge regions/grants для Owner 2", "Scope чистий"),
-                ("GET /storages/names?isActive=true", "Рівно 1 запис — owner2.storage.id"),
+                ("Підготувати новий підрозділ REGIONS і керівника з грантом лише на цей підрозділ", "Scope чистий"),
+                ("GET /storages/names?isActive=true", "Рівно 1 запис із ID створеного підрозділу REGIONS"),
             ],
         ),
         vis(
             "TC-STR-REG-021", FEAT_LOC, "AC-14",
             "Контраст FULL_ACCESS vs REGIONS у /names",
-            "OWNER_1 ширший список; OWNER_2 — один id.",
-            preconditions=PRE_OWNER1, role_name=ROLE_OWNER, tags=api,
+            "Керівник FULL_ACCESS отримує ширший список. Керівник REGIONS бачить власний створений підрозділ.",
+            preconditions=PRE_FULL_ACCESS_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("GET /names під Owner 1", "Список > 1"),
-                ("GET /names під Owner 2 (REGIONS, без областей)", "Рівно 1 id"),
+                ("GET /names від тимчасового керівника FULL_ACCESS", "Список > 1"),
+                ("GET /names від тимчасового керівника REGIONS (REGIONS, без областей)", "Рівно 1 id"),
             ],
         ),
         vis(
             "TC-STR-REG-033", FEAT_LOC, "AC-15",
             "/names/my-units для REGIONS owner",
             "Лише власний internal unit.",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, severity="MINOR", tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, severity="MINOR", tags=api,
             steps=[
-                ("GET /storages/names/my-units", "HTTP 200; рівно 1 unit — owner2"),
+                ("GET /storages/names/my-units", "HTTP 200 з одним записом для створеного підрозділу REGIONS"),
             ],
         ),
         vis(
@@ -244,9 +244,9 @@ def location_region_cases() -> list[Case]:
             "REGIONS-область — alias у /names",
             "Ім'я області замість recipient.name; outsider прихований.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("Region accessMode=REGIONS; member=Owner 2", "Setup готовий"),
+                ("Створити область REGIONS і додати до неї тестовий підрозділ REGIONS як учасника", "Setup готовий"),
                 ("GET /storages/names?isActive=true", "region.name присутній; outsider відсутній"),
             ],
         ),
@@ -255,9 +255,9 @@ def location_region_cases() -> list[Case]:
             "FULL_ACCESS-область — реальні імена локацій",
             "У /names — storage.name локацій з набору.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("Region FULL_ACCESS з locations; member=Owner 2", "Setup готовий"),
+                ("Створити область FULL_ACCESS з локаціями та тестовим підрозділом REGIONS як учасником", "Setup готовий"),
                 ("GET /storages/names", "Реальні імена локацій з region.locations"),
             ],
         ),
@@ -266,9 +266,9 @@ def location_region_cases() -> list[Case]:
             "Alias локації в FULL_ACCESS region",
             "name у /names = alias локації.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("STORAGE з alias; FULL_ACCESS region; member Owner 2", "Setup готовий"),
+                ("Створити склад з аліасом і область FULL_ACCESS за участі тестового підрозділу REGIONS", "Setup готовий"),
                 ("GET /storages/names", "Запис з name=alias"),
             ],
         ),
@@ -277,9 +277,9 @@ def location_region_cases() -> list[Case]:
             "Union трьох областей — без дублікатів id",
             "Спільна локація з 3 regions → один запис у /names.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("Owner 2 member у 3 областях з shared location", "Setup готовий"),
+                ("Додати тестовий підрозділ REGIONS до трьох створених областей зі спільною локацією", "Setup готовий"),
                 ("GET /storages/names", "shared id з'являється рівно один раз"),
             ],
         ),
@@ -288,7 +288,7 @@ def location_region_cases() -> list[Case]:
             "Union × типи STORAGE/UNIT/PRODUCTION та accessMode",
             "Параметризований контракт /names для різних типів.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
                 ("DataProvider: 3 regions, shared location типу T", "Setup для кожного типу"),
                 ("GET /names", "Один запис без дублікатів; label за accessMode"),
@@ -309,9 +309,9 @@ def location_region_cases() -> list[Case]:
             "Explicit grant — реальне storage.name у /names",
             "Не alias області.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
-                ("Explicit grant visible←Owner 2", "Grant активний"),
+                ("Надати створеному підрозділу REGIONS прямий доступ до тестової локації", "Grant активний"),
                 ("GET /storages/names", "name=visible.name (не region.name)"),
             ],
         ),
@@ -320,10 +320,10 @@ def location_region_cases() -> list[Case]:
             "Send в межах області видимості",
             "POST send in-scope → CREATED; stock −N.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation", "REQ-WMS-001"],
             steps=[
-                ("Region member Owner 2; stock на sender", "Setup готовий"),
+                ("Додати створений підрозділ REGIONS як учасника тестової області. Підготувати запас відправника", "Setup готовий"),
                 ("POST /relocations/send на in-scope recipient", "HTTP 200; state=CREATED; stock −N"),
             ],
         ),
@@ -332,23 +332,23 @@ def location_region_cases() -> list[Case]:
             "Send на explicit grant локацію",
             "Grant дозволяє send.",
             priority="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
-                ("Explicit grant; stock Owner 2", "Setup готовий"),
+                ("Надати тестовому підрозділу REGIONS прямий доступ. Підготувати його запас", "Setup готовий"),
                 ("POST send на granted локацію", "HTTP 200; CREATED"),
             ],
         ),
         vis(
             "TC-REL-VIS-002", FEAT_LOC, "AC-23",
-            "Send поза областю — заборонено",
-            "Outsider не в /names → 4xx; stock без змін.",
+            "Видача поза областю читання за окремим правом",
+            "Видача поза /names залежить від relocation.create на джерелі.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
-                ("Outsider storage поза regions Owner 2", "Setup готовий"),
-                ("POST send recipient=outsider", "HTTP 4xx; stock sender не змінився"),
+                ("Перевірити відсутність одержувача в /names і порівняти двох акторів на одному джерелі", "Перший актор має лише читання, другий має relocation.create."),
+                ("Надіслати ту саму видачу обома акторами", "Читач отримав 403 без списання. Актор із relocation.create створив видачу і списав видану кількість."),
             ],
         ),
         vis(
@@ -356,7 +356,7 @@ def location_region_cases() -> list[Case]:
             "Send на REGIONS alias → anchor recipient",
             "recipient.id = recipientStorage після FINISHED.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
                 ("Region REGIONS; send на alias з /names", "HTTP 200"),
@@ -365,14 +365,14 @@ def location_region_cases() -> list[Case]:
         ),
         vis(
             "TC-REL-VIS-008", FEAT_LOC, "AC-25",
-            "Revoke grant — повторний send заборонено",
-            "Після revoke explicit grant send → 4xx.",
+            "Відкликання адресної видимості зберігає право видачі",
+            "За наявності relocation.create повторна видача проходить після відкликання читання одержувача.",
             severity="MINOR",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
-                ("Grant → send OK → revoke grant", "Revoke виконано"),
-                ("Повторний send на ту ж локацію", "HTTP 4xx"),
+                ("Надати видимість, видати і відкликати видимість одержувача", "Одержувач зник з /names."),
+                ("Повторити видачу з чинним relocation.create", "Видачу створено, видану кількість списано."),
             ],
         ),
         vis(
@@ -380,7 +380,7 @@ def location_region_cases() -> list[Case]:
             "UI — outsider відсутній у «Кому відправляю»",
             "Dropdown = GET /names; outsider не показується.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, layer="UI", tags=ui,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, layer="UI", tags=ui,
             cross=["relocation", "REQ-WMS-001-01-02"],
             steps=[
                 ("Відкрити форму видачі /relocations", "Форма завантажена"),
@@ -392,7 +392,7 @@ def location_region_cases() -> list[Case]:
             "UI — REGIONS alias у dropdown",
             "Опція = region.name, не recipient.name.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, layer="UI", tags=ui,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, layer="UI", tags=ui,
             cross=["relocation"],
             steps=[
                 ("Region REGIONS; форма видачі", "Setup готовий"),
@@ -404,7 +404,7 @@ def location_region_cases() -> list[Case]:
             "UI send на REGIONS alias → anchor",
             "POST send recipient.id = recipientStorage.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, layer="UI", tags=ui,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, layer="UI", tags=ui,
             cross=["relocation"],
             steps=[
                 ("Обрати alias області у dropdown; заповнити список продукції", "Форма готова"),
@@ -416,7 +416,7 @@ def location_region_cases() -> list[Case]:
             "UI dropdown без дублікатів (union regions)",
             "Combobox опції ⊆ API /names; shared location — один label.",
             priority="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, layer="UI", tags=ui,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, layer="UI", tags=ui,
             cross=["relocation"],
             steps=[
                 ("GET /names API — підрахунок shared id", "1 entry"),
@@ -427,7 +427,7 @@ def location_region_cases() -> list[Case]:
             "TC-STR-NAMES-001", FEAT_LOC, "AC-26",
             "Контракт GET /storages/names",
             "HTTP 200; schema; id + name для кожного елемента.",
-            preconditions=PRE_OWNER1, role_name=ROLE_OWNER, severity="MINOR", tags=api,
+            preconditions=PRE_FULL_ACCESS_OWNER, role_name=ROLE_OWNER, severity="MINOR", tags=api,
             steps=[
                 ("GET /storages/names?isActive=true", "HTTP 200; JSON schema; id+name не порожні"),
             ],
@@ -436,7 +436,7 @@ def location_region_cases() -> list[Case]:
             "TC-STR-NAMES-002", FEAT_LOC, "AC-19",
             "Унікальність id у /storages/names",
             "Без дублікатів для Combobox.",
-            preconditions=PRE_OWNER1, role_name=ROLE_OWNER, severity="MINOR", tags=api,
+            preconditions=PRE_FULL_ACCESS_OWNER, role_name=ROLE_OWNER, severity="MINOR", tags=api,
             steps=[
                 ("GET /storages/names?isActive=true", "size(unique ids) == size(list)"),
             ],
@@ -446,11 +446,11 @@ def location_region_cases() -> list[Case]:
             "Resolve FINISHED отримувачем у області",
             "Після in-scope send — resolve → stock +N.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
                 ("In-scope send CREATED", "Relocation створено"),
-                ("POST resolve під Owner 2", "state=FINISHED; stock recipient +N"),
+                ("POST resolve від тимчасового керівника REGIONS", "state=FINISHED; stock recipient +N"),
             ],
         ),
         vis(
@@ -458,7 +458,7 @@ def location_region_cases() -> list[Case]:
             "Resolve з outsider storageId → 4xx",
             "Outsider не може resolve чужого переміщення.",
             priority="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
                 ("CREATED relocation in-scope", "id відомий"),
@@ -470,7 +470,7 @@ def location_region_cases() -> list[Case]:
             "REGIONS alias + send in-scope",
             "/names містить region.name; send дозволено.",
             priority="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
                 ("GET /names", "region.name присутній"),
@@ -498,11 +498,11 @@ def resource_region_cases() -> list[Case]:
             "TC-STR-RES-RBAC-001", FEAT_RES, "AC-04",
             "RBAC — Owner не керує ресурсами області",
             "PUT/DELETE .../regions/{id}/resources під Owner → 403.",
-            priority="CRITICAL", preconditions=PRE_OWNER2, role_name=ROLE_OWNER,
+            priority="CRITICAL", preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER,
             tags="visibility-resources,rbac,negative", layer=None,
             steps=[
-                ("PUT .../regions/{id}/resources під Owner 2", "HTTP 403"),
-                ("DELETE .../regions/{id}/resources під Owner 2", "HTTP 403"),
+                ("PUT .../regions/{id}/resources від тимчасового керівника REGIONS", "HTTP 403"),
+                ("DELETE .../regions/{id}/resources від тимчасового керівника REGIONS", "HTTP 403"),
             ],
         ),
         vis(
@@ -510,7 +510,7 @@ def resource_region_cases() -> list[Case]:
             "RESTRICTED без областей — autocomplete порожній",
             "GET /resources/autocomplete?storageId= без RESOURCES regions.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
                 ("Unit REGIONS без RESOURCES regions", "Setup готовий"),
                 ("GET /resources/autocomplete?storageId={unit}", "Порожній або без тестових id"),
@@ -521,7 +521,7 @@ def resource_region_cases() -> list[Case]:
             "Member бачить лише granted ресурси",
             "Autocomplete + GET page фільтрують hidden.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
                 ("Region RESOURCES: granted + hidden поза областю", "Setup готовий"),
                 ("GET autocomplete та GET /resources page", "granted є; hidden відсутній"),
@@ -532,7 +532,7 @@ def resource_region_cases() -> list[Case]:
             "Union двох областей RESOURCES",
             "Autocomplete = union без дублікатів id.",
             severity="MINOR",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
                 ("2 regions RESOURCES на одному unit; різні resources", "Setup готовий"),
                 ("GET autocomplete", "Union обох наборів; unique ids"),
@@ -543,7 +543,7 @@ def resource_region_cases() -> list[Case]:
             "FULL_ACCESS vs RESTRICTED — ширина номенклатури",
             "FULL autocomplete ширший за RESTRICTED+1 region.",
             severity="MINOR",
-            preconditions=PRE_OWNER1, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_FULL_ACCESS_OWNER, role_name=ROLE_OWNER, tags=api,
             steps=[
                 ("FULL unit vs RESTRICTED з 1 granted", "Setup готовий"),
                 ("Порівняти autocomplete count", "FULL > RESTRICTED"),
@@ -564,7 +564,7 @@ def resource_region_cases() -> list[Case]:
             "Inventory PUT — ресурс поза областю → 400",
             "Guard 4.2: hidden resource у inventory session.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["REQ-WMS-003"],
             steps=[
                 ("Inventory session на RESTRICTED unit; hidden поза region", "sessionId відомий"),
@@ -576,7 +576,7 @@ def resource_region_cases() -> list[Case]:
             "Inventory PUT — ресурс з області → 200",
             "Visible resource оновлює stock.",
             severity="MINOR",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["REQ-WMS-003"],
             steps=[
                 ("Visible у RESOURCES region; inventory session", "sessionId відомий"),
@@ -588,7 +588,7 @@ def resource_region_cases() -> list[Case]:
             "Auto-grant 2.2 — INTERNAL receive outOfScope",
             "Receive розширює autocomplete + stock.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation", "REQ-WMS-001"],
             steps=[
                 ("outOfScope поза region; send+resolve на RESTRICTED unit", "Receive виконано"),
@@ -615,7 +615,7 @@ def resource_region_cases() -> list[Case]:
             "Auto-grant після internal relocation receive",
             "Ресурс поза region з'являється в autocomplete.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
                 ("Resource поза region; receive internal на unit", "Receive FINISHED"),
@@ -627,7 +627,7 @@ def resource_region_cases() -> list[Case]:
             "Send ресурсом з області RESOURCES",
             "POST send in-scope resource → 200.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation", "REQ-WMS-001-01-03"],
             steps=[
                 ("Resource у RESOURCES region; stock на sender", "Setup готовий"),
@@ -636,24 +636,24 @@ def resource_region_cases() -> list[Case]:
         ),
         vis(
             "TC-REL-VIS-011", FEAT_RES, "AC-15",
-            "Send ресурсом поза областю RESOURCES → 4xx",
-            "Resource guard на send.",
+            "Видача ресурсу поза областю читання одержувача",
+            "Ресурс може бути відсутній в autocomplete одержувача, якщо відправник має право видачі та залишок.",
             priority="CRITICAL", severity="CRITICAL",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, tags=api,
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, tags=api,
             cross=["relocation"],
             steps=[
-                ("hidden resource не в autocomplete", "Setup готовий"),
-                ("POST send з hidden resource (прямий API)", "HTTP 4xx"),
+                ("Перевірити, що ресурс є на джерелі та відсутній в autocomplete одержувача", "Відправник має relocation.create на джерелі."),
+                ("Створити видачу через API", "Видачу створено, видану кількість списано з джерела."),
             ],
         ),
         vis(
             "TC-WMS-REG-RES-016", FEAT_RES, "AC-16",
             "UI — «Список продукції» лише in-scope ресурси",
             "RESTRICTED owner: autocomplete ресурсів на формі видачі фільтрується областями.",
-            preconditions=PRE_OWNER2, role_name=ROLE_OWNER, layer="UI", tags="visibility-resources,ui",
+            preconditions=PRE_REGIONAL_OWNER, role_name=ROLE_OWNER, layer="UI", tags="visibility-resources,ui",
             cross=["REQ-WMS-001-01-03"],
             steps=[
-                ("Відкрити форму видачі під Owner 2 (REGIONS)", "Форма завантажена"),
+                ("Відкрити форму видачі від тимчасового керівника REGIONS (REGIONS)", "Форма завантажена"),
                 ("Autocomplete «Оберіть ресурс»", "Лише in-scope; hidden відсутній"),
             ],
         ),
@@ -710,9 +710,9 @@ def acceptance_criteria() -> list[tuple]:
         ("AC-20", "Одна локація може входити в кілька областей"),
         ("AC-21", "Explicit grant показує реальне storage.name у /names (не alias області)"),
         ("AC-22", "@Owner може send на in-scope локацію (member області або explicit grant)"),
-        ("AC-23", "@Owner не може send на локацію поза областями видимості"),
+        ("AC-23", "API-видача поза областю читання дозволена за relocation.create на джерелі. Без права API повертає 403 без зміни залишків. Підтвердження отримання перевіряє доступ до одержувача."),
         ("AC-24", "Send на REGIONS-alias → recipient.id = recipientStorage (anchor)"),
-        ("AC-25", "Після revoke explicit grant повторний send заборонено"),
+        ("AC-25", "Відкликання адресної видимості прибирає одержувача з /names. Окреме право relocation.create на джерелі дозволяє повторну видачу."),
         ("AC-26", "UI dropdown «Кому відправляю» = GET /names: без outsider; для REGIONS — ім'я області"),
     ]
     res = [
@@ -730,7 +730,7 @@ def acceptance_criteria() -> list[tuple]:
         ("AC-12", "Internal receive outOfScope-ресурсу автоматично розширює видимість + stock (2.2)"),
         ("AC-13", "Після отримання від зовнішнього постачальника ресурс поза областю підрозділу стає доступним у виборі та залишках."),
         ("AC-14", "Send ресурсом з області RESOURCES → дозволено"),
-        ("AC-15", "Send ресурсом поза областю RESOURCES → 4xx"),
+        ("AC-15", "За relocation.create на джерелі можна видати наявний ресурс, який ще не відображається в області читання одержувача."),
         ("AC-16", "Блок «Список продукції» на формі видачі показує лише in-scope ресурси для RESTRICTED"),
     ]
     rows: list[tuple] = []

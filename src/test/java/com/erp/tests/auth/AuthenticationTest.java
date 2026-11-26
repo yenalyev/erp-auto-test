@@ -2,6 +2,7 @@ package com.erp.tests.auth;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.fixtures.UserFixture;
 import com.erp.tests.BaseTest;
 import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.*;
@@ -10,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.Test;
 
 import java.util.Map;
+import java.util.UUID;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -66,23 +68,16 @@ public class AuthenticationTest extends BaseTest {
     @TestCaseId("TC-AUTH-002")
     @Story("REQ-AUTH-002: Failed Login - Invalid Credentials")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Verify system rejects invalid credentials")
+    @Description("Create a fresh user through the admin API, verify that login rejects a generated wrong password, then deactivate the user.")
     public void testFailedLoginInvalidPassword() {
-        String username = ConfigProvider.getAuthUsername();
-        String invalidPassword = "wrong_password_123";
-
+        UserFixture users = new UserFixture(testContext, apiExecutor);
         log.info("🔐 Testing login with invalid password");
 
         try {
-            if (getPlaywrightSessionProvider() != null) {
-                authService.getSessionForUser(username, invalidPassword);
-            } else {
-                authService.getAccessToken(username, invalidPassword);
-            }
-            assertThat(false).as("Should throw exception for invalid credentials").isTrue();
-        } catch (RuntimeException e) {
-            assertLoginRejected(e);
-            log.info("✅ Invalid credentials correctly rejected");
+            String username = users.createTestUser("auth-invalid-password").getUsername();
+            assertLoginWithWrongCredentialsRejected(username, "Wrong-password-" + UUID.randomUUID());
+        } finally {
+            users.deactivateTrackedUsers();
         }
     }
 
@@ -90,23 +85,24 @@ public class AuthenticationTest extends BaseTest {
     @TestCaseId("TC-AUTH-003")
     @Story("REQ-AUTH-002: Failed Login - Invalid Credentials")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Verify system rejects non-existent user")
+    @Description("Generate a unique username without creating an account and verify that its login attempt is rejected.")
     public void testFailedLoginNonExistentUser() {
-        String nonExistentUser = "non_existent_user_" + System.currentTimeMillis();
-        String password = "any_password";
-
         log.info("🔐 Testing login with non-existent user");
+        assertLoginWithWrongCredentialsRejected(
+                "autotest-absent-" + UUID.randomUUID(), "Wrong-password-" + UUID.randomUUID());
+    }
 
+    private void assertLoginWithWrongCredentialsRejected(String username, String password) {
         try {
             if (getPlaywrightSessionProvider() != null) {
-                authService.getSessionForUser(nonExistentUser, password);
+                authService.getSessionForUser(username, password);
             } else {
-                authService.getAccessToken(nonExistentUser, password);
+                authService.getAccessToken(username, password);
             }
-            assertThat(false).as("Should throw exception for non-existent user").isTrue();
+            assertThat(false).as("Should throw exception for invalid credentials").isTrue();
         } catch (RuntimeException e) {
             assertLoginRejected(e);
-            log.info("✅ Non-existent user correctly rejected");
+            log.info("✅ Invalid credentials correctly rejected");
         }
     }
 

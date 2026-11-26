@@ -105,22 +105,35 @@ public class DateRangePickerComponent {
             return setRange(to, to);
         }
         open();
-        clickDay(from);
-        if (!from.equals(to)) {
-            clickDay(to);
+        Locator apply = applyButton();
+        if (apply.isVisible()) {
+            clickDay(from, calendarFor("Початок"), true);
+            clickDay(to, calendarFor("Кінець"), true);
+            apply.click();
+            waitForPopoverClosed(false);
         } else {
-            // Same-day range: second click on the same day completes the selection.
-            clickDay(to);
+            clickDay(from, popover(), false);
+            clickDay(to, popover(), false);
+            waitForPopoverClosed(true);
         }
-        waitForPopoverClosed(true);
         return this;
     }
 
     public DateRangePickerComponent setFromOnly(LocalDate from) {
         open();
-        clickDay(from);
-        page.keyboard().press("Escape");
-        waitForPopoverClosed(true);
+        Locator apply = applyButton();
+        if (apply.isVisible()) {
+            clickDay(from, calendarFor("Початок"), true);
+            Locator clearEnd = popover().getByRole(AriaRole.BUTTON,
+                    new Locator.GetByRoleOptions().setName("Очистити дату кінця").setExact(true));
+            if (clearEnd.isVisible()) clearEnd.click();
+            apply.click();
+            waitForPopoverClosed(false);
+        } else {
+            clickDay(from, popover(), false);
+            page.keyboard().press("Escape");
+            waitForPopoverClosed(true);
+        }
         return this;
     }
 
@@ -350,56 +363,67 @@ public class DateRangePickerComponent {
         return this;
     }
 
-    private void clickDay(LocalDate date) {
-        ensureMonthVisible(date);
-        Locator dayButton = dayButton(date);
+    private Locator applyButton() {
+        return popover().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Застосувати").setExact(true));
+    }
+
+    private Locator calendarFor(String label) {
+        return popover().getByText(label, new Locator.GetByTextOptions().setExact(true)).locator("xpath=../..");
+    }
+
+    private void clickDay(LocalDate date, Locator calendar, boolean singleSelection) {
+        ensureMonthVisible(date, calendar);
+        Locator dayButton = dayButton(date, calendar);
         dayButton.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(timeoutMs));
-        dayButton.click();
+        if (!singleSelection || !"true".equals(dayButton.getAttribute("data-selected-single"))) {
+            dayButton.click();
+        }
     }
 
-    private Locator dayButton(LocalDate date) {
+    private Locator dayButton(LocalDate date, Locator calendar) {
         String padded = date.format(DATA_DAY);
         String unpadded = date.getDayOfMonth() + "." + date.getMonthValue() + "." + date.getYear();
-        return popover().locator(
+        return calendar.locator(
                 "button[data-day='" + padded + "'], button[data-day='" + unpadded + "']").first();
     }
 
     /**
      * Prefer month/year {@code <select>} (captionLayout=dropdown); fall back to next/prev.
      */
-    private void ensureMonthVisible(LocalDate date) {
-        if (dayButton(date).count() > 0) {
+    private void ensureMonthVisible(LocalDate date, Locator calendar) {
+        if (dayButton(date, calendar).count() > 0) {
             return;
         }
-        if (selectMonthYearViaDropdowns(date) && dayButton(date).count() > 0) {
+        if (selectMonthYearViaDropdowns(date, calendar) && dayButton(date, calendar).count() > 0) {
             return;
         }
         for (int i = 0; i < 24; i++) {
-            if (dayButton(date).count() > 0) {
+            if (dayButton(date, calendar).count() > 0) {
                 return;
             }
-            LocalDate visibleAnchor = firstVisibleDayInPopover().orElse(LocalDate.now());
+            LocalDate visibleAnchor = firstVisibleDay(calendar).orElse(LocalDate.now());
             if (!date.isBefore(visibleAnchor.withDayOfMonth(1))) {
-                clickNavNext();
+                clickNavNext(calendar);
             } else {
-                clickNavPrevious();
+                clickNavPrevious(calendar);
             }
         }
         throw new IllegalStateException("Cannot navigate calendar to " + date);
     }
 
-    private void clickNavNext() {
-        Locator nav = popover().locator(
+    private void clickNavNext(Locator calendar) {
+        Locator nav = calendar.locator(
                 "button[name='next-month'], .rdp-button_next, button[aria-label*='Next']").first();
         if (nav.count() > 0) {
             nav.click();
         }
     }
 
-    private void clickNavPrevious() {
-        Locator nav = popover().locator(
+    private void clickNavPrevious(Locator calendar) {
+        Locator nav = calendar.locator(
                 "button[name='previous-month'], .rdp-button_previous, button[aria-label*='Previous']")
                 .first();
         if (nav.count() > 0) {
@@ -408,8 +432,8 @@ public class DateRangePickerComponent {
     }
 
     /** @return true when native selects were found and updated */
-    private boolean selectMonthYearViaDropdowns(LocalDate date) {
-        Locator selects = popover().locator("select");
+    private boolean selectMonthYearViaDropdowns(LocalDate date, Locator calendar) {
+        Locator selects = calendar.locator("select");
         if (selects.count() < 2) {
             return false;
         }
@@ -430,8 +454,8 @@ public class DateRangePickerComponent {
         return true;
     }
 
-    private Optional<LocalDate> firstVisibleDayInPopover() {
-        Locator days = popover().locator("button[data-day]");
+    private Optional<LocalDate> firstVisibleDay(Locator calendar) {
+        Locator days = calendar.locator("button[data-day]");
         if (days.count() == 0) {
             return Optional.empty();
         }

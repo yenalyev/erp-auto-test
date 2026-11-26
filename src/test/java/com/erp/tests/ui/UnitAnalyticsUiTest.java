@@ -4,6 +4,8 @@ import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
+import com.erp.fixtures.UnitAnalyticsCorrectionsFixture;
+import com.erp.fixtures.UnitAnalyticsActorFixture;
 import com.erp.models.response.StorageResponse;
 import com.erp.models.response.UserMeResponse;
 import com.erp.pages.AppSidebarPage;
@@ -20,6 +22,7 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
@@ -40,6 +43,7 @@ public class UnitAnalyticsUiTest extends BaseUITest {
 
     private StorageFixture storageFixture;
     private UserFixture userFixture;
+    private UnitAnalyticsActorFixture analyst;
 
     @BeforeClass(alwaysRun = true)
     @Override
@@ -47,9 +51,15 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         super.baseTestClassSetup();
         storageFixture = new StorageFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
+        analyst = new UnitAnalyticsActorFixture(testContext, apiExecutor, getPlaywrightSessionProvider());
     }
 
-    @Test(priority = 1)
+    @AfterClass(alwaysRun = true)
+    public void cleanupAnalyticsActor() {
+        if (analyst != null) analyst.cleanup();
+    }
+
+    @Test(priority = 1, groups = "unit-analytics-ui-regression")
     @TestCaseId("TC-UI-UA-001")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
@@ -57,21 +67,19 @@ public class UnitAnalyticsUiTest extends BaseUITest {
             Вкладки «За період», «По місяцях», «По ресурсах» завантажуються без помилки API:
             таблиця або порожній стан, немає toast/банера «Не вдалося завантажити…».
 
-            Передумови: 3bat (UserRole.UNIT_ANALYST) має unit-analytics::read (dev/staging).
+            Передумови: ізольований неадміністративний UNIT_ANALYST має unit-analytics.read GLOBAL
+            та «Керівник локації» SUBTREE на дереві власника; /users/me і область перевіряє fixture.
             SPA RouteGuard на /analytics/unit-analytics вимагає unit-analytics::view
-            (sidebar option VIEW). Якщо 3bat має лише read — сторінка 403.
+            (sidebar option VIEW). Якщо requester має лише read — сторінка 403.
 
-            1) Залогінитися як 3bat і відкрити /analytics/unit-analytics
+            1) Увійти ізольованим актором дерева власника і відкрити /analytics/unit-analytics
                → URL містить /unit-analytics; у групі «Аналітика» є вкладка «Підрозділи»;
                  видимі вкладки «Обороти», «За період», «По місяцях», «По ресурсах»
             2) «За період» → заголовок «Використано та отримано»; таблиця або порожній стан
             3) «По місяцях» → таблиця «Рік/Місяць» або порожній стан
             4) «По ресурсах» → пошук «Пошук за назвою ресурсу»; таблиця без банера помилки
 
-            Відомий дефект продукту (PeriodTab): у рядках таблиці «За період»
-            клітинки usedAmount/receivedAmount поміняні місцями відносно заголовків
-            «Отримано» / «Використано»; footer «Разом» мапиться правильно.
-            Цей кейс не перевіряє числову відповідність колонок.
+            Цей кейс перевіряє навігацію й завантаження; числові показники перевіряє API.
             """)
     public void unitAnalyticsTurnoverTabsLoadForPermittedUser() {
         loginAsUnitAnalyst();
@@ -85,10 +93,10 @@ public class UnitAnalyticsUiTest extends BaseUITest {
                 .distinct()
                 .sorted()
                 .toList();
-        log.info("3bat /users/me grants={} permCount={} analytics={} entities={}",
+        log.info("Isolated unit analyst /users/me grants={} permCount={} analytics={} entities={}",
                 me.getGrants(), me.getPermissions().size(), analyticsPerms, entities);
         assertThat(hasUnitAnalyticsView(me.getPermissions()))
-                .as("3bat GET /users/me має містити unit-analytics::view "
+                .as("Ізольований актор GET /users/me має містити unit-analytics::view "
                         + "(Keycloak роль perm_unit-analytics::view). "
                         + "roles=%s permCount=%d analyticsPerms=%s entities=%s",
                         me.getGrants(), me.getPermissions().size(), analyticsPerms, entities)
@@ -136,21 +144,21 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         analytics.attachScreenshot("TC-UI-UA-001 — По ресурсах");
     }
 
-    @Test(priority = 2)
+    @Test(priority = 2, groups = "unit-analytics-ui-regression")
     @TestCaseId("TC-UI-UA-002")
     @Severity(SeverityLevel.CRITICAL)
     @Story("Скоуп дерева при «Всі локації»")
     @Description("""
             REQ-UA-001 / AC-03.
             Якщо в «Робочий простір» немає конкретної локації («Всі локації»),
-            вкладка «По місяцях» показує лише батьківський підрозділ 3bat та його дерево.
+            вкладка «По місяцях» показує лише батьківський підрозділ requester та його дерево.
 
-            Відомий дефект: без parentStorageId GET /unit-analytics/by-month
-            повертає всі BATALION системи (SQL strpos(path, '/') при null).
-            Тест фіксує очікувану поведінку і буде червоним до фіксу в SUT.
+            Регресія попереднього витоку: при «Всі локації» сторонні батальйони
+            не мають потрапляти до подання. Oracle — дозволені ID /users/me та
+            незалежне читання батьків локацій, а не дані аналітичної таблиці.
 
-            1) Логін 3bat → /unit-analytics → «Всі локації»
-            2) Oracle скоупу: «За період» + лейбли дерева в сайдбарі
+            1) Логін власним актором дерева власника → /unit-analytics → «Всі локації»
+            2) Звірити «За період» з незалежним API-oracle дерева
             3) «По місяцях»: усі «Підрозділ» ∈ дерево; сторонній підрозділ відсутній
             """)
     public void monthlyTabAllLocationsScopedToOwnerTree() {
@@ -168,21 +176,21 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         assertTabScopedToTree("По місяцях", monthly, allowed, outsider);
     }
 
-    @Test(priority = 3)
+    @Test(priority = 3, groups = "unit-analytics-ui-regression")
     @TestCaseId("TC-UI-UA-003")
     @Severity(SeverityLevel.CRITICAL)
     @Story("Скоуп дерева при «Всі локації»")
     @Description("""
             REQ-UA-001 / AC-03.
             Якщо в «Робочий простір» немає конкретної локації («Всі локації»),
-            вкладка «По ресурсах» показує лише батьківський підрозділ 3bat та його дерево.
+            вкладка «По ресурсах» показує лише батьківський підрозділ requester та його дерево.
 
-            Відомий дефект: без parentStorageId GET /unit-analytics/by-resource
-            повертає всі BATALION системи. Тест фіксує очікувану поведінку
-            і буде червоним до фіксу в SUT.
+            Регресія попереднього витоку: сторонні батальйони відсутні навіть
+            у режимі «Всі локації». Передумова — власний неадміністративний актор
+            із правом аналітики й SUBTREE-доступом лише до дерева власника.
 
-            1) Логін 3bat → /unit-analytics → «Всі локації»
-            2) Oracle скоупу: «За період» + лейбли дерева в сайдбарі
+            1) Логін власним актором → /unit-analytics → «Всі локації»
+            2) Незалежний API-oracle дозволених локацій та їхніх батьків
             3) «По ресурсах»: усі «Підрозділ» ∈ дерево; сторонній підрозділ відсутній
             """)
     public void byResourceTabAllLocationsScopedToOwnerTree() {
@@ -205,11 +213,11 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         UnitAnalyticsPage analytics = new UnitAnalyticsPage(page).open();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         assertThat(sidebar.isWorkspaceSelectorVisible())
-                .as("Селектор «Робочий простір» має бути видимим (3bat має дочірні локації)")
+                .as("Селектор «Робочий простір» має бути видимим (requester має дочірні локації)")
                 .isTrue();
         sidebar.selectAllLocations();
         analytics.waitForLoaded();
-        String storedId = (String) page.evaluate("() => localStorage.getItem('selectedStorageId')");
+        String storedId = (String) page.evaluate("username => localStorage.getItem('selectedStorageId:' + username)", analyst.actor().username());
         assertThat(storedId)
                 .as("Режим без конкретної локації: localStorage.selectedStorageId=all («Всі локації»)")
                 .isEqualTo("all");
@@ -218,35 +226,30 @@ public class UnitAnalyticsUiTest extends BaseUITest {
 
     private List<String> collectAllowedTree(UnitAnalyticsPage analytics) {
         analytics.openPeriodTab();
-        Set<String> allowed = new LinkedHashSet<>(analytics.collectPeriodUnitNames());
+        List<String> allowed = analyst.allowedLocationNames();
+        assertThat(analytics.collectPeriodUnitNames()).as("За період відповідає незалежному API-oracle дерева")
+                .isNotEmpty().allSatisfy(name -> assertThat(allowed).contains(name));
         List<String> workspace = new AppSidebarPage(page).collectWorkspaceLocationLabels();
-        allowed.addAll(workspace);
         assertThat(workspace)
-                .as("У дерева 3bat мають бути дочірні локації в «Робочий простір»")
+                .as("У дерева requester мають бути дочірні локації в «Робочий простір»")
                 .isNotEmpty();
-        return new ArrayList<>(allowed);
+        return allowed;
     }
 
     private String findOutsiderUnitName(List<String> allowed) {
-        List<StorageResponse> adminNames = storageFixture.getNames(UserRole.ADMIN, true, null);
-        return adminNames.stream()
-                .map(StorageResponse::getName)
-                .filter(name -> name != null && !name.isBlank())
-                .filter(name -> !belongsToTree(name, allowed))
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException(
-                        "Не знайдено сторонній підрозділ поза деревом 3bat у GET /storages/names"));
+        return analyst.outsiderBattalionName();
     }
 
     private void assertTabScopedToTree(String tab,
                                        List<String> actual,
                                        List<String> allowed,
                                        String outsider) {
+        assertThat(actual).as("%s: непорожній позитивний контроль", tab).isNotEmpty();
         List<String> outside = actual.stream()
-                .filter(name -> !belongsToTree(name, allowed))
+                .filter(name -> allowed.stream().noneMatch(expected -> normalizeName(name).equals(normalizeName(expected))))
                 .toList();
         assertThat(outside)
-                .as("%s у «Всі локації»: підрозділи мають належати дереву 3bat, зайві=%s", tab, outside)
+                .as("%s у «Всі локації»: підрозділи мають належати дереву requester, зайві=%s", tab, outside)
                 .isEmpty();
         assertThat(actual)
                 .as("%s не повинна показувати сторонній підрозділ «%s»", tab, outsider)
@@ -290,7 +293,7 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         });
     }
 
-    @Test(priority = 4)
+    @Test(priority = 4, groups = "unit-analytics-ui-regression")
     @TestCaseId("TC-UI-UA-004")
     @Severity(SeverityLevel.CRITICAL)
     @Story("Поточні залишки не залежать від періоду")
@@ -322,10 +325,85 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         analytics.attachScreenshot("TC-UI-UA-004 — залишки після зміни періоду");
     }
 
+    @Test(priority = 5, groups = "unit-analytics-corrections")
+    @TestCaseId("TC-UI-UA-005")
+    @Story("Примітка про джерело отримання")
+    @Description("REQ-UA-001 / AC-04: реальна сторінка та порожній стан після UI-вимкнення всіх категорій.")
+    public void periodHeadingExplainsCukrarniaSource() {
+        loginAsAnalyticsRole(UserRole.ADMIN);
+        UnitAnalyticsPage analytics = new UnitAnalyticsPage(page).open();
+        String populated = analytics.periodHeading();
+        analytics.attachScreenshot("TC-UI-UA-005 — heading with categories");
+        analytics.clearCategories();
+        String empty = analytics.periodHeading();
+        analytics.attachScreenshot("TC-UI-UA-005 — heading without categories");
+        org.assertj.core.api.SoftAssertions softly = new org.assertj.core.api.SoftAssertions();
+        for (String title : List.of(populated, empty)) {
+            softly.assertThat(title.toLowerCase(Locale.ROOT).replaceAll("\\s+", " "))
+                    .as("Заголовок з приміткою у звичайному й порожньому стані")
+                    .contains("використано та отримано", "(від цукрарні)");
+        }
+        softly.assertAll();
+    }
+
+    @Test(priority = 6, groups = "unit-analytics-corrections")
+    @TestCaseId("TC-UI-UA-006")
+    @Story("Числове сортування батальйонів")
+    @Description("REQ-UA-001 / AC-06: API-arrange власних батальйонів 10,2,1; реальний UI За період. Без mock/reorder відповіді.")
+    public void periodBattalionsSortNumerically() {
+        verifyBattalionOrder(false, "TC-UI-UA-006");
+    }
+
+    @Test(priority = 7, groups = "unit-analytics-corrections")
+    @TestCaseId("TC-UI-UA-007")
+    @Story("Числове сортування батальйонів")
+    @Description("REQ-UA-001 / AC-06: реальний UI-перехід до Залишків; власні батальйони 1,2,10, нульові залишки, Разом останній.")
+    public void stockBattalionsSortNumerically() {
+        verifyBattalionOrder(true, "TC-UI-UA-007");
+    }
+
+    private void verifyBattalionOrder(boolean stock, String caseId) {
+        UnitAnalyticsCorrectionsFixture own = new UnitAnalyticsCorrectionsFixture(testContext, apiExecutor);
+        try {
+            own.prepareBattalions();
+            loginAsAnalyticsRole(UserRole.ADMIN);
+            UnitAnalyticsPage analytics = new UnitAnalyticsPage(page).open();
+            if (stock) analytics.openStockTab();
+            Locator rows = analytics.visibleAnalyticsTable().locator("tbody tr");
+            List<String> actual = new ArrayList<>();
+            for (int i = 0; i < rows.count(); i++) {
+                Locator cells = rows.nth(i).locator("td");
+                String name = cells.first().innerText().trim();
+                if (own.orderedNames().contains(name)) {
+                    actual.add(name);
+                    for (int col = 1; col < cells.count(); col++) {
+                        assertThat(cells.nth(col).innerText().trim()).as("Нульова сума власного батальйону").isEqualTo("0");
+                    }
+                }
+            }
+            analytics.attachScreenshot(caseId + " — own battalions in rendered order");
+            io.qameta.allure.Allure.addAttachment("Expected/actual battalion order", "expected=" + own.orderedNames() + "; actual=" + actual);
+            assertThat(rows.last().locator("td").first().innerText().trim()).isEqualTo("Разом");
+            assertThat(actual).as("Числовий порядок батальйонів 1, 2, 10").containsExactlyElementsOf(own.orderedNames());
+        } finally {
+            own.cleanup();
+        }
+    }
+
     private void loginAsUnitAnalyst() {
+        loginAsAnalyticsRole(UserRole.UNIT_ANALYST);
+    }
+
+    private void loginAsAnalyticsRole(UserRole role) {
         browserContext.clearCookies();
-        injectSessionCookies(cachedSessionCookies(UserRole.UNIT_ANALYST), sessionCookieDomain());
-        injectAllLocationsView(UserRole.UNIT_ANALYST);
+        if (role == UserRole.UNIT_ANALYST) {
+            var actor = analyst.actor();
+            injectSessionCookies(authService.getSessionForUser(actor.username(), actor.password()), sessionCookieDomain());
+            injectWorkspaceView(actor.username(), analyst.rootId());
+        } else {
+            injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+            injectAllLocationsView(role);
+        }
         if (page != null) {
             page.close();
         }

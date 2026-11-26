@@ -45,7 +45,7 @@ public class ProjectProductionTest extends BaseFunctionalTest {
     public void setupProjectProductionTest() {
         fixture = new ProjectProductionFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         resourceId = testContext.get(ContextKey.PROJECT_RESOURCE_ID);
         categoryId = testContext.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
         modelId = testContext.get(ContextKey.PROJECT_EQUIPMENT_MODEL_ID);

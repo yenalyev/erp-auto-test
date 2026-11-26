@@ -11,6 +11,7 @@
 
     <test name="Technological Maps Tests">
         <classes>
+            <class name="com.erp.tests.functional.tech_map.TechMapMultiOutputApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapDeactivationPlanGuardTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapValidationTest"/>
@@ -18,20 +19,27 @@
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapAlternativeGroupsTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapHierarchyApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapResourceCalculatorApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapPdfApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapGraphApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechMapCategoryFilterApiTest"/>
+            <class name="com.erp.tests.functional.tech_map.TechMapCukrarniaEditApiTest"/>
         </classes>
     </test>
 
     <test name="Technological Maps UI">
         <classes>
+            <class name="com.erp.tests.ui.TechMapMultiOutputUiTest"/>
             <class name="com.erp.tests.ui.TechnologicalMapSearchUITest"/>
-            <class name="com.erp.tests.ui.TechMapCategoryFilterUiTest"/>
             <class name="com.erp.tests.ui.TechnologicalMapHashtagUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapValidationUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapAlternativeGroupsUITest"/>
             <class name="com.erp.tests.ui.ProductionAlternativeInputsUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapHierarchyUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapWorkspaceActionsUiTest"/>
+            <class name="com.erp.tests.ui.TechMapCukrarniaEditUiTest"/>
+            <class name="com.erp.tests.ui.TechMapPdfUiTest"/>
+            <class name="com.erp.tests.ui.TechMapGraphUiTest"/>
+            <class name="com.erp.tests.ui.TechMapCategoryFilterUiTest"/>
             <class name="com.erp.tests.ui.ResourceCalculatorUiTest"/>
         </classes>
     </test>

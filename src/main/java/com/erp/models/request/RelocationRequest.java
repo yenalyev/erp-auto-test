@@ -31,6 +31,8 @@ public class RelocationRequest {
     private Long productionOrderId;
     /** When shipping stock requested from another location for an order. */
     private Long relocationTaskId;
+    /** Shipment answering a peer location request. */
+    private Long locationRequestId;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private LocalDate date;
 }

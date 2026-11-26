@@ -38,10 +38,10 @@ public class NotificationFixture extends BaseFixture {
     }
 
     public void prepareContext() {
-        Long owner1 = ConfigProvider.getOwner1StorageId();
-        Long owner2 = ConfigProvider.getOwner2StorageId();
-        testContext.set(ContextKey.OWNER_1_STORAGE_ID, owner1);
-        testContext.set(ContextKey.OWNER_2_STORAGE_ID, owner2);
+        Long owner1 = ConfigProvider.getPrimaryTestLocationId();
+        Long owner2 = ConfigProvider.getSecondaryTestLocationId();
+        testContext.set(ContextKey.PRIMARY_TEST_LOCATION_ID, owner1);
+        testContext.set(ContextKey.SECONDARY_TEST_LOCATION_ID, owner2);
     }
 
     @Step("API: створити notification recipient")

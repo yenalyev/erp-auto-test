@@ -3,10 +3,13 @@ package com.erp.tests.functional.relocation;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.relocation.RelocationDataFactory;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.FaitaResourceFixture;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.StorageFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.request.RelocationInputRequest;
 import com.erp.models.request.RelocationInputEditRequest;
 import com.erp.models.request.RelocationItemBatchRequest;
@@ -52,14 +55,17 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
     private RelocationFixture relocationFixture;
     private FaitaResourceFixture reconciliationFixture;
     private InventoryFixture inventoryFixture;
+    private UserFixture users;
     private Long storageId;
     private Long supplierId;
     private Long resourceId;
     private Long secondResourceId;
     private String accountingIdA;
     private String accountingIdB;
+    private String accountingNameB;
     private String normalizedAccountingId;
     private String sharedAccountingId;
+    private String normalizedSharedAccountingId;
     private String spacedAccountingId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
@@ -69,7 +75,14 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         relocationFixture.prepareContext();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        users = new UserFixture(testContext, apiExecutor);
+        UserFixture.BusinessActor actor = users.createBusinessActor(
+                getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
+                List.of(new StorageFixture(testContext, apiExecutor).getById(UserRole.ADMIN, storageId)),
+                List.of("location.read", "resource.read", "inventory.read",
+                        "relocation.read", "relocation.create"));
+        apiExecutor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, actor.username(), actor.password());
         supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         secondResourceId = relocationFixture.secondResourceId();
@@ -77,19 +90,24 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         accountingIdA = "acc-cable-a-" + suffix;
         accountingIdB = "acc-cable-b-" + suffix;
+        accountingNameB = "Комплект кабельний " + suffix;
         normalizedAccountingId = "acc-cable-normalized-" + suffix;
         sharedAccountingId = "acc-shared-" + suffix;
+        normalizedSharedAccountingId = "acc-shared-normalized-" + suffix;
         spacedAccountingId = "acc-spaced-" + suffix;
 
         reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
                 accountingIdA, "Кабель силовий " + suffix, resourceId));
         reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
-                accountingIdB, "Комплект кабельний " + suffix, resourceId));
+                accountingIdB, accountingNameB, resourceId));
         reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
                 normalizedAccountingId, "  кАбЕлЬ СиЛоВиЙ " + suffix + "  ", resourceId));
         reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
                 sharedAccountingId, "Спільна бухгалтерська назва " + suffix,
                 resourceId, secondResourceId));
+        reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
+                normalizedSharedAccountingId, "  сПіЛьНа БуХгАлТеРсЬкА нАзВа " + suffix + "  ",
+                secondResourceId));
         reconciliationIds.addAll(reconciliationFixture.createAccountingReconciliation(
                 spacedAccountingId, "  Назва з пробілами / №1 " + suffix + "  ", resourceId));
     }
@@ -107,6 +125,10 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         }
         if (reconciliationFixture != null) {
             reconciliationFixture.deleteReconciliationsQuietly(reconciliationIds);
+        }
+        apiExecutor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
+        if (users != null) {
+            users.deactivateTrackedUsers();
         }
     }
 
@@ -152,67 +174,38 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
 
     @Test(priority = 30)
     @TestCaseId("TC-REL-ACC-014")
-    @Story("Accounting names are unique after trimming and case folding")
-    @Severity(SeverityLevel.BLOCKER)
-    @Description("Назви, що збігаються після trim і зміни регістру, є дублікатом.")
-    public void duplicateAccountingNameAfterTrimAndCaseIsRejectedAtomically() {
-        double stockBefore = stock(resourceId);
-        RelocationInputRequest request = receiveRequest(List.of(
+    @Story("Names matching after trim and case folding can repeat")
+    public void normalizedAccountingNamesSaveAsSeparateBatches() {
+        assertSeparateReceivedRows(
                 accountingUsage(resourceId, 2.0, accountingIdA, new BigDecimal("10.00")),
-                accountingUsage(resourceId, 3.0, normalizedAccountingId, new BigDecimal("20.00"))));
-
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
-        double stockAfterRequest = stock(resourceId);
-        cleanupUnexpectedSuccess(response);
-
-        SoftAssertions.assertSoftly(softly -> {
-            softly.assertThat(response.statusCode())
-                    .as("Дубль resource + normalized accountingName має повертати 400. Body: %s",
-                            response.getBody().asString())
-                    .isEqualTo(400);
-            softly.assertThat(stockAfterRequest).isEqualTo(stockBefore);
-        });
+                accountingUsage(resourceId, 3.0, normalizedAccountingId, new BigDecimal("20.00")));
     }
 
     @Test(priority = 31)
     @TestCaseId("TC-REL-ACC-003")
-    @Story("Literally identical accounting name is rejected within one relocation")
-    @Severity(SeverityLevel.BLOCKER)
-    public void literallyIdenticalAccountingNameIsRejectedAtomically() {
-        double stockBefore = stock(resourceId);
-        RelocationInputRequest request = receiveRequest(List.of(
+    @Story("Identical names on the same resource can repeat")
+    public void identicalAccountingNamesSaveAsSeparateBatches() {
+        assertSeparateReceivedRows(
                 accountingUsage(resourceId, 2.0, accountingIdA, new BigDecimal("10.00")),
-                accountingUsage(resourceId, 3.0, accountingIdA, new BigDecimal("20.00"))));
-
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
-        double stockAfterRequest = stock(resourceId);
-        cleanupUnexpectedSuccess(response);
-
-        SoftAssertions.assertSoftly(softly -> {
-            softly.assertThat(response.statusCode())
-                    .as("Буквально однакова бухгалтерська назва має дати 400. Body: %s",
-                            response.getBody().asString())
-                    .isEqualTo(400);
-            softly.assertThat(stockAfterRequest).isEqualTo(stockBefore);
-        });
+                accountingUsage(resourceId, 3.0, accountingIdA, new BigDecimal("20.00")));
     }
 
     @Test(priority = 40)
     @TestCaseId("TC-REL-ACC-004")
-    @Story("The same accounting name is allowed for different resources")
-    public void sameAccountingNameForDifferentResourcesIsAllowed() {
-        double firstBefore = stock(resourceId);
-        double secondBefore = stock(secondResourceId);
+    @Story("Identical names can repeat across different resources")
+    public void identicalAccountingNameSavesAcrossResources() {
+        assertSeparateReceivedRows(
+                accountingUsage(resourceId, 2.0, sharedAccountingId, new BigDecimal("10.00")),
+                accountingUsage(secondResourceId, 3.0, sharedAccountingId, new BigDecimal("20.00")));
+    }
 
-        RelocationResponse created = receive(List.of(
-                accountingUsage(resourceId, 2.0, sharedAccountingId, new BigDecimal("40.00")),
-                accountingUsage(secondResourceId, 3.0, sharedAccountingId, new BigDecimal("60.00"))));
-
-        assertThat(allBatches(created).stream()
-                .filter(batch -> sharedAccountingId.equals(batch.getAccResourceId())))
-                .hasSize(2);
-        assertThat(stock(resourceId) - firstBefore).isEqualTo(2.0);
-        assertThat(stock(secondResourceId) - secondBefore).isEqualTo(3.0);
+    @Test(priority = 41)
+    @TestCaseId("TC-REL-ACC-004")
+    @Story("Names matching after normalization can repeat across different resources")
+    public void normalizedAccountingNameSavesAcrossResources() {
+        assertSeparateReceivedRows(
+                accountingUsage(resourceId, 2.0, sharedAccountingId, new BigDecimal("10.00")),
+                accountingUsage(secondResourceId, 3.0, normalizedSharedAccountingId, new BigDecimal("20.00")));
     }
 
     @Test(priority = 50)
@@ -257,14 +250,19 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
 
     @Test(priority = 62)
     @TestCaseId("TC-REL-ACC-012")
-    @Story("Full cost supports no more than two decimal places")
-    public void paidAmountWithThreeDecimalPlacesIsRejectedWithoutStockChange() {
-        assertInvalidPaidAmount(new BigDecimal("0.001"));
+    @Story("A full cost with more than two decimal places is preserved")
+    public void fullCostWithThreeDecimalPlacesIsPreserved() {
+        double stockBefore = stock(resourceId);
+        RelocationResponse created = receive(List.of(accountingUsage(
+                resourceId, 1.0, accountingIdA, new BigDecimal("1.234"))));
+        RelocationItemBatchResponse batch = requireBatch(created, accountingIdA);
+        assertThat(batch.getPaidAmount()).isEqualByComparingTo("1.234");
+        assertThat(stock(resourceId) - stockBefore).isEqualTo(1.0);
     }
 
     @Test(priority = 70)
     @TestCaseId("TC-REL-ACC-005")
-    @Story("Accounting uniqueness is scoped to one relocation")
+    @Story("An accounting name can repeat across separate receipts")
     public void sameResourceAndAccountingNameCanRepeatAcrossRelocations() {
         RelocationResponse first = receive(List.of(accountingUsage(
                 resourceId, 1.0, accountingIdA, new BigDecimal("10.00"))));
@@ -280,25 +278,11 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
 
     @Test(priority = 71)
     @TestCaseId("TC-REL-ACC-007")
-    @Story("Two unnamed accounting rows for one resource are rejected")
-    @Severity(SeverityLevel.CRITICAL)
-    public void duplicateUnnamedRowsAreRejectedAtomically() {
-        double stockBefore = stock(resourceId);
-        RelocationInputRequest request = receiveRequest(List.of(
+    @Story("Two unnamed rows for one resource can be received")
+    public void unnamedRowsSaveAsSeparateBatches() {
+        assertSeparateReceivedRows(
                 accountingUsage(resourceId, 2.0, null, null),
-                accountingUsage(resourceId, 3.0, null, new BigDecimal("5.00"))));
-
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
-        double stockAfterRequest = stock(resourceId);
-        cleanupUnexpectedSuccess(response);
-
-        SoftAssertions.assertSoftly(softly -> {
-            softly.assertThat(response.statusCode())
-                    .as("Два безіменні рядки одного ресурсу мають повертати 400. Body: %s",
-                            response.getBody().asString())
-                    .isEqualTo(400);
-            softly.assertThat(stockAfterRequest).isEqualTo(stockBefore);
-        });
+                accountingUsage(resourceId, 3.0, null, new BigDecimal("5.00")));
     }
 
     @Test(priority = 72)
@@ -333,7 +317,7 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
                 accountingUsage(resourceId, 2.0, accountingIdA, new BigDecimal("10.00")),
                 accountingUsage(secondResourceId, 3.0, sharedAccountingId, new BigDecimal("-0.01"))));
 
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
+        Response response = apiExecutor.executeRelocationReceive(request, UserRole.DYNAMIC_LOCATION_OWNER);
         double firstAfterRequest = stock(resourceId);
         double secondAfterRequest = stock(secondResourceId);
         cleanupUnexpectedSuccess(response);
@@ -380,6 +364,9 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         RelocationItemBatchResponse batch = requireBatch(created, externalId);
         assertThat(batch.getAccResourceId()).isEqualTo(externalId);
         assertThat(batch.getPaidAmount()).isEqualByComparingTo("123.45");
+        assertThat(storedBatch(batch.getBatchUuid()).get("accResourceName"))
+                .as("Long Unicode accounting name in the stored batch")
+                .isEqualTo(externalName);
     }
 
     @Test(priority = 76)
@@ -401,7 +388,7 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
                 .build();
 
         Response response = apiExecutor.executeRelocationReceive(
-                receiveRequest(List.of(inconsistent)), UserRole.OWNER_1);
+                receiveRequest(List.of(inconsistent)), UserRole.DYNAMIC_LOCATION_OWNER);
         double stockAfterRequest = stock(resourceId);
         cleanupUnexpectedSuccess(response);
 
@@ -474,6 +461,7 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         Map<String, Object> after = storedBatch(original.getBatchUuid());
 
         assertThat(after.get("accResourceId")).isEqualTo(accountingIdB);
+        assertThat(after.get("accResourceName")).isEqualTo(accountingNameB);
         assertThat(after.get("accResourceName")).isNotEqualTo(before.get("accResourceName"));
     }
 
@@ -531,15 +519,15 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         RelocationInputRequest request = receiveRequest(List.of(accountingUsage(
                 resourceId, 1.0, accountingIdA, new BigDecimal("10.00"))));
 
-        Response createResponse = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_2);
+        Response createResponse = apiExecutor.executeRelocationReceive(request, UserRole.SECONDARY_LOCATION_OWNER);
         Response journalResponse = relocationFixture.getJournalPageResponse(
-                RelocationJournalQuery.receivedHistoryUi(storageId), UserRole.OWNER_2);
+                RelocationJournalQuery.receivedHistoryUi(storageId), UserRole.SECONDARY_LOCATION_OWNER);
         double stockAfterRequest = stock(resourceId);
         cleanupUnexpectedSuccess(createResponse);
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(createResponse.statusCode())
-                    .as("OWNER_2 не має створювати receive на складі OWNER_1. Body: %s",
+                    .as("SECONDARY_LOCATION_OWNER не має створювати receive на складі динамічного актора. Body: %s",
                             createResponse.getBody().asString())
                     .isIn(401, 403);
             softly.assertThat(journalResponse.statusCode())
@@ -585,7 +573,7 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
                 .toBuilder()
                 .pageSize(100)
                 .build();
-        Response journalResponse = relocationFixture.getJournalPageResponse(query, UserRole.OWNER_1);
+        Response journalResponse = relocationFixture.getJournalPageResponse(query, UserRole.DYNAMIC_LOCATION_OWNER);
         assertThat(journalResponse.statusCode()).isEqualTo(200);
         List<RelocationResponse> journalRows = journalResponse.jsonPath()
                 .getList("content", RelocationResponse.class);
@@ -600,16 +588,16 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
                 .map(item -> item.getAmount() == null ? BigDecimal.ZERO : item.getAmount())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         List<StorageItemResponse> inventoryRows = inventoryFixture.listItems(
-                        storageId, UserRole.OWNER_1, Map.of("size", 1000, "page", 0))
+                        storageId, UserRole.DYNAMIC_LOCATION_OWNER, Map.of("size", 1000, "page", 0))
                 .stream()
                 .filter(item -> item.getResource() != null
                         && resourceId.equals(item.getResource().getId()))
                 .toList();
         Response relocationExport = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.RELOCATION_GET_EXPORT,
-                UserRole.OWNER_1,
+                UserRole.DYNAMIC_LOCATION_OWNER,
                 Map.of("receiverIds", storageId));
-        Response inventoryExport = inventoryFixture.exportRemainders(storageId, UserRole.OWNER_1);
+        Response inventoryExport = inventoryFixture.exportRemainders(storageId, UserRole.DYNAMIC_LOCATION_OWNER);
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(journalAmount).isEqualByComparingTo("5.0");
@@ -623,12 +611,48 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         });
     }
 
+    private void assertSeparateReceivedRows(ResourceUsageRequest first, ResourceUsageRequest second) {
+        Long firstResource = first.getResourceId();
+        Long secondResource = second.getResourceId();
+        double firstBefore = stock(firstResource);
+        boolean sameResource = firstResource.equals(secondResource);
+        double secondBefore = sameResource ? firstBefore : stock(secondResource);
+
+        RelocationResponse created = receive(List.of(first, second));
+        assertThat(allBatches(created)).hasSize(2);
+        assertReceivedBatch(created, first);
+        assertReceivedBatch(created, second);
+        BigDecimal firstExpected = sameResource ? first.getAmount().add(second.getAmount()) : first.getAmount();
+        assertThat(stock(firstResource) - firstBefore).isEqualTo(firstExpected.doubleValue());
+        if (!sameResource) {
+            assertThat(stock(secondResource) - secondBefore).isEqualTo(second.getAmount().doubleValue());
+        }
+    }
+
+    private void assertReceivedBatch(RelocationResponse relocation, ResourceUsageRequest usage) {
+        RelocationItemBatchRequest expected = usage.getBatches().getFirst();
+        List<RelocationItemBatchResponse> matching = relocation.getItems().stream()
+                .filter(item -> usage.getResourceId().equals(item.getResource().getId()))
+                .flatMap(item -> item.getBatches().stream())
+                .filter(batch -> expected.getBatchNumber().equals(batch.getBatchNumber()))
+                .toList();
+        assertThat(matching).singleElement().satisfies(batch -> {
+            assertThat(batch.getAccResourceId()).isEqualTo(expected.getAccResourceId());
+            assertThat(batch.getAmount()).isEqualByComparingTo(expected.getAmount());
+            if (expected.getPaidAmount() == null) {
+                assertThat(batch.getPaidAmount()).isNull();
+            } else {
+                assertThat(batch.getPaidAmount()).isEqualByComparingTo(expected.getPaidAmount());
+            }
+        });
+    }
+
     private void assertInvalidPaidAmount(BigDecimal paidAmount) {
         double stockBefore = stock(resourceId);
         RelocationInputRequest request = receiveRequest(List.of(accountingUsage(
                 resourceId, 1.0, accountingIdA, paidAmount)));
 
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
+        Response response = apiExecutor.executeRelocationReceive(request, UserRole.DYNAMIC_LOCATION_OWNER);
         double stockAfterRequest = stock(resourceId);
         cleanupUnexpectedSuccess(response);
 
@@ -644,7 +668,7 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
 
     private RelocationResponse receive(List<ResourceUsageRequest> items) {
         Response response = apiExecutor.executeRelocationReceive(
-                receiveRequest(items), UserRole.OWNER_1);
+                receiveRequest(items), UserRole.DYNAMIC_LOCATION_OWNER);
         assertThat(response.statusCode())
                 .as("POST /relocations/receive. Body: %s", response.getBody().asString())
                 .isEqualTo(200);
@@ -702,7 +726,7 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
     }
 
     private double stock(Long targetResourceId) {
-        return relocationFixture.getResourceStock(storageId, targetResourceId, UserRole.OWNER_1);
+        return relocationFixture.getResourceStock(storageId, targetResourceId, UserRole.DYNAMIC_LOCATION_OWNER);
     }
 
     private void cleanupUnexpectedSuccess(Response response) {

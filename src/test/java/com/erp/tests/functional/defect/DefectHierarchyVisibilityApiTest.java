@@ -82,7 +82,7 @@ public class DefectHierarchyVisibilityApiTest extends StorageApiTestBase {
             STORAGE is absent from allowedStorageIds and /storages/names, but GET /defects?storageIds={parent}
             still returns the child's defect (all structural children — not visibility-filtered).
             Arrange: ADMIN creates child + STORAGE defect on child.
-            Act: OWNER_2 (isolated REGIONS grant on parent only) lists defects by parent id.
+            Act: SECONDARY_LOCATION_OWNER (isolated REGIONS grant on parent only) lists defects by parent id.
             Assert: child defect id in content; child id ∉ allowedStorageIds before query.
             """)
     public void parentQueryIncludesDefectOnChildOutsideVisibilityScope() {
@@ -95,7 +95,7 @@ public class DefectHierarchyVisibilityApiTest extends StorageApiTestBase {
         DefectResponse childDefect = defectFixture.createAs(UserRole.ADMIN,
                 DefectDataFactory.buildStorageFifoDefect(child.getId(), resource.getId(), 2.0));
 
-        List<DefectResponse> fromParent = defectFixture.listDefectsAs(UserRole.OWNER_2,
+        List<DefectResponse> fromParent = defectFixture.listDefectsAs(UserRole.SECONDARY_LOCATION_OWNER,
                 DefectQuery.builder().storageId(parentUnitId).pageSize(500).build());
 
         assertThat(fromParent).extracting(DefectResponse::getId)
@@ -111,13 +111,13 @@ public class DefectHierarchyVisibilityApiTest extends StorageApiTestBase {
 
     @Step("Child structural storage is hidden from REGIONS owner selectors")
     private void assertChildHiddenFromViewerScope(StorageResponse child) {
-        UserMeResponse me = userFixture.getMe(UserRole.OWNER_2);
+        UserMeResponse me = userFixture.getMe(UserRole.SECONDARY_LOCATION_OWNER);
         assertThat(me.getAllowedStorageIds())
                 .as("/users/me allowedStorageIds must contain parent only (REGIONS owner)")
                 .contains(parentUnitId)
                 .doesNotContain(child.getId());
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         assertThat(names.stream().map(StorageResponse::getId).toList())
                 .as("Child must be absent from GET /storages/names for REGIONS owner")
                 .doesNotContain(child.getId());

@@ -65,15 +65,15 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
         assertThat(fixture.resourceStock(resourceId)).isCloseTo(0.0, within(0.01));
         RelocationResponse receipt = fixture.createExternalReceipt(resourceId, 10.0, batchNumber, true);
         UUID batchUuid = ProductionStockAssertions.requireBatchUuid(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceId, batchNumber, true);
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, true);
 
         List<DefectResponse> persistedDefects = new java.util.ArrayList<>();
         for (double amount : defectAmounts) {
-            DefectResponse defect = fixture.createAs(UserRole.OWNER_1,
+            DefectResponse defect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                     DefectDataFactory.buildStorageExplicitBatchesDefect(storageId, resourceId, amount,
                             List.of(DefectDataFactory.batch(batchUuid, batchNumber, true, amount))));
             // Every defect must already be persisted before any receipt update is attempted.
-            DefectResponse persisted = fixture.getById(UserRole.OWNER_1, defect.getId());
+            DefectResponse persisted = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
             assertThat(persisted.getAmount().doubleValue()).isCloseTo(amount, within(0.01));
             assertThat(persisted.getDefectBatches()).extracting(b -> b.getBatchUuid())
                     .contains(batchUuid);
@@ -95,7 +95,7 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
 
     private void assertStock(Long resourceId, String batchNumber, double expected) {
         assertThat(fixture.resourceStock(resourceId)).isCloseTo(expected, within(0.01));
-        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.OWNER_1,
+        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER,
                 resourceId, batchNumber, true, "receipt batch stock").amount())
                 .isCloseTo(expected, within(0.01));
     }
@@ -103,7 +103,7 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
     private void assertDefectUnchanged(Scenario scenario) {
         double total = 0.0;
         for (DefectResponse defect : scenario.defects()) {
-            DefectResponse persisted = fixture.getById(UserRole.OWNER_1, defect.getId());
+            DefectResponse persisted = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
             assertThat(persisted.getAmount()).isEqualByComparingTo(defect.getAmount());
             assertThat(persisted.getDefectBatches()).extracting(b -> b.getBatchUuid())
                     .contains(scenario.batchUuid());
@@ -115,7 +115,7 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
     private void assertReceipt(Scenario scenario, double expectedAmount, String expectedDescription) {
         RelocationResponse persisted = fixture.getRelocationFixture().getJournalPage(
                         RelocationJournalQuery.receivedHistoryUi(storageId).toBuilder()
-                                .pageSize(100).build(), UserRole.OWNER_1).stream()
+                                .pageSize(100).build(), UserRole.PRIMARY_LOCATION_OWNER).stream()
                 .filter(item -> scenario.receipt().getId().equals(item.getId()))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("Receipt missing from journal: "
@@ -181,7 +181,7 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
         assertReceipt(scenario, 12.0, "increased amount");
         assertStock(scenario.resourceId(), scenario.batchNumber(), 8.0);
         assertThat(ProductionStockAssertions.requireBatchUuid(apiExecutor, storageId,
-                UserRole.OWNER_1, scenario.resourceId(), scenario.batchNumber(), true))
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.resourceId(), scenario.batchNumber(), true))
                 .isEqualTo(scenario.batchUuid());
         assertDefectUnchanged(scenario);
     }
@@ -236,15 +236,15 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
         Long resourceId = fixture.createFreshResource();
         String batchNumber = "supplier-defect-" + UUID.randomUUID();
         RelocationResponse receipt = fixture.createExternalReceipt(resourceId, 10.0, batchNumber);
-        DefectResponse defect = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse defect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(
                         storageId, resourceId, receipt.getId(), 8.0, LocalDate.now()));
-        DefectResponse persistedBeforeEdit = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse persistedBeforeEdit = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         assertThat(persistedBeforeEdit.getType()).isEqualTo(DefectType.RELOCATION);
         assertThat(persistedBeforeEdit.getRelocationId()).isEqualTo(receipt.getId());
         assertThat(persistedBeforeEdit.getAmount().doubleValue()).isCloseTo(8.0, within(0.01));
         assertThat(fixture.resourceStock(resourceId)).isCloseTo(2.0, within(0.01));
-        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.OWNER_1,
+        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER,
                 resourceId, batchNumber, false, "supplier defect before receipt edit").amount())
                 .isCloseTo(2.0, within(0.01));
 
@@ -260,14 +260,14 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
 
         RelocationResponse persistedReceipt = fixture.getRelocationFixture().getJournalPage(
                         RelocationJournalQuery.receivedHistoryUi(storageId).toBuilder()
-                                .pageSize(100).build(), UserRole.OWNER_1).stream()
+                                .pageSize(100).build(), UserRole.PRIMARY_LOCATION_OWNER).stream()
                 .filter(item -> receipt.getId().equals(item.getId()))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("Receipt missing from journal: " + receipt.getId()));
-        DefectResponse persistedAfterEdit = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse persistedAfterEdit = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         double stockAfterEdit = fixture.resourceStock(resourceId);
         double batchAfterEdit = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, batchNumber, false,
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false,
                 "supplier defect after receipt edit").amount();
 
         assertThat(response.statusCode())
@@ -292,18 +292,18 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
         String otherBatch = "supplier-defect-other-" + UUID.randomUUID();
         RelocationResponse receipt = fixture.createExternalReceipt(resourceId, 10.0, receiptBatch);
         fixture.createExternalReceipt(resourceId, 10.0, otherBatch);
-        DefectResponse defect = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse defect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(
                         storageId, resourceId, receipt.getId(), 8.0, LocalDate.now()));
-        DefectResponse savedDefect = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse savedDefect = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         assertThat(savedDefect.getType()).isEqualTo(DefectType.RELOCATION);
         assertThat(savedDefect.getRelocationId()).isEqualTo(receipt.getId());
         assertThat(savedDefect.getAmount().doubleValue()).isCloseTo(8.0, within(0.01));
         assertThat(fixture.resourceStock(resourceId)).isCloseTo(12.0, within(0.01));
-        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.OWNER_1,
+        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER,
                 resourceId, receiptBatch, false, "linked batch before edit").amount())
                 .isCloseTo(2.0, within(0.01));
-        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.OWNER_1,
+        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER,
                 resourceId, otherBatch, false, "unrelated batch before edit").amount())
                 .isCloseTo(10.0, within(0.01));
 
@@ -322,12 +322,12 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
                                 .pageSize(100).build(), UserRole.ADMIN).stream()
                 .filter(item -> receipt.getId().equals(item.getId()))
                 .findFirst().orElseThrow();
-        DefectResponse defectAfterEdit = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse defectAfterEdit = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         double stock = fixture.resourceStock(resourceId);
         double linkedBatchStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, receiptBatch, false, "linked batch after edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, receiptBatch, false, "linked batch after edit").amount();
         double otherBatchStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, otherBatch, false, "unrelated batch after edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, otherBatch, false, "unrelated batch after edit").amount();
 
         assertThat(response.statusCode())
                 .as("linked receipt=%s, defect=%s, total stock=%s, linked batch=%s, other batch=%s; body=%s",
@@ -353,19 +353,19 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
         RelocationResponse receipt = fixture.createExternalReceipt(resourceId, 10.0, receiptBatch, true);
         fixture.createExternalReceipt(resourceId, 10.0, otherBatch, true);
         UUID batchUuid = ProductionStockAssertions.requireBatchUuid(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, receiptBatch, true);
-        DefectResponse defect = fixture.createAs(UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, receiptBatch, true);
+        DefectResponse defect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageExplicitBatchesDefect(storageId, resourceId, 8.0,
                         List.of(DefectDataFactory.batch(batchUuid, receiptBatch, true, 8.0))));
-        DefectResponse savedDefect = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse savedDefect = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         assertThat(savedDefect.getType()).isEqualTo(DefectType.STORAGE);
         assertThat(savedDefect.getDefectBatches()).extracting(b -> b.getBatchUuid()).contains(batchUuid);
         assertThat(savedDefect.getAmount().doubleValue()).isCloseTo(8.0, within(0.01));
         assertThat(fixture.resourceStock(resourceId)).isCloseTo(12.0, within(0.01));
-        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.OWNER_1,
+        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER,
                 resourceId, receiptBatch, true, "explicitly used batch before edit").amount())
                 .isCloseTo(2.0, within(0.01));
-        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.OWNER_1,
+        assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER,
                 resourceId, otherBatch, true, "other batch before edit").amount())
                 .isCloseTo(10.0, within(0.01));
 
@@ -383,12 +383,12 @@ public class RelocationUsedBatchEditTest extends BaseFunctionalTest {
                                 .pageSize(100).build(), UserRole.ADMIN).stream()
                 .filter(item -> receipt.getId().equals(item.getId()))
                 .findFirst().orElseThrow();
-        DefectResponse defectAfterEdit = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse defectAfterEdit = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         double stock = fixture.resourceStock(resourceId);
         double linkedStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, receiptBatch, true, "explicitly used batch after edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, receiptBatch, true, "explicitly used batch after edit").amount();
         double otherStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, otherBatch, true, "other batch after edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, otherBatch, true, "other batch after edit").amount();
         assertThat(response.statusCode())
                 .as("explicit receipt=%s, defect=%s, total stock=%s, linked batch=%s, other batch=%s; body=%s",
                         savedReceipt.getItems().getFirst().getAmount(), defectAfterEdit.getAmount(),

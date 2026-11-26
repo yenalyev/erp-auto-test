@@ -21,6 +21,7 @@ public class OrderResponse {
     private OrderState state;
     private SimpleEntityResponse storage;
     private SimpleEntityResponse gatheringStorage;
+    private SimpleEntityResponse destination;
     private Integer activeBookings;
     private Integer preparedBookings;
     private Boolean hasLinkedProductionOrder;

@@ -494,7 +494,7 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
         if (users != null) {
             users.deactivateTrackedUsers();
         }
-        apiExecutor.evictSessionForRole(ACTOR);
+        apiExecutor.restoreDefaultSessionForRole(ACTOR);
     }
 
     @Test(priority = 10)
@@ -525,10 +525,11 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
 
         page.waitForCondition(analytics::isDailyContentReady);
         assertThat(analytics.hasLoadError()).as("Помилка завантаження «Поденне»").isFalse();
-        assertThat(decimalFrom(analytics.dailyMetricValueText("Обсяг за період")))
-                .as("UI: обсяг за період = amount у журналі виробництва")
-                .isEqualByComparingTo(BigDecimal.valueOf(journalRecord.getAmount()));
-        assertThat(decimalFrom(analytics.dailyMetricValueText("Людино")))
+        String outputUnit = productionResources.get(2).getUnit().getShortName();
+        assertThat(decimalFrom(analytics.dailyMetricValueText("Обсяг, " + outputUnit)))
+                .as("UI: обсяг за період = обсяг виходу в журналі виробництва")
+                .isEqualByComparingTo(BigDecimal.valueOf(journalRecord.getOutputs().getFirst().totalAmount()));
+        assertThat(decimalFrom(analytics.dailyMetricValueText("Людино-днів")))
                 .as("UI: задіяний персонал = workerQty snapshot-зміни у журналі")
                 .isEqualByComparingTo(BigDecimal.valueOf(journalRecord.getShift().getWorkerQty()));
         analytics.attachScreenshot("TC-ANL-UI-006 — Поденне / dynamic location");
@@ -1178,13 +1179,16 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
         LocalDate futureDate = analytics.browserToday().plusDays(2);
         analytics.periodPicker().setRange(futureDate, futureDate);
         analytics.openStatisticsTab();
-        Map<String, List<List<String>>> workbook = XlsxWorkbookReader.sheets(downloadCurrentWorkbook(analytics));
-
-        assertThat(workbook).hasSize(5);
-        assertThat(workbook.values())
-                .allSatisfy(rows -> assertThat(rows)
-                        .as("Порожній аркуш зберігає лише header")
-                        .hasSize(1));
+        var export = analytics.exportStatisticsToExcel();
+        try {
+            assertThat(export.requestUrl()).contains("fromDate=" + futureDate, "toDate=" + futureDate);
+            var workbook = XlsxWorkbookReader.sheets(Files.readAllBytes(export.path()));
+            assertThat(workbook).hasSize(5);
+            assertThat(workbook.values()).allSatisfy(rows -> assertThat(rows)
+                    .as("Порожній аркуш зберігає лише header").hasSize(1));
+        } finally {
+            Files.deleteIfExists(export.path());
+        }
     }
 
     @Test(priority = 92)
@@ -1248,16 +1252,16 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
         UserFixture.BusinessActor noAnalyticsActor = users.createLowPrivilegeBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(location));
         apiExecutor.setSessionForRole(
-                UserRole.OWNER_3, noAnalyticsActor.username(), noAnalyticsActor.password());
+                UserRole.ISOLATED_LOCATION_OWNER, noAnalyticsActor.username(), noAnalyticsActor.password());
         try {
             io.restassured.response.Response denied = apiExecutor.executeWithQueryParams(
                     ApiEndpointDefinition.PRODUCTION_ANALYTIC_EXPORT_GET,
-                    UserRole.OWNER_3,
+                    UserRole.ISOLATED_LOCATION_OWNER,
                     filterQuery(List.of(location.getId()), null, null));
             assertThat(denied.statusCode()).as("Export without analytics permission").isIn(401, 403);
             assertThat(denied.contentType()).doesNotContain("spreadsheet", "excel");
         } finally {
-            apiExecutor.restoreDefaultSessionForRole(UserRole.OWNER_3);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.ISOLATED_LOCATION_OWNER);
         }
     }
 
@@ -1467,9 +1471,13 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
         assertThat(day)
                 .as("Timeline містить дату запису журналу %s", journalRecord.getDate())
                 .isNotNull();
-        assertThat(new BigDecimal(day.path("amount").asText()))
-                .as("Timeline amount = amount запису журналу")
-                .isEqualByComparingTo(BigDecimal.valueOf(journalRecord.getAmount()));
+        JsonNode amounts = day.path("amounts");
+        assertThat(amounts.isArray()).as("Timeline amounts: %s", day).isTrue();
+        assertThat(amounts.size()).as("Єдина одиниця вимірювання у fixture").isEqualTo(1);
+        assertThat(amounts.get(0).path("amount").isNumber()).isTrue();
+        assertThat(amounts.get(0).path("amount").decimalValue())
+                .as("Timeline amount = обсяг виходу в журналі виробництва")
+                .isEqualByComparingTo(BigDecimal.valueOf(journalRecord.getOutputs().getFirst().totalAmount()));
         assertThat(day.path("staffCount").asInt())
                 .as("Timeline staffCount = workerQty snapshot-зміни журналу")
                 .isEqualTo(journalRecord.getShift().getWorkerQty());

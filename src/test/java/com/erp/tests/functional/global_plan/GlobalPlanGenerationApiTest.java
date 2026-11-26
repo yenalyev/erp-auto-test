@@ -75,10 +75,10 @@ public class GlobalPlanGenerationApiTest extends GlobalPlanApiTestBase {
 
     @Test(priority = 20)
     @TestCaseId("TC-GP-041")
-    @Story("Replace existing monthly plan")
+    @Story("Regenerate an existing monthly plan in place")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            **Мета:** генерація замінює існуючий місячний план на локації новим записом (`replaced = true`).
+            **Мета:** генерація обробляє існуючий місячний план на локації (`replaced = true`) зі збереженням ID.
             
             **Ендпоінт:** `POST /api/v1/global-plans/{id}/generate`
             **Роль:** ADMIN
@@ -89,7 +89,7 @@ public class GlobalPlanGenerationApiTest extends GlobalPlanApiTestBase {
             
             **Перевірки:**
             - Для L1 у відповіді: `replaced = true`.
-            - Id нового плану ≠ id існуючого плану.
+            - ID існуючого плану зберігається, у місяці лишається один план.
             """)
     public void testGenerateReplacesExistingPlanForMonth() {
         GlobalPlanChainContext chain = globalPlanFixture.requireChain();
@@ -109,7 +109,10 @@ public class GlobalPlanGenerationApiTest extends GlobalPlanApiTestBase {
                 .orElseThrow();
 
         assertThat(replaced.isReplaced()).isTrue();
-        assertThat(replaced.getPlan().getId()).isNotEqualTo(existingId);
+        assertThat(replaced.getPlan().getId()).isEqualTo(existingId);
+        assertThat(globalPlanFixture.getLocationPlans(chain.getL1StorageId()))
+                .filteredOn(plan -> plan.getMonth().equals(globalPlan.getMonth()) && plan.getYear().equals(globalPlan.getYear()))
+                .extracting(PlanResponse::getId).containsExactly(existingId);
     }
 
     @Test(priority = 30)

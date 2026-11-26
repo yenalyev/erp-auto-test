@@ -1,10 +1,10 @@
 package com.erp.tests.ui;
 
-import com.erp.annotations.DynamicResourceViewer;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.fixtures.ResourceTrackerActorScope;
 import com.erp.models.response.ResourceCategoryResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.pages.ResourceRelocationViewerPage;
@@ -14,6 +14,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
@@ -32,12 +33,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Master Data")
 @Feature("Resources")
 @Story("Autocomplete UI")
-@DynamicResourceViewer
 public class ResourceAutocompleteUiTest extends BaseUITest {
 
     private static final String SEARCH_PREFIX = "ui_ac_cat_";
 
     private ResourceFixture resourceFixture;
+    private ResourceTrackerActorScope trackerActorScope;
     private String categoryAName;
     private ResourceResponse resourceInCategoryA;
     private ResourceResponse resourceInCategoryB;
@@ -61,7 +62,8 @@ public class ResourceAutocompleteUiTest extends BaseUITest {
         resourceInCategoryA = resourceFixture.createUniqueResource(SEARCH_PREFIX, pair.categoryA().getId());
         resourceInCategoryB = resourceFixture.createUniqueResource(SEARCH_PREFIX, pair.categoryB().getId());
 
-        var actor = dynamicResourceViewerActor();
+        trackerActorScope = new ResourceTrackerActorScope(testContext, apiExecutor, getPlaywrightSessionProvider());
+        var actor = trackerActorScope.acquire();
         log.info("Injecting dynamic RESOURCE_VIEWER session for autocomplete UI test: {}", actor.username());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
@@ -87,6 +89,11 @@ public class ResourceAutocompleteUiTest extends BaseUITest {
         String resourceAName = resourceInCategoryA.getName();
         String resourceBName = resourceInCategoryB.getName();
 
+        page.onResponse(response -> {
+            if (response.url().contains("/api/v1/") && response.status() >= 400) {
+                Allure.addAttachment("UI request failed", response.status() + " " + response.url());
+            }
+        });
         Allure.parameter("categoryA", categoryAName);
         Allure.parameter("resourceA", resourceAName);
         Allure.parameter("resourceB", resourceBName);
@@ -119,6 +126,18 @@ public class ResourceAutocompleteUiTest extends BaseUITest {
                     .anyMatch(option -> option.contains(resourceAName))
                     .anyMatch(option -> option.contains(resourceBName));
         });
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanupResources() {
+        try {
+            if (resourceFixture != null) {
+                if (resourceInCategoryA != null) resourceFixture.deactivate(UserRole.ADMIN, resourceInCategoryA.getId());
+                if (resourceInCategoryB != null) resourceFixture.deactivate(UserRole.ADMIN, resourceInCategoryB.getId());
+            }
+        } finally {
+            if (trackerActorScope != null) trackerActorScope.release();
+        }
     }
 
     private Set<Long> loadResourceTrackingCategoryIds() {
@@ -183,7 +202,19 @@ public class ResourceAutocompleteUiTest extends BaseUITest {
                     "Потрібно щонайменше 2 категорії з resource_tracking_categories для UI тесту autocomplete");
         }
 
-        return new CategoryPair(eligible.get(0), eligible.get(1));
+        Set<Long> parentIds = new HashSet<>();
+        for (var category : categories) {
+            if (category.getParent() != null) {
+                parentIds.add(category.getParent().getId());
+            }
+        }
+        ResourceCategoryResponse a = eligible.stream()
+                .filter(category -> !parentIds.contains(category.getId()))
+                .findFirst().orElseThrow(() -> new SkipException(
+                        "Потрібна листова категорія з resource_tracking_categories"));
+        ResourceCategoryResponse b = eligible.stream().filter(category -> !a.getId().equals(category.getId()))
+                .findFirst().orElseThrow();
+        return new CategoryPair(a, b);
     }
 
     private record CategoryPair(ResourceCategoryResponse categoryA, ResourceCategoryResponse categoryB) {}

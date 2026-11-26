@@ -63,7 +63,7 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
     @DataProvider(name = "ownerAndAdminRoles")
     public Object[][] ownerAndAdminRoles() {
         return new Object[][]{
-                {UserRole.OWNER_1},
+                {UserRole.PRIMARY_LOCATION_OWNER},
                 {UserRole.ADMIN}
         };
     }
@@ -112,7 +112,7 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
             глобального плану на **поточний** календарний місяць.
             
             Snapshot з'являється після POST /generate, не після /decompose.
-            Arrange GP виконується один раз на клас-інстанс і перевикористовується для OWNER_1 та ADMIN.
+            Arrange GP виконується один раз на клас-інстанс і перевикористовується для PRIMARY_LOCATION_OWNER та ADMIN.
             """)
     public void testCannotDeactivateTechMapWhenUsedInCurrentMonthGlobalPlan(UserRole role) {
         GlobalPlanResponse globalPlan = ensureCurrentMonthGuardPlan();
@@ -133,7 +133,7 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
 
     /**
      * Shared arrange for TC-GP-047: create current-month GP once so ADMIN does not skip
-     * after OWNER_1 occupied the period.
+     * after PRIMARY_LOCATION_OWNER occupied the period.
      */
     private GlobalPlanResponse ensureCurrentMonthGuardPlan() {
         if (currentMonthGuardPlan != null) {
@@ -428,7 +428,7 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
             **Mutate:** PUT input amount → активна M2 (new id, version+1), M1 inactive.
             **Перевірки до reassignment:** snapshot та існуючий location plan не змінені; generate зі
             stale assignment M1 повертає 400.
-            **Reassign + regenerate:** decompose/generate з M2 повертають 200; location plan замінено;
+            **Reassign + regenerate:** decompose/generate з M2 повертають 200; location plan оновлено зі збереженням ID;
             snapshot і GET /technological-maps/{id}/global-plans переходять з M1 на M2.
             """)
     public void testCanRegenerateSameGlobalPlanAfterStructuralTechMapEdit() {
@@ -500,10 +500,9 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
                 .toList();
         trackGeneratedPlans(regeneratedLocationPlanIds);
 
-        Allure.step("Location plan замінено, snapshot і live reference перейшли на M2", () -> {
+        Allure.step("ID location plan збережено, snapshot і live reference перейшли на M2", () -> {
             assertThat(regeneration.getPlans()).allMatch(item -> item.isReplaced());
-            assertThat(regeneratedLocationPlanIds)
-                    .doesNotContainAnyElementsOf(originalLocationPlanIds);
+            assertThat(regeneratedLocationPlanIds).containsExactlyElementsOf(originalLocationPlanIds);
 
             GlobalPlanResponse regeneratedPlan = globalPlanFixture.getById(globalPlan.getId());
             assertThat(snapshotTechMapIds(regeneratedPlan))
@@ -777,18 +776,7 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
         if (occupant == null) {
             return current;
         }
-        if (currentMonthGuardPlan != null) {
-            return null;
-        }
-        String description = occupant.getDescription() == null ? "" : occupant.getDescription();
-        boolean autotestLeftover = description.startsWith("GP-") || description.contains("GP-");
-        if (autotestLeftover) {
-            Allure.step("Звільнити поточний місяць: видалити leftover autotest GP «" + description + "»", () ->
-                    globalPlanFixture.deleteGlobalPlan(occupant.getId()));
-            return current;
-        }
-        log.warn("Поточний місяць зайнятий GP id={} «{}» — skip current-month mutation tests",
-                occupant.getId(), description);
+        log.warn("Поточний місяць зайнятий GP id={} — skip current-month mutation tests", occupant.getId());
         return null;
     }
 }

@@ -60,7 +60,7 @@ public class RelocationRegionAliasFeatureUiTest extends BaseUITest {
                 storages, new UserFixture(testContext, apiExecutor), apiExecutor,
                 getPlaywrightSessionProvider());
         ownerStorageId = ownerScope.acquire();
-        var owner = ownerScope.boundOwner(UserRole.OWNER_2);
+        var owner = ownerScope.boundOwner(UserRole.SECONDARY_LOCATION_OWNER);
         injectSessionCookies(getPlaywrightSessionProvider().getSession(
                 owner.username(), owner.password()), sessionCookieDomain());
         browserContext.addInitScript("localStorage.setItem('selectedStorageId', '" + ownerStorageId + "');");

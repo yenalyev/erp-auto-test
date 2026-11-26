@@ -1,0 +1,124 @@
+package com.erp.tests.ui;
+
+import com.erp.annotations.TestCaseId;
+import com.erp.enums.BusinessRole;
+import com.erp.fixtures.ProductionEmptyInputsFixture;
+import com.erp.models.response.ManufacturingItemResponse;
+import com.erp.pages.ProductionCreateFormPage;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.microsoft.playwright.Page;
+import io.qameta.allure.*;
+import org.testng.annotations.*;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import static org.assertj.core.api.Assertions.*;
+
+@Epic("Production") @Feature("Production empty inputs validation UI")
+public class ProductionEmptyInputsUiTest extends BaseUITest {
+    private ProductionEmptyInputsFixture f;
+
+    @BeforeClass(alwaysRun = true) @Override public void baseTestClassSetup() {
+        super.baseTestClassSetup();
+        f = new ProductionEmptyInputsFixture(testContext, apiExecutor);
+        f.prepare(getPlaywrightSessionProvider());
+    }
+    @AfterMethod(alwaysRun = true) public void cleanupRecords() {
+        if (f != null) {
+            try { f.getData().cleanupProductions(); }
+            finally { if (f.getData().getRawId() != null) f.getData().setManual(f.getData().getRawId(), false); }
+        }
+    }
+    @AfterClass(alwaysRun = true) public void cleanup() { if (f != null) f.cleanup(); }
+    @DataProvider public Object[][] roles() {
+        return new Object[][]{{BusinessRole.BUSINESS_UNIT_OWNER}, {BusinessRole.CREW_INVENTORY_OPERATOR}};
+    }
+
+    private ProductionCreateFormPage openForm(BusinessRole role) {
+        var actor = f.activate(role);
+        browserContext.clearCookies();
+        injectSessionCookies(authService.getSessionForUser(actor.username(), actor.password()), sessionCookieDomain());
+        injectWorkspaceView(actor.username(), f.getData().getStorageId());
+        return new ProductionCreateFormPage(page).open()
+                .selectProduct(f.getData().getTechMap().getOutput().getFirst().getResource().getName())
+                .selectTechMap(f.getData().getTechMap().getName()).fillAmount("1").ensureShiftSelected();
+    }
+
+    @Test(dataProvider = "roles") @TestCaseId("TC-PROD-EMPTY-UI-001")
+    @Description("Реальний екран створення: по черзі очистити кількість, дату та номер партії; жодного POST/зміни складу. Заповнення відновлює можливість збереження.")
+    public void blankRequiredFieldsPreventSubmission(BusinessRole role) {
+        var form = openForm(role);
+        form.waitUntilSubmitEnabled();
+        var before = f.getData().snapshot(null);
+        AtomicInteger posts = watchPosts();
+        String date = form.getDate();
+        form.fillAmount("");
+        assertThat(form.isSubmitEnabled()).as("Empty amount").isFalse();
+        form.attachScreenshot("Empty production amount — " + role);
+        form.fillAmount("1").waitUntilSubmitEnabled();
+        form.fillDate("");
+        assertThat(form.isSubmitEnabled()).as("Empty date").isFalse();
+        form.fillDate(date).waitUntilSubmitEnabled();
+        form.fillBatchNumber("");
+        // The browser required attribute may enforce this even when the React button is enabled.
+        assertThat(!form.isSubmitEnabled() || Boolean.FALSE.equals(page.locator("form").first()
+                .evaluate("form => form.checkValidity()"))).as("Empty batch must be blocked").isTrue();
+        if (form.isSubmitEnabled()) form.submit();
+        form.attachScreenshot("Empty batch number — " + role);
+        assertThat(posts.get()).as("No create request with empty required fields").isZero();
+        assertThat(f.getData().snapshot(null)).isEqualTo(before);
+        form.fillBatchNumber(com.erp.data.factories.production.ProductionDataFactory.uniqueBatchNumber()).waitUntilSubmitEnabled();
+    }
+
+    @Test(dataProvider = "roles") @TestCaseId("TC-PROD-EMPTY-UI-002")
+    @Description("Для попартійної сировини порожній вибір партії блокує збереження; після вибору партії форма стає валідною. Журнал і запаси до збереження незмінні.")
+    public void missingRawBatchPreventsSubmission(BusinessRole role) {
+        f.getData().setManual(f.getData().getRawId(), true);
+        var before = f.getData().snapshot(null);
+        var form = openForm(role);
+        AtomicInteger posts = watchPosts();
+        page.waitForCondition(() -> form.hasRawInputBatchOption("", f.getData().getBatchA().getBatchUuid()),
+                new Page.WaitForConditionOptions().setTimeout(30_000));
+        assertThat(form.isSubmitEnabled()).as("Missing raw batch").isFalse();
+        form.attachScreenshot("Missing raw batch — " + role);
+        form.selectRawInputBatch("", f.getData().getBatchA().getBatchUuid()).waitUntilSubmitEnabled();
+        assertThat(posts.get()).isZero();
+        assertThat(f.getData().snapshot(null)).isEqualTo(before);
+    }
+
+    @Test(dataProvider = "roles") @TestCaseId("TC-PROD-EMPTY-UI-003")
+    @Description("Валідна форма відправляє справжній POST із двома inputs; GET журналу й точні залишки підтверджують збереження для кожної ролі.")
+    public void validFormSendsCompleteInputsAndConsumesStock(BusinessRole role) throws Exception {
+        var form = openForm(role);
+        form.waitUntilSubmitEnabled();
+        var before = f.getData().snapshot(null);
+        var response = form.submitAndCapture();
+        ObjectMapper mapper = new ObjectMapper().findAndRegisterModules();
+        if (response.status() == 200) f.getData().track(mapper.readValue(response.body(), new TypeReference<List<ManufacturingItemResponse>>() {}));
+        assertThat(response.status()).as(response.text()).isEqualTo(200);
+        var body = mapper.readTree(response.request().postData());
+        var inputs = body.path("items").get(0).path("inputs");
+        assertThat(inputs.size()).isEqualTo(2);
+        inputs.forEach(input -> {
+            assertThat(input.path("resourceId").asLong()).isPositive();
+            assertThat(input.path("amount").asDouble()).isPositive();
+        });
+        page.waitForCondition(form::isOnProductionJournal);
+        form.attachScreenshot("Saved production — " + role);
+        var after = f.getData().snapshot(null);
+        assertThat(after.journal()).isEqualTo(before.journal() + 1);
+        assertThat(after.stock().get(f.getData().getProductId()) - before.stock().get(f.getData().getProductId())).isCloseTo(1, within(.001));
+        inputs.forEach(input -> assertThat(after.stock().get(input.path("resourceId").asLong())
+                - before.stock().get(input.path("resourceId").asLong())).isCloseTo(-input.path("amount").asDouble(), within(.001)));
+    }
+
+    private AtomicInteger watchPosts() {
+        AtomicInteger count = new AtomicInteger();
+        page.onRequest(request -> {
+            if (ProductionCreateFormPage.isCreateRequest(request)) count.incrementAndGet();
+        });
+        return count;
+    }
+}

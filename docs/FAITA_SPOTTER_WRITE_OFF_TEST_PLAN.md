@@ -10,7 +10,7 @@
 
 ## Передумови й дані
 
-- Dev, тестовий ADMIN та OWNER_1, `use.database=true`, доступний Fight sync, активний бойовий екіпаж та контрольовані команди спотерів.
+- ERP dev, ADMIN для підготовки, `use.database=true` і доступний Fight sync. Фікстура готує тимчасового керівника складу, бойовий екіпаж і контрольовані команди спотерів для прогону.
 - Окремий ресурс і reconciliation `FLIGHT`, тестові `UNIT → FLY_POINT → CREW`, унікальні `team_id` та flight marker. Залишки точок фіксуються до й після.
 - Для перевірки маршруту імпорту `TC-FAITA-SPOT-005` потрібен `-Dfaita.spotter.sync.enabled=true`: виклик `/integrations/faita/syncTeams` запускає загальну dev-синхронізацію. Тест сіє лише власний рядок `crew.team_flight_log`; шлях `imp.ammo_agg_v2 → log` вимагає окремої керованої source-фікстури.
 

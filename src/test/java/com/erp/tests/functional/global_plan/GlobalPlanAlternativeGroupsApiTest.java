@@ -401,7 +401,7 @@ public class GlobalPlanAlternativeGroupsApiTest extends BaseFunctionalTest {
             - Stock gate у decompose немає — низький запас D не блокує complete.
             
             **Сценарій:**
-            1. Seed stock F/D/E; OWNER_1 POST production з вибором E.
+            1. Seed stock F/D/E; PRIMARY_LOCATION_OWNER POST production з вибором E.
             2. Assert stock: −E, D без змін від alt.
             3. Global plan на P → decompose + generate з тією ж картою.
             4. Assert: 200, complete; rawMaterials F+D; E відсутній у requirements.
@@ -448,16 +448,16 @@ public class GlobalPlanAlternativeGroupsApiTest extends BaseFunctionalTest {
 
             Set<Long> tracked = Set.of(f.getId(), d.getId(), e.getId(), p.getId());
             ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
-                    apiExecutor, storageId, UserRole.OWNER_1, tracked, "before non-default production");
+                    apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "before non-default production");
 
             List<AlternativeInputRequest> choice = ProductionDataFactory.alternativeInputsChoosing(
                     map, groupId, e.getId());
             ManufacturingItemResponse created = productionFixture.createAsWithAlternatives(
-                    UserRole.OWNER_1, storageId, map, produceAmount, choice);
+                    UserRole.PRIMARY_LOCATION_OWNER, storageId, map, produceAmount, choice);
             assertThat(created.getId()).isNotNull();
 
             ProductionStockAssertions.StockSnapshot after = ProductionStockAssertions.capture(
-                    apiExecutor, storageId, UserRole.OWNER_1, tracked, "after non-default production");
+                    apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "after non-default production");
             ProductionStockAssertions.assertDelta(before, after, Map.of(
                     f.getId(), -(produceAmount * GlobalPlanAltGroupExpectations.FIXED_AMOUNT),
                     d.getId(), 0.0,

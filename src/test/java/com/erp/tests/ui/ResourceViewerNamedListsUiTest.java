@@ -140,6 +140,7 @@ public class ResourceViewerNamedListsUiTest extends BaseUITest {
         page.getByTestId("resource-list-row-" + id + "-delete").click();
         page.getByRole(AriaRole.ALERTDIALOG).getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Видалити")).click();
+        viewer.attachScreenshot("TC-UI-RVW-014 — named list deleted");
         assertThat(apiExecutor.execute(ApiEndpointDefinition.RESOURCE_VIEWER_LIST_NAMES_GET,
                 UserRole.RESOURCE_VIEWER).jsonPath().getList("id", Long.class)).doesNotContain(id);
     }
@@ -165,6 +166,7 @@ public class ResourceViewerNamedListsUiTest extends BaseUITest {
         assertThat(selectedResourceIds())
                 .containsExactlyInAnyOrder(first.getId().intValue(), second.getId().intValue());
         assertThat(selectedCategoryIds()).isEmpty();
+        attachScreenshot("TC-UI-RVW-015 — saved list applied");
     }
 
     @TestCaseId("TC-UI-RVW-017")
@@ -185,6 +187,7 @@ public class ResourceViewerNamedListsUiTest extends BaseUITest {
         page.getByTestId("resource-list-create").click();
         page.getByTestId("resource-picker-name-filter").fill(first.getName());
         page.getByTestId("resource-picker-row-" + first.getId()).waitFor();
+        attachScreenshot("TC-UI-RVW-017 — tracker resource catalogue");
     }
 
     @SuppressWarnings("unchecked")

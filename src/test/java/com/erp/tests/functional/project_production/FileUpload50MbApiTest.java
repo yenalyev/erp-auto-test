@@ -52,7 +52,7 @@ public class FileUpload50MbApiTest extends BaseFunctionalTest {
     public void prepareUploadTests() throws IOException {
         fixture = new ProjectProductionFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         cookies = authService.getSessionForUser(UserRole.ADMIN.getUsername(), UserRole.ADMIN.getPassword());
         smallPdf = UploadLimitTestFiles.createPdf("small", 1024);
         oversizedPdf = UploadLimitTestFiles.createPdf("oversized", UploadLimitTestFiles.OVER_LIMIT_BYTES);

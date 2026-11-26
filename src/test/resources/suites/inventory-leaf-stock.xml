@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained regression for leaf location quantity display; ERP dev by default. -->
+<suite name="Inventory leaf location stock" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+    </listeners>
+    <test name="Leaf stock and parent regression">
+        <classes>
+            <class name="com.erp.tests.ui.InventoryLeafStockUiTest"/>
+        </classes>
+    </test>
+</suite>

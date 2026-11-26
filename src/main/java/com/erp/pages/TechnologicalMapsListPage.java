@@ -149,17 +149,22 @@ public class TechnologicalMapsListPage extends BasePage {
         return page.getByTestId("technological-maps-filter-categories");
     }
 
-    public TechnologicalMapsListPage toggleProductCategory(long categoryId) {
-        categoryFilter().click();
-        waitForCategoryListChange(() -> page.getByTestId("category-multi-select-item-" + categoryId).click());
-        page.keyboard().press("Escape");
+    public TechnologicalMapsListPage toggleProductCategory(long categoryId, String categoryName) {
+        Locator input = page.getByTestId("technological-maps-filter-categories-input");
+        input.click();
+        input.fill(categoryName);
+        waitForCategoryListChange(() ->
+                page.getByTestId("technological-maps-filter-categories-item-" + categoryId).click());
+        input.press("Escape");
         return this;
     }
 
     public TechnologicalMapsListPage clearProductCategories() {
-        categoryFilter().click();
-        waitForCategoryListChange(() -> page.getByTestId("category-multi-select-clear").click());
-        page.keyboard().press("Escape");
+        Locator remove = categoryFilter().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Прибрати").setExact(true));
+        while (remove.count() > 0) {
+            waitForCategoryListChange(() -> remove.first().click());
+        }
         return this;
     }
 
@@ -171,6 +176,44 @@ public class TechnologicalMapsListPage extends BasePage {
             throw new AssertionError("Category list request returned " + response.status());
         }
         waitForTableSettled();
+    }
+
+    public Locator attachmentsButton(long techMapId) {
+        return page.getByTestId("technological-map-row-" + techMapId + "-attachments");
+    }
+
+    public String attachmentsColumnTitle(long techMapId) {
+        Locator cell = attachmentsButton(techMapId).locator("xpath=ancestor::td[1]");
+        int column = cell.locator("xpath=preceding-sibling::td").count();
+        return cell.locator("xpath=ancestor::table[1]").locator("thead th").nth(column).innerText().trim();
+    }
+
+    public Locator attachmentsDialog() {
+        return page.getByTestId("technological-map-attachments-dialog");
+    }
+
+    public TechnologicalMapsListPage openAttachments(long techMapId) {
+        attachmentsButton(techMapId).click();
+        attachmentsDialog().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        return this;
+    }
+
+    public Locator attachmentDownloadLink(String attachmentId) {
+        return attachmentsDialog().getByTestId("technological-map-attachments-" + attachmentId + "-download");
+    }
+
+    public Locator attachmentDownloadControls() {
+        return attachmentsDialog().locator("[data-testid^='technological-map-attachments-'][data-testid$='-download']");
+    }
+
+    public com.microsoft.playwright.Download downloadAttachment(String attachmentId) {
+        return page.waitForDownload(() -> attachmentDownloadLink(attachmentId).click());
+    }
+
+    public void closeAttachments() {
+        attachmentsDialog().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Close").setExact(true)).click();
+        attachmentsDialog().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
     }
 
     public TechnologicalMapsListPage filterByIngredient(String ingredientTerm) {
@@ -195,7 +238,13 @@ public class TechnologicalMapsListPage extends BasePage {
 
     /** Does not assume the action can load a form in the selected workspace. */
     public void clickTechMapAction(String techMapName, String action) {
-        techMapRow(techMapName).getByTitle(action, new Locator.GetByTitleOptions().setExact(true)).click();
+        Locator row = techMapRow(techMapName);
+        if (action.equals("Редагувати") || action.equals("Клонувати")) {
+            row.getByTitle("Інші дії", new Locator.GetByTitleOptions().setExact(true)).click();
+            page.getByRole(AriaRole.MENUITEM, new Page.GetByRoleOptions().setName(action).setExact(true)).click();
+        } else {
+            row.getByTitle(action, new Locator.GetByTitleOptions().setExact(true)).click();
+        }
     }
 
     public String waitForLocationHint(String locationName) {
@@ -212,16 +261,10 @@ public class TechnologicalMapsListPage extends BasePage {
     }
 
     public List<String> getDisplayedTechMapNames() {
-        List<String> names = new ArrayList<>();
-        Locator rows = page.locator("table tbody tr");
-        int count = rows.count();
-        for (int i = 0; i < count; i++) {
-            String name = rows.nth(i).locator("td").first().innerText().trim();
-            if (!name.isBlank()) {
-                names.add(name.replaceAll("\\s+", " "));
-            }
-        }
-        return names;
+        return page.locator("table tbody tr").all().stream()
+                .map(this::techMapNameInRow)
+                .filter(name -> !name.isBlank())
+                .toList();
     }
 
     public boolean isEmptyStateVisible() {
@@ -278,12 +321,21 @@ public class TechnologicalMapsListPage extends BasePage {
         Locator rows = page.locator("table tbody tr");
         int count = rows.count();
         for (int i = 0; i < count; i++) {
-            String name = textContent(rows.nth(i).locator("td").first());
+            String name = techMapNameInRow(rows.nth(i));
             if (techMapName.equals(name)) {
                 return i;
             }
         }
         throw new IllegalStateException("Tech map row not found: " + techMapName);
+    }
+
+    private String techMapNameInRow(Locator row) {
+        Locator name = row.locator("td:first-child > div > div:first-child > span:first-child");
+        if (name.count() == 0) {
+            return "";
+        }
+        return ((String) name.evaluate("span => span.firstChild?.textContent ?? ''"))
+                .trim().replaceAll("\\s+", " ");
     }
 
     public String getNotesTextForRow(int rowIndex) {

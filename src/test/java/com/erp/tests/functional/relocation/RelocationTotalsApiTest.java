@@ -99,7 +99,7 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
         second = createResource("rel-totals-second-", distinctUnits.get(0).getId(), categoryId);
         third = createResource("rel-totals-third-", distinctUnits.get(1).getId(), categoryId);
 
-        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN);
+        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId();
         receive(supplierId, first, 8);
         receive(supplierId, second, 2);
         receive(supplierId, third, 4);
@@ -209,7 +209,7 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
                 ApiEndpointDefinition.RELOCATION_GET_PAGE, UserRole.DYNAMIC_GLOBAL_ACTOR, pageFilter).statusCode())
                 .as("logistician journal access").isEqualTo(200);
         assertThat(totals(UserRole.DYNAMIC_GLOBAL_ACTOR, filter).statusCode()).isEqualTo(200);
-        assertThat(totals(UserRole.OWNER_1, filter).statusCode()).isEqualTo(403);
+        assertThat(totals(UserRole.PRIMARY_LOCATION_OWNER, filter).statusCode()).isEqualTo(403);
     }
 
     private ResourceResponse createResource(String prefix, Long unitId, Long categoryId) {

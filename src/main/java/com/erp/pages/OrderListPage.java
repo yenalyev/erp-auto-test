@@ -434,6 +434,12 @@ public class OrderListPage extends BasePage {
                 : control.innerText().trim();
     }
 
+    public OrderListPage chooseTodayAsCreateNeedBy() {
+        page.getByTestId("order-create-need-by").click();
+        page.getByTestId("order-create-need-by-today").click();
+        return this;
+    }
+
     public OrderListPage fillCreateResourceLine(String resourceNamePart, String quantity) {
         // The shared Autocomplete is a <button role="combobox">.  Its visible
         // placeholder is not exposed as an accessible name in every browser

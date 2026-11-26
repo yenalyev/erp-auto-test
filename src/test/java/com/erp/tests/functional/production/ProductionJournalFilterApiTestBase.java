@@ -28,7 +28,7 @@ abstract class ProductionJournalFilterApiTestBase extends BaseFunctionalTest {
     @Step("Завантажити базовий журнал виробництва для сценаріїв фільтрів")
     public void loadProductionJournalFilterCatalog() {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         catalog = ProductionJournalFilterCatalog.load(productionFixture, storageId);
         log.info("Production journal filter catalog ready — storageId={}, baselineSize={}, unfilteredTotal={}",
                 storageId, catalog.baseline().size(), catalog.unfilteredTotal());

@@ -18,5 +18,9 @@ public class AssemblyReadinessResponse {
     private String technologicalMapName;
     private String productName;
     private String unit;
+    private List<Output> outputs;
     private List<AssemblyComponentResponse> components;
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Output(SimpleEntityResponse resource, String unit, Double amountPerRun) { }
 }

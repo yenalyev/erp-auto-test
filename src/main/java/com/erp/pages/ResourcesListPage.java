@@ -153,8 +153,13 @@ public class ResourcesListPage extends BasePage {
     public List<String> getVisibleResourceNames() {
         Locator rows = resourceNameCells();
         List<String> names = new ArrayList<>();
-        for (String cellText : rows.allTextContents()) {
-            String text = cellText.trim();
+        for (Locator cell : rows.all()) {
+            String text = ((String) cell.evaluate("""
+                    cell => Array.from(cell.childNodes)
+                        .filter(node => node.nodeType === Node.TEXT_NODE
+                            || node.matches('mark, [data-testid$="-reconciliations"]'))
+                        .map(node => node.textContent).join('')
+                    """)).trim();
             if (!text.isBlank()) {
                 names.add(normalizeName(text));
             }
@@ -175,6 +180,32 @@ public class ResourcesListPage extends BasePage {
     public boolean isResourceRowVisible(String resourceName) {
         return page.locator("table tbody tr")
                 .filter(new Locator.FilterOptions().setHasText(resourceName)).count() > 0;
+    }
+
+    public Locator resourceRow(String name) {
+        return page.locator("table tbody tr").filter(new Locator.FilterOptions()
+                .setHas(page.getByText(name, new Page.GetByTextOptions().setExact(true))));
+    }
+
+    public Locator invoiceNamesTrigger(long resourceId) {
+        return page.getByTestId("resources-row-" + resourceId + "-reconciliations");
+    }
+
+    public Locator invoiceMatch(long resourceId) {
+        return page.getByTestId("resources-row-" + resourceId + "-invoice-match");
+    }
+
+    public Locator invoiceNamesTooltip(long resourceId) {
+        invoiceNamesTrigger(resourceId).hover();
+        Locator tooltip = page.getByRole(AriaRole.TOOLTIP);
+        tooltip.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        return tooltip;
+    }
+
+    public ResourcesListPage openResourceCard(long resourceId) {
+        page.locator("a[href='/resources/update/" + resourceId + "']").click();
+        new ResourceEditPage(page).waitForLoaded();
+        return this;
     }
 
     public boolean isManualBatchAccounting(String resourceName) {

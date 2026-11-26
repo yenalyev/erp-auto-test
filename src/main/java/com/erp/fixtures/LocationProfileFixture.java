@@ -8,6 +8,7 @@ import com.erp.enums.UserRole;
 import com.erp.models.request.StorageRequest;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.RuntimeTestData;
 import io.qameta.allure.Step;
 import lombok.extern.slf4j.Slf4j;
 
@@ -70,9 +71,10 @@ public class LocationProfileFixture extends BaseFixture {
 
     private StorageResponse resolveParent(String poolName) {
         List<String> failures = new ArrayList<>();
-        for (long candidate : LocationProfileCatalog.parentPool(poolName).candidates()) {
+        for (RuntimeTestData.Location candidate : LocationProfileCatalog.parentPool(poolName).locations()) {
             try {
-                StorageResponse resolved = byConfiguredId(candidate);
+                long parentId = RuntimeTestData.location(candidate);
+                StorageResponse resolved = storageFixture.getById(UserRole.ADMIN, parentId);
                 if (resolved != null) {
                     return resolved;
                 }
@@ -82,10 +84,6 @@ public class LocationProfileFixture extends BaseFixture {
             }
         }
         throw new IllegalStateException("No parent resolved from pool " + poolName + ": " + failures);
-    }
-
-    private StorageResponse byConfiguredId(long id) {
-        return id > 0 ? storageFixture.getById(UserRole.ADMIN, id) : null;
     }
 
     public record LocationSet(

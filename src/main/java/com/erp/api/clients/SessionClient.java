@@ -115,6 +115,12 @@ public class SessionClient extends BaseClient {
                 .response();
     }
 
+    public Response executeMultipartJsonFilePost(String path, Map<String, String> cookies,
+                                                 Object request, byte[] content,
+                                                 String filename, String mimeType) {
+        return executeMultipartJsonFilePost(path, cookies, request, "file", content, filename, mimeType);
+    }
+
     /** A null content omits the file part; an empty array sends an empty file. */
     public Response executeMultipartJsonFilePost(String path, Map<String, String> cookies,
                                                  Object request, String filePartName, byte[] content,

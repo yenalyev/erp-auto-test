@@ -15,7 +15,7 @@ public class NonSeriesProductionRequestBodyFactory {
                 throw new IllegalStateException("NON_SERIES_RESOURCE_ID required for request body generation");
             }
             return NonSeriesProductionDataFactory.buildInProgressRequest(
-                    ConfigProvider.getOwner1StorageId(), resourceId, 1.0, 1.0);
+                    ConfigProvider.getPrimaryTestLocationId(), resourceId, 1.0, 1.0);
         });
     }
 }

@@ -89,7 +89,7 @@ public class FlyPointToFlyPointIssuanceUiTest extends BaseUITest {
         UserFixture.BusinessActor actor = users.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.UNIT_KOMIRNIK,
                 List.of(warehouse, scenario.unit(), scenario.flyPoint(), scenario.flyPointB()));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, actor.username(), actor.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, actor.username(), actor.password());
 
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
@@ -98,7 +98,7 @@ public class FlyPointToFlyPointIssuanceUiTest extends BaseUITest {
 
     @AfterClass(alwaysRun = true)
     public void cleanupFlyPointIssuanceArtifacts() {
-        apiExecutor.restoreDefaultSessionForRole(UserRole.OWNER_1);
+        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         if (users != null) users.deactivateTrackedUsers();
         TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
         if (locations != null) locations.cleanup();
@@ -130,7 +130,7 @@ public class FlyPointToFlyPointIssuanceUiTest extends BaseUITest {
     @Description("Форма між точками: FP_A → FP_B → submit → «В дорозі»; finish відправником → stock ±")
     public void testHappyPathFlyPointToFlyPointIssuance() {
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 memberStorageId,
                 scenario.flyPoint().getId(),
                 resourceId,

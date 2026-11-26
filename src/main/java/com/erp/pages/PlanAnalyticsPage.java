@@ -31,9 +31,11 @@ public class PlanAnalyticsPage extends BasePage {
     public static final String ROOT_GROUP = "Цукрарня";
     public static final String OTHER_GROUP = "Інші локації";
     public static final List<String> TOTAL_LABELS = List.of(
-            "Вироблено", "Відвантажено", "Використано", "Залишок усього", STOCK_IN_ROOT_LABEL);
+            "Вироблено", "Відвантажено", "Використано (всього)", "Використано ПМ", "Використано СБС",
+            "Залишок усього", STOCK_IN_ROOT_LABEL);
     public static final List<String> COLUMN_HEADERS = List.of(
             "Ресурс", "Категорія", "Од.", "Вироблено", "Відвантажено", "Використано",
+            "Використано ПМ", "Використано СБС",
             "Залишок усього", STOCK_IN_ROOT_LABEL);
 
     private static final String PERIOD_LABEL = "Період";
@@ -99,6 +101,10 @@ public class PlanAnalyticsPage extends BasePage {
         return page.getByTestId("plan-analytics-export").isVisible();
     }
 
+    public boolean isExportEnabled() {
+        return page.getByTestId("plan-analytics-export").isEnabled();
+    }
+
     @Step("Експортувати аналітику плану в Excel")
     public Download exportExcel() {
         return page.waitForDownload(() -> page.getByTestId("plan-analytics-export").click());
@@ -118,22 +124,33 @@ public class PlanAnalyticsPage extends BasePage {
         return this;
     }
 
+    @Step("Перейти до попереднього періоду аналітики плану")
+    public PlanAnalyticsPage previousPeriod() {
+        periodFilterGroup().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Попередній період").setExact(true)).click();
+        return this;
+    }
+
+    @Step("Перейти до наступного періоду аналітики плану")
+    public PlanAnalyticsPage nextPeriod() {
+        periodFilterGroup().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Наступний період").setExact(true)).click();
+        return this;
+    }
+
     @Step("Обрати категорію «{categoryName}»")
     public PlanAnalyticsPage selectCategory(String categoryName) {
-        Locator group = page.getByText("Категорії", new Page.GetByTextOptions().setExact(true))
-                .locator("xpath=parent::*");
-        Locator trigger = group.getByRole(AriaRole.COMBOBOX);
-        trigger.click();
-        trigger.fill("");
-        page.getByRole(AriaRole.OPTION,
-                new Page.GetByRoleOptions().setName(categoryName).setExact(true)).click();
-        Locator selected = group.getByText(categoryName, new Locator.GetByTextOptions().setExact(true));
+        Locator input = page.getByTestId("category-multi-select-input");
+        input.click();
+        input.fill(categoryName);
+        page.locator("[data-testid^='category-multi-select-item-']")
+                .filter(new Locator.FilterOptions().setHas(
+                        page.getByText(categoryName, new Page.GetByTextOptions().setExact(true))))
+                .click();
+        Locator selected = categoryFilterGroup().getByText(categoryName,
+                new Locator.GetByTextOptions().setExact(true));
         selected.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        // Finish the selection as a user does: commit the chip, then close by clicking outside.
         periodLabel().click();
-        page.waitForCondition(() -> selected.isVisible()
-                        && !"true".equals(trigger.getAttribute("aria-expanded")),
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
@@ -144,7 +161,8 @@ public class PlanAnalyticsPage extends BasePage {
 
     @Step("Прибрати вибрані категорії аналітики плану")
     public PlanAnalyticsPage clearCategories() {
-        Locator remove = categoryFilterGroup().locator("[data-slot='combobox-chip-remove']");
+        Locator remove = categoryFilterGroup().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Прибрати").setExact(true));
         remove.first().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         while (remove.count() > 0) {
             remove.first().click();
@@ -154,8 +172,7 @@ public class PlanAnalyticsPage extends BasePage {
     }
 
     private Locator categoryFilterGroup() {
-        return page.getByText("Категорії", new Page.GetByTextOptions().setExact(true))
-                .locator("xpath=parent::*");
+        return page.getByTestId("category-multi-select");
     }
 
     @Step("Фільтр ресурсів: обрати перший доступний")
@@ -300,6 +317,12 @@ public class PlanAnalyticsPage extends BasePage {
         return title.locator("xpath=parent::*").innerText();
     }
 
+    public List<String> totalValues(String label) {
+        Locator title = page.getByText(label, new Page.GetByTextOptions().setExact(true)).first();
+        var paragraphs = title.locator("xpath=parent::*").locator("p").allInnerTexts();
+        return paragraphs.subList(1, paragraphs.size());
+    }
+
     @Step("Розгорнути перший рядок таблиці")
     public PlanAnalyticsPage expandFirstRow() {
         Locator expand = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Розгорнути"))
@@ -438,11 +461,12 @@ public class PlanAnalyticsPage extends BasePage {
 
     private void waitUntilTotalsOrEmptyTable() {
         try {
+            // Totals remain mounted while ServerTable replaces its contents with a loader.
             page.waitForCondition(
-                    this::hasTotals,
+                    () -> hasTotals() && hasColumnHeaders(),
                     new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         } catch (TimeoutError e) {
-            log.warn("Totals did not appear after resource selection: {}", pageDump("no totals"));
+            throw new AssertionError(pageDump("Таблиця та підсумки не завантажились після вибору ресурсу"), e);
         }
     }
 
@@ -459,13 +483,13 @@ public class PlanAnalyticsPage extends BasePage {
     }
 
     private Locator periodFilterGroup() {
-        return periodLabel().locator("xpath=ancestor::div[contains(@class,'flex-col')][1]");
+        return periodLabel().locator("xpath=parent::*");
     }
 
     private Locator supplierFilterGroup() {
         Locator label = page.getByText(
                 SUPPLIER_LABEL, new Page.GetByTextOptions().setExact(true)).first();
-        return label.locator("xpath=ancestor::div[contains(@class,'flex-col')][1]");
+        return label.locator("xpath=parent::*");
     }
 
     private boolean isAccessForbidden() {

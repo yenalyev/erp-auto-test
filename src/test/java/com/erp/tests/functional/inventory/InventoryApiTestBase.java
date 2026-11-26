@@ -22,8 +22,8 @@ abstract class InventoryApiTestBase extends BaseFunctionalTest {
 
     protected InventoryFixture inventoryFixture;
     protected RelocationFixture relocationFixture;
-    protected long owner1StorageId;
-    protected long owner2StorageId;
+    protected long primaryTestLocationId;
+    protected long secondaryTestLocationId;
     protected Long anchorResourceId;
     protected final List<Long> resourcesToCleanup = new ArrayList<>();
 
@@ -37,27 +37,27 @@ abstract class InventoryApiTestBase extends BaseFunctionalTest {
         relocationFixture.prepareContext();
         inventoryFixture.prepareContext();
 
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         anchorResourceId = testContext.get(
                 com.erp.test_context.ContextKey.RELOCATION_RESOURCE_ID);
 
-        relocationFixture.ensureStock(owner1StorageId, anchorResourceId, ANCHOR_STOCK_TARGET);
+        relocationFixture.ensureStock(primaryTestLocationId, anchorResourceId, ANCHOR_STOCK_TARGET);
         SchemaRegistry.logSchemaCoverage();
     }
 
     @BeforeMethod(alwaysRun = true)
     public void resetInventorySession() {
         resourcesToCleanup.clear();
-        inventoryFixture.ensureClosed(owner1StorageId);
-        relocationFixture.ensureStock(owner1StorageId, anchorResourceId, ANCHOR_STOCK_TARGET);
+        inventoryFixture.ensureClosed(primaryTestLocationId);
+        relocationFixture.ensureStock(primaryTestLocationId, anchorResourceId, ANCHOR_STOCK_TARGET);
     }
 
     @AfterMethod(alwaysRun = true)
     public void teardownInventorySession() {
         cleanupTrackedStorageResources();
-        inventoryFixture.ensureClosed(owner1StorageId);
-        relocationFixture.ensureStock(owner1StorageId, anchorResourceId, ANCHOR_STOCK_TARGET);
+        inventoryFixture.ensureClosed(primaryTestLocationId);
+        relocationFixture.ensureStock(primaryTestLocationId, anchorResourceId, ANCHOR_STOCK_TARGET);
     }
 
     protected void trackStorageResourceForCleanup(Long resourceId) {
@@ -73,7 +73,7 @@ abstract class InventoryApiTestBase extends BaseFunctionalTest {
             }
             try {
                 inventoryFixture.removeResourceFromStorage(
-                        owner1StorageId, resourceId, com.erp.enums.UserRole.ADMIN);
+                        primaryTestLocationId, resourceId, com.erp.enums.UserRole.ADMIN);
             } catch (Exception e) {
                 log.warn("Inventory cleanup failed for resource {}: {}", resourceId, e.getMessage());
             }
@@ -84,11 +84,11 @@ abstract class InventoryApiTestBase extends BaseFunctionalTest {
     protected StorageItemResponse requireAnchorItem() {
         try {
             return inventoryFixture.requireItemForResourceWithRetry(
-                    owner1StorageId, anchorResourceId, UserRole.OWNER_1, 15_000);
+                    primaryTestLocationId, anchorResourceId, UserRole.PRIMARY_LOCATION_OWNER, 15_000);
         } catch (IllegalStateException ex) {
             log.warn("Anchor resource {} not on storage {} after ensureStock: {}",
-                    anchorResourceId, owner1StorageId, ex.getMessage());
-            return inventoryFixture.requireItemWithStock(owner1StorageId, UserRole.OWNER_1);
+                    anchorResourceId, primaryTestLocationId, ex.getMessage());
+            return inventoryFixture.requireItemWithStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         }
     }
 }

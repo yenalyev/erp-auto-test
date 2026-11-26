@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained receipt form contract and adjacent stock regression; no mocked search scenario. -->
+<suite name="Crew return form" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Receipt form without cash payment">
+        <classes>
+            <class name="com.erp.tests.ui.CrewReturnUITest">
+                <methods>
+                    <include name="receiveFromCrewButtonVisible"/>
+                    <include name="happyPathUnattachedCrewReturn"/>
+                    <include name="happyPathAttachedCrewReturnDebitsFlyPoint"/>
+                    <include name="cashPaymentAbsentOnEmptyForm"/>
+                    <include name="cashPaymentAbsentForUnattachedCrew"/>
+                    <include name="cashPaymentAbsentForFlyPoint"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

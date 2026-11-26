@@ -161,6 +161,65 @@ public class UsersAdminPage extends BasePage {
         return waitForCreateLoaded();
     }
 
+    public UsersAdminPage openUser(String id, String username) {
+        navigateTo(ConfigProvider.getBaseUrl() + LIST_PATH + "/" + id, "Картка тестового користувача");
+        return waitForUserDetailLoaded(username);
+    }
+
+    public UsersAdminPage requestPasswordReset() {
+        page.getByTestId("user-reset-password").click();
+        page.getByTestId("user-reset-password-confirm-dialog").waitFor();
+        return this;
+    }
+
+    public UsersAdminPage cancelPasswordReset() {
+        page.getByTestId("user-reset-password-cancel").click();
+        page.getByTestId("user-reset-password-confirm-dialog")
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        return this;
+    }
+
+    public com.microsoft.playwright.Response confirmPasswordReset(String id) {
+        String path = com.erp.api.endpoints.ApiEndpointDefinition.USER_POST_RESET_PASSWORD.getPath(id);
+        return page.waitForResponse(response -> response.url().endsWith(path)
+                        && response.request().method().equals("POST"),
+                () -> page.getByTestId("user-reset-password-confirm").click());
+    }
+
+    public UsersAdminPage waitForResetResult() {
+        page.getByTestId("user-reset-password-result-dialog").waitFor();
+        return this;
+    }
+
+    public boolean resetResultMatchesUsername(String username) {
+        Locator row = page.getByTestId("user-reset-password-result-dialog")
+                .getByText("Логін:", new Locator.GetByTextOptions().setExact(true)).locator("..");
+        return row.isVisible() && row.innerText().replaceAll("\\s+", " ").trim().equals("Логін: " + username);
+    }
+
+    public boolean isResetPasswordMasked() {
+        return page.getByTestId("user-reset-password-result-dialog").locator(".font-mono")
+                .innerText().matches("•+");
+    }
+
+    /** Re-hide before returning so automatic failure screenshots cannot expose the credential. */
+    public boolean revealedResetPasswordMatches(String expected) {
+        page.getByTestId("user-reset-password-toggle").click();
+        try {
+            return page.getByTestId("user-reset-password-result-dialog").locator(".font-mono")
+                    .innerText().equals(expected);
+        } finally { page.getByTestId("user-reset-password-toggle").click(); }
+    }
+
+    public UsersAdminPage closeResetResult() {
+        page.getByTestId("user-reset-password-close").click();
+        page.getByTestId("user-reset-password-result-dialog")
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        return this;
+    }
+
+    public boolean isResetButtonVisible() { return page.getByTestId("user-reset-password").isVisible(); }
+
     public UsersAdminPage waitForListLoaded() {
         waitForPageReady();
         page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(PAGE_TITLE))
@@ -225,15 +284,53 @@ public class UsersAdminPage extends BasePage {
     }
 
     public UsersAdminPage selectFirstStorageFilter() {
-        page.getByPlaceholder(STORAGE_FILTER_PLACEHOLDER).click();
-        waitForComboboxOptionsSettled();
-        Locator item = page.locator("[data-slot='combobox-item']").first();
-        if (item.count() == 0) {
-            item = page.getByRole(AriaRole.OPTION).first();
+        page.locator("button[role='combobox']")
+                .filter(new Locator.FilterOptions().setHasText(STORAGE_FILTER_PLACEHOLDER)).first().click();
+        Locator popover = page.locator("[data-radix-popper-content-wrapper]").last();
+        popover.waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.VISIBLE).setTimeout(uiTimeoutMs()));
+        Locator leaf = popover.locator("button:not(:has(span[role='button']))");
+        for (int depth = 0; depth < 10 && leaf.count() == 0; depth++) {
+            Locator expandable = popover.locator("button:has(span[role='button'])");
+            if (expandable.count() == 0) {
+                throw new IllegalStateException("No selectable storage in users filter");
+            }
+            expandable.last().click();
         }
-        item.click();
+        leaf.first().click();
         waitForLoadingFinished();
         return this;
+    }
+
+    public boolean isRoleFilterVisible() {
+        return roleFilterInput().isVisible();
+    }
+
+    public UsersAdminPage selectRoleFilter(String roleName) {
+        roleFilterInput().click();
+        Locator option = page.getByRole(AriaRole.OPTION,
+                new Page.GetByRoleOptions().setName(roleName).setExact(true));
+        page.waitForResponse(response -> isUsersPageResponse(response), option.first()::click);
+        waitForLoadingFinished();
+        return this;
+    }
+
+    public UsersAdminPage clearFilters() {
+        page.keyboard().press("Escape");
+        Locator clearButton = page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName(CLEAR_FILTERS_BUTTON).setExact(true));
+        page.waitForResponse(response -> isUsersPageResponse(response), clearButton::click);
+        waitForLoadingFinished();
+        return this;
+    }
+
+    private Locator roleFilterInput() {
+        return page.getByTestId("users-filter-role");
+    }
+
+    private static boolean isUsersPageResponse(com.microsoft.playwright.Response response) {
+        return response.url().contains("/api/v1/users?")
+                && "GET".equals(response.request().method());
     }
 
     public boolean isUsernameVisibleInTable(String username) {

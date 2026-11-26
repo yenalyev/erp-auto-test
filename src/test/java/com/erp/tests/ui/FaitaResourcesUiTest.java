@@ -54,7 +54,7 @@ public class FaitaResourcesUiTest extends BaseUITest {
         faitaFixture = new FaitaResourceFixture(testContext, apiExecutor);
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
-        selectedStorageId = ConfigProvider.getOwner1StorageId();
+        selectedStorageId = ConfigProvider.getPrimaryTestLocationId();
         faitaApiAvailable = faitaFixture.probeAvailable();
         if (!faitaApiAvailable) {
             log.warn("faita.integration.enabled=false — FaitaResourcesUiTest буде skipped");

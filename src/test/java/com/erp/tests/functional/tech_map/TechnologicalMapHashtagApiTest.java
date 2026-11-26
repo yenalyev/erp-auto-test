@@ -33,7 +33,7 @@ public class TechnologicalMapHashtagApiTest extends BaseFunctionalTest {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         techMapFixture = productionFixture.getTechMapFixture();
         techMapFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @Test(priority = 10)
@@ -59,7 +59,7 @@ public class TechnologicalMapHashtagApiTest extends BaseFunctionalTest {
                 "текст без решітки " + System.currentTimeMillis());
 
         Optional<String> storageNotes = techMapFixture.getStorageNotes(
-                UserRole.OWNER_1, isolated.getTechMap().getId(), storageId);
+                UserRole.PRIMARY_LOCATION_OWNER, isolated.getTechMap().getId(), storageId);
         assertThat(storageNotes)
                 .as("Примітки техкарти без # мають бути очищені (null)")
                 .isEmpty();
@@ -69,7 +69,7 @@ public class TechnologicalMapHashtagApiTest extends BaseFunctionalTest {
         techMapFixture.seedStockForIsolatedTechMap(
                 productionFixture, storageId, isolated.getTechMap(), 500.0);
         ManufacturingItemResponse production = productionFixture.createWithUniqueBatch(
-                UserRole.OWNER_1, storageId, isolated.getTechMap(), 1.0);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, isolated.getTechMap(), 1.0);
 
         assertThat(production.getNotes())
                 .as("Виробництво після очищення notes техкарти не має успадкувати текст notes")
@@ -124,7 +124,7 @@ public class TechnologicalMapHashtagApiTest extends BaseFunctionalTest {
         techMapFixture.updateNotes(UserRole.ADMIN, isolated.getTechMap().getId(), storageId, notes);
 
         Optional<String> storageNotes = techMapFixture.getStorageNotes(
-                UserRole.OWNER_1, isolated.getTechMap().getId(), storageId);
+                UserRole.PRIMARY_LOCATION_OWNER, isolated.getTechMap().getId(), storageId);
         assertThat(storageNotes).contains(notes);
 
         TechnologicalMapTagAssertions.assertFilteredByTag(

@@ -107,7 +107,7 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
 
         faitaFixture.requireByExternalId(productExternalId);
 
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -115,10 +115,10 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
         if (!faitaApiAvailable || productResource == null) {
             return;
         }
-        relocationFixture.ensureStock(owner1StorageId, productResource.getId(), 100.0);
-        relocationFixture.ensureStock(owner1StorageId, implicitResource1.getId(), 100.0);
-        relocationFixture.ensureStock(owner1StorageId, implicitResource2.getId(), 100.0);
-        refreshRoleSessions(UserRole.OWNER_1);
+        relocationFixture.ensureStock(primaryTestLocationId, productResource.getId(), 100.0);
+        relocationFixture.ensureStock(primaryTestLocationId, implicitResource1.getId(), 100.0);
+        relocationFixture.ensureStock(primaryTestLocationId, implicitResource2.getId(), 100.0);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @AfterClass(alwaysRun = true)
@@ -209,7 +209,7 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
         }
 
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario("faita-wo-");
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
 
         Long crewId = scenario.crew().getId();
         Long flyPointId = scenario.flyPoint().getId();
@@ -217,7 +217,7 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
 
         for (ResourceResponse resource : List.of(productResource, implicitResource1, implicitResource2)) {
             relocationFixture.createSendAndFinishBySender(
-                    UserRole.OWNER_1,
+                    UserRole.ADMIN,
                     memberStorageId,
                     crewId,
                     resource.getId(),

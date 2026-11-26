@@ -122,16 +122,16 @@ public class ProductionOrderFixture extends BaseFixture {
     }
 
     public long defaultTargetStorageId() {
-        Long fromContext = testContext.get(ContextKey.OWNER_1_STORAGE_ID);
+        Long fromContext = testContext.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
         if (fromContext != null) {
             return fromContext;
         }
-        return ConfigProvider.getOwner1StorageId();
+        return ConfigProvider.getPrimaryTestLocationId();
     }
 
     /**
      * Production orders reject targetStorageId that is not in the JWT location structure
-     * (staging {@code owner1.storage.id=1} is often a UNIT outside that list).
+     * Resolve the target from the API rather than assuming an owner location is eligible.
      */
     @Step("Resolve production-order targetStorageId from /target-locations")
     public long resolveTargetStorageId(UserRole role) {

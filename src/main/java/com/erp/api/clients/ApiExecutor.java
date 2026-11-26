@@ -131,23 +131,34 @@ public class ApiExecutor {
         });
     }
 
+    /** Reuse the same actor session for API requests and browser tests. */
+    public Map<String, String> sessionCookies(UserRole role) {
+        return Map.copyOf(getSessionForRole(role));
+    }
+
+    public String usernameForRole(UserRole role) {
+        RoleCredentials bound = roleCredentials.get(role);
+        return bound == null ? role.getUsername() : bound.username();
+    }
+
     /**
      * Point a {@link UserRole} at another Keycloak user for this executor instance
      * (ephemeral restricted owner). Does not change the real role credentials.
      */
     public void setSessionForRole(UserRole role, String username, String password) {
+        Map<String, String> cookies = authService.getSessionForUser(username, password);
         log.info("🔐 Binding role {} to Keycloak user {}", role, username);
         roleCredentials.put(role, new RoleCredentials(username, password));
-        roleSessionCache.put(role, authService.getSessionForUser(username, password));
+        roleSessionCache.put(role, cookies);
     }
 
-    /** Removes an ephemeral credential override so subsequent calls use the configured role user again. */
+    /** Removes an explicit binding so subsequent calls use the run's default actor for the role. */
     public void restoreDefaultSessionForRole(UserRole role) {
         RoleCredentials overridden = roleCredentials.remove(role);
         roleSessionCache.remove(role);
         if (overridden != null) {
             authService.invalidateSession(overridden.username(), overridden.password());
-            log.info("🔐 Restored configured credentials for role {}", role);
+            log.info("🔐 Restored the default actor for role {}", role);
         }
     }
 
@@ -178,7 +189,14 @@ public class ApiExecutor {
     }
 
     private RoleCredentials credentialsFor(UserRole role) {
-        return roleCredentials.getOrDefault(role, new RoleCredentials(role.getUsername(), role.getPassword()));
+        RoleCredentials bound = roleCredentials.get(role);
+        return bound != null ? bound : new RoleCredentials(role.getUsername(), role.getPassword());
+    }
+
+    @Step("API: propose resource change as {role}")
+    public Response executeResourceChangeCreate(Map<String, Object> request, UserRole role) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartPost(
+                ApiEndpointDefinition.RESOURCE_CHANGE_CREATE.getPath(), cookies, "request", request));
     }
 
     @Step("API Request: POST /relocations/receive as {role}")
@@ -274,11 +292,25 @@ public class ApiExecutor {
                 request));
     }
 
-    @Step("API: create commercial document at storage {storageId} as {role}")
-    public Response executeCommercialDocumentCreate(Long storageId, UserRole role,
-                                                     Object request, byte[] file) {
+    @Step("API: parse invoice {filename} for recipient {recipientId} as {role}")
+    public Response executeInvoiceParse(long recipientId, UserRole role, byte[] content, String filename) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartFilePost(
+                ApiEndpointDefinition.RELOCATION_INVOICE_PARSE.getPath(recipientId), cookies,
+                "file", content, filename, "application/octet-stream"));
+    }
+
+    @Step("API: upload tech map attachment as {role}")
+    public Response executeTechMapAttachmentUpload(UserRole role, Object request,
+                                                   byte[] content, String filename, String mimeType) {
         return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
-                ApiEndpointDefinition.COMMERCIAL_DOCUMENT_CREATE.getPath(storageId), cookies,
+                ApiEndpointDefinition.TECH_MAP_ATTACHMENT_CREATE.getPath(), cookies,
+                request, content, filename, mimeType));
+    }
+
+    @Step("API: create commercial document as {role}")
+    public Response executeCommercialDocumentCreate(UserRole role, Object request, byte[] file) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
+                ApiEndpointDefinition.COMMERCIAL_DOCUMENT_CREATE.getPath(), cookies,
                 request, "files", file, "commercial-document.pdf", "application/pdf"));
     }
 

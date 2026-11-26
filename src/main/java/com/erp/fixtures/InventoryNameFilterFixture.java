@@ -16,6 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Real completed inventories on one owned location; no existing stocks or processes are edited. */
 public class InventoryNameFilterFixture {
     private final ApiExecutor executor;
+    private final String completionComment;
     public final InventoryFixture inventory;
     private final StorageFixture storages;
     private final ResourceFixture resources;
@@ -28,7 +29,12 @@ public class InventoryNameFilterFixture {
     private Map<Long, InventoryProcessResponse> baseline;
 
     public InventoryNameFilterFixture(TestContext context, ApiExecutor executor) {
+        this(context, executor, null);
+    }
+
+    public InventoryNameFilterFixture(TestContext context, ApiExecutor executor, String completionComment) {
         this.executor = executor;
+        this.completionComment = completionComment;
         inventory = new InventoryFixture(context, executor);
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
@@ -65,7 +71,9 @@ public class InventoryNameFilterFixture {
     private InventoryProcessResponse complete(Map<Long, Double> amounts) {
         var process = inventory.requestInventory(storage.getId(), UserRole.ADMIN, marker);
         inventory.approveInventory(storage.getId(), UserRole.ADMIN, marker);
-        inventory.conductInventory(storage.getId(), UserRole.ADMIN, InventoryDataFactory.seedAmounts(amounts));
+        var request = InventoryDataFactory.seedAmounts(amounts);
+        request.setComment(completionComment);
+        inventory.conductInventory(storage.getId(), UserRole.ADMIN, request);
         return process;
     }
 

@@ -43,7 +43,7 @@ public class DisassembleFixture extends BaseFixture {
 
         techMapFixture.prepareContext();
 
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         TechnologicalMapResponse techMap = createDisassembleTechMapAs(UserRole.ADMIN, storageId);
 
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
@@ -288,7 +288,7 @@ public class DisassembleFixture extends BaseFixture {
 
     @Step("FIXTURE: Seed input stock for disassemble via relocation receive")
     public void seedInputStock(Long storageId, Long inputResourceId) {
-        seedInputStock(UserRole.OWNER_1, storageId, inputResourceId);
+        seedInputStock(UserRole.PRIMARY_LOCATION_OWNER, storageId, inputResourceId);
     }
 
     public void seedInputStock(UserRole role, Long storageId, Long inputResourceId) {

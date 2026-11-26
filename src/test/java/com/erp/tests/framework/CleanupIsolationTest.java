@@ -55,6 +55,29 @@ public class CleanupIsolationTest {
     }
 
     @Test
+    public void trackedCleanupArchivesChildBeforeItsParent() {
+        MemoryClient client = new MemoryClient();
+        ApiExecutor api = executor(client);
+        api.execute(STORAGE_POST_CREATE, UserRole.ADMIN, Map.of("name", "parent"));
+        client.next = response(200, "{\"id\":72}");
+        api.execute(STORAGE_POST_CREATE, UserRole.ADMIN, Map.of("name", "child", "parentId", 71));
+        java.util.Set<Long> active = new java.util.HashSet<>(List.of(71L, 72L));
+        StorageFixture fixture = new StorageFixture(new GlobalTestContext(), api) {
+            @Override public boolean archiveStorage(UserRole role, Long id) {
+                if (id == 71L && active.contains(72L)) return false;
+                active.remove(id);
+                api.getArtifactRegistry().cleaned(STORAGE, id);
+                return true;
+            }
+        };
+        fixture.trackForCleanup(71L);
+        fixture.trackForCleanup(72L);
+        fixture.deactivateTrackedStorages(UserRole.ADMIN);
+        assertThat(active).as("No parent may remain active because its child was archived later").isEmpty();
+        assertThat(api.getArtifactRegistry().pendingIds(STORAGE)).isEmpty();
+    }
+
+    @Test
     public void regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch() {
         MemoryClient client = new MemoryClient();
         ApiExecutor api = executor(client);

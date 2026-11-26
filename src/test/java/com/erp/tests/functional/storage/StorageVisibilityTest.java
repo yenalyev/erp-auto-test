@@ -30,8 +30,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Видимість локацій у селекторах ({@code GET /storages/names}, {@code /names/my-units})
  * для підрозділів з {@code accessMode=FULL_ACCESS} vs {@code REGIONS}.
  * <p>Передумова класу: {@link IsolatedRestrictedOwnerScope} створює два leaf UNIT і двох
- * Keycloak-юзерів — REGIONS (сесія {@code OWNER_2}) і FULL_ACCESS (сесія {@code OWNER_1}).
- * Shared {@code bar}/{@code alkatras} не змінюються. Після класу юзери деактивуються,
+ * Keycloak-юзерів — REGIONS (сесія {@code SECONDARY_LOCATION_OWNER}) і FULL_ACCESS (сесія {@code PRIMARY_LOCATION_OWNER}).
+ * Suite-generated owners не змінюються. Після класу юзери деактивуються,
  * залишок знімається інвентаризацією, UNIT архівуються.
  */
 @Slf4j
@@ -40,8 +40,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Story("Storage Visibility Scope")
 public class StorageVisibilityTest extends StorageApiTestBase {
 
-    private Long owner1StorageId;
-    private Long owner2StorageId;
+    private Long primaryTestLocationId;
+    private Long secondaryTestLocationId;
     private IsolatedRestrictedOwnerScope isolatedOwnerScope;
 
     @BeforeClass(alwaysRun = true)
@@ -53,9 +53,9 @@ public class StorageVisibilityTest extends StorageApiTestBase {
                 new UserFixture(testContext, apiExecutor),
                 apiExecutor,
                 getPlaywrightSessionProvider());
-        owner2StorageId = isolatedOwnerScope.acquire();
-        owner1StorageId = isolatedOwnerScope.acquireFullAccessOwner();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        secondaryTestLocationId = isolatedOwnerScope.acquire();
+        primaryTestLocationId = isolatedOwnerScope.acquireFullAccessOwner();
+        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
         regionFixture.purgeRegionsByNamePrefixes(
                 UserRole.ADMIN, "str-reg-", "crew-", "rel-vis-", "vis-");
     }
@@ -96,47 +96,45 @@ public class StorageVisibilityTest extends StorageApiTestBase {
             Що перевіряємо: контраст видимості двох ephemeral owner-сесій на
             GET /api/v1/storages/names?isActive=true.
             
-            Передумови (@BeforeClass):
-            - OWNER_2 — новий Keycloak-юзер на leaf UNIT з accessMode=REGIONS;
-            - OWNER_1 — новий Keycloak-юзер на leaf UNIT з accessMode=FULL_ACCESS;
-            - stand {@code bar}/{@code alkatras} не використовуються.
+            Передумови (@BeforeClass): створюємо два leaf UNIT з accessMode=REGIONS і FULL_ACCESS.
+            Для кожного UNIT створюємо окремого власника з доступом до цього підрозділу.
             
-            Тестові дані: нові області/members для OWNER_2 НЕ створюються — порівняння «as-is».
+            Тестові дані: нові області/members для SECONDARY_LOCATION_OWNER НЕ створюються — порівняння «as-is».
             
             Кроки перевірки:
             1) ADMIN GET підтверджує accessMode обох isolated UNIT;
-            2) OWNER_1 і OWNER_2 окремо викликають /storages/names?isActive=true;
-            3) OWNER_2 має рівно 1 локацію — власний підрозділ;
-            4) OWNER_1 має суворо більше записів, ніж OWNER_2 (ширша видимість FULL_ACCESS).
+            2) PRIMARY_LOCATION_OWNER і SECONDARY_LOCATION_OWNER окремо викликають /storages/names?isActive=true;
+            3) SECONDARY_LOCATION_OWNER має рівно 1 локацію — власний підрозділ;
+            4) PRIMARY_LOCATION_OWNER має суворо більше записів, ніж SECONDARY_LOCATION_OWNER (ширша видимість FULL_ACCESS).
             
             Очікування: owner2Names.size()==1 і owner1Names.size() > owner2Names.size().
-            Не перевіряємо: точний склад списку OWNER_1 (залежить від оргдерева стенда).
+            Не перевіряємо: точний склад списку PRIMARY_LOCATION_OWNER (залежить від оргдерева стенда).
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.NORMAL)
     public void testFullAccessOwnerSeesMoreThanRestrictedOwner() {
         Allure.step("STEP 1: ADMIN — accessMode isolated owner-storages", () -> {
-            StorageResponse owner1Storage = storageFixture.getById(UserRole.ADMIN, owner1StorageId);
-            StorageResponse owner2Storage = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
+            StorageResponse primaryTestLocation = storageFixture.getById(UserRole.ADMIN, primaryTestLocationId);
+            StorageResponse secondaryTestLocation = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId);
 
-            Allure.parameter("owner1AccessMode", owner1Storage.getAccessMode());
-            Allure.parameter("owner1StorageId", owner1StorageId);
-            Allure.parameter("owner2StorageId", owner2StorageId);
+            Allure.parameter("owner1AccessMode", primaryTestLocation.getAccessMode());
+            Allure.parameter("primaryTestLocationId", primaryTestLocationId);
+            Allure.parameter("secondaryTestLocationId", secondaryTestLocationId);
 
-            assertThat(owner1Storage.getAccessMode())
-                    .as("isolated OWNER_1 UNIT (id=%d) створено як FULL_ACCESS", owner1StorageId)
+            assertThat(primaryTestLocation.getAccessMode())
+                    .as("isolated PRIMARY_LOCATION_OWNER UNIT (id=%d) створено як FULL_ACCESS", primaryTestLocationId)
                     .isEqualTo(StorageAccessMode.FULL_ACCESS.name());
-            assertThat(owner2Storage.getAccessMode())
-                    .as("isolated OWNER_2 UNIT (id=%d) створено як REGIONS", owner2StorageId)
+            assertThat(secondaryTestLocation.getAccessMode())
+                    .as("isolated SECONDARY_LOCATION_OWNER UNIT (id=%d) створено як REGIONS", secondaryTestLocationId)
                     .isEqualTo(StorageAccessMode.REGIONS.name());
         });
 
         List<StorageResponse> owner1Names = Allure.step(
-                "STEP 2: OWNER_1 (FULL_ACCESS) — GET /storages/names?isActive=true", () ->
-                        storageFixture.getNames(UserRole.OWNER_1, true, null));
+                "STEP 2: PRIMARY_LOCATION_OWNER (FULL_ACCESS) — GET /storages/names?isActive=true", () ->
+                        storageFixture.getNames(UserRole.PRIMARY_LOCATION_OWNER, true, null));
 
         List<StorageResponse> owner2Names = Allure.step(
-                "STEP 3: OWNER_2 (REGIONS) — GET /storages/names?isActive=true", () ->
-                        storageFixture.getNames(UserRole.OWNER_2, true, null));
+                "STEP 3: SECONDARY_LOCATION_OWNER (REGIONS) — GET /storages/names?isActive=true", () ->
+                        storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null));
 
         Allure.step("STEP 4: Порівняння розміру списків видимості", () -> {
             log.info("TC-STR-REG-021: isolated FULL_ACCESS names count={}, REGIONS names count={}",
@@ -144,17 +142,17 @@ public class StorageVisibilityTest extends StorageApiTestBase {
 
             assertThat(owner2Names.stream().map(StorageResponse::getId).toList())
                     .as("REGIONS owner без областей видимості бачить лише власний підрозділ (id=%d)",
-                            owner2StorageId)
-                    .containsExactly(owner2StorageId);
+                            secondaryTestLocationId)
+                    .containsExactly(secondaryTestLocationId);
 
             assertThat(owner1Names.size())
                     .as("FULL_ACCESS owner бачить ширший перелік локацій у селекторі, ніж REGIONS owner")
                     .isGreaterThan(owner2Names.size());
         });
 
-        Allure.step("STEP 5: OWNER_1 GET by id — власний storage доступний незалежно від пагінації /names", () -> {
-            StorageResponse owner1Direct = storageFixture.getById(UserRole.OWNER_1, owner1StorageId);
-            assertThat(owner1Direct.getId()).isEqualTo(owner1StorageId);
+        Allure.step("STEP 5: PRIMARY_LOCATION_OWNER GET by id — власний storage доступний незалежно від пагінації /names", () -> {
+            StorageResponse owner1Direct = storageFixture.getById(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
+            assertThat(owner1Direct.getId()).isEqualTo(primaryTestLocationId);
         });
     }
 
@@ -162,19 +160,19 @@ public class StorageVisibilityTest extends StorageApiTestBase {
     @TestCaseId("TC-STR-REG-022")
     @Description("""
             Що перевіряємо: REGIONS-підрозділ без прив'язаних областей бачить лише себе в селекторі.
-            Тестові дані: створюємо «чужу» локацію vis-foreign- (не в жодній області OWNER_2);
-            GET /storages/names?isActive=true як OWNER_2.
-            Очікування: рівно 1 елемент — owner2.storage.id; foreign.id відсутній.
+            Тестові дані: створюємо «чужу» локацію vis-foreign- (не в жодній області SECONDARY_LOCATION_OWNER);
+            GET /storages/names?isActive=true як SECONDARY_LOCATION_OWNER.
+            Очікування: рівно 1 елемент з ID створеного REGIONS-підрозділу. Стороння локація відсутня.
             Примітка: тест має priority=20, до створення областей у наступних тестах.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.CRITICAL)
     public void testRestrictedOwnerSeesOnlyOwnUnitWithoutRegions() {
         StorageResponse foreign = storageFixture.createUniqueStorage("vis-foreign-");
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
 
         assertThat(names.stream().map(StorageResponse::getId).toList())
-                .containsExactly(owner2StorageId);
+                .containsExactly(secondaryTestLocationId);
         assertThat(names.stream().map(StorageResponse::getId)).doesNotContain(foreign.getId());
     }
 
@@ -184,8 +182,8 @@ public class StorageVisibilityTest extends StorageApiTestBase {
             Що перевіряємо: область з accessMode=REGIONS показує recipient під ім'ям області (аліас),
             а не реальною назвою локації; сторонні локації приховані.
             Тестові дані: recipient vis-rec-, shared vis-shared-, outsider vis-out-;
-            область vis-reg-r- (REGIONS) з locations=[recipient, shared], member=owner2StorageId.
-            Очікування: OWNER_2 /names містить owner2 + region.name; немає outsider.id і recipient.name.
+            область vis-reg-r- (REGIONS) з locations=[recipient, shared], member=secondaryTestLocationId.
+            Очікування: SECONDARY_LOCATION_OWNER /names містить owner2 + region.name; немає outsider.id і recipient.name.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.CRITICAL)
     public void testRegionsModeShowsRegionNameInSelector() {
@@ -196,13 +194,13 @@ public class StorageVisibilityTest extends StorageApiTestBase {
         StorageRegionResponse region = regionFixture.createRegion(
                 recipient, StorageAccessMode.REGIONS, "vis-reg-r-");
         regionFixture.addRegionLocations(region.getId(), recipient.getId(), shared.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         List<String> visibleNames = names.stream().map(StorageResponse::getName).toList();
 
         assertThat(names.stream().map(StorageResponse::getId))
-                .contains(owner2StorageId)
+                .contains(secondaryTestLocationId)
                 .doesNotContain(outsider.getId());
         assertThat(visibleNames).contains(region.getName());
         assertThat(visibleNames).doesNotContain(recipient.getName());
@@ -214,8 +212,8 @@ public class StorageVisibilityTest extends StorageApiTestBase {
             Що перевіряємо: область з accessMode=FULL_ACCESS відкриває реальні імена локацій з набору
             (або alias, див. TC-STR-REG-040), а не лише ім'я області.
             Тестові дані: recipient vis-far-rec-, location vis-far-loc-, outsider vis-far-out-;
-            область vis-far- (FULL_ACCESS), locations=[recipient, location], member=owner2StorageId.
-            Очікування: OWNER_2 /names містить owner2, location.id з name=location.name; outsider відсутній.
+            область vis-far- (FULL_ACCESS), locations=[recipient, location], member=secondaryTestLocationId.
+            Очікування: SECONDARY_LOCATION_OWNER /names містить owner2, location.id з name=location.name; outsider відсутній.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.CRITICAL)
     public void testFullAccessRegionShowsLocationNames() {
@@ -226,13 +224,13 @@ public class StorageVisibilityTest extends StorageApiTestBase {
         StorageRegionResponse region = regionFixture.createRegion(
                 recipient, StorageAccessMode.FULL_ACCESS, "vis-far-");
         regionFixture.addRegionLocations(region.getId(), recipient.getId(), location.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         List<Long> visibleIds = names.stream().map(StorageResponse::getId).toList();
 
         assertThat(visibleIds)
-                .contains(owner2StorageId, location.getId())
+                .contains(secondaryTestLocationId, location.getId())
                 .doesNotContain(outsider.getId());
         assertThat(names.stream().filter(s -> Objects.equals(s.getId(), location.getId()))
                 .map(StorageResponse::getName)
@@ -245,8 +243,8 @@ public class StorageVisibilityTest extends StorageApiTestBase {
     @TestCaseId("TC-STR-REG-032")
     @Description("""
             Що перевіряємо: member у двох областях отримує union видимості (об'єднання наборів).
-            Тестові дані: region1→loc1, region2→loc2; OWNER_2 member в обох областях (FULL_ACCESS).
-            Очікування: GET /storages/names як OWNER_2 містить loc1.id і loc2.id одночасно.
+            Тестові дані: region1→loc1, region2→loc2; SECONDARY_LOCATION_OWNER member в обох областях (FULL_ACCESS).
+            Очікування: GET /storages/names як SECONDARY_LOCATION_OWNER містить loc1.id і loc2.id одночасно.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.NORMAL)
     public void testTwoRegionsUnionForMember() {
@@ -262,10 +260,10 @@ public class StorageVisibilityTest extends StorageApiTestBase {
 
         regionFixture.addRegionLocations(region1.getId(), loc1.getId());
         regionFixture.addRegionLocations(region2.getId(), loc2.getId());
-        regionFixture.addRegionMembers(region1.getId(), owner2StorageId);
-        regionFixture.addRegionMembers(region2.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region1.getId(), secondaryTestLocationId);
+        regionFixture.addRegionMembers(region2.getId(), secondaryTestLocationId);
 
-        List<Long> visibleIds = storageFixture.getNames(UserRole.OWNER_2, true, null).stream()
+        List<Long> visibleIds = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null).stream()
                 .map(StorageResponse::getId)
                 .toList();
 
@@ -409,9 +407,9 @@ public class StorageVisibilityTest extends StorageApiTestBase {
         regionFixture.addRegionLocations(region1.getId(), sharedLocation.getId());
         regionFixture.addRegionLocations(region2.getId(), sharedLocation.getId());
         regionFixture.addRegionLocations(region3.getId(), sharedLocation.getId());
-        regionFixture.addRegionMembers(region1.getId(), owner2StorageId);
-        regionFixture.addRegionMembers(region2.getId(), owner2StorageId);
-        regionFixture.addRegionMembers(region3.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region1.getId(), secondaryTestLocationId);
+        regionFixture.addRegionMembers(region2.getId(), secondaryTestLocationId);
+        regionFixture.addRegionMembers(region3.getId(), secondaryTestLocationId);
     }
 
     private void assertSharedLocationVisibleOnceInActiveNames(
@@ -420,7 +418,7 @@ public class StorageVisibilityTest extends StorageApiTestBase {
             StorageAccessMode regionMode1,
             StorageAccessMode regionMode2,
             StorageAccessMode regionMode3) {
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         List<Long> ids = names.stream().map(StorageResponse::getId).toList();
 
         boolean allRegionsAliasMode = regionMode1 == StorageAccessMode.REGIONS
@@ -450,16 +448,16 @@ public class StorageVisibilityTest extends StorageApiTestBase {
     @TestCaseId("TC-STR-REG-033")
     @Description("""
             Що перевіряємо: селектор «мої підрозділи» для REGIONS owner не розширюється областями.
-            Передумова: OWNER_2 JWT — рівно один business unit (owner2.storage.id).
-            Тестові дані: OWNER_2 у REGIONS (можуть існувати області з попередніх тестів у класі).
-            Очікування: GET /storages/names/my-units — рівно 1 internal unit = owner2.storage.id.
+            Передумова: згенерований власник має доступ до одного створеного підрозділу REGIONS.
+            Тестові дані: для підрозділу можуть існувати області з попередніх тестів класу.
+            Очікування: GET /storages/names/my-units повертає рівно один внутрішній підрозділ з його ID.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.NORMAL)
     public void testMyUnitsForRestrictedOwner() {
-        List<StorageResponse> units = storageFixture.getMyUnits(UserRole.OWNER_2);
+        List<StorageResponse> units = storageFixture.getMyUnits(UserRole.SECONDARY_LOCATION_OWNER);
 
         assertThat(units).hasSize(1);
-        assertThat(units.getFirst().getId()).isEqualTo(owner2StorageId);
+        assertThat(units.getFirst().getId()).isEqualTo(secondaryTestLocationId);
     }
 
     @Test(priority = 70)
@@ -467,7 +465,7 @@ public class StorageVisibilityTest extends StorageApiTestBase {
     @Description("""
             Що перевіряємо: аліас локації (п.5 вимог) у FULL_ACCESS області відображається в /names
             замість реальної назви (COALESCE(alias, name) на бекенді).
-            Тестові дані: STORAGE vis-alias- з явним alias; область FULL_ACCESS, member=OWNER_2.
+            Тестові дані: STORAGE vis-alias- з явним alias; область FULL_ACCESS, member=SECONDARY_LOCATION_OWNER.
             Очікування: у /names для aliasedLocation.id поле name дорівнює alias, не storage.name.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.CRITICAL)
@@ -483,9 +481,9 @@ public class StorageVisibilityTest extends StorageApiTestBase {
         StorageRegionResponse region = regionFixture.createRegion(
                 recipient, StorageAccessMode.FULL_ACCESS, "vis-alias-reg-");
         regionFixture.addRegionLocations(region.getId(), aliasedLocation.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         StorageResponse visible = names.stream()
                 .filter(s -> Objects.equals(s.getId(), aliasedLocation.getId()))
                 .findFirst()
@@ -498,18 +496,18 @@ public class StorageVisibilityTest extends StorageApiTestBase {
     @TestCaseId("TC-STR-REG-052")
     @Description("""
             Що перевіряємо: explicit grant показує реальне ім'я локації (пріоритет над region-alias).
-            Тестові дані: granted vis-exp-grant-; PUT /storages/{granted}/locations?locations={owner2StorageId}.
-            Очікування: OWNER_2 /names містить granted.id з name=granted.name (не ім'я області).
+            Тестові дані: granted vis-exp-grant-; PUT /storages/{granted}/locations?locations={secondaryTestLocationId}.
+            Очікування: SECONDARY_LOCATION_OWNER /names містить granted.id з name=granted.name (не ім'я області).
             Модель: storage_id=granted, location_storage_id=owner2 у storage_location.
             """ + StorageRegionsAllureDescriptions.ON_FAIL_API)
     @Severity(SeverityLevel.CRITICAL)
     public void testExplicitGrantShowsRealName() {
         StorageResponse granted = storageFixture.createUniqueStorage("vis-exp-grant-");
 
-        regionFixture.addExplicitLocations(granted.getId(), owner2StorageId);
+        regionFixture.addExplicitLocations(granted.getId(), secondaryTestLocationId);
 
         try {
-            List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+            List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
             StorageResponse visible = names.stream()
                     .filter(s -> Objects.equals(s.getId(), granted.getId()))
                     .findFirst()
@@ -518,7 +516,7 @@ public class StorageVisibilityTest extends StorageApiTestBase {
             assertThat(visible.getName()).isEqualTo(granted.getName());
         } finally {
             try {
-                regionFixture.removeExplicitLocations(granted.getId(), owner2StorageId);
+                regionFixture.removeExplicitLocations(granted.getId(), secondaryTestLocationId);
             } catch (Exception e) {
                 log.warn("TC-STR-REG-052 cleanup: failed to revoke explicit grant: {}", e.getMessage());
             }

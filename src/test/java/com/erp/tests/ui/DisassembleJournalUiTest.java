@@ -120,7 +120,7 @@ public class DisassembleJournalUiTest extends BaseUITest {
         List<DisassembleItemResponse> items = created.jsonPath().getList("", DisassembleItemResponse.class);
         createdDisassembleId = items.getFirst().getId();
 
-        assertJournalShowsBatch(UserRole.OWNER_1, batchNumber);
+        assertJournalShowsBatch(UserRole.PRIMARY_LOCATION_OWNER, batchNumber);
         assertJournalShowsBatch(UserRole.ADMIN, batchNumber);
     }
 
@@ -143,8 +143,8 @@ public class DisassembleJournalUiTest extends BaseUITest {
     }
 
     private void injectRoleSession(UserRole role) {
-        String username = role == UserRole.OWNER_1 ? ownerActor.username() : role.getUsername();
-        String password = role == UserRole.OWNER_1 ? ownerActor.password() : role.getPassword();
+        String username = role == UserRole.PRIMARY_LOCATION_OWNER ? ownerActor.username() : role.getUsername();
+        String password = role == UserRole.PRIMARY_LOCATION_OWNER ? ownerActor.password() : role.getPassword();
         Map<String, String> cookies = getPlaywrightSessionProvider()
                 .getSession(username, password);
         String domain = ConfigProvider.getBaseUrl().replaceFirst("https?://", "").split("/")[0];

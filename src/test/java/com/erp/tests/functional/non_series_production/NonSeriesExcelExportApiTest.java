@@ -49,14 +49,9 @@ public class NonSeriesExcelExportApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-NSP-XLSX-API-003")
-    @Description("AC-01. statuses=DONE та IN_PROGRESS окремо; повторювані statuses мають OR-семантику. "
-            + "GET export передає ті самі параметри, що клієнт; перевірено точний склад XLSX.")
-    public void filtersByStatus() throws Exception {
-        verify(fixture.query(null).toBuilder().statuses(List.of(NonSeriesProductionStatus.DONE)).build(), fixture.both);
-        verify(fixture.query(null).toBuilder().statuses(List.of(NonSeriesProductionStatus.IN_PROGRESS)).build(),
-                fixture.alpha, fixture.decoy, fixture.noResources, fixture.older);
-        verify(fixture.query(null).toBuilder().statuses(List.of(NonSeriesProductionStatus.values())).build(),
-                fixture.alpha, fixture.both, fixture.decoy, fixture.noResources, fixture.older);
+    @Description("AC-06. Погоджено 29.10.2026: статус більше не потрібен. Без statuses експортуються всі записи, десять актуальних колонок без Статус.")
+    public void exportsRecordsWithoutLegacyStatus() throws Exception {
+        verify(fixture.query(null), fixture.alpha, fixture.both, fixture.decoy, fixture.noResources, fixture.older);
     }
 
     @Test @TestCaseId("TC-NSP-XLSX-API-004")
@@ -75,13 +70,12 @@ public class NonSeriesExcelExportApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-NSP-XLSX-API-005")
-    @Description("AC-01,02,06. resourceSearch знаходить лише фактично використаний матеріал; "
-            + "виріб зі збігом тільки в назві виключено. AND назви, матеріалу, статусу й дат; усі матеріали виробу збережено.")
+    @Description("AC-01,02,06. resourceSearch знаходить лише фактично використаний матеріал; виріб зі збігом тільки в назві виключено. AND назви, матеріалу й дат; усі матеріали виробу збережено.")
     public void intersectsAllFiltersAndKeepsAllMaterials() throws Exception {
         verify(fixture.query(fixture.materialTerm), fixture.alpha, fixture.both, fixture.older);
         verify(fixture.query(fixture.materialTerm.toUpperCase(Locale.ROOT)), fixture.alpha, fixture.both, fixture.older);
         verify(fixture.query(fixture.materialTerm).toBuilder().productSearch(fixture.both.getProduct())
-                .statuses(List.of(NonSeriesProductionStatus.DONE)).startDate(fixture.today).endDate(fixture.today).build(), fixture.both);
+                .startDate(fixture.today).endDate(fixture.today).build(), fixture.both);
     }
 
     @Test @TestCaseId("TC-NSP-XLSX-API-006")
@@ -128,6 +122,36 @@ public class NonSeriesExcelExportApiTest extends BaseFunctionalTest {
         assertThat(list).extracting(NonSeriesProductionResponse::getId).containsExactlyInAnyOrderElementsOf(
                 Arrays.stream(expected).map(NonSeriesProductionResponse::getId).toList());
         NonSeriesExportAssertions.assertMatches(export(query.toTotalQueryParams()), list);
+    }
+
+    @Test @TestCaseId("TC-NSP-XLSX-API-008")
+    @Description("AC-08. UI GET export зі storageIds. Перейменована колонка містить збережені 1.25, 0.125, 2.5 на одиницю для кожного матеріалу; виріб без сировини має порожні комірки.")
+    public void exportsPerUnitQuantityColumn() throws Exception {
+        NonSeriesExportAssertions.assertPerUnitQuantities(export(fixture.query(null).toTotalQueryParams()),
+                List.of(fixture.alpha, fixture.both, fixture.decoy, fixture.noResources, fixture.older));
+    }
+
+    @Test(priority = 50) @TestCaseId("TC-NSP-XLSX-API-009")
+    @Description("AC-09. Реальний POST із amount=3.5 та resourceUsageList.amount=1.25; GET export з productSearch. Кількість має дорівнювати 4.375. Також кілька матеріалів, об'єм 1 і відсутня сировина.")
+    public void exportsCalculatedTotalQuantity() throws Exception {
+        for (double volume : List.of(3.5, 1.0)) {
+            var record = fixture.create(fixture.storageId, fixture.marker + " fraction " + volume, volume,
+                    NonSeriesProductionStatus.IN_PROGRESS, fixture.today,
+                    com.erp.data.factories.non_series_production.NonSeriesProductionDataFactory.usage(fixture.materialA.getId(), 1.25));
+            NonSeriesExportAssertions.assertTotalQuantities(export(fixture.query(null).toBuilder()
+                    .productSearch(record.getProduct()).build().toTotalQueryParams()), List.of(record));
+        }
+        NonSeriesExportAssertions.assertTotalQuantities(export(fixture.query(null).toBuilder()
+                .productSearch(fixture.both.getProduct()).build().toTotalQueryParams()), List.of(fixture.both));
+        NonSeriesExportAssertions.assertTotalQuantities(export(fixture.query(null).toBuilder()
+                .productSearch(fixture.noResources.getProduct()).build().toTotalQueryParams()), List.of(fixture.noResources));
+    }
+
+    @Test @TestCaseId("TC-NSP-XLSX-API-010")
+    @Description("AC-10. GET export: різні українські описи з <>&, лапками та переносом рядка; порожній опис; багаторядковий блок матеріалів та виріб без сировини. Null перевіряється незалежно API-011. Порівняння без trim опису.")
+    public void exportsDescriptionsIncludingEmptyValues() throws Exception {
+        NonSeriesExportAssertions.assertDescriptions(export(fixture.query(null).toTotalQueryParams()),
+                List.of(fixture.alpha, fixture.both, fixture.decoy, fixture.noResources, fixture.older));
     }
 
     @Test(priority = 60) @TestCaseId("TC-NSP-XLSX-API-011")

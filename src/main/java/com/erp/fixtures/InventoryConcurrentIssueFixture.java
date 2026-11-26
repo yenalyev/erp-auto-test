@@ -38,8 +38,8 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
     }
 
     public void prepare() {
-        source = storages.createChildStorage(ConfigProvider.getOwner1StorageId(), marker + "-source-");
-        recipient = storages.createChildStorage(ConfigProvider.getOwner1StorageId(), marker + "-recipient-");
+        source = storages.createChildStorage(ConfigProvider.getPrimaryTestLocationId(), marker + "-source-");
+        recipient = storages.createChildStorage(ConfigProvider.getPrimaryTestLocationId(), marker + "-recipient-");
         resources.fetchSharedUnit(1);
         resources.fetchSharedResourceCategory();
         edited = resource("edited-");
@@ -95,6 +95,12 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
 
     public void issueAgain() {
         trackIssue(relocations.createSend(UserRole.ADMIN, source.getId(), recipient.getId(), partial.getId(), 2.0).getId());
+    }
+
+    @Step("Паралельно отримати ще {amount} одиниць наявного ресурсу B")
+    public void receivePartial(double amount) {
+        com.erp.data.factories.relocation.RelocationStockSeeder.receiveFromSupplier(
+                apiExecutor, UserRole.ADMIN, source.getId(), Map.of(partial.getId(), amount));
     }
 
     public void trackIssue(long id) { issuedIds.add(id); }
@@ -153,8 +159,12 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
             if (storage != null) attempt(errors, () -> {
                 inventory.ensureClosed(storage.getId());
                 inventory.openSession(storage.getId());
+                var current = storages.getById(UserRole.ADMIN, storage.getId()).getItems();
+                var removal = request(current, Map.of(), marker + " cleanup");
                 inventory.conductInventory(storage.getId(), UserRole.ADMIN,
-                        InventoryRequest.builder().resources(List.of()).comment(marker + " cleanup").build());
+                        removal.toBuilder().resources(removal.getResources().stream()
+                                .map(row -> row.toBuilder().amount(BigDecimal.ZERO).removed(true).build())
+                                .toList()).build());
             });
         }
         for (ResourceResponse resource : ownedResources) attempt(errors, () ->

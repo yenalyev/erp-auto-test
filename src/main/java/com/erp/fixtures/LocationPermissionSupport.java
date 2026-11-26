@@ -25,9 +25,9 @@ public class LocationPermissionSupport {
      */
     public static long resolveRo2StorageId(StorageFixture storageFixture) {
         long configured = ConfigProvider.getLocationMixedRo2StorageId();
-        long a1 = ConfigProvider.getOwner1StorageId();
+        long a1 = ConfigProvider.getPrimaryTestLocationId();
         long a2 = ConfigProvider.getUnitStorageId();
-        long b1 = ConfigProvider.getOwner2StorageId();
+        long b1 = ConfigProvider.getSecondaryTestLocationId();
         Set<Long> reserved = new HashSet<>(List.of(a1, a2, b1));
 
         if (configured > 0 && !reserved.contains(configured) && isWorkspaceVisible(storageFixture, configured)) {

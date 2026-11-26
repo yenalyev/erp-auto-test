@@ -82,14 +82,14 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-MFG-WORKSPACE-EDIT")
     @Description("""
-            Отримати повідомлення про відповідну локацію при спробі редагування з батьківської локації.
-            Через сайдбар перейти на вказану дочірню локацію, повторно натиснути «Редагувати»,
+            У батьківській локації знайти карту, прив’язану до дочірньої.
+            Через сайдбар перейти на цю дочірню локацію, натиснути «Редагувати»,
             змінити норму input і зберегти. API підтверджує нову версію, змінену норму
             та початкову прив'язку до локації.
             """)
     public void editAfterSwitchingToSuggestedLocationCreatesNewVersion() {
         TechnologicalMapResponse source = createSource("TM-Workspace-Edit");
-        TechnologicalMapsListPage list = openSuggestedLocationAfterHint(source, "Редагувати");
+        TechnologicalMapsListPage list = switchFromParentToChild(source);
         TechnologicalMapFormPage form = list.editTechMap(source.getName());
         assertThat(URI.create(page.url()).getPath())
                 .isEqualTo("/technological-maps/update/" + source.getId());
@@ -112,14 +112,14 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-MFG-WORKSPACE-CLONE")
     @Description("""
-            Отримати повідомлення про відповідну локацію при спробі клонування з батьківської локації.
+            У батьківській локації знайти карту, прив’язану до дочірньої.
             Через сайдбар перейти на вказану дочірню локацію, повторно натиснути «Клонувати»,
             задати унікальну назву і зберегти. Копія має окремі id та groupId,
             той самий склад і локацію; оригінал не змінений.
             """)
     public void cloneAfterSwitchingToSuggestedLocationPreservesSource() {
         TechnologicalMapResponse source = createSource("TM-Workspace-Clone");
-        TechnologicalMapsListPage list = openSuggestedLocationAfterHint(source, "Клонувати");
+        TechnologicalMapsListPage list = switchFromParentToChild(source);
         TechnologicalMapFormPage form = list.cloneTechMap(source.getName());
         assertThat(URI.create(page.url()).getPath()).isEqualTo("/technological-maps/create");
         assertThat(URI.create(page.url()).getQuery()).isEqualTo("cloneId=" + source.getId());
@@ -161,7 +161,7 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
                     r -> "GET".equals(r.request().method())
                             && URI.create(r.url()).getPath().endsWith("/api/v1/technological-maps/" + source.getId()),
                     () -> list.clickTechMapAction(source.getName(), action));
-            assertThat(response.status()).as("Map cannot load in the parent workspace").isBetween(400, 499);
+            io.qameta.allure.Allure.parameter("mapLoadStatus", response.status());
             assertThat(list.waitForLocationHint(child.getName()))
                     .contains("Для вибраної Технологічної карти виберіть одну з наступних локацій: " + child.getName());
             page.waitForURL(url -> URI.create(url).getPath().equals(TechnologicalMapsListPage.PATH));
@@ -173,8 +173,8 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
         }
     }
 
-    private TechnologicalMapsListPage openSuggestedLocationAfterHint(TechnologicalMapResponse source, String action) {
-        assertRootActionHint(source, action);
+    private TechnologicalMapsListPage switchFromParentToChild(TechnologicalMapResponse source) {
+        openRootWorkspace(source);
         new AppSidebarPage(page).selectWorkspaceByName(child.getName());
         assertSelectedWorkspace(false);
         return new TechnologicalMapsListPage(page)

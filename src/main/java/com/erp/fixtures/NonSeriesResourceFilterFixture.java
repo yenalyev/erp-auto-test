@@ -110,7 +110,8 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     }
 
     private NonSeriesProductionResourceUsageRequest usage(ResourceResponse resource) {
-        return NonSeriesProductionDataFactory.usage(resource.getId(), 1);
+        double perUnit = !exportData ? 1 : resource == materialA ? 1.25 : resource == materialA2 ? 0.125 : 2.5;
+        return NonSeriesProductionDataFactory.usage(resource.getId(), perUnit);
     }
 
     private void seed(Long location) {
@@ -119,7 +120,7 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
                 .batches(List.of(RelocationItemBatchRequest.builder().batchNumber(marker + "-" + resource.getId())
                         .amount(BigDecimal.valueOf(100)).isProduced(false).build())).build()).toList();
         var request = RelocationDataFactory.buildReceiveRequest(
-                exportData ? exportSupplierId : RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN),
+                exportData ? exportSupplierId : RelocationStockSeeder.resolveSupplierStorageId(),
                 location, items, marker);
         Response response = apiExecutor.executeRelocationReceive(request, UserRole.ADMIN);
         validateSuccess(response, "Seed isolated raw materials");
@@ -129,7 +130,9 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     public NonSeriesProductionResponse create(Long location, String product, double amount,
             NonSeriesProductionStatus status, LocalDate date,
             NonSeriesProductionResourceUsageRequest... usages) {
-        return createWithDescription(location, product, amount, status, date, materialTerm, usages);
+        String description = !exportData ? materialTerm : amount == 7 || amount == 11 ? ""
+                : "Опис " + product + ": Ґанок, апостроф ' та <>&\"\nДругий рядок";
+        return createWithDescription(location, product, amount, status, date, description, usages);
     }
 
     public NonSeriesProductionResponse createWithDescription(Long location, String product, double amount,

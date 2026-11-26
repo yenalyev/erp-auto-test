@@ -13,9 +13,9 @@ import static com.erp.data.RequestBodyFactory.register;
 public class StorageRequestBodyFactory {
     public static void registerStrategies() {
         register(ApiEndpointDefinition.STORAGE_POST_CREATE, context -> {
-            Long parentId = context.get(ContextKey.OWNER_1_STORAGE_ID);
+            Long parentId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
             if (parentId == null) {
-                parentId = ConfigProvider.getOwner1StorageId();
+                parentId = ConfigProvider.getPrimaryTestLocationId();
             }
             return StorageDataFactory.childStorage(parentId, "rbac-").build();
         });
@@ -45,7 +45,7 @@ public class StorageRequestBodyFactory {
         if (dynamic != null && dynamic.getId() != null) {
             return dynamic.getId();
         }
-        Long owner1 = context.get(ContextKey.OWNER_1_STORAGE_ID);
-        return owner1 != null ? owner1 : ConfigProvider.getOwner1StorageId();
+        Long owner1 = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
+        return owner1 != null ? owner1 : ConfigProvider.getPrimaryTestLocationId();
     }
 }

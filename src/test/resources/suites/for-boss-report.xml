@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Boss report completed relocations" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+    </listeners>
+    <test name="Admin report API and UI">
+        <classes>
+            <class name="com.erp.tests.ui.ForBossReportExportAvailabilityUiTest"/>
+            <class name="com.erp.tests.functional.analytics.ForBossReportApiTest"/>
+            <class name="com.erp.tests.ui.ForBossReportUiTest"/>
+        </classes>
+    </test>
+</suite>

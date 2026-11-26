@@ -71,11 +71,11 @@ core.CASES = [
         "TC-GP-046",
         "Архівація техкарти з майбутнього global-plan snapshot заборонена",
         "DELETE є soft-archive, але точний id карти у generated snapshot актуального GP захищений guard.",
-        "OWNER_1 або ADMIN; EDIT_ALLOWED; майбутній GP після generate містить M1 у decomposition snapshot.",
+        "Тимчасовий редактор із грантом на тестову локацію або ADMIN. EDIT_ALLOWED; майбутній GP після generate містить M1 у decomposition snapshot.",
         "HTTP 400 з описом пов'язаного GP; M1 лишається активною; кількість активних карт не змінюється.",
         steps(
             ("Створити майбутній GP, виконати decompose і generate з M1.", "Snapshot містить id M1."),
-            ("Виконати DELETE M1 з storageId від OWNER_1 та ADMIN.", "HTTP 400 з посиланням на GP."),
+            ("Виконати DELETE M1 з ID тестової локації від тимчасового редактора та ADMIN.", "HTTP 400 з посиланням на GP."),
             ("Запитати активні карти після кожної відмови.", "M1 активна; active count не змінився."),
         ),
     ),
@@ -83,7 +83,7 @@ core.CASES = [
         "TC-GP-049",
         "Архівація техкарти дозволена, якщо global plan не має snapshot",
         "Створення GP без generate не формує decomposition snapshot і не активує archive guard.",
-        "OWNER_1 або ADMIN; EDIT_ALLOWED; ізольована M1; GP створено, але decompose/generate не виконано.",
+        "Тимчасовий редактор із грантом на тестову локацію або ADMIN. EDIT_ALLOWED; ізольована M1; GP створено, але decompose/generate не виконано.",
         "DELETE повертає 200; M1 деактивована й відсутня у списку активних карт.",
         steps(
             ("Створити ізольовану M1 та глобальний план без generate.", "У GP decomposition=null."),
@@ -95,7 +95,7 @@ core.CASES = [
         "TC-GP-053",
         "Зміна назви техкарти з майбутнього GP без нової версії",
         "Name-only PUT карти з decomposition snapshot майбутнього GP не є structural edit.",
-        "OWNER_1 або ADMIN; EDIT_ALLOWED; майбутній GP після generate містить M1 у snapshot.",
+        "Тимчасовий редактор із грантом на тестову локацію або ADMIN. EDIT_ALLOWED; майбутній GP після generate містить M1 у snapshot.",
         "HTTP 200; id/version без змін; нова назва збережена.",
         steps(
             ("Створити й згенерувати майбутній GP зі snapshot M1.", "Snapshot містить id M1."),
@@ -107,7 +107,7 @@ core.CASES = [
         "TC-GP-054",
         "Structural edit техкарти з майбутнього GP створює version+1",
         "Structural PUT дозволений попри актуальний snapshot; snapshot не мігрує автоматично.",
-        "OWNER_1 або ADMIN; EDIT_ALLOWED; ізольована M1 у snapshot майбутнього GP.",
+        "Тимчасовий редактор із грантом на тестову локацію або ADMIN. EDIT_ALLOWED; ізольована M1 у snapshot майбутнього GP.",
         "HTTP 200; новий id/version+1 активний; M1 неактивна; snapshot продовжує містити id M1.",
         steps(
             ("Створити й згенерувати майбутній GP зі snapshot M1.", "Snapshot містить id M1."),
@@ -131,7 +131,7 @@ core.CASES = [
         "TC-GP-058",
         "Зміна назви техкарти з GP поточного місяця без нової версії",
         "Name-only PUT поточного місяця має ту саму семантику, що й майбутній період.",
-        "OWNER_1 або ADMIN; EDIT_ALLOWED; вільний поточний місяць; M1 у generated snapshot.",
+        "Тимчасовий редактор із грантом на тестову локацію або ADMIN. EDIT_ALLOWED; вільний поточний місяць; M1 у generated snapshot.",
         "HTTP 200; id/version без змін; нова назва збережена.",
         steps(
             ("Створити GP поточного місяця й generate з M1.", "Snapshot містить M1."),

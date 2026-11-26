@@ -43,8 +43,8 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
 
     private AssemblyReadinessFixture fixture;
     private com.erp.fixtures.ResourceFixture resourceFixture;
-    private Long owner1StorageId;
-    private Long owner2StorageId;
+    private Long primaryTestLocationId;
+    private Long secondaryTestLocationId;
 
     private final List<Long> techMapsToCleanup = new ArrayList<>();
     private final List<Long> resourcesToCleanup = new ArrayList<>();
@@ -57,14 +57,14 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
         fixture = new AssemblyReadinessFixture(testContext, apiExecutor);
         resourceFixture = new com.erp.fixtures.ResourceFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
     }
 
     @AfterMethod(alwaysRun = true)
     public void cleanupMethodArtifacts() {
         for (Long techMapId : techMapsToCleanup) {
-            fixture.cleanupTechMap(UserRole.ADMIN, techMapId, owner1StorageId);
+            fixture.cleanupTechMap(UserRole.ADMIN, techMapId, primaryTestLocationId);
         }
         techMapsToCleanup.clear();
         for (Long resourceId : resourcesToCleanup) {
@@ -81,12 +81,12 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
             Assert: контракт відповіді, коректні stock/required, readyQty = min bottleneck.""")
     public void testResponseContractHappyPath() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 2.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 2.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 10.0,
                 setup.getInput2().getId(), 5.0));
 
-        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.OWNER_1, owner1StorageId);
+        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessResponse row = fixture.findByTechMapId(rows, setup.getTechMap().getId())
                 .orElseThrow(() -> new AssertionError("Tech map not found in assembly-readiness response"));
 
@@ -108,27 +108,27 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Лише активні PRODUCTION техкарти; деактивована та DISASSEMBLE не повертаються.")
     public void testOnlyActiveProductionTechMapsIncluded() {
         TechMapSetup active = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 active.getInput1().getId(), 5.0,
                 active.getInput2().getId(), 5.0));
 
         TechMapSetup toDeactivate = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 toDeactivate.getInput1().getId(), 5.0,
                 toDeactivate.getInput2().getId(), 5.0));
-        fixture.cleanupTechMap(UserRole.ADMIN, toDeactivate.getTechMap().getId(), owner1StorageId);
+        fixture.cleanupTechMap(UserRole.ADMIN, toDeactivate.getTechMap().getId(), primaryTestLocationId);
         techMapsToCleanup.remove(toDeactivate.getTechMap().getId());
 
-        TechnologicalMapResponse disassemble = fixture.createDisassembleTechMap(UserRole.ADMIN, owner1StorageId);
+        TechnologicalMapResponse disassemble = fixture.createDisassembleTechMap(UserRole.ADMIN, primaryTestLocationId);
         trackTechMap(disassemble);
         trackResource(disassemble.getInput().getFirst().getResource().getId());
         trackResource(disassemble.getOutput().getFirst().getResource().getId());
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 disassemble.getInput().getFirst().getResource().getId(), 10.0));
 
-        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.OWNER_1, owner1StorageId);
+        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
 
         assertThat(fixture.findByTechMapId(rows, active.getTechMap().getId())).isPresent();
         assertThat(fixture.findByTechMapId(rows, toDeactivate.getTechMap().getId())).isEmpty();
@@ -141,9 +141,9 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Техкарта з нульовим stock на всіх компонентах виключається (withNonZeroStocks).")
     public void testExcludedWhenAllComponentStocksZero() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
 
-        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.OWNER_1, owner1StorageId);
+        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         assertThat(fixture.findByTechMapId(rows, setup.getTechMap().getId())).isEmpty();
     }
 
@@ -153,11 +153,11 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Частковий stock: рядок присутній (хоч один компонент > 0), readyQty = 0.")
     public void testPartialStockRowPresentWithZeroReadyQty() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 5.0));
 
-        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.OWNER_1, owner1StorageId);
+        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessResponse row = fixture.findByTechMapId(rows, setup.getTechMap().getId()).orElseThrow();
 
         assertThat(fixture.findComponent(row, setup.getInput2().getId()).orElseThrow().getAvailableStock())
@@ -171,13 +171,13 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Bottleneck math: compA 10/2=5, compB 7/3=2 → readyQty=2.")
     public void testBottleneckMath() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 2.0, 3.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 2.0, 3.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 10.0,
                 setup.getInput2().getId(), 7.0));
 
         AssemblyReadinessResponse row = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId()).orElseThrow();
 
         assertThat(computeReadyQty(row)).isEqualTo(2);
@@ -189,13 +189,13 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Дробові залишки: stock=9, required=4 → floor=2.")
     public void testFractionalStockFloorsCorrectly() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 4.0, 100.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 4.0, 100.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 9.0,
                 setup.getInput2().getId(), 1.0));
 
         AssemblyReadinessResponse row = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId()).orElseThrow();
 
         AssemblyComponentResponse limiting = fixture.findComponent(row, setup.getInput1().getId()).orElseThrow();
@@ -209,36 +209,36 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Після деактивації техкарти рядок зникає з відповіді.")
     public void testRowRemovedAfterTechMapDeactivation() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 3.0,
                 setup.getInput2().getId(), 3.0));
 
         assertThat(fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId())).isPresent();
 
-        fixture.cleanupTechMap(UserRole.ADMIN, setup.getTechMap().getId(), owner1StorageId);
+        fixture.cleanupTechMap(UserRole.ADMIN, setup.getTechMap().getId(), primaryTestLocationId);
         techMapsToCleanup.remove(setup.getTechMap().getId());
 
         assertThat(fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId())).isEmpty();
     }
 
     @Test(priority = 80)
     @TestCaseId("TC-AR-API-008")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Scope по storageId: техкарта OWNER_1 не з'являється у відповіді для OWNER_2 storage.")
+    @Description("Scope по storageId: техкарта PRIMARY_LOCATION_OWNER не з'являється у відповіді для SECONDARY_LOCATION_OWNER storage.")
     public void testScopedByStorageId() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 5.0,
                 setup.getInput2().getId(), 5.0));
 
         Optional<AssemblyReadinessResponse> onOwner2 = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.ADMIN, owner2StorageId),
+                fixture.getReadiness(UserRole.ADMIN, secondaryTestLocationId),
                 setup.getTechMap().getId());
 
         assertThat(onOwner2).isEmpty();
@@ -250,21 +250,21 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Додатковий stock через relocation → availableStock і readyQty зростають.")
     public void testStockChangeUpdatesReadiness() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 2.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 2.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 4.0,
                 setup.getInput2().getId(), 1.0));
 
         AssemblyReadinessResponse before = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId()).orElseThrow();
         int readyBefore = computeReadyQty(before);
 
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput2().getId(), 10.0));
 
         AssemblyReadinessResponse after = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId()).orElseThrow();
         int readyAfter = computeReadyQty(after);
 
@@ -279,7 +279,7 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
     @Description("Спільний компонент у двох техкартах — однаковий availableStock у обох рядках.")
     public void testSharedComponentSameStockAcrossTechMaps() {
         TechMapSetup first = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
         ResourceResponse sharedInput = first.getInput1();
         ResourceResponse secondOnlyInput = resourceFixture.createUniqueResource("AR-SHARED-IN2-" + System.nanoTime());
         resourcesToCleanup.add(secondOnlyInput.getId());
@@ -287,16 +287,16 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
         resourcesToCleanup.add(secondProduct.getId());
 
         TechnologicalMapResponse second = fixture.createSecondTechMapWithSharedInput(
-                UserRole.ADMIN, owner1StorageId, sharedInput, secondOnlyInput, secondProduct);
+                UserRole.ADMIN, primaryTestLocationId, sharedInput, secondOnlyInput, secondProduct);
         trackTechMap(second);
         trackResource(secondProduct.getId());
 
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 sharedInput.getId(), 8.0,
                 first.getInput2().getId(), 4.0,
                 secondOnlyInput.getId(), 3.0));
 
-        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.OWNER_1, owner1StorageId);
+        List<AssemblyReadinessResponse> rows = fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessResponse row1 = fixture.findByTechMapId(rows, first.getTechMap().getId()).orElseThrow();
         AssemblyReadinessResponse row2 = fixture.findByTechMapId(rows, second.getId()).orElseThrow();
 

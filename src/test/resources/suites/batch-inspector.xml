@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained Batch Inspector API, UI and access regression: mvn test -Denv=dev -Dsuite=batch-inspector -->
+<suite name="Batch Inspector" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Batch Inspector API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.inventory.BatchInspectorApiTest"/>
+            <class name="com.erp.tests.ui.BatchInspectorUiTest"/>
+            <class name="com.erp.tests.ui.BatchInspectorAccessTest"/>
+        </classes>
+    </test>
+</suite>

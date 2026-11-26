@@ -12,6 +12,8 @@ import lombok.NoArgsConstructor;
 @Builder(toBuilder = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class TechnologicalMapAlternativeGroupResourceRequest {
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    private WeightSpec weightSpec;
     private Long id;
     private Long resourceId;
     private Double amount;

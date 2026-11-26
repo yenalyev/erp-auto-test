@@ -355,9 +355,9 @@ public class StorageRegionTest extends StorageApiTestBase {
                 recipient, StorageAccessMode.REGIONS, "reg-rbac-deny-");
 
         Response createResponse = apiExecutor.execute(
-                ApiEndpointDefinition.STORAGE_REGION_POST_CREATE, UserRole.OWNER_2, createRequest);
+                ApiEndpointDefinition.STORAGE_REGION_POST_CREATE, UserRole.SECONDARY_LOCATION_OWNER, createRequest);
         assertThat(createResponse.statusCode())
-                .as("OWNER_2 POST /storages/regions → 403; body=%s", createResponse.asString())
+                .as("SECONDARY_LOCATION_OWNER POST /storages/regions → 403; body=%s", createResponse.asString())
                 .isEqualTo(403);
 
         StorageRegionResponse region = regionFixture.createRegion(
@@ -367,16 +367,16 @@ public class StorageRegionTest extends StorageApiTestBase {
                 region.getName() + "-x", StorageAccessMode.REGIONS, recipient.getId());
         Response updateResponse = apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_REGION_PUT_UPDATE,
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 updateRequest,
                 String.valueOf(region.getId()));
         assertThat(updateResponse.statusCode())
-                .as("OWNER_2 PUT /storages/regions/{id} → 403; body=%s", updateResponse.asString())
+                .as("SECONDARY_LOCATION_OWNER PUT /storages/regions/{id} → 403; body=%s", updateResponse.asString())
                 .isEqualTo(403);
 
-        Response deleteResponse = regionFixture.deleteRegion(UserRole.OWNER_2, region.getId());
+        Response deleteResponse = regionFixture.deleteRegion(UserRole.SECONDARY_LOCATION_OWNER, region.getId());
         assertThat(deleteResponse.statusCode())
-                .as("OWNER_2 DELETE /storages/regions/{id} → 403; body=%s", deleteResponse.asString())
+                .as("SECONDARY_LOCATION_OWNER DELETE /storages/regions/{id} → 403; body=%s", deleteResponse.asString())
                 .isEqualTo(403);
     }
 

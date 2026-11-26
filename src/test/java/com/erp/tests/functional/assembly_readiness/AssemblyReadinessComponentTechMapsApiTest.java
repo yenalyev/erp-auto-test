@@ -39,8 +39,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTest {
 
     private AssemblyReadinessFixture fixture;
-    private Long owner1StorageId;
-    private Long owner2StorageId;
+    private Long primaryTestLocationId;
+    private Long secondaryTestLocationId;
 
     private final List<CleanupTechMap> techMapsToCleanup = new ArrayList<>();
     private final List<Long> resourcesToCleanup = new ArrayList<>();
@@ -55,8 +55,8 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
         }
         fixture = new AssemblyReadinessFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
     }
 
     @AfterMethod(alwaysRun = true)
@@ -80,8 +80,8 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
     public void testActiveProductionProducerMapLinkedOnComponent() {
         TechMapSetup assembly = arrangeAssemblyWithStock();
         TechnologicalMapResponse producer = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
 
         AssemblyComponentResponse component = componentOf(assembly, assembly.getInput1().getId());
 
@@ -94,7 +94,7 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
         assertThat(linked.getName()).isEqualTo(producer.getName());
         assertThat(linked.getStorages())
                 .extracting(s -> s.getId())
-                .contains(owner1StorageId);
+                .contains(primaryTestLocationId);
     }
 
     @Test(priority = 20)
@@ -122,13 +122,13 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
     public void testInactiveProducerMapExcluded() {
         TechMapSetup assembly = arrangeAssemblyWithStock();
         TechnologicalMapResponse producer = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
 
         assertThat(fixture.componentHasTechMapLink(
                 componentOf(assembly, assembly.getInput1().getId()), producer.getId())).isTrue();
 
-        fixture.cleanupTechMap(UserRole.ADMIN, producer.getId(), owner1StorageId);
+        fixture.cleanupTechMap(UserRole.ADMIN, producer.getId(), primaryTestLocationId);
         techMapsToCleanup.removeIf(e -> producer.getId().equals(e.techMapId()));
 
         assertThat(fixture.componentHasTechMapLink(
@@ -146,8 +146,8 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
     public void testDisassembleProducerMapExcluded() {
         TechMapSetup assembly = arrangeAssemblyWithStock();
         TechnologicalMapResponse disProducer = trackTechMap(
-                fixture.createDisassembleProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createDisassembleProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
 
         assertThat(fixture.componentHasTechMapLink(
                 componentOf(assembly, assembly.getInput1().getId()), disProducer.getId()))
@@ -162,11 +162,11 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
     public void testMultipleProducerMapsReturned() {
         TechMapSetup assembly = arrangeAssemblyWithStock();
         TechnologicalMapResponse producer1 = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
         TechnologicalMapResponse producer2 = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
 
         AssemblyComponentResponse component = componentOf(assembly, assembly.getInput1().getId());
 
@@ -183,17 +183,17 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             API повертає техкарти всіх стореджів (з полем storages).
-            ADMIN і OWNER_1 бачать однаковий список — фільтрація за роллю на UI.""")
+            ADMIN і PRIMARY_LOCATION_OWNER бачать однаковий список — фільтрація за роллю на UI.""")
     public void testApiReturnsProducerMapsFromAllStorages() {
         TechMapSetup assembly = arrangeAssemblyWithStock();
         TechnologicalMapResponse onOwner1 = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
         TechnologicalMapResponse onOwner2 = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner2StorageId, assembly.getInput1()),
-                owner2StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, secondaryTestLocationId, assembly.getInput1()),
+                secondaryTestLocationId);
 
-        AssemblyComponentResponse asOwner = componentOf(assembly, assembly.getInput1().getId(), UserRole.OWNER_1);
+        AssemblyComponentResponse asOwner = componentOf(assembly, assembly.getInput1().getId(), UserRole.PRIMARY_LOCATION_OWNER);
         AssemblyComponentResponse asAdmin = componentOf(assembly, assembly.getInput1().getId(), UserRole.ADMIN);
 
         assertThat(fixture.componentHasTechMapLink(asOwner, onOwner1.getId())).isTrue();
@@ -204,7 +204,7 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
 
         AssemblyComponentTechMapResponse foreign = fixture.findComponentTechMap(asOwner, onOwner2.getId())
                 .orElseThrow();
-        assertThat(foreign.getStorages()).extracting(s -> s.getId()).contains(owner2StorageId);
+        assertThat(foreign.getStorages()).extracting(s -> s.getId()).contains(secondaryTestLocationId);
     }
 
     @Test(priority = 70)
@@ -214,8 +214,8 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
     public void testProducerLinkedOnlyToMatchingOutputComponent() {
         TechMapSetup assembly = arrangeAssemblyWithStock();
         TechnologicalMapResponse producerForInput1 = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
 
         AssemblyComponentResponse input1 = componentOf(assembly, assembly.getInput1().getId());
         AssemblyComponentResponse input2 = componentOf(assembly, assembly.getInput2().getId());
@@ -226,26 +226,26 @@ public class AssemblyReadinessComponentTechMapsApiTest extends BaseFunctionalTes
 
     private TechMapSetup arrangeAssemblyWithStock() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 5.0,
                 setup.getInput2().getId(), 5.0));
         return setup;
     }
 
     private AssemblyComponentResponse componentOf(TechMapSetup assembly, Long resourceId) {
-        return componentOf(assembly, resourceId, UserRole.OWNER_1);
+        return componentOf(assembly, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     private AssemblyComponentResponse componentOf(TechMapSetup assembly, Long resourceId, UserRole role) {
         AssemblyReadinessResponse row = fixture.findByTechMapId(
-                fixture.getReadiness(role, owner1StorageId),
+                fixture.getReadiness(role, primaryTestLocationId),
                 assembly.getTechMap().getId()).orElseThrow();
         return fixture.findComponent(row, resourceId).orElseThrow();
     }
 
     private TechMapSetup createAndTrack(TechMapSetup setup) {
-        trackTechMap(setup.getTechMap(), owner1StorageId);
+        trackTechMap(setup.getTechMap(), primaryTestLocationId);
         trackResource(setup.getProduct().getId());
         trackResource(setup.getInput1().getId());
         trackResource(setup.getInput2().getId());

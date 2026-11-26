@@ -10,6 +10,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.testng.annotations.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -100,6 +101,27 @@ public class InventoryConcurrentIssueApiTest extends BaseFunctionalTest {
 
     private InventoryRequest editedRequest() {
         return fixture.request(fixture.snapshot(), Map.of(fixture.edited.getId(), 15.0), fixture.marker);
+    }
+
+    @Test
+    @TestCaseId("TC-INV-CONCURRENT-API-005")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Після snapshot B=20 отримано B=7; видалений рядок передається як у UI: amount=0, removed=true і початкова version. Очікується 412, збереження 27 одиниць і відкритої інвентаризації.")
+    public void receivedResourceRemovedFromDraftRequiresConflictWarning() {
+        InventoryRequest original = fixture.request(fixture.snapshot(), Map.of(), fixture.marker + " receive deletion");
+        fixture.receivePartial(7);
+        fixture.assertStock(10, 27, 30);
+        InventoryRequest removed = original.toBuilder().resources(original.getResources().stream()
+                .map(r -> r.getResourceId().equals(fixture.partial.getId())
+                        ? r.toBuilder().amount(BigDecimal.ZERO).removed(true).build() : r).toList()).build();
+        Response response = fixture.inventory.conductInventoryRaw(fixture.source.getId(), UserRole.ADMIN, removed);
+        String observed = "HTTP=" + response.statusCode() + "; stock=" + fixture.stock()
+                + "; process=" + fixture.currentProcess();
+        Allure.addAttachment("Receipt followed by row deletion — actual outcome", observed);
+        assertThat(response.statusCode()).as(observed).isEqualTo(412);
+        assertThat(response.jsonPath().getList("modifiedResourceIds", Long.class)).contains(fixture.partial.getId());
+        fixture.assertStock(10, 27, 30);
+        assertThat(fixture.currentProcess().getState()).isEqualTo("OPEN");
     }
 
     private void assertRejected(InventoryRequest request, List<Long> expectedConflicts) {

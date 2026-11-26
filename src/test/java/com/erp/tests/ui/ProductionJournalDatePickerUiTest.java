@@ -36,14 +36,14 @@ public class ProductionJournalDatePickerUiTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        long storageId = ConfigProvider.getOwner1StorageId();
-        Map<String, String> cookies = cachedSessionCookies(UserRole.OWNER_1);
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
+        Map<String, String> cookies = cachedSessionCookies(UserRole.PRIMARY_LOCATION_OWNER);
         injectSessionCookies(cookies, sessionCookieDomain());
         browserContext.addInitScript(
                 "localStorage.setItem('selectedStorageId', '" + storageId + "');"
                         + "localStorage.setItem('" + ProductionPage.pageSizeStorageKey() + "', '"
                         + ProductionJournalQuery.DEFAULT_UI_PAGE_SIZE + "');");
-        log.info("OWNER_1 session injected for production journal DateRangePicker, storageId={}",
+        log.info("Generated location owner session injected for production journal DateRangePicker, storageId={}",
                 storageId);
     }
 
@@ -68,7 +68,7 @@ public class ProductionJournalDatePickerUiTest extends BaseUITest {
             **Мета:** усі предефайни DateRangePicker на `/production` ставлять точний діапазон
             (tk-ui `getPresets()`: today; today−7; `subMonths(1)`; `startOfMonth`; `startOfYear`).
 
-            **Кроки:** OWNER_1 відкриває журнал → «Період» → по черзі «1 день», «7 днів»,
+            **Кроки:** керівник створеної локації відкриває журнал → «Період» → по черзі «1 день», «7 днів»,
             «30 днів», «Місяць», «Рік».
 
             **Очікування:** тригер `dd.MM.yyyy – dd.MM.yyyy` збігається з датою браузера

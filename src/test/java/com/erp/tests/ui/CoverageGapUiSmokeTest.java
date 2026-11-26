@@ -16,6 +16,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -30,7 +31,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         Map<String, String> cookies = getPlaywrightSessionProvider()
                 .getSession(UserRole.ADMIN.getUsername(), UserRole.ADMIN.getPassword());
         String domain = ConfigProvider.getBaseUrl()
@@ -85,16 +86,12 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     @TestCaseId("TC-DICT-003")
     @Story("Employees UI")
     @Severity(SeverityLevel.NORMAL)
-    @Description("REQ-DICT-001 AC-02: вкладка «Співробітники».")
+    @Description("REQ-DICT-001 AC-02: розділ «Персонал».")
     public void employeesTabOpens() {
         openApp();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openGroup(AppSidebarPage.GROUP_EQUIPMENT);
-        sidebar.openPageTab(AppSidebarPage.TAB_EMPLOYEES);
-        if (!page.url().contains("/employees")) {
-            throw new AssertionError("Employees tab not reachable for ADMIN");
-        }
-        assertThat(page.url()).contains("/employees");
+        sidebar.openGroup("Персонал");
+        awaitPage("/staff", "TC-DICT-003");
     }
 
     @Test(priority = 50)
@@ -103,9 +100,9 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     public void pricesTabOpens() {
         openApp();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openGroup(AppSidebarPage.GROUP_RESOURCES);
+        sidebar.openGroup("Ресурси");
         sidebar.openPageTab(AppSidebarPage.TAB_PRICES);
-        assertThat(page.url()).contains("/resources-price");
+        awaitPage("/resources-price", "TC-PRICE-UI-001");
     }
 
     @Test(priority = 60)
@@ -116,7 +113,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         sidebar.openGroup(AppSidebarPage.GROUP_EQUIPMENT);
         sidebar.openPageTab(AppSidebarPage.TAB_EQUIPMENT_CATEGORIES);
-        assertThat(page.url()).contains("/equipment-categories");
+        awaitPage("/equipment-categories", "TC-EQU-CAT-UI-001");
     }
 
     @Test(priority = 70)
@@ -126,7 +123,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
         openApp();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         sidebar.openCollapsiblePath(AppSidebarPage.GROUP_ANALYTICS, "/analytics/production");
-        assertThat(page.url()).contains("/analytics/production");
+        awaitPage("/analytics/production", "TC-ANL-UI-001");
     }
 
     @Test(priority = 80)
@@ -137,17 +134,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         sidebar.openGroup(AppSidebarPage.GROUP_PRODUCTION);
         sidebar.openPageTab(AppSidebarPage.TAB_DAILY_REPORT);
-        assertThat(page.url()).contains("/production-daily-report");
-    }
-
-    @Test(priority = 90)
-    @TestCaseId("TC-ANL-UI-003")
-    @Story("Orders analytics UI")
-    public void ordersAnalyticsTabOpens() {
-        openApp();
-        AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openCollapsiblePath(AppSidebarPage.GROUP_ANALYTICS, "/orders-analytics");
-        assertThat(page.url()).contains("/orders-analytics");
+        awaitPage("/production-daily-report", "TC-ANL-UI-002");
     }
 
     @Test(priority = 100)
@@ -156,8 +143,12 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     public void auditLogOpens() {
         openApp();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openGroup(AppSidebarPage.GROUP_AUDIT);
-        sidebar.openPageTab(AppSidebarPage.TAB_AUDIT_LOG);
-        assertThat(page.url()).contains("/audit");
+        sidebar.openCollapsibleItem("Доступ", AppSidebarPage.GROUP_AUDIT);
+        awaitPage("/audit", "TC-ANL-UI-004");
+    }
+
+    private void awaitPage(String route, String caseId) {
+        page.waitForURL(Pattern.compile(Pattern.quote(route) + "(?:[?#].*)?$"));
+        attachScreenshot(caseId + " — " + route);
     }
 }

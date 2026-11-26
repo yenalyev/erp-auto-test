@@ -16,19 +16,21 @@ public final class InventoryRequestBodyFactory {
     }
 
     public static void registerStrategies() {
+        register(ApiEndpointDefinition.STORAGE_INVENTORY_REVERT_POST,
+                context -> java.util.Map.of("comment", "automation inventory revert"));
         register(ApiEndpointDefinition.STORAGE_INVENTORY_REQUEST_POST, context ->
                 InventoryProcessRequest.builder()
-                        .storageId(ConfigProvider.getOwner1StorageId())
+                        .storageId(ConfigProvider.getPrimaryTestLocationId())
                         .comment("automation inventory request")
                         .build());
         register(ApiEndpointDefinition.STORAGE_INVENTORY_STATUS_PUT, context ->
                 InventoryProcessRequest.builder()
-                        .storageId(ConfigProvider.getOwner1StorageId())
+                        .storageId(ConfigProvider.getPrimaryTestLocationId())
                         .comment("automation inventory approval")
                         .build());
         register(ApiEndpointDefinition.STORAGE_INVENTORY_REJECT_DELETE, context ->
                 InventoryProcessRequest.builder()
-                        .storageId(ConfigProvider.getOwner1StorageId())
+                        .storageId(ConfigProvider.getPrimaryTestLocationId())
                         .comment("automation inventory rejection")
                         .build());
         register(ApiEndpointDefinition.STORAGE_EQUIPMENT_INVENTORY_STATUS_PUT, context ->

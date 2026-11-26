@@ -43,8 +43,8 @@ public class InvoiceGenerateApiTest extends BaseFunctionalTest {
         invoiceFixture = new InvoiceFixture(testContext, apiExecutor);
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         relocationFixture.prepareContext();
-        senderId = ConfigProvider.getOwner1StorageId();
-        receiverId = ConfigProvider.getOwner2StorageId();
+        senderId = ConfigProvider.getPrimaryTestLocationId();
+        receiverId = ConfigProvider.getSecondaryTestLocationId();
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         resourceId = resources.getFirst().getId();
         relocationFixture.ensureStock(senderId, resourceId, 20.0);

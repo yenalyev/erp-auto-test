@@ -40,7 +40,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 /**
  * UI coverage for tech-map list search by product (output) and raw material (input)
- * on {@code /technological-maps} for OWNER_1 and ADMIN.
+ * on {@code /technological-maps} for a generated location owner and the administrator.
  */
 @Slf4j
 @Epic("Technological Maps")
@@ -76,7 +76,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
         storageName = new StorageFixture(testContext, apiExecutor)
                 .getNames(UserRole.ADMIN, true, null, storageId).getFirst().getName();
 
@@ -119,7 +119,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
     public Object[][] adminAndOwnerRoles() {
         return new Object[][]{
                 {UserRole.ADMIN},
-                {UserRole.OWNER_1}
+                {UserRole.PRIMARY_LOCATION_OWNER}
         };
     }
 
@@ -132,7 +132,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
             «+ Нова тех. карта» та перелік активних техкарт користувача.
             """)
     public void techMapsListPageShowsExpectedChrome() {
-        TechnologicalMapsListPage listPage = openListAs(UserRole.OWNER_1);
+        TechnologicalMapsListPage listPage = openListAs(UserRole.PRIMARY_LOCATION_OWNER);
 
         Allure.step("Перевірити chrome сторінки списку техкарт", () -> {
             assertThat(listPage.isPageTitleVisible()).as("Title «Перегляд тех. карт»").isTrue();
@@ -166,7 +166,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Власник відкриває техкарту зі списку та бачить склад, кількості й групу взаємозамінних ресурсів без редагування.")
     public void techMapCardShowsComponentsAndAlternatives() {
-        TechnologicalMapsListPage listPage = openListAs(UserRole.OWNER_1);
+        TechnologicalMapsListPage listPage = openListAs(UserRole.PRIMARY_LOCATION_OWNER);
         listPage.clickTechMapAction(mapWithAlternatives.getName(), "Переглянути версії");
 
         page.getByRole(AriaRole.HEADING,
@@ -191,7 +191,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
     @Story("Search tech maps by product")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 / ADMIN відкриває /technological-maps на локації Owner1.
+            Керівник або адміністратор відкриває /technological-maps у створеній локації.
             У полі «Пошук за продуктом» вводить унікальну назву output-ресурсу техкарти A.
             Таблиця показує техкарти з цим продуктом і не показує техкарту з іншим продуктом.
             """)
@@ -235,7 +235,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
     @Story("Search tech maps by raw material")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 / ADMIN відкриває /technological-maps на локації Owner1.
+            Керівник або адміністратор відкриває /technological-maps у створеній локації.
             У полі «Пошук за сировиною» вводить унікальну назву input-ресурсу техкарти.
             Таблиця показує техкарти з цією сировиною і не показує техкарту з іншою сировиною.
             """)
@@ -279,7 +279,7 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
     @Story("Search tech maps by raw material from alternative groups")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 / ADMIN відкриває /technological-maps на локації Owner1.
+            Керівник або адміністратор відкриває /technological-maps у створеній локації.
             У полі «Пошук за сировиною» послідовно вводить унікальні назви default
             і non-default ресурсів альтернативної групи. В обох випадках таблиця показує
             техкарту, що містить ресурс в альтернативній групі, і не показує сторонні техкарти.
@@ -337,13 +337,12 @@ public class TechnologicalMapSearchUITest extends BaseUITest {
         return Allure.step("Відкрити /technological-maps як " + role, () -> {
             TechnologicalMapsListPage listPage = new TechnologicalMapsListPage(page)
                     .openForStorage(storageId);
-            if (role == UserRole.ADMIN
-                    && !new AppSidebarPage(page).getSelectedLocationName().contains(storageName)) {
-                page.waitForResponse(
-                        response -> response.url().contains("/technological-maps")
-                                && "GET".equals(response.request().method()),
-                        new com.microsoft.playwright.Page.WaitForResponseOptions().setTimeout(timeoutMs),
-                        () -> new AppSidebarPage(page).selectWorkspaceByName(storageName));
+            if (role == UserRole.ADMIN) {
+                AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
+                if (!storageName.equals(sidebar.getSelectedLocationName())) {
+                    sidebar.selectWorkspaceByName(storageName);
+                }
+                page.waitForCondition(() -> storageName.equals(sidebar.getSelectedLocationName()));
                 listPage.waitForTableSettled();
             }
             return listPage;

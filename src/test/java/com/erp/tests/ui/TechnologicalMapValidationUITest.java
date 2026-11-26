@@ -60,7 +60,7 @@ public class TechnologicalMapValidationUITest extends BaseUITest {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
 
         String suffix = String.valueOf(System.currentTimeMillis());
         resourceA = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "A_" + suffix);
@@ -79,13 +79,13 @@ public class TechnologicalMapValidationUITest extends BaseUITest {
 
     @BeforeMethod(alwaysRun = true)
     public void prepareUiSession() {
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     @AfterMethod(alwaysRun = true)
     public void cleanupArtifacts() {
         if (techMapForCleanup != null && techMapFixture != null && storageId != null) {
-            techMapFixture.deactivateTechMap(UserRole.OWNER_1, techMapForCleanup.getId(), storageId);
+            techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, techMapForCleanup.getId(), storageId);
             techMapForCleanup = null;
         }
     }
@@ -175,7 +175,7 @@ public class TechnologicalMapValidationUITest extends BaseUITest {
     public void testCannotUpdateProductionTechMapWithInputOutputOverlapViaUi() {
         List<ResourceResponse> resources = List.of(resourceA, resourceB);
         TechnologicalMapResponse source = techMapFixture.createTechMapWithRequest(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 TechnologicalMapDataFactory.createDisassembleTechMap(resources, storageId).build());
         techMapForCleanup = source;
 

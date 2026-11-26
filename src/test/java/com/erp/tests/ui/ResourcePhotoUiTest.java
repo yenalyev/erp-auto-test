@@ -41,7 +41,7 @@ public class ResourcePhotoUiTest extends BaseUITest {
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @Test

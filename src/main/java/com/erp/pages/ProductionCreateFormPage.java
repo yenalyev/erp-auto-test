@@ -3,11 +3,15 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Request;
 import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.SelectOption;
 import lombok.extern.slf4j.Slf4j;
+
+import java.net.URI;
+import java.util.regex.Pattern;
 
 /**
  * Page Object for production create wizard (tk-ui {@code ProductionCreateProductMainPage}).
@@ -18,13 +22,13 @@ public class ProductionCreateFormPage extends BasePage {
 
     public static final String PATH = "/production/createProduction";
 
+    private static final Pattern CREATE_API_PATH = Pattern.compile("/api/v1/productions/\\d+$");
     private static final String PAGE_HEADING = "Запис про виготовлення";
     private static final String ALT_SECTION_TITLE = "Альтернативні ресурси";
     private static final String PRODUCT_LABEL = "Оберіть продукт...";
     private static final String TECH_MAP_LABEL = "Тех. карта";
     private static final String AMOUNT_LABEL = "Кількість";
     private static final String BATCH_LABEL = "Номер партії";
-    private static final String SHIFT_LABEL = "Зміна";
     private static final String EMPTY_ALT_OPTION = "Оберіть ресурс...";
     private static final String COMBOBOX_ITEM_SELECTOR = "[data-slot='combobox-item']";
 
@@ -49,23 +53,17 @@ public class ProductionCreateFormPage extends BasePage {
         page.waitForCondition(() -> !page.getByText("Завантаження змін...").isVisible(),
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
 
-        Locator shiftTrigger = page.locator("[data-slot='select-trigger']")
-                .filter(new Locator.FilterOptions().setHas(
-                        page.locator("xpath=ancestor::div[.//label[contains(.,'" + SHIFT_LABEL + "')]]")))
-                .first();
-        if (shiftTrigger.count() == 0) {
-            shiftTrigger = page.getByText(SHIFT_LABEL).locator("xpath=following::button[@data-slot='select-trigger'][1]");
-        }
-        if (shiftTrigger.count() > 0 && shiftTrigger.isVisible()) {
-            String value = shiftTrigger.locator("[data-slot='select-value']").innerText().trim();
-            if (value.isEmpty() || value.contains("Оберіть зміну")) {
-                shiftTrigger.click();
-                page.getByRole(AriaRole.OPTION)
-                        .filter(new Locator.FilterOptions().setHasNotText("Оберіть зміну"))
-                        .first()
-                        .click();
-                page.waitForTimeout(300);
-            }
+        Locator shiftTrigger = page.locator("form [data-slot='select-trigger']").first();
+        shiftTrigger.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        Locator selectedValue = shiftTrigger.locator("[data-slot='select-value']");
+        String value = selectedValue.innerText().trim();
+        if (value.isEmpty() || value.equals("Оберіть зміну")) {
+            shiftTrigger.click();
+            page.getByRole(AriaRole.OPTION)
+                    .filter(new Locator.FilterOptions().setHasNotText("Оберіть зміну"))
+                    .first().click();
+            page.waitForCondition(() -> !selectedValue.innerText().trim().equals("Оберіть зміну"),
+                    new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         }
         return this;
     }
@@ -159,10 +157,72 @@ public class ProductionCreateFormPage extends BasePage {
         return this;
     }
 
+    public ProductionCreateFormPage fillRuns(String runs) {
+        page.locator("input[data-testid^='production-create-'][data-testid$='-runs']").fill(runs);
+        return this;
+    }
+
+    public Locator outputAmount(long resourceId) {
+        return page.locator("[data-testid^='production-create-'][data-testid$='-output-" + resourceId + "-amount']");
+    }
+
+    public Locator outputBatch(long resourceId) {
+        Locator outputRow = outputAmount(resourceId).locator("xpath=../..");
+        return outputRow.locator("input[data-testid$='-batch-number']");
+    }
+
     public ProductionCreateFormPage fillBatchNumber(String batchNumber) {
         Locator input = batchNumberInput();
         input.fill(batchNumber);
         return this;
+    }
+
+    public String getBatchNumber() {
+        return batchNumberInput().inputValue();
+    }
+
+    public String getDate() {
+        return dateInput().inputValue();
+    }
+
+    public ProductionCreateFormPage fillDate(String date) {
+        dateInput().fill(date);
+        return this;
+    }
+
+    private Locator dateInput() {
+        return page.locator("label").filter(new Locator.FilterOptions().setHasText("Дата"))
+                .locator("xpath=following-sibling::input[1]").first();
+    }
+
+    public ProductionCreateFormPage selectTechMapById(long id) {
+        if (String.valueOf(id).equals(techMapSelect().first().inputValue())) {
+            return this;
+        }
+        page.waitForResponse(r -> r.request().method().equals("GET")
+                        && r.url().contains("/technological-maps/" + id),
+                () -> techMapSelect().first().selectOption(String.valueOf(id)));
+        page.waitForCondition(() -> techMapSelect().first().inputValue().equals(String.valueOf(id)),
+                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        return this;
+    }
+
+    public ProductionCreateFormPage waitForBatchNumber(String expected) {
+        page.waitForCondition(() -> expected.equals(getBatchNumber()),
+                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        return this;
+    }
+
+    /** Returns the server response before navigation, so callers can track all created IDs for cleanup. */
+    public Response submitAndCapture() {
+        waitUntilSubmitEnabled();
+        return page.waitForResponse(
+                r -> isCreateRequest(r.request()),
+                new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()), submitButton()::click);
+    }
+
+    public static boolean isCreateRequest(Request request) {
+        return "POST".equals(request.method()) && CREATE_API_PATH.matcher(URI.create(request.url()).getPath()).find();
     }
 
     public boolean hasRawInputBatchOption(String resourceName, java.util.UUID batchUuid) {
@@ -287,6 +347,13 @@ public class ProductionCreateFormPage extends BasePage {
         return this;
     }
 
+    /** Leave the rejected form through the same link as a user, discarding its stale batch number. */
+    public ProductionCreateFormPage cancel() {
+        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Скасувати").setExact(true)).click();
+        page.waitForURL(url -> url.endsWith("/production"));
+        return this;
+    }
+
     public ProductionCreateFormPage waitUntilSubmitEnabled() {
         page.waitForCondition(this::isSubmitEnabled,
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
@@ -295,7 +362,7 @@ public class ProductionCreateFormPage extends BasePage {
 
     public ProductionCreateFormPage submitExpectSuccess() {
         Response response = page.waitForResponse(
-                r -> "POST".equals(r.request().method()) && r.url().contains("/productions"),
+                r -> isCreateRequest(r.request()),
                 new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
                 submitButton()::click);
         if (response.status() < 200 || response.status() >= 300) {

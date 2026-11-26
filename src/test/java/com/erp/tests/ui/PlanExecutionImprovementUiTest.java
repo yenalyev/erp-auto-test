@@ -74,7 +74,7 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         storageFixture = new StorageFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         activeStorageId = storageId;
         useDynamicActor(storageFixture.getById(UserRole.ADMIN, storageId));
     }
@@ -82,7 +82,7 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
     @AfterClass(alwaysRun = true)
     public void cleanupDynamicUsers() {
         if (apiExecutor != null) {
-            apiExecutor.evictSessionForRole(ACTOR_SESSION);
+            apiExecutor.restoreDefaultSessionForRole(ACTOR_SESSION);
         }
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
@@ -150,11 +150,12 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
     @TestCaseId({"TC-UI-PLANEXEC-014", "TC-UI-PLANEXEC-021"})
     @Story("Category multiselect combines with product search and favourites")
     public void categoryMultiselectCombinesWithOtherFilters() {
-        List<ResourceCategoryResponse> categories = categories();
-        assertThat(categories).hasSizeGreaterThanOrEqualTo(2);
+        String suffix = String.valueOf(System.currentTimeMillis());
+        var firstCategory = createCategory("PE-multi-a-" + suffix, null);
+        var secondCategory = createCategory("PE-multi-b-" + suffix, null);
         MeasurementUnitResponse unit = units().getFirst();
-        var first = product(unit.getId(), categories.get(0).getId(), 2);
-        var second = product(unit.getId(), categories.get(1).getId(), 3);
+        var first = product(unit.getId(), firstCategory.getId(), 2);
+        var second = product(unit.getId(), secondCategory.getId(), 3);
 
         previousFavourites = fixture.snapshotFavouriteResourceIds(ACTOR_SESSION, activeStorageId);
         favouritesChanged = true;
@@ -162,7 +163,7 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
 
         injectDynamicActorSession();
         PlanExecutionPage pageObject = new PlanExecutionPage(page).open().expandOutOfPlanSection();
-        pageObject.selectExecutionCategories(categories.get(0).getName(), categories.get(1).getName())
+        pageObject.selectExecutionCategories(firstCategory.getName(), secondCategory.getName())
                 .expandOutOfPlanSection();
         assertThat(pageObject.isOutOfPlanProductRowVisible(first.getProduct().getName())).isTrue();
         assertThat(pageObject.isOutOfPlanProductRowVisible(second.getProduct().getName())).isTrue();
@@ -202,12 +203,13 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
     @TestCaseId("TC-UI-PLANEXEC-016")
     @Story("Execution sheets contain only currently visible rows, including collapsed out-of-plan rows")
     public void exportUsesCurrentVisibleRows() {
-        List<ResourceCategoryResponse> categories = categories();
-        assertThat(categories).hasSizeGreaterThanOrEqualTo(2);
+        String suffix = String.valueOf(System.currentTimeMillis());
+        var firstCategory = createCategory("PE-export-a-" + suffix, null);
+        var secondCategory = createCategory("PE-export-b-" + suffix, null);
         MeasurementUnitResponse unit = units().getFirst();
-        var visible = product(unit.getId(), categories.get(0).getId(), 2);
-        var hiddenBySearch = product(unit.getId(), categories.get(0).getId(), 3);
-        var hiddenByCategory = product(unit.getId(), categories.get(1).getId(), 4);
+        var visible = product(unit.getId(), firstCategory.getId(), 2);
+        var hiddenBySearch = product(unit.getId(), firstCategory.getId(), 3);
+        var hiddenByCategory = product(unit.getId(), secondCategory.getId(), 4);
 
         previousFavourites = fixture.snapshotFavouriteResourceIds(ACTOR_SESSION, activeStorageId);
         favouritesChanged = true;
@@ -217,10 +219,12 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
         PlanExecutionPage pageObject = new PlanExecutionPage(page).open();
         Map<String, List<List<String>>> unfilteredWorkbook = XlsxWorkbookReader.sheets(
                 read(pageObject.clickExportToExcelAndDownload().path()));
-        pageObject.selectExecutionCategories(categories.get(0).getName());
+        pageObject.selectExecutionCategories(firstCategory.getName());
         Map<String, List<List<String>>> categoryWorkbook = XlsxWorkbookReader.sheets(
                 read(pageObject.clickExportToExcelAndDownload().path()));
-        pageObject.searchExecutionProduct(visible.getProduct().getName());
+        pageObject.expandOutOfPlanSection().searchExecutionProduct(visible.getProduct().getName());
+        pageObject.waitForOutOfPlanProductVisibility(hiddenBySearch.getProduct().getName(), false)
+                .collapseOutOfPlanSection();
         Map<String, List<List<String>>> searchedWorkbook = XlsxWorkbookReader.sheets(
                 read(pageObject.clickExportToExcelAndDownload().path()));
         pageObject.clickFavouritesOnly();
@@ -309,9 +313,11 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
 
         injectDynamicActorSession();
         PlanExecutionPage pageObject = new PlanExecutionPage(page).open()
-                .selectExecutionCategories(parent.getName());
+                .selectExecutionCategories(parent.getName()).expandOutOfPlanSection();
+        pageObject.waitForOutOfPlanProductVisibility(context.getProduct().getName(), true);
+        pageObject.selectExecutionCategories(child.getName());
         assertThat(pageObject.isOutOfPlanSectionVisible())
-                .as("The execution-page parent filter must not implicitly include child categories")
+                .as("Only the parent is selected after toggling its child off")
                 .isFalse();
         assertThat(pageObject.isOutOfPlanProductRowVisible(context.getProduct().getName()))
                 .as("A child-category product must not match an exact parent-category filter")

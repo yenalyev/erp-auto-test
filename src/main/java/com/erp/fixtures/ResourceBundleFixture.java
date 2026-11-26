@@ -42,7 +42,7 @@ public class ResourceBundleFixture extends BaseFixture {
         if (resources == null || resources.size() < 2) {
             throw new IllegalStateException("Need at least 2 shared resources for bundle tests");
         }
-        Long owner1 = ConfigProvider.getOwner1StorageId();
+        Long owner1 = ConfigProvider.getPrimaryTestLocationId();
         for (ResourceResponse resource : resources.subList(0, Math.min(3, resources.size()))) {
             relocationFixture.ensureStock(owner1, resource.getId(), 50.0);
         }

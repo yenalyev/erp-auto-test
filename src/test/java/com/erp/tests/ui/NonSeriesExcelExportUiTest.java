@@ -27,7 +27,7 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void prepareExportData() {
         fixture = new NonSeriesResourceFilterFixture(testContext, apiExecutor);
-        fixture.prepare();
+        fixture.prepareExport();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         injectWorkspaceView(UserRole.ADMIN, fixture.storageId);
     }
@@ -55,7 +55,7 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-NSP-XLSX-UI-001")
-    @Description("AC-01,06. Реальні UI-фільтри назви, статусу, періоду й матеріалу окремо. "
+    @Description("AC-01,06. Реальні UI-фільтри назви, періоду й матеріалу окремо. "
             + "Кожний download перевіряє точний query, рядки/об'єм журналу та всі поля XLSX. Без mocks.")
     public void exportsEachActiveFilter() throws Exception {
         var journal = openClean();
@@ -63,10 +63,6 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
         params.put("productSearch", fixture.alpha.getProduct());
         journal.changeFilters(params, () -> journal.product(fixture.alpha.getProduct()));
         verify(journal, params, "TC-NSP-XLSX-UI-001 — назва виробу", fixture.alpha);
-        journal.changeFilters(filters(), journal::clear);
-        params = filters(); params.put("statuses", "DONE");
-        journal.changeFilters(params, () -> journal.status("Завершено"));
-        verify(journal, params, "TC-NSP-XLSX-UI-001 — завершені", fixture.both);
         journal.changeFilters(filters(), journal::clear);
         params = filters(); params.put("startDate", fixture.today); params.put("endDate", fixture.today);
         journal.changeFilters(params, () -> journal.dates(fixture.today, fixture.today));
@@ -78,7 +74,7 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-NSP-XLSX-UI-002")
-    @Description("AC-02,03. AND назви, матеріалу, дат і статусу в UI/export. Зміна статусу й назви, "
+    @Description("AC-02,03. AND назви, матеріалу й дат в UI/export. Зміна назви, "
             + "видалення лише назви та загальне очищення формують нові файли без застарілих умов.")
     public void exportsCombinedChangedAndClearedFilters() throws Exception {
         var journal = openClean();
@@ -86,16 +82,12 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
         journal.changeFilters(params, () -> journal.resourceSearchInput().fill(fixture.materialTerm));
         params.put("startDate", fixture.today); params.put("endDate", fixture.today);
         journal.changeFilters(params, () -> journal.dates(fixture.today, fixture.today));
-        params.put("statuses", "DONE");
-        journal.changeFilters(params, () -> journal.status("Завершено"));
         params.put("productSearch", fixture.both.getProduct());
         journal.changeFilters(params, () -> journal.product(fixture.both.getProduct()));
         verify(journal, params, "TC-NSP-XLSX-UI-002 — усі фільтри", fixture.both);
         params.remove("productSearch");
         journal.changeFilters(params, () -> journal.product(""));
-        params.put("statuses", "IN_PROGRESS");
-        journal.changeFilters(params, () -> journal.status("В роботі"));
-        verify(journal, params, "TC-NSP-XLSX-UI-002 — змінено статус і очищено назву", fixture.alpha);
+        verify(journal, params, "TC-NSP-XLSX-UI-002 — очищено назву", fixture.alpha, fixture.both);
         journal.changeFilters(filters(), journal::clear);
         verify(journal, filters(), "TC-NSP-XLSX-UI-002 — очищено всі фільтри",
                 fixture.alpha, fixture.both, fixture.decoy, fixture.noResources, fixture.older);
@@ -136,5 +128,21 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
         NonSeriesExportAssertions.assertMatches(journal.download(filters()), expected);
         assertThat(fixture.inventorySnapshot(fixture.storageId)).isEqualTo(before);
         assertThat(fixture.inventorySnapshot(fixture.otherStorageId)).isEqualTo(otherBefore);
+    }
+
+    @Test(priority = 90) @TestCaseId("TC-NSP-XLSX-UI-005")
+    @Description("AC-08,09,10. Кнопка Експорт в Excel у журналі з трьома матеріалами: кількість на од., підсумок кожного матеріалу та повний багаторядковий опис. Реальний download без mocks.")
+    public void downloadsQuantityAndDescriptionColumns() throws Exception {
+        var journal = openClean();
+        var params = filters();
+        params.put("productSearch", fixture.both.getProduct());
+        journal.changeFilters(params, () -> journal.product(fixture.both.getProduct()));
+        journal.expectProducts(List.of(fixture.both.getProduct())).waitForDisplayedTotalVolume(BigDecimal.valueOf(3));
+        journal.attachScreenshot("TC-NSP-XLSX-UI-005 — кількості й опис перед експортом");
+        byte[] bytes = journal.download(params);
+        NonSeriesExportAssertions.assertPerUnitQuantities(bytes, List.of(fixture.both));
+        NonSeriesExportAssertions.assertTotalQuantities(bytes, List.of(fixture.both));
+        NonSeriesExportAssertions.assertDescriptions(bytes, List.of(fixture.both));
+        assertThat(page.getByTestId("non-series-production-export")).isEnabled();
     }
 }

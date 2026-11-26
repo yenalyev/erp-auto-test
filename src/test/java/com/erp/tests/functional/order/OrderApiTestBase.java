@@ -48,8 +48,8 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
 
     /** Fresh location head on the dynamically created requester location. */
     protected static final UserRole REQUESTER = UserRole.UNIT_ANALYST;
-    /** Existing foreign-unit user for negative visibility checks. */
-    protected static final UserRole OUTSIDER = UserRole.OWNER_1;
+    /** Suite-generated owner of a separate location for negative visibility checks. */
+    protected static final UserRole OUTSIDER = UserRole.PRIMARY_LOCATION_OWNER;
     /** System admin remains the technical manager for cross-module API scenarios. */
     protected static final UserRole MANAGER = UserRole.ADMIN;
     /** Fresh location head on the dynamically created gathering STORAGE. */
@@ -78,11 +78,9 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
-        orderFixture.ensureAvailabilityRootConfig(getDbHelper());
-
         long availabilityRootId = ConfigProvider.getOrderAvailabilityRootStorageId();
         if (availabilityRootId <= 0) {
-            throw new IllegalStateException("Dynamic order gathering needs order.availability.root.storage.id");
+            throw new IllegalStateException("ERP must provide the availability root for the generated gathering location");
         }
         StorageResponse createdRequester = locationProfiles.create(LocationProfile.BATTALION_UNIT, 1)
                 .locations().getFirst();
@@ -145,8 +143,8 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
             return;
         }
         cleanupCreatedOrders();
-        apiExecutor.evictSessionForRole(REQUESTER);
-        apiExecutor.evictSessionForRole(GATHERER);
+        apiExecutor.restoreDefaultSessionForRole(REQUESTER);
+        apiExecutor.restoreDefaultSessionForRole(GATHERER);
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
         }

@@ -30,9 +30,6 @@ public class TechnologicalMapFormPage extends BasePage {
     private static final String SEARCH_PLACEHOLDER = "Пошук...";
     private static final String SUBMIT_BUTTON_TEXT = "Зберегти";
     private static final String NAME_PLACEHOLDER = "Наприклад: ПТМ-3 (з ТГА)";
-    private static final String GROUP_NAME_PLACEHOLDER = "Назва групи (напр.: Пальне)";
-    private static final String ADD_GROUP_BUTTON = "Додати групу";
-    private static final String ADD_GROUP_RESOURCE_BUTTON = "Додати ресурс";
 
     public TechnologicalMapFormPage(Page page) {
         super(page);
@@ -150,6 +147,23 @@ public class TechnologicalMapFormPage extends BasePage {
         return this;
     }
 
+    public TechnologicalMapFormPage clickAddOutputRow() {
+        page.getByTestId("technological-map-output-add").click();
+        return this;
+    }
+
+    public TechnologicalMapFormPage selectBoundLocation(String locationName) {
+        var search = page.getByPlaceholder("Виберіть підрозділи");
+        search.fill(locationName.trim());
+        page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(locationName.trim()).setExact(true)).click();
+        page.keyboard().press("Escape");
+        return this;
+    }
+
+    public Locator outputRow(int index) {
+        return page.getByTestId("technological-map-output-row-" + index);
+    }
+
     public boolean isOutputResourceEnabled(int rowIndex) {
         return resourceCombobox(OUTPUT_SECTION_TITLE, rowIndex).isEnabled();
     }
@@ -197,36 +211,29 @@ public class TechnologicalMapFormPage extends BasePage {
     }
 
     public TechnologicalMapFormPage clickAddAlternativeGroup() {
-        altGroupsSection()
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(ADD_GROUP_BUTTON))
-                .click();
-        page.waitForTimeout(300);
+        page.getByTestId("technological-map-group-add").click();
         return this;
     }
 
     public TechnologicalMapFormPage fillAlternativeGroupName(int groupIndex, String name) {
-        altGroupsSection().getByPlaceholder(GROUP_NAME_PLACEHOLDER).nth(groupIndex).fill(name);
+        page.getByTestId("technological-map-group-" + groupIndex + "-name").fill(name);
         return this;
     }
 
     public TechnologicalMapFormPage clickAddResourceInAlternativeGroup(int groupIndex) {
-        Locator groupCard = alternativeGroupCard(groupIndex);
-        groupCard.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(ADD_GROUP_RESOURCE_BUTTON))
-                .click();
-        page.waitForTimeout(200);
+        page.getByTestId("technological-map-group-" + groupIndex + "-add-resource").click();
         return this;
     }
 
     public TechnologicalMapFormPage selectAlternativeGroupResource(int groupIndex, int resourceIndex, String resourceName) {
-        Locator groupCard = alternativeGroupCard(groupIndex);
-        Locator combobox = groupCard.getByRole(AriaRole.COMBOBOX).nth(resourceIndex);
+        Locator combobox = alternativeResourceRow(groupIndex, resourceIndex).getByRole(AriaRole.COMBOBOX);
         combobox.click();
 
         String term = autocompleteSearchTerm(resourceName);
         Locator searchInput = page.getByPlaceholder(SEARCH_PLACEHOLDER);
         searchInput.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        searchInput.fill(term);
         waitForComboboxOptionsSettled();
+        searchInput.fill(term);
 
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(resourceName.trim()))
                 .first()
@@ -236,26 +243,17 @@ public class TechnologicalMapFormPage extends BasePage {
     }
 
     public TechnologicalMapFormPage fillAlternativeGroupAmount(int groupIndex, int resourceIndex, String amount) {
-        Locator groupCard = alternativeGroupCard(groupIndex);
-        groupCard.locator("input[type='number']").nth(resourceIndex).fill(amount);
-        page.waitForTimeout(200);
+        page.getByTestId(alternativeResourceTestId(groupIndex, resourceIndex) + "-amount").fill(amount);
         return this;
     }
 
     public TechnologicalMapFormPage setAlternativeGroupDefault(int groupIndex, int resourceIndex) {
-        Locator groupCard = alternativeGroupCard(groupIndex);
-        groupCard.locator("input[type='radio'][name='group-" + groupIndex + "-default']")
-                .nth(resourceIndex)
-                .check();
-        page.waitForTimeout(200);
+        page.getByTestId(alternativeResourceTestId(groupIndex, resourceIndex) + "-default").check();
         return this;
     }
 
     public boolean isAlternativeGroupDefaultChecked(int groupIndex, int resourceIndex) {
-        return alternativeGroupCard(groupIndex)
-                .locator("input[type='radio'][name='group-" + groupIndex + "-default']")
-                .nth(resourceIndex)
-                .isChecked();
+        return page.getByTestId(alternativeResourceTestId(groupIndex, resourceIndex) + "-default").isChecked();
     }
 
     public TechnologicalMapFormPage submit() {
@@ -417,22 +415,21 @@ public class TechnologicalMapFormPage extends BasePage {
     private Locator sectionCard(String sectionTitle) {
         return page.locator("h3")
                 .filter(new Locator.FilterOptions().setHasText(sectionTitle))
-                .locator("xpath=ancestor::div[.//div[contains(@class,'space-y-3')]][1]");
+                .locator("xpath=ancestor::div[.//div[contains(@class,'space-y-3') or contains(@class,'space-y-2')]][1]");
     }
 
-    private Locator altGroupsSection() {
-        return page.locator("h3")
-                .filter(new Locator.FilterOptions().setHasText(ALT_GROUPS_SECTION_TITLE))
-                .locator("xpath=ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' p-4 ')][1]");
+    private Locator alternativeResourceRow(int groupIndex, int resourceIndex) {
+        return page.getByTestId(alternativeResourceTestId(groupIndex, resourceIndex));
     }
 
-    private Locator alternativeGroupCard(int groupIndex) {
-        return altGroupsSection()
-                .locator("div.rounded-lg.border")
-                .nth(groupIndex);
+    private static String alternativeResourceTestId(int groupIndex, int resourceIndex) {
+        return "technological-map-group-" + groupIndex + "-resource-" + resourceIndex;
     }
 
     private Locator resourceCombobox(String sectionTitle, int rowIndex) {
+        var row = page.getByTestId((sectionTitle.equals(INPUT_SECTION_TITLE)
+                ? "technological-map-input-row-" : "technological-map-output-row-") + rowIndex);
+        if (row.count() > 0) return row.getByRole(AriaRole.COMBOBOX);
         return sectionCard(sectionTitle).getByRole(AriaRole.COMBOBOX).nth(rowIndex);
     }
 
@@ -475,8 +472,9 @@ public class TechnologicalMapFormPage extends BasePage {
         String term = autocompleteSearchTerm(resourceName);
         Locator searchInput = page.getByPlaceholder(SEARCH_PLACEHOLDER);
         searchInput.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        searchInput.fill(term);
+        // Opening a new row loads the unfiltered list. Let that request settle before typing.
         waitForComboboxOptionsSettled();
+        searchInput.fill(term);
 
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(resourceName.trim()))
                 .first()
@@ -486,7 +484,9 @@ public class TechnologicalMapFormPage extends BasePage {
 
     private void fillAmountInSection(String sectionTitle, int rowIndex, String amount) {
         Locator section = sectionCard(sectionTitle);
-        Locator amountInput = section.locator("input[type='number']").nth(rowIndex);
+        var identified = page.getByTestId((sectionTitle.equals(INPUT_SECTION_TITLE)
+                ? "technological-map-input-row-" : "technological-map-output-row-") + rowIndex + "-amount");
+        Locator amountInput = identified.count() > 0 ? identified : section.locator("input[type='number']").nth(rowIndex);
         amountInput.fill(amount);
         page.waitForTimeout(200);
     }

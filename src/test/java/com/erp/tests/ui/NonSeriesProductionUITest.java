@@ -52,11 +52,11 @@ public class NonSeriesProductionUITest extends BaseUITest {
 
         resourceName = testContext.get(ContextKey.NON_SERIES_RESOURCE_NAME);
         resourceId = testContext.get(ContextKey.NON_SERIES_RESOURCE_ID);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
 
-        log.info("Injecting OWNER_1 session cookies into BrowserContext");
+        log.info("Injecting the generated location owner's session cookies into BrowserContext");
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
+                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
 
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
@@ -65,7 +65,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
         injectSessionCookies(cookies, domain);
         browserContext.addInitScript(
                 "localStorage.setItem('selectedStorageId', '" + storageId + "');");
-        log.info("OWNER_1 session injected — domain: {}, storageId: {}", domain, storageId);
+        log.info("Generated location owner session injected — domain: {}, storageId: {}", domain, storageId);
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -75,11 +75,11 @@ public class NonSeriesProductionUITest extends BaseUITest {
 
     @Test(priority = 20)
     @TestCaseId("TC-UI-NSP-001")
-    @Story("Create and complete non-series production")
+    @Story("Create and edit non-series production")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 створює 1 од. несерійного виробництва в статусі «В роботі» з повною витратою сировини,
-            перевіряє запис у журналі, змінює статус на «Завершено» і перевіряє оновлення.
+            PRIMARY_LOCATION_OWNER створює 1 од. несерійного виробництва з повною витратою сировини,
+            перевіряє запис у журналі й редагує опис при нульовому залишку.
             """)
     public void createAndCompleteNonSeriesProduction() {
         final String productName = NonSeriesProductionDataFactory.uniqueProductName();
@@ -89,18 +89,18 @@ public class NonSeriesProductionUITest extends BaseUITest {
         log.info("TC-UI-NSP-001: product={}, resource={}, usagePerUnit={}, stock={}",
                 productName, trimmedResourceName, usagePerUnit, seededStock);
 
-        runCreateInProgressEditToDoneFlow(
+        runCreateAndEditFlow(
                 productName, 1, usagePerUnit, trimmedResourceName, "TC-UI-NSP-001");
     }
 
     @Test(priority = 10)
     @TestCaseId("TC-UI-NSP-002")
-    @Story("Create and complete non-series production — two units")
+    @Story("Create and edit non-series production — two units")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 створює 2 од. несерійного виробництва в статусі «В роботі».
+            PRIMARY_LOCATION_OWNER створює 2 од. несерійного виробництва.
             Цілісна витрата сировини на одиницю: загальне списання > 75% запасу.
-            Далі — перевірка журналу, зміна статусу на «Завершено» і фінальна верифікація.
+            Далі — перевірка журналу, редагування опису і звірка залишків.
             """)
     public void createTwoUnitsWithMajorStockConsumptionAndComplete() {
         final int productAmount = 2;
@@ -132,7 +132,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
         Allure.parameter("usagePerUnit", usagePerUnit);
         Allure.parameter("totalUsage", totalUsage);
 
-        runCreateInProgressEditToDoneFlow(
+        runCreateAndEditFlow(
                 productName, productAmount, usagePerUnit, trimmedResourceName, "TC-UI-NSP-002");
     }
 
@@ -144,7 +144,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
     @Story("Create non-series production without resources")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            OWNER_1 створює несерійне виробництво без додавання сировини (AC-06, TC-NON-SER-MAN-008).
+            PRIMARY_LOCATION_OWNER створює несерійне виробництво без додавання сировини (AC-06, TC-NON-SER-MAN-008).
             Перед тестом фіксуємо залишки на складі через API; після — перевіряємо запис у журналі
             і що залишки не змінились.
             """)
@@ -169,10 +169,9 @@ public class NonSeriesProductionUITest extends BaseUITest {
         NonSeriesProductionFormPage createForm = Allure.step(
                 "Створити виріб без використаної сировини", () -> {
                     NonSeriesProductionFormPage form = listPage.clickNewItem();
-                    form.fillProductName(productName)
+                    form.selectProductWithoutStock().fillProductName(productName)
                             .setProductAmount(1)
-                            .setWorkerQty(2)
-                            .selectStatusInProgress();
+                            .setWorkerQty(2);
                     form.attachScreenshot("TC-UI-NSP-004 — create form before save");
                     return form;
                 });
@@ -185,15 +184,12 @@ public class NonSeriesProductionUITest extends BaseUITest {
             return saved;
         });
 
-        Allure.step("Перевірити, що виріб створено зі статусом «В роботі»", () -> {
+        Allure.step("Перевірити, що виріб є в журналі", () -> {
             listAfterCreate.filterByProduct(productName);
             listAfterCreate.attachScreenshot("TC-UI-NSP-004 — list after create");
 
             assertThat(listAfterCreate.isProductVisible(productName))
                     .as("Виріб '%s' має з'явитися в журналі", productName)
-                    .isTrue();
-            assertThat(listAfterCreate.isInProgressStatusVisibleForProduct(productName))
-                    .as("Статус виробу '%s' має бути «В роботі»", productName)
                     .isTrue();
         });
 
@@ -201,7 +197,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
             NonSeriesProductionResponse created = fixture.findByProduct(productName);
             assertThat(created.getId()).isNotNull();
             assertThat(created.getAmount()).isEqualByComparingTo(BigDecimal.ONE);
-            assertThat(created.getStatus()).isEqualTo(NonSeriesProductionStatus.IN_PROGRESS);
+            assertThat(created.getStatus()).isNull();
             assertThat(created.getResourceUsageList())
                     .as("Несерійне виробництво без сировини має мати порожній список витрат")
                     .isEmpty();
@@ -213,7 +209,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
             fixture.assertInventoryUnchanged(storageId, stockBefore);
         });
 
-        Allure.parameter("User", UserRole.OWNER_1.getUsername());
+        Allure.parameter("User", UserRole.PRIMARY_LOCATION_OWNER.getUsername());
         Allure.parameter("Product", productName);
         Allure.parameter("URL", listAfterCreate.currentUrl());
 
@@ -234,14 +230,14 @@ public class NonSeriesProductionUITest extends BaseUITest {
 
         Allure.step("Підготувати тестові записи через API", () -> {
             fixture.createAs(
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     NonSeriesProductionStatus.IN_PROGRESS,
                     searchPrefix + "-A",
                     2,
                     resourceId,
                     1.0);
             fixture.createAs(
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     NonSeriesProductionStatus.DONE,
                     searchPrefix + "-B",
                     3,
@@ -253,7 +249,6 @@ public class NonSeriesProductionUITest extends BaseUITest {
         NonSeriesProductionQuery query = NonSeriesProductionQuery.builder()
                 .storageId(storageId)
                 .productSearch(searchPrefix)
-                .statuses(List.of(NonSeriesProductionStatus.IN_PROGRESS))
                 .build();
         final BigDecimal expectedTotal = fixture.getTotalAmount(query);
 
@@ -262,7 +257,6 @@ public class NonSeriesProductionUITest extends BaseUITest {
         Allure.step("Відкрити журнал і застосувати фільтри", () -> {
             listPage.open();
             listPage.filterByProduct(searchPrefix);
-            listPage.filterByStatus("В роботі");
             listPage.attachScreenshot("TC-UI-NSP-003 — filtered list with total");
         });
 
@@ -270,11 +264,11 @@ public class NonSeriesProductionUITest extends BaseUITest {
             listPage.waitForDisplayedTotalVolume(expectedTotal);
 
             assertThat(listPage.getDisplayedTotalVolume())
-                    .as("UI total for productSearch='%s' and status IN_PROGRESS", searchPrefix)
+                    .as("UI total for productSearch='%s'", searchPrefix)
                     .isEqualByComparingTo(expectedTotal);
             assertThat(expectedTotal)
                     .as("Очікуваний об'єм для підготовлених даних")
-                    .isEqualByComparingTo(BigDecimal.valueOf(2));
+                    .isEqualByComparingTo(BigDecimal.valueOf(5));
 
             Allure.parameter("expectedTotal", expectedTotal);
             Allure.parameter("displayedTotal", listPage.getDisplayedTotalVolume());
@@ -284,7 +278,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
                 expectedTotal, listPage.getDisplayedTotalVolume());
     }
 
-    private void runCreateInProgressEditToDoneFlow(String productName,
+    private void runCreateAndEditFlow(String productName,
                                                    int productAmount,
                                                    double usagePerUnit,
                                                    String trimmedResourceName,
@@ -297,12 +291,11 @@ public class NonSeriesProductionUITest extends BaseUITest {
         });
 
         NonSeriesProductionFormPage createForm = Allure.step(
-                "Створити виріб у статусі «В роботі» з використаною сировиною", () -> {
+                "Створити виріб з використаною сировиною", () -> {
                     NonSeriesProductionFormPage form = listPage.clickNewItem();
-                    form.fillProductName(productName)
+                    form.selectProductWithoutStock().fillProductName(productName)
                             .setProductAmount(productAmount)
                             .setWorkerQty(2)
-                            .selectStatusInProgress()
                             .addResourceUsage(trimmedResourceName, usagePerUnit);
                     form.attachScreenshot(testId + " — create form before save");
                     return form;
@@ -316,15 +309,12 @@ public class NonSeriesProductionUITest extends BaseUITest {
             return saved;
         });
 
-        Allure.step("Перевірити, що виріб створено зі статусом «В роботі»", () -> {
+        Allure.step("Перевірити, що виріб є в журналі", () -> {
             listAfterCreate.filterByProduct(productName);
             listAfterCreate.attachScreenshot(testId + " — list after create");
 
             assertThat(listAfterCreate.isProductVisible(productName))
                     .as("Виріб '%s' має з'явитися в журналі", productName)
-                    .isTrue();
-            assertThat(listAfterCreate.isInProgressStatusVisibleForProduct(productName))
-                    .as("Статус виробу '%s' має бути «В роботі»", productName)
                     .isTrue();
         });
 
@@ -355,8 +345,12 @@ public class NonSeriesProductionUITest extends BaseUITest {
             editForm.attachScreenshot(testId + " — edit form resource availability");
         });
 
-        Allure.step("Змінити статус на «Завершено»", () -> {
-            editForm.selectStatusDone();
+        String updatedDescription = testId + " — змінений опис " + productName;
+        double stockAfterCreate = fixture.getResourceStock(storageId, resourceId);
+        assertThat(stockAfterCreate).isCloseTo(seededStock - usagePerUnit * productAmount,
+                org.assertj.core.api.Assertions.within(0.01));
+        Allure.step("Оновити опис виробу", () -> {
+            editForm.fillDescription(updatedDescription);
             editForm.attachScreenshot(testId + " — edit form before save");
         });
 
@@ -370,16 +364,18 @@ public class NonSeriesProductionUITest extends BaseUITest {
                     return saved;
                 });
 
-        Allure.step("Перевірити, що статус змінився на «Завершено»", () -> {
+        Allure.step("Перевірити журнал, збережений опис і залишки", () -> {
             listAfterUpdate.filterByProduct(productName);
+            assertThat(listAfterUpdate.isProductVisible(productName)).isTrue();
+            var updated = fixture.findByProduct(productName);
+            assertThat(updated.getDescription()).isEqualTo(updatedDescription);
+            assertThat(updated.getStatus()).isNull();
+            assertThat(fixture.getResourceStock(storageId, resourceId))
+                    .isCloseTo(stockAfterCreate, org.assertj.core.api.Assertions.within(0.01));
             listAfterUpdate.attachScreenshot(testId + " — list after update");
-
-            assertThat(listAfterUpdate.isDoneStatusVisibleForProduct(productName))
-                    .as("Статус виробу '%s' має бути «Завершено»", productName)
-                    .isTrue();
         });
 
-        Allure.parameter("User", UserRole.OWNER_1.getUsername());
+        Allure.parameter("User", UserRole.PRIMARY_LOCATION_OWNER.getUsername());
         Allure.parameter("Product", productName);
         Allure.parameter("Resource", trimmedResourceName);
         Allure.parameter("URL", listAfterUpdate.currentUrl());

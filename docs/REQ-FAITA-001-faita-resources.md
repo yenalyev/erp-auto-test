@@ -29,7 +29,7 @@ SUT: backend `tk`, frontend `tk-ui`. Автотести: `erp-auto-test`.
 
 ### 1.2. Права
 
-Усі операції: `resource-reconciliation::read|create|delete`. У матриці erp-auto-test — **лише ADMIN**. OWNER_1 / ANONYMOUS — 403.
+Для операцій діють права `resource-reconciliation::read|create|delete`. У матриці доступ підтверджує ADMIN. Динамічно створений керівник тестової локації без цих прав і анонімний запит отримують 403.
 
 ---
 

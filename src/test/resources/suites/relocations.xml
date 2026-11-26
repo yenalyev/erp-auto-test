@@ -11,6 +11,9 @@
 
     <test name="Relocation API">
         <classes>
+            <class name="com.erp.tests.functional.relocation.BattalionInternalRequestApiTest"/>
+            <class name="com.erp.tests.ui.BattalionInternalRequestUiTest"/>
+            <class name="com.erp.tests.ui.BattalionRelocationAccessUiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationReceivedDateTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationOperationHistoryCommentTest"/>
@@ -22,8 +25,10 @@
             <class name="com.erp.tests.functional.relocation.RelocationBatchAccountingTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationUsedBatchEditTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationJournalSortApiTest"/>
+            <class name="com.erp.tests.functional.relocation.RelocationFiltersApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationSupplierFiltersApiTest"/>
             <class name="com.erp.tests.functional.relocation.CommercialDocumentRequiredFieldsApiTest"/>
+            <class name="com.erp.tests.functional.relocation.LogisticsAccessApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationTotalsApiTest"/>
             <class name="com.erp.tests.functional.relocation.EquipmentRelocationTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationIncidentTest"/>
@@ -51,18 +56,20 @@
             <class name="com.erp.tests.ui.RelocationLocationSelectorsUiTest"/>
             <class name="com.erp.tests.ui.RelocationRegionAliasFeatureUiTest"/>
             <class name="com.erp.tests.ui.RelocationBatchAccountingUiTest"/>
+            <class name="com.erp.tests.ui.RelocationAmountSeparatorsUiTest"/>
             <class name="com.erp.tests.ui.RelocationWmsJournalUiTest"/>
             <class name="com.erp.tests.ui.RelocationEditActionsUiTest"/>
             <class name="com.erp.tests.ui.BattalionRelocationEditUiTest"/>
+            <class name="com.erp.tests.ui.FlyPointRelocationVisibilityUiTest"/>
             <class name="com.erp.tests.ui.RelocationJournalFilterSortUITest"/>
+            <class name="com.erp.tests.ui.RelocationFiltersUiTest"/>
+            <class name="com.erp.tests.ui.RelocationSidebarLocationUiTest"/>
+            <class name="com.erp.tests.ui.RelocationEditReturnFiltersUiTest"/>
             <class name="com.erp.tests.ui.RelocationSupplierFiltersUiTest"/>
             <class name="com.erp.tests.ui.CommercialDocumentRequiredFieldsUiTest"/>
-            <class name="com.erp.tests.ui.LogisticsJournalUiTest">
-                <methods>
-                    <include name="logisticsTotalsFollowTabsAndFilters"/>
-                    <include name="relocationTotalsFollowTabs"/>
-                </methods>
-            </class>
+            <class name="com.erp.tests.ui.RelocationFilterVisibilityUiTest"/>
+            <class name="com.erp.tests.ui.LogisticsAccessUiTest"/>
+            <class name="com.erp.tests.ui.LogisticsJournalUiTest"/>
             <class name="com.erp.tests.ui.EquipmentRelocationUITest"/>
             <class name="com.erp.tests.ui.RelocationIncidentUITest"/>
             <class name="com.erp.tests.ui.ResourceBundleApplyUiTest"/>

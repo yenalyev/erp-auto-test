@@ -1,6 +1,7 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.GlobalPlanFixture;
 import com.erp.models.common.GlobalPlanChainContext;
@@ -28,6 +29,7 @@ public class GlobalPlanDeleteUiTest extends BaseUITest {
 
     private GlobalPlanFixture globalPlanFixture;
     private GlobalPlanChainContext chain;
+    private Long ownedGlobalPlanId;
     private final List<Long> generatedPlanIdsToCleanup = new ArrayList<>();
 
     @BeforeClass(alwaysRun = true)
@@ -50,7 +52,15 @@ public class GlobalPlanDeleteUiTest extends BaseUITest {
     @AfterClass(alwaysRun = true)
     public void cleanupGeneratedPlans() {
         if (globalPlanFixture != null) {
-            globalPlanFixture.cleanupGeneratedPlans(generatedPlanIdsToCleanup);
+            try {
+                if (ownedGlobalPlanId != null) {
+                    var deleted = apiExecutor.execute(ApiEndpointDefinition.GLOBAL_PLAN_DELETE,
+                            UserRole.ADMIN, String.valueOf(ownedGlobalPlanId));
+                    assertThat(deleted.statusCode()).as(deleted.asString()).isIn(200, 204, 404);
+                }
+            } finally {
+                globalPlanFixture.cleanupGeneratedPlans(generatedPlanIdsToCleanup);
+            }
         }
     }
 
@@ -71,6 +81,7 @@ public class GlobalPlanDeleteUiTest extends BaseUITest {
         final String testCaseId = "TC-GP-UI-007";
 
         GlobalPlanResponse created = globalPlanFixture.createGlobalPlan(10.0);
+        ownedGlobalPlanId = created.getId();
         String description = created.getDescription();
         Allure.parameter("globalPlanId", created.getId());
         Allure.parameter("description", description);
@@ -89,8 +100,8 @@ public class GlobalPlanDeleteUiTest extends BaseUITest {
                 .isTrue();
         listPage.attachScreenshot(testCaseId + " — before delete");
 
-        listPage.deletePlanAndConfirm(description);
-        page.waitForTimeout(1_000);
+        listPage.deletePlanAndConfirm(created.getId()).waitForPlanAbsent(description);
+        ownedGlobalPlanId = null;
         listPage.attachScreenshot(testCaseId + " — after delete");
 
         assertThat(listPage.isPlanVisibleInList(description))

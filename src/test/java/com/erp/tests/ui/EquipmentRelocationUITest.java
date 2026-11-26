@@ -15,8 +15,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.util.Map;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
@@ -31,15 +29,9 @@ public class EquipmentRelocationUITest extends BaseUITest {
         new RelocationFixture(testContext, apiExecutor).prepareContext();
         new EquipmentFixture(testContext, apiExecutor).prepareContext();
 
-        long storageId = ConfigProvider.getOwner1StorageId();
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');");
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
+        injectSessionCookies(cachedSessionCookies(UserRole.PRIMARY_LOCATION_OWNER), sessionCookieDomain());
+        injectWorkspaceView(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     @Test
@@ -57,19 +49,19 @@ public class EquipmentRelocationUITest extends BaseUITest {
     @Story("Equipment resolve FINISHED via API + UI journal")
     public void equipmentResolveFinishedShowsInJournal() {
         EquipmentFixture equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
-        long owner1 = ConfigProvider.getOwner1StorageId();
-        long owner2 = ConfigProvider.getOwner2StorageId();
+        long senderId = ConfigProvider.getPrimaryTestLocationId();
+        long recipientId = ConfigProvider.getSecondaryTestLocationId();
         Long categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
 
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1, categoryId).getId();
+                UserRole.ADMIN, senderId, categoryId).getId();
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1, owner2, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, senderId, recipientId, equipmentId);
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_2, relocation.getId(), owner2, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, relocation.getId(), recipientId, RelocationState.FINISHED);
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_2, owner2, equipmentId);
+                UserRole.SECONDARY_LOCATION_OWNER, recipientId, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
 
         RelocationPage pageObj = new RelocationPage(page);
@@ -82,7 +74,7 @@ public class EquipmentRelocationUITest extends BaseUITest {
     @Story("Equipment edit receive removeInvoiceFile")
     public void equipmentEditReceiveRemoveInvoiceFile() {
         EquipmentFixture equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
-        long storageId = ConfigProvider.getOwner1StorageId();
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
         Long categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
         Long supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
 

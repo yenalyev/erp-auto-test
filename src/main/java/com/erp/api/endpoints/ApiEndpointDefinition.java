@@ -26,11 +26,61 @@ import java.util.Optional;
 @Getter
 public enum ApiEndpointDefinition {
 
+    LOCATION_REQUEST_GROUPS("/api/v1/location-requests/groups", Method.GET, null,
+            "Internal request groups", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+    LOCATION_REQUEST_SUPPLIERS("/api/v1/location-requests/suppliers", Method.GET, null,
+            "Suppliers within requester group", null, new TypeReference<List<SimpleEntityResponse>>() {}, null),
+    LOCATION_REQUEST_SOURCES("/api/v1/location-requests/sources", Method.GET, null,
+            "Requester stock and supplier free stock", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+    LOCATION_REQUEST_LIST("/api/v1/location-requests", Method.GET, null,
+            "Scoped incoming/outgoing requests", null, new TypeReference<Map<String, Object>>() {}, null),
+    LOCATION_REQUEST_CREATE_BATCH("/api/v1/location-requests/batch", Method.POST, null,
+            "Atomic batch of internal requests", new TypeReference<Map<String, Object>>() {}, new TypeReference<List<Map<String, Object>>>() {}, null),
+    LOCATION_REQUEST_GET("/api/v1/location-requests/{id}", Method.GET, null,
+            "Persisted internal request", null, new TypeReference<Map<String, Object>>() {}, null),
+    LOCATION_REQUEST_CANCEL("/api/v1/location-requests/{id}/cancel?storageId={storageId}", Method.PUT, null,
+            "Cancel owned internal request", null, new TypeReference<Map<String, Object>>() {}, null),
+    LOCATION_REQUEST_CLOSE("/api/v1/location-requests/{id}/close?storageId={storageId}", Method.PUT, null,
+            "Close declined internal request", null, new TypeReference<Map<String, Object>>() {}, null),
+    LOCATION_REQUEST_DECLINE("/api/v1/location-requests/{id}/decline?storageId={storageId}", Method.PUT, null,
+            "Decline internal request with reason", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    LOCATION_REQUEST_COMMENTS("/api/v1/location-requests/{id}/comments", Method.GET, null,
+            "Read internal request comments", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+    LOCATION_REQUEST_ADD_COMMENT("/api/v1/location-requests/{id}/comments", Method.POST, null,
+            "Comment on internal request", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+
+    RESOURCE_CHANGE_CREATE("/api/v1/resource-change-requests", Method.POST, null,
+            "Propose resource via multipart JSON request", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    RESOURCE_CHANGE_LIST("/api/v1/resource-change-requests", Method.GET, null,
+            "List resource proposals", null, new TypeReference<Map<String, Object>>() {}, null),
+    RESOURCE_CHANGE_GET("/api/v1/resource-change-requests/{id}", Method.GET, null,
+            "Read resource proposal and snapshots", null, new TypeReference<Map<String, Object>>() {}, null),
+    RESOURCE_CHANGE_APPLY("/api/v1/resource-change-requests/{id}/apply", Method.POST, null,
+            "Approve resource proposal", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    RESOURCE_CHANGE_REJECT("/api/v1/resource-change-requests/{id}/reject", Method.POST, null,
+            "Reject resource proposal", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    RESOURCE_CHANGE_CANCEL("/api/v1/resource-change-requests/{id}/cancel", Method.PUT, null,
+            "Cancel owned resource proposal", null, new TypeReference<Map<String, Object>>() {}, null),
+    TECH_MAP_CHANGE_CREATE("/api/v1/tech-map-change-requests", Method.POST, null,
+            "Propose tech map using full form snapshot", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    TECH_MAP_CHANGE_LIST("/api/v1/tech-map-change-requests", Method.GET, null,
+            "List tech map proposals", null, new TypeReference<Map<String, Object>>() {}, null),
+    TECH_MAP_CHANGE_GET("/api/v1/tech-map-change-requests/{id}", Method.GET, null,
+            "Read tech map proposal and snapshots", null, new TypeReference<Map<String, Object>>() {}, null),
+    TECH_MAP_CHANGE_APPLY("/api/v1/tech-map-change-requests/{id}/apply", Method.POST, null,
+            "Approve tech map proposal", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    TECH_MAP_CHANGE_REJECT("/api/v1/tech-map-change-requests/{id}/reject", Method.POST, null,
+            "Reject tech map proposal", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    TECH_MAP_CHANGE_CANCEL("/api/v1/tech-map-change-requests/{id}/cancel", Method.PUT, null,
+            "Cancel owned tech map proposal", null, new TypeReference<Map<String, Object>>() {}, null),
+
     LOW_VALUE_WRITE_OFF_CREATE("/api/v1/storages/inventory/low-value-resources/write-off", Method.POST,
             null, "Write off low-value resources", new TypeReference<Map<String, Object>>() {},
             new TypeReference<Map<String, Object>>() {}, null),
     LOW_VALUE_WRITE_OFF_LIST("/api/v1/storages/inventory/low-value-resources", Method.GET,
             null, "Low-value write-off history", null, new TypeReference<Map<String, Object>>() {}, null),
+    LOW_VALUE_WRITE_OFF_EXPORT("/api/v1/storages/inventory/low-value-resources/export", Method.GET,
+            null, "Export filtered low-value write-off history as XLSX", null, new TypeReference<byte[]>() {}, null),
     LOW_VALUE_WRITE_OFF_GET("/api/v1/storages/inventory/low-value-resources/{id}?storageId={storageId}", Method.GET,
             null, "Get low-value write-off", null, new TypeReference<Map<String, Object>>() {}, null),
     LOW_VALUE_WRITE_OFF_UPDATE("/api/v1/storages/inventory/low-value-resources/{id}", Method.PUT,
@@ -44,28 +94,34 @@ public enum ApiEndpointDefinition {
             null, "Exact inventory item including zero stock", null, new TypeReference<StorageItemResponse>() {}, null),
 
     // Movement document flow: ledger entries, receipts and commercial documents.
-    VIRTUAL_STORAGE_LIST("/api/v1/virtual-storage/{storageId}", Method.GET, null,
+    VIRTUAL_STORAGE_LIST("/api/v1/virtual-storage", Method.GET, null,
             "List ledger entries", null, new TypeReference<List<Map<String, Object>>>() {}, null),
-    VIRTUAL_STORAGE_CREATE("/api/v1/virtual-storage/{storageId}", Method.POST, null,
+    VIRTUAL_STORAGE_CREATE("/api/v1/virtual-storage", Method.POST, null,
             "Track ledger resource", new TypeReference<Map<String, Object>>() {},
             new TypeReference<Map<String, Object>>() {}, null),
-    VIRTUAL_STORAGE_ARCHIVE("/api/v1/virtual-storage/{storageId}/{id}/archive", Method.POST, null,
+    VIRTUAL_STORAGE_ARCHIVE("/api/v1/virtual-storage/{id}/archive", Method.POST, null,
             "Archive ledger entry", null, new TypeReference<Map<String, Object>>() {}, null),
-    VIRTUAL_RECEIPT_CREATE("/api/v1/virtual-storage/{storageId}/{id}/receipts", Method.POST, null,
+    VIRTUAL_RECEIPT_CREATE("/api/v1/virtual-storage/{id}/receipts", Method.POST, null,
             "Add ledger receipt", new TypeReference<Map<String, Object>>() {},
             new TypeReference<Map<String, Object>>() {}, null),
-    VIRTUAL_RECEIPT_DELETE("/api/v1/virtual-storage/{storageId}/{id}/receipts/{receiptId}", Method.DELETE,
+    VIRTUAL_RECEIPT_DELETE("/api/v1/virtual-storage/{id}/receipts/{receiptId}", Method.DELETE,
             null, "Delete ledger receipt", null, null, null),
-    COMMERCIAL_DOCUMENT_LIST("/api/v1/virtual-storage/{storageId}/commercial-documents", Method.GET,
+    COMMERCIAL_DOCUMENT_LIST("/api/v1/virtual-storage/commercial-documents", Method.GET,
             null, "List commercial documents", null, new TypeReference<List<Map<String, Object>>>() {}, null),
-    COMMERCIAL_DOCUMENT_CREATE("/api/v1/virtual-storage/{storageId}/commercial-documents", Method.POST,
+    COMMERCIAL_DOCUMENT_CREATE("/api/v1/virtual-storage/commercial-documents", Method.POST,
             null, "Create commercial document (multipart request + files)",
             new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
-    COMMERCIAL_DOCUMENT_DELETE("/api/v1/virtual-storage/{storageId}/commercial-documents/{id}", Method.DELETE,
+    COMMERCIAL_DOCUMENT_DELETE("/api/v1/virtual-storage/commercial-documents/{id}", Method.DELETE,
             null, "Delete commercial document", null, null, null),
     COMMERCIAL_DOCUMENT_UNCOVERED_RECEIPTS(
-            "/api/v1/virtual-storage/{storageId}/commercial-documents/uncovered-receipts", Method.GET,
+            "/api/v1/virtual-storage/commercial-documents/uncovered-receipts", Method.GET,
             null, "List uncovered receipts", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+
+    PLANNING_RESOURCE_LIST("/api/v1/planning/resources?storageId={storageId}", Method.GET, null,
+            "List resources and their final tech maps", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_RESOURCE_FINISHED_PRODUCTS_UPDATE("/api/v1/planning/resources/finished-products?storageId={storageId}",
+            Method.PUT, null, "Set finished products for a location", new TypeReference<Map<String, Object>>() {},
+            new TypeReference<List<Map<String, Object>>>() {}, null),
 
     // ========================================
     // ORDER ENDPOINTS
@@ -99,6 +155,22 @@ public enum ApiEndpointDefinition {
             new TypeReference<OrderRequest>() {},
             new TypeReference<OrderResponse>() {},
             "CREATE_ORDER"
+    ),
+
+    ORDER_POST_PARCEL("/api/v1/orders/{id}/parcel", Method.POST, null,
+            "Pack owned order for delivery", new TypeReference<Map<String,Object>>() {},
+            new TypeReference<Map<String,Object>>() {}, null),
+    ORDER_GET_PARCELS("/api/v1/orders/{id}/parcels", Method.GET, null,
+            "Read order parcels", null, new TypeReference<List<Map<String,Object>>>() {}, null),
+    PARCEL_POST_RECEIVE("/api/v1/parcels/by-token/{token}/receive", Method.POST, null,
+            "Receive parcel at owned location", new TypeReference<Map<String,Object>>() {},
+            new TypeReference<Map<String,Object>>() {}, null),
+    PARCEL_POST_DELIVER("/api/v1/parcels/by-token/{token}/deliver", Method.POST, null,
+            "Complete own parcel delivery", null, new TypeReference<Map<String,Object>>() {}, null),
+    ORDER_POST_MERGE(
+            "/api/v1/orders/merge", Method.POST,
+            "schemas/orders/order-response-schema.json", "Merge orders for one requester and destination",
+            new TypeReference<OrderMergeRequest>() {}, new TypeReference<OrderResponse>() {}, null
     ),
 
     ORDER_PUT_UPDATE(
@@ -888,8 +960,8 @@ public enum ApiEndpointDefinition {
     TECH_MAP_UPDATE_NAME(
             "/api/v1/technological-maps/{id}",
             Method.PUT,
-            "schemas/technological-maps/technological-map-response-schema.json",
-            "Update name in technological map",
+            "schemas/technological-maps/technological-map-update-response-schema.json",
+            "Update technological map (resource references; read display metadata via GET)",
             new TypeReference<TechnologicalMapRequest>() {},
             new TypeReference<TechnologicalMapResponse>() {},
             "UPDATE_TECH_MAP_NAME"
@@ -945,6 +1017,13 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    TECH_MAP_CHAIN(
+            "/api/v1/technological-maps/{id}/chain", Method.GET,
+            "schemas/technological-maps/technological-map-chain-response-schema.json",
+            "Get recursive technological map chain", null,
+            new TypeReference<com.erp.models.response.TechnologicalMapChainResponse>() {}, null
+    ),
+
     TECH_MAP_GET_LIVE_GLOBAL_PLANS(
             "/api/v1/technological-maps/{id}/global-plans",
             Method.GET,
@@ -953,6 +1032,25 @@ public enum ApiEndpointDefinition {
             null,
             new TypeReference<List<GlobalPlanRefResponse>>() {},
             null
+    ),
+
+    TECH_MAP_ATTACHMENT_LIST(
+            "/api/v1/technological-maps/groups/{groupId}/attachments", Method.GET, null,
+            "List attachments shared by all tech map versions", null,
+            new TypeReference<List<com.erp.models.response.TechMapAttachmentResponse>>() {}, null
+    ),
+    TECH_MAP_ATTACHMENT_CREATE(
+            "/api/v1/technological-maps/attachments", Method.POST, null,
+            "Upload tech map attachment (JSON request and binary file parts)", null,
+            new TypeReference<com.erp.models.response.TechMapAttachmentResponse>() {}, null
+    ),
+    TECH_MAP_ATTACHMENT_FILE(
+            "/api/v1/technological-maps/attachments/{id}/file", Method.GET, null,
+            "Download original tech map attachment", null, new TypeReference<byte[]>() {}, null
+    ),
+    TECH_MAP_ATTACHMENT_DELETE(
+            "/api/v1/technological-maps/attachments/{id}", Method.DELETE, null,
+            "Delete tech map attachment", null, null, null
     ),
 
     TECH_MAP_GET_VERSIONS(
@@ -1113,6 +1211,22 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    CREW_GET_MOVES(
+            "/api/v1/crews/moves", Method.GET,
+            "schemas/crews/crew-moves-page-schema.json", "Crew position history", null, null, null
+    ),
+
+    CREW_GET_UNPROCESSED_MOVES_COUNT(
+            "/api/v1/crews/moves/unprocessed-count", Method.GET,
+            null, "Count unprocessed crew periods", null, new TypeReference<Long>() {}, null
+    ),
+
+    CREW_PUT_MANAGED_UNTIL(
+            "/api/v1/crews/{crewId}/managed-until", Method.PUT,
+            null, "Ignore crew position changes through date",
+            new TypeReference<Map<String, Object>>() {}, null, "MANAGE_CREW_MOVES"
+    ),
+
     CREW_GET_LOCATIONS(
             "/api/v1/crews/locations",
             Method.GET,
@@ -1201,6 +1315,18 @@ public enum ApiEndpointDefinition {
             null,
             null,
             "DEACTIVATE"
+    ),
+
+    STORAGE_GET_REGION_MEMBERSHIPS(
+            "/api/v1/storages/{id}/regions", Method.GET,
+            null, "All region roles of a location", null,
+            new TypeReference<Object>() {}, "STORAGE_REGION_MEMBERSHIPS"
+    ),
+
+    STORAGE_REGION_GET_ENROLLMENT_HISTORY(
+            "/api/v1/storages/regions/{id}/enrollment-history", Method.GET,
+            null, "Region enrollment history", null,
+            new TypeReference<Object>() {}, "REGION_ENROLLMENT_HISTORY"
     ),
 
     STORAGE_PUT_UNARCHIVE(
@@ -1550,6 +1676,16 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    GLOBAL_PLAN_GENERATE_PREVIEW(
+            "/api/v1/global-plans/{id}/generate/preview",
+            Method.POST,
+            null,
+            "Preview selective global-plan generation without mutations",
+            new TypeReference<DecompositionRequest>() {},
+            new TypeReference<Map<String, Object>>() {},
+            null
+    ),
+
     GLOBAL_PLAN_GENERATE(
             "/api/v1/global-plans/{id}/generate",
             Method.POST,
@@ -1671,6 +1807,16 @@ public enum ApiEndpointDefinition {
             "Get recipe fixed by a production batch",
             null,
             new TypeReference<BatchRecipeResponse>() {},
+            null
+    ),
+
+    PRODUCTION_SUGGEST_BATCH_NUMBERS(
+            "/api/v1/productions/batch-number?storageId={storageId}",
+            Method.POST,
+            null,
+            "Suggest a batch number for every output of the recipe",
+            new TypeReference<ManufacturingRunRequest.Item>() {},
+            null,
             null
     ),
 
@@ -2256,6 +2402,16 @@ public enum ApiEndpointDefinition {
             "CLOSE_INVENTORY_SESSION"
     ),
 
+    STORAGE_INVENTORY_REVERT_POST(
+            "/api/v1/storages/{storageId}/inventory/{id}/revert",
+            Method.POST,
+            "schemas/inventory/inventory-process-response-schema.json",
+            "Revert completed inventory and restore its stock changes",
+            new TypeReference<Map<String, String>>() {},
+            new TypeReference<InventoryProcessResponse>() {},
+            null
+    ),
+
     STORAGE_INVENTORY_PROCESSES_GET(
             "/api/v1/storages/inventory/processes",
             Method.GET,
@@ -2324,6 +2480,18 @@ public enum ApiEndpointDefinition {
             null,
             new TypeReference<List<ProductionProcessTagStatisticResponse>>() {},
             null
+    ),
+
+    EXPORT_DISASSEMBLE_GET(
+            "/api/v1/export-analytics/disassemble", Method.GET,
+            null, "Export filtered disassembly journal XLSX", null, null, null
+    ),
+
+    DISASSEMBLE_PATCH_NOTES(
+            "/api/v1/disassemble/{id}/notes?storageId={storageId}", Method.PATCH,
+            null, "Update disassembly notes",
+            new TypeReference<UpdateNotesRequest>() {},
+            new TypeReference<DisassembleItemResponse>() {}, "PATCH_DISASSEMBLE_NOTES"
     ),
 
     EXPORT_RESOURCES_GET(
@@ -2465,6 +2633,12 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    RESOURCE_RECONCILIATION_GET_FOR_RESOURCE(
+            "/api/v1/resources/reconciliations/{resourceId}?source={source}",
+            Method.GET, null, "Read mappings for one resource and source",
+            null, new TypeReference<List<ResourceReconciliationResponse>>() {}, null
+    ),
+
     RESOURCE_RECONCILIATION_CREATE(
             "/api/v1/resources/reconciliations",
             Method.POST,
@@ -2480,6 +2654,16 @@ public enum ApiEndpointDefinition {
             Method.DELETE,
             null,
             "Delete resource reconciliation by id",
+            null,
+            null,
+            null
+    ),
+
+    RESOURCE_OPERATION_HISTORY_EXPORT_GET(
+            "/api/v1/export-analytics/export-operation-history",
+            Method.GET,
+            null,
+            "Export resource operation history XLSX for explicit storage/start/end filters",
             null,
             null,
             null
@@ -2519,6 +2703,12 @@ public enum ApiEndpointDefinition {
             "/api/v1/resources-viewer/list/{id}", Method.DELETE, null,
             "Delete named tracking resource list", null, null, null
     ),
+    RESOURCE_VIEWER_RECEIVERS_GET(
+            "/api/v1/resources-viewer/receivers", Method.GET, null,
+            "Get receiver hierarchy grouped by reporting units", null,
+            new TypeReference<List<ResourceViewerReceiverGroupResponse>>() {}, null
+    ),
+
     /**
      * Journal page + aggregated {@code sums} in one response.
      * Separate {@code /relocations/sum} was removed from the backend — clients read {@code sums}
@@ -2579,6 +2769,12 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    RELOCATION_INVOICE_PARSE(
+            "/api/v1/relocations/invoice-parse?recipientId={recipientId}",
+            Method.POST, null, "Parse Excel invoice without saving a relocation",
+            null, new TypeReference<Map<String, Object>>() {}, null
+    ),
+
     RELOCATION_GET_CREATION_OPTIONS(
             "/api/v1/relocations/creation-options?storageId={id}",
             Method.GET,
@@ -2627,6 +2823,12 @@ public enum ApiEndpointDefinition {
             null,
             new TypeReference<java.util.Map<String, Boolean>>() {},
             null
+    ),
+
+    INVOICE_GET_EXTERNAL_DOWNLOAD(
+            "/api/v1/invoice/{id}/external-invoice?storageId={storageId}",
+            Method.GET, null, "Download original attachment from an external receipt",
+            null, new TypeReference<byte[]>() {}, null
     ),
 
     INVOICE_GET_DOWNLOAD(
@@ -2920,6 +3122,16 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    EQUIPMENT_HISTORY_EXPORT_GET(
+            "/api/v1/equipment/history/export",
+            Method.GET,
+            null,
+            "Export equipment history XLSX for parentStorageId/fromDate/toDate",
+            null,
+            null,
+            null
+    ),
+
     EQUIPMENT_GET_UNIT_HISTORY(
             "/api/v1/equipment/{id}/history",
             Method.GET,
@@ -3207,14 +3419,50 @@ public enum ApiEndpointDefinition {
     // ========================================
     // ANALYTICS / AUDIT ENDPOINTS
     // ========================================
-    PRODUCTION_ANALYTIC_SUMMARY_GET(
-            "/api/v1/production/analytic/summary",
-            Method.GET,
-            null,
-            "Get production analytics summary",
-            null,
-            null,
-            null
+    FOR_BOSS_TOTALS_GET(
+            "/api/v1/analytics/dashboards/for-boss/totals", Method.GET,
+            null, "Boss report totals", null, null, null
+    ),
+    FOR_BOSS_AMMO_GET(
+            "/api/v1/analytics/dashboards/for-boss/aggregated-ammo", Method.GET,
+            null, "Boss report ammunition by recipient group", null, null, null
+    ),
+    FOR_BOSS_INITIATORS_GET(
+            "/api/v1/analytics/dashboards/for-boss/aggregated-initiators", Method.GET,
+            null, "Boss report initiators by recipient group", null, null, null
+    ),
+    FAITA_MAPPING_AMMO_GET("/api/v1/faita-mapping/ammunition", Method.GET,
+            null, "FAITA ammunition aliases", null, null, null),
+    FAITA_MAPPING_INITIATORS_GET("/api/v1/faita-mapping/initiators", Method.GET,
+            null, "FAITA initiator aliases", null, null, null),
+    FAITA_MAPPING_AMMO_UNMAPPED_GET("/api/v1/faita-mapping/ammunition/unmapped", Method.GET,
+            null, "FAITA ammunition without usable mappings", null, null, null),
+    FAITA_MAPPING_INITIATORS_UNMAPPED_GET("/api/v1/faita-mapping/initiators/unmapped", Method.GET,
+            null, "FAITA initiators without usable mappings", null, null, null),
+    FAITA_MAPPING_AMMO_UPDATE("/api/v1/faita-mapping/ammunition/{id}", Method.PUT,
+            null, "Update FAITA ammunition alias", null, null, null),
+    FAITA_MAPPING_INITIATORS_UPDATE("/api/v1/faita-mapping/initiators/{id}", Method.PUT,
+            null, "Update FAITA initiator alias", null, null, null),
+    FAITA_MAPPING_AMMO_CREATE("/api/v1/faita-mapping/ammunition", Method.POST,
+            null, "Create FAITA ammunition alias", null, null, null),
+    FAITA_MAPPING_INITIATORS_CREATE("/api/v1/faita-mapping/initiators", Method.POST,
+            null, "Create FAITA initiator alias", null, null, null),
+    FAITA_MAPPING_AMMO_DELETE("/api/v1/faita-mapping/ammunition/{id}", Method.DELETE,
+            null, "Delete FAITA ammunition alias", null, null, null),
+    FAITA_MAPPING_INITIATORS_DELETE("/api/v1/faita-mapping/initiators/{id}", Method.DELETE,
+            null, "Delete FAITA initiator alias", null, null, null),
+
+    FOR_BOSS_UNITS_GET(
+            "/api/v1/analytics/dashboards/for-boss/aggregated-ammo-by-units", Method.GET,
+            null, "Boss report ammunition by unit", null, null, null
+    ),
+    FOR_BOSS_KIND_GET(
+            "/api/v1/analytics/dashboards/for-boss/aggregated-ammo-by-kind", Method.GET,
+            null, "Boss report ammunition by kind", null, null, null
+    ),
+    FOR_BOSS_EXPORT_GET(
+            "/api/v1/analytics/dashboards/for-boss/export", Method.GET,
+            null, "Boss report Excel export", null, null, null
     ),
 
     PRODUCTION_ANALYTIC_EXPORT_GET(
@@ -3227,14 +3475,19 @@ public enum ApiEndpointDefinition {
             null
     ),
 
-    ORDER_ANALYTIC_SUMMARY_GET(
-            "/api/v1/orders/analytic/summary",
-            Method.GET,
-            null,
-            "Get order analytics summary",
-            null,
-            null,
-            null
+    PRODUCTION_ASSEMBLY_TIMELINE_GET(
+            "/api/v1/production/analytic/assembly/timeline", Method.GET,
+            null, "Get serial production timeline by date and resource", null, null, null
+    ),
+
+    PRODUCTION_ASSEMBLY_OUTPUT_GET(
+            "/api/v1/production/analytic/assembly/output", Method.GET,
+            null, "Get serial production totals by output resource", null, null, null
+    ),
+
+    PRODUCTION_ASSEMBLY_INPUT_GET(
+            "/api/v1/production/analytic/assembly/input", Method.GET,
+            null, "Get serial production totals by consumed resource", null, null, null
     ),
 
     UNIT_ANALYTICS_GET(
@@ -3245,6 +3498,16 @@ public enum ApiEndpointDefinition {
             null,
             null,
             null
+    ),
+
+    UNIT_ANALYTICS_BY_MONTH_GET(
+            "/api/v1/unit-analytics/by-month", Method.GET, null,
+            "Get unit analytics by month", null, null, null
+    ),
+
+    UNIT_ANALYTICS_BY_RESOURCE_GET(
+            "/api/v1/unit-analytics/by-resource", Method.GET, null,
+            "Get unit analytics by resource", null, null, null
     ),
 
     AUDIT_LOG_GET_PAGE(
@@ -3442,6 +3705,16 @@ public enum ApiEndpointDefinition {
             new TypeReference<UserRequest>() {},
             new TypeReference<OneTimeUserCredentialsResponse>() {},
             "CREATE"
+    ),
+
+    USER_POST_RESET_PASSWORD(
+            "/api/v1/users/{id}/reset-password",
+            Method.POST,
+            "schemas/users/one-time-credentials-schema.json",
+            "Reset user password to a temporary credential",
+            null,
+            new TypeReference<OneTimeUserCredentialsResponse>() {},
+            "RESET_PASSWORD"
     ),
 
     USER_PUT_UPDATE(

@@ -57,7 +57,7 @@ public class OperationHistoryUiTest extends BaseUITest {
         nspFixture = new NonSeriesProductionFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         techMap = disassembleFixture.techMap();
         outputResourceId = disassembleFixture.outputResourceId();
         outputResourceName = disassembleFixture.outputResourceName();
@@ -67,7 +67,7 @@ public class OperationHistoryUiTest extends BaseUITest {
     public void cleanupCreatedNsp() {
         for (Long id : createdNspIds) {
             try {
-                nspFixture.deleteAs(UserRole.OWNER_1, id, storageId);
+                nspFixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, id, storageId);
             } catch (Exception e) {
                 log.warn("Failed to delete NSP {}: {}", id, e.getMessage());
             }
@@ -123,7 +123,7 @@ public class OperationHistoryUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("""
             Після створення розбору (setup через API) з полем «Усього», що відрізняється від кількості
-            за техкартою, Owner 1 відкриває «Історія операцій» (/history) і перевіряє картку «Вироблено».
+            за техкартою, керівник створеної локації відкриває «Історія операцій» (/history) і перевіряє картку «Вироблено».
             Очікується: сумарна кількість отриманого ресурсу збільшується на фактичне значення «Усього»,
             а не на розрахунок за коефіцієнтом техкарти.
             """)
@@ -146,11 +146,11 @@ public class OperationHistoryUiTest extends BaseUITest {
                 .isNotEqualTo(techMapExpectedProduced);
 
         double baselineProduced = Allure.step("Зафіксувати baseline «Вироблено» через API", () ->
-                disassembleFixture.getProducedSummaryAmount(storageId, UserRole.OWNER_1, outputResourceId));
+                disassembleFixture.getProducedSummaryAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId));
 
         Allure.step("Створити розбір з фактичним «Усього» через API", () ->
                 disassembleFixture.createAs(
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         storageId,
                         techMap,
                         disassembleAmount,
@@ -158,7 +158,7 @@ public class OperationHistoryUiTest extends BaseUITest {
                         batchNumber));
 
         Allure.step("Перевірити картку «Вироблено» на UI", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
 
             OperationHistoryPage history = new OperationHistoryPage(page).open().waitForLoaded();
             assertThat(history.isLoaded()).isTrue();
@@ -187,7 +187,7 @@ public class OperationHistoryUiTest extends BaseUITest {
     @Story("NSP used resource appears in history table, not only in «Використано» card")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після створення несерійного виробництва Owner 1 відкриває «Історія операцій» (/history).
+            Після створення несерійного виробництва керівник створеної локації відкриває «Історія операцій» (/history).
             Очікувана поведінка (REQ-OPER-HIST AC-15): ресурс є в картці «Використано»
             і в таблиці рядком з badge «Використано»; після чекбокса картки таблиця не порожня.
 
@@ -214,13 +214,13 @@ public class OperationHistoryUiTest extends BaseUITest {
         Allure.step("Засіяти залишок " + (expectedUsed + 10), () ->
                 RelocationStockSeeder.receiveFromSupplier(
                         apiExecutor,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         storageId,
                         Map.of(resourceId, expectedUsed + 10)));
 
         NonSeriesProductionResponse created = Allure.step("Створити NSP IN_PROGRESS", () ->
                 nspFixture.createAs(
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         NonSeriesProductionStatus.IN_PROGRESS,
                         product,
                         productAmount,
@@ -228,7 +228,7 @@ public class OperationHistoryUiTest extends BaseUITest {
                         perUnit));
         createdNspIds.add(created.getId());
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
 
         Allure.step("UI: картка «Використано» і рядок у таблиці", () -> {
             OperationHistoryPage history = new OperationHistoryPage(page).open().waitForLoaded();
@@ -250,7 +250,7 @@ public class OperationHistoryUiTest extends BaseUITest {
                             resourceName)
                     .isTrue();
 
-            history.filterBySummaryCard(USED_CARD_TITLE, resourceName);
+            history.filterUsedOperations(resourceName);
             history.attachScreenshot("TC-UI-HIST-NSP-001 — after Використано filter");
 
             assertThat(history.tableHasResourceOperation(resourceName, USED_CARD_TITLE))
@@ -282,11 +282,11 @@ public class OperationHistoryUiTest extends BaseUITest {
         Allure.step("Засіяти залишок " + (expectedUsed + 10), () ->
                 RelocationStockSeeder.receiveFromSupplier(
                         apiExecutor,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         storageId,
                         Map.of(resourceId, expectedUsed + 10)));
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         double baselineUsed = Allure.step("UI baseline «Використано»", () -> {
             OperationHistoryPage history = new OperationHistoryPage(page).open().waitForLoaded();
             return history.getSummaryCardAmountForResourceOrZero(USED_CARD_TITLE, resourceName);
@@ -294,7 +294,7 @@ public class OperationHistoryUiTest extends BaseUITest {
 
         NonSeriesProductionResponse created = Allure.step("Створити NSP status=" + status, () ->
                 nspFixture.createAs(
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         status,
                         product,
                         productAmount,

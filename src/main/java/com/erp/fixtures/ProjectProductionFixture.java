@@ -51,7 +51,7 @@ public class ProjectProductionFixture extends BaseFixture {
             return;
         }
 
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         ResourceResponse resource = resolveResourceForStorage(storageId);
         ensureStockAtLeast(storageId, resource.getId(), DEFAULT_SEEDED_STOCK);
 
@@ -153,7 +153,7 @@ public class ProjectProductionFixture extends BaseFixture {
 
     private Response executeReadWithProjectRoleFallback(ApiEndpointDefinition endpoint) {
         Response last = null;
-        for (UserRole role : List.of(UserRole.ADMIN, UserRole.OWNER_1, UserRole.PROJECT_MANAGER)) {
+        for (UserRole role : List.of(UserRole.ADMIN, UserRole.PRIMARY_LOCATION_OWNER, UserRole.PROJECT_MANAGER)) {
             last = apiExecutor.execute(endpoint, role);
             if (last.statusCode() >= 200 && last.statusCode() < 300) {
                 return last;
@@ -205,7 +205,7 @@ public class ProjectProductionFixture extends BaseFixture {
     }
 
     public ProjectProductionResponse createWithStageUsage(double amountNeeded, double amountUsed) {
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         ProjectProductionRequest request = ProjectProductionDataFactory.buildCreateRequest(
                 storageId,
                 testContext.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID),

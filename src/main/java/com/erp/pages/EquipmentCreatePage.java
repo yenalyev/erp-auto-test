@@ -81,6 +81,10 @@ public class EquipmentCreatePage extends BasePage {
     }
 
     public EquipmentCreatePage fillItem(int index, String name, String categoryName) {
+        return fillItemDetails(index, name, categoryName).setNoSerial(index, true);
+    }
+
+    public EquipmentCreatePage fillItemDetails(int index, String name, String categoryName) {
         Locator card = itemCard(index);
         card.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
@@ -89,16 +93,50 @@ public class EquipmentCreatePage extends BasePage {
 
         nameInput(card).fill(name);
 
-        Locator noSerial = card.getByLabel(NO_SERIAL_LABEL);
-        if (!noSerial.isChecked()) {
-            noSerial.check();
-        }
-
         categoryTrigger(card).click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(categoryName).setExact(true))
                 .first()
                 .click();
         return this;
+    }
+
+    public EquipmentCreatePage setNoSerial(int index, boolean checked) {
+        itemCard(index).getByLabel(NO_SERIAL_LABEL).setChecked(checked);
+        return this;
+    }
+
+    public Locator quantity(int index) {
+        return itemCard(index).locator("[data-testid^='equipment-create-item-'][data-testid$='-count']")
+                .or(itemCard(index).getByRole(AriaRole.SPINBUTTON,
+                        new Locator.GetByRoleOptions().setName("Кількість")));
+    }
+
+    public Locator quantityLabel(int index) {
+        return itemCard(index).locator("label").filter(new Locator.FilterOptions().setHasText("Кількість"));
+    }
+
+    public Locator quantityInfo(int index) {
+        return quantityLabel(index).locator("xpath=..")
+                .locator("button, [role='button'], svg.lucide-info, svg.lucide-circle-help").first();
+    }
+
+    public Locator inventoryNumber(int index) {
+        return itemCard(index).getByPlaceholder("Згенерується автоматично");
+    }
+
+    public Locator serialNumber(int index) {
+        return itemCard(index).locator("label")
+                .filter(new Locator.FilterOptions().setHasText("Серійний номер"))
+                .locator("xpath=../input");
+    }
+
+    public Locator tooltip(String text) {
+        return page.getByRole(AriaRole.TOOLTIP, new Page.GetByRoleOptions().setName(text));
+    }
+
+    public Locator saveButton(int itemCards) {
+        String name = itemCards > 1 ? "Зберегти всі " + itemCards : "Зберегти";
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(name).setExact(true));
     }
 
     public EquipmentCreatePage addAnotherItem() {
@@ -125,11 +163,7 @@ public class EquipmentCreatePage extends BasePage {
     }
 
     public EquipmentListPage submitAll(int expectedCount) {
-        String buttonName = expectedCount > 1
-                ? "Зберегти всі " + expectedCount
-                : "Зберегти";
-        Locator submit = page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName(buttonName));
+        Locator submit = saveButton(expectedCount);
         submit.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));

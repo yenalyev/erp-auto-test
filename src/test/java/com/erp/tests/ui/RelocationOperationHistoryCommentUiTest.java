@@ -37,7 +37,7 @@ public class RelocationOperationHistoryCommentUiTest extends BaseUITest {
         relocations = new RelocationFixture(testContext, apiExecutor);
         resources = new ResourceFixture(testContext, apiExecutor);
         relocations.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
     }
 
@@ -53,7 +53,7 @@ public class RelocationOperationHistoryCommentUiTest extends BaseUITest {
         RelocationInputRequest request = RelocationDataFactory.buildReceiveRequest(
                 supplierId, storageId, resource.getId(), 3.0, batch)
                 .toBuilder().description(beforeNote).build();
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
+        Response response = apiExecutor.executeRelocationReceive(request, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(response.statusCode()).isBetween(200, 299);
         RelocationResponse received = response.as(RelocationResponse.class);
 

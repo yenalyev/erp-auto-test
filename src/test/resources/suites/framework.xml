@@ -13,13 +13,22 @@
             <class name="com.erp.tests.framework.LocationProfileCatalogTest"/>
             <class name="com.erp.tests.framework.TcmReportListenerTest"/>
             <class name="com.erp.tests.framework.CleanupIsolationTest"/>
+            <class name="com.erp.tests.framework.RuntimeTestDataTest"/>
             <class name="com.erp.tests.framework.IntegrationPrerequisitesTest"/>
             <class name="com.erp.utils.config.DotEnvLoaderTest"/>
             <class name="com.erp.tests.framework.RegressionSuiteCompletenessTest"/>
+            <class name="com.erp.tests.framework.TechMapUpdateContractTest"/>
+            <class name="com.erp.tests.framework.ProductionRunContractTest"/>
             <class name="com.erp.tests.framework.BatchIdentityContractTest"/>
             <class name="com.erp.tests.framework.XlsxColumnContractTest"/>
             <class name="com.erp.tests.framework.PlanAnalyticsExportContractTest"/>
+            <class name="com.erp.tests.framework.FaitaUsageOracleTest"/>
+            <class name="com.erp.tests.framework.ForBossReportContractTest"/>
             <class name="com.erp.tests.framework.NonSeriesExportContractTest"/>
+            <class name="com.erp.tests.framework.DefectExportContractTest"/>
+            <class name="com.erp.tests.framework.DisassembleExportContractTest"/>
+            <class name="com.erp.tests.framework.LowValueWriteOffExportContractTest"/>
+            <class name="com.erp.tests.framework.RemainderExportContractTest"/>
             <class name="com.erp.utils.helpers.InventorySnapshotContractTest"/>
         </classes>
     </test>

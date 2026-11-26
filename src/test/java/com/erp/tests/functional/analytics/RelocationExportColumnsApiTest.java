@@ -74,7 +74,7 @@ public class RelocationExportColumnsApiTest extends BaseFunctionalTest {
     private void arrangeBasic() {
         if (basic != null) return;
         basic = new RelocationExportColumnsFixture(testContext, apiExecutor);
-        basic.arrangeKinds(ConfigProvider.getOwner1StorageId());
+        basic.arrangeKinds();
     }
 
     private byte[] exportWithBasicData() { arrangeBasic(); return export(today, today); }

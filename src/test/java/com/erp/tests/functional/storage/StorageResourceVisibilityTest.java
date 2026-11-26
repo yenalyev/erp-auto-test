@@ -54,7 +54,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
     private RelocationFixture relocationFixture;
     private InventoryFixture inventoryFixture;
 
-    private Long owner1StorageId;
+    private Long primaryTestLocationId;
 
     @BeforeClass(alwaysRun = true)
     @Step("Підготовка: ресурси, relocation/inventory fixtures")
@@ -67,7 +67,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
 
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
         SchemaRegistry.logSchemaCoverage();
     }
 
@@ -176,7 +176,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
         RestrictedUnitResourceSetup.Setup setup = createRestrictedUnit("res-auto-grant-");
         regionFixture.addRegionResources(setup.region().getId(), inRegion.getId());
 
-        relocationFixture.ensureStock(owner1StorageId, newViaRelocation.getId(), 50.0);
+        relocationFixture.ensureStock(primaryTestLocationId, newViaRelocation.getId(), 50.0);
 
         assertThat(resourceFixture.isPresentInAutocompleteForStorage(
                 UserRole.ADMIN, setup.unit().getId(), newViaRelocation.getName(),
@@ -186,7 +186,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
 
         var sent = relocationFixture.createSend(
                 UserRole.ADMIN,
-                owner1StorageId,
+                primaryTestLocationId,
                 setup.unit().getId(),
                 newViaRelocation.getId(),
                 5.0);
@@ -245,10 +245,10 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
         RestrictedUnitResourceSetup.Setup setup = createRestrictedUnit("res-stock-guard-");
         regionFixture.addRegionResources(setup.region().getId(), resource.getId());
 
-        relocationFixture.ensureStock(owner1StorageId, resource.getId(), 50.0);
+        relocationFixture.ensureStock(primaryTestLocationId, resource.getId(), 50.0);
         var sent = relocationFixture.createSend(
                 UserRole.ADMIN,
-                owner1StorageId,
+                primaryTestLocationId,
                 setup.unit().getId(),
                 resource.getId(),
                 10.0);
@@ -528,8 +528,8 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
         RestrictedUnitResourceSetup.Setup setup = createRestrictedUnit("res-int-recv-");
         regionFixture.addRegionResources(setup.region().getId(), inScope.getId());
 
-        relocationFixture.ensureStock(owner1StorageId, inScope.getId(), 50.0);
-        relocationFixture.ensureStock(owner1StorageId, outOfScope.getId(), 50.0);
+        relocationFixture.ensureStock(primaryTestLocationId, inScope.getId(), 50.0);
+        relocationFixture.ensureStock(primaryTestLocationId, outOfScope.getId(), 50.0);
 
         long recipientId = setup.unit().getId();
 
@@ -553,7 +553,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
                 "Act: INTERNAL send outOfScope (поза областю)",
                 () -> relocationFixture.createSend(
                         UserRole.ADMIN,
-                        owner1StorageId,
+                        primaryTestLocationId,
                         recipientId,
                         outOfScope.getId(),
                         outOfScopeQty));
@@ -573,7 +573,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
                 "Act: INTERNAL send inScope (в області)",
                 () -> relocationFixture.createSend(
                         UserRole.ADMIN,
-                        owner1StorageId,
+                        primaryTestLocationId,
                         recipientId,
                         inScope.getId(),
                         inScopeQty));
@@ -721,17 +721,17 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
                 storageFixture, regionFixture, "res-rbac-");
 
         Response addResponse = regionFixture.addRegionResourcesRaw(
-                UserRole.OWNER_2, setup.region().getId(), resource.getId());
+                UserRole.SECONDARY_LOCATION_OWNER, setup.region().getId(), resource.getId());
         assertThat(addResponse.statusCode())
-                .as("OWNER_2 не має права додавати ресурси до області")
+                .as("SECONDARY_LOCATION_OWNER не має права додавати ресурси до області")
                 .isEqualTo(403);
 
         regionFixture.addRegionResources(setup.region().getId(), resource.getId());
 
         Response removeResponse = regionFixture.removeRegionResourcesRaw(
-                UserRole.OWNER_2, setup.region().getId(), resource.getId());
+                UserRole.SECONDARY_LOCATION_OWNER, setup.region().getId(), resource.getId());
         assertThat(removeResponse.statusCode())
-                .as("OWNER_2 не має права видаляти ресурси з області")
+                .as("SECONDARY_LOCATION_OWNER не має права видаляти ресурси з області")
                 .isEqualTo(403);
     }
 

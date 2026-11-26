@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Own categories/resources/maps only; restores the existing workspace's editing mode. */
 public class TechMapCategoryFilterFixture extends BaseFixture {
     public final String marker = "tmcat-" + UUID.randomUUID().toString().substring(0, 8);
-    public final long storageId = ConfigProvider.getOwner1StorageId();
+    public final long storageId = ConfigProvider.getPrimaryTestLocationId();
     public final TechnologicalMapFixture maps;
     public final ResourceFixture resources;
     public ResourceCategoryResponse parent, categoryA, categoryB, emptyCategory;

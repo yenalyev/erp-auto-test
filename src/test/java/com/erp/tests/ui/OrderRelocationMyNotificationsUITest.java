@@ -79,8 +79,8 @@ public class OrderRelocationMyNotificationsUITest extends BaseUITest {
             notifications.unsubscribeMy(SINGLE_OWNER, templateCode);
             notifications.unsubscribeMy(MULTI_OWNER, templateCode);
         }
-        apiExecutor.evictSessionForRole(SINGLE_OWNER);
-        apiExecutor.evictSessionForRole(MULTI_OWNER);
+        apiExecutor.restoreDefaultSessionForRole(SINGLE_OWNER);
+        apiExecutor.restoreDefaultSessionForRole(MULTI_OWNER);
         if (users != null) users.deactivateTrackedUsers();
         if (storages != null) {
             for (StorageResponse location : Arrays.asList(child, parent, singleSource,

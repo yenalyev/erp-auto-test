@@ -24,7 +24,7 @@ public class TechMapCategoryFilterApiTest extends BaseFunctionalTest {
     public void cleanupCategories() { if (f != null) f.cleanup(); }
 
     @DataProvider public Object[][] roles() {
-        return new Object[][]{{UserRole.ADMIN}, {UserRole.OWNER_1}};
+        return new Object[][]{{UserRole.ADMIN}, {UserRole.PRIMARY_LOCATION_OWNER}};
     }
 
     @Test(dataProvider = "roles") @TestCaseId("TC-TM-CAT-API-001")
@@ -93,10 +93,11 @@ public class TechMapCategoryFilterApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-TM-CAT-API-007")
-    @Description("GET tag-statistics отримує ті самі categoryIds як список: теги відфільтрованих карт, точні counts, без тегів іншої категорії. Відомий дефект у локальному SUT: native query getTagStatistics не застосовує categoryIds; очікуємо відфільтровані теги, зайвий тег має залишати тест червоним.")
+    @Description("Як tk-ui getTagStatistics: storageIds, isActive, type, name, productTerm='', ingredientTerm='', categoryIds; без page/size/tags. Для категорії A список містить лише a,multi; статистика повертає лише їхні теги з count=1, без тегу b.")
     public void tagStatisticsRespectCategory() {
-        var statistics = f.maps.getTagStatistics(UserRole.ADMIN, f.query().toBuilder()
-                .categoryIds(List.of(f.categoryA.getId())).build());
+        var query = f.query().toBuilder().categoryIds(List.of(f.categoryA.getId())).build();
+        assertThat(f.ids(UserRole.ADMIN, query)).containsExactlyInAnyOrder(f.a.getId(), f.multi.getId());
+        var statistics = f.maps.getTagStatistics(UserRole.ADMIN, query);
         assertThat(statistics).extracting(s -> s.getTag()).containsExactlyInAnyOrder(f.tag("a"), f.tag("multi"));
         assertThat(statistics).allSatisfy(s -> assertThat(s.getCount()).isEqualTo(1));
     }

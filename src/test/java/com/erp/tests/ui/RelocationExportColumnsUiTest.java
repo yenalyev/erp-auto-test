@@ -28,7 +28,7 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
         super.baseTestClassSetup();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         data = new RelocationExportColumnsFixture(testContext, apiExecutor);
-        data.arrangeKinds(ConfigProvider.getOwner1StorageId());
+        data.arrangeKinds();
     }
 
     @Test(priority = 1)
@@ -83,6 +83,51 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
         var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
         RelocationExportColumnsAssertions.assertJournalMatches(exportPage.downloadRelocationsWorkbook(today, today),
                 data, data.journalOracle());
+    }
+
+    @Test(priority = 3)
+    @TestCaseId("TC-REL-COL-UI-003")
+    public void globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities() throws Exception {
+        var exportPage = new ExportAnalyticsPage(page).open().selectRelocationsExport();
+        new DateRangePickerComponent(page, ConfigProvider.getUiTimeoutSeconds() * 1000)
+                .selectPreset(DateRangePickerComponent.PRESET_1_DAY);
+        var checkbox = page.getByTestId("export-analytics-include-batches");
+        checkbox.waitFor();
+        var softly = new org.assertj.core.api.SoftAssertions();
+        softly.assertThat(exportPage.relocationBatchesCheckbox().count()).as("Точний підпис Включити партії та техкарти").isEqualTo(1);
+        softly.assertThat(checkbox.isChecked()).as("Default checkbox state").isFalse();
+        var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+        java.util.Map<String, java.math.BigDecimal> aggregate = null;
+        for (boolean batches : java.util.List.of(false, true, false)) {
+            checkbox.setChecked(batches);
+            exportPage.attachScreenshot("TC-REL-COL-UI-003 — include_batches=" + batches);
+            var rows = com.erp.utils.helpers.XlsxWorkbookReader.firstSheet(exportPage.downloadRelocationsWorkbook(today, today, batches));
+            var header = rows.getFirst();
+            softly.assertThat(header).as("Exact headers for batches=%s", batches)
+                    .containsExactlyElementsOf(RelocationExportColumnsAssertions.headers(batches, true));
+            var ids = data.transfers().stream().map(t -> String.valueOf(t.relocation().getId())).toList();
+            var own = rows.stream().skip(1).filter(r -> ids.contains(r.getFirst())).toList();
+            softly.assertThat(own).hasSize(batches ? 12 : 8);
+            var totals = new java.util.TreeMap<String, java.math.BigDecimal>();
+            for (var row : own) {
+                var product = row.get(header.indexOf("Назва"));
+                var amount = new java.math.BigDecimal(row.get(header.indexOf("Кількість")).replace(',', '.'));
+                totals.merge(row.getFirst() + ":" + product, amount, java.math.BigDecimal::add);
+                if (batches) {
+                    softly.assertThat(row.get(header.indexOf("Партія"))).startsWith("rel-col-");
+                    softly.assertThat(row.get(header.indexOf("Тех карта"))).isBlank();
+                    softly.assertThat(amount).isIn(new java.math.BigDecimal("1.25"),new java.math.BigDecimal("2.5"),new java.math.BigDecimal("4.75"));
+                }
+            }
+            softly.assertThat(totals).hasSize(8);
+            for (var transfer : data.transfers()) for (var product : data.products()) {
+                var expected = product.getId().equals(data.products().getFirst().getId()) ? "3.75" : "4.75";
+                softly.assertThat(totals.get(transfer.relocation().getId() + ":" + product.getName())).isEqualByComparingTo(expected);
+            }
+            if (aggregate == null) aggregate = totals;
+            else softly.assertThat(totals).as("Quantities survive mode change").isEqualTo(aggregate);
+        }
+        softly.assertAll();
     }
 
     @AfterClass(alwaysRun = true)

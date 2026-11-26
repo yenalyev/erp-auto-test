@@ -8,7 +8,7 @@ import static com.erp.data.RequestBodyFactory.register;
 
 /**
  * RBAC / functional request-body strategies for the Project Production domain.
- * Bodies are scoped to OWNER_1's storage so that OWNER_2 is correctly denied (403),
+ * Bodies are scoped to PRIMARY_LOCATION_OWNER's storage so that SECONDARY_LOCATION_OWNER is correctly denied (403),
  * mirroring {@code NonSeriesProductionRequestBodyFactory}.
  */
 public class ProjectProductionRequestBodyFactory {
@@ -22,7 +22,7 @@ public class ProjectProductionRequestBodyFactory {
             Long categoryId = context.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
             Long modelId = context.get(ContextKey.PROJECT_EQUIPMENT_MODEL_ID);
             return ProjectProductionDataFactory.buildCreateRequestWithStage(
-                    ConfigProvider.getOwner1StorageId(), categoryId, modelId, resourceId, 1.0, 0.0);
+                    ConfigProvider.getPrimaryTestLocationId(), categoryId, modelId, resourceId, 1.0, 0.0);
         });
 
         register(ApiEndpointDefinition.PROJECT_PRODUCTION_PUT_UPDATE, context -> {
@@ -33,14 +33,14 @@ public class ProjectProductionRequestBodyFactory {
             Long categoryId = context.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
             Long modelId = context.get(ContextKey.PROJECT_EQUIPMENT_MODEL_ID);
             return ProjectProductionDataFactory.buildCreateRequestWithStage(
-                    ConfigProvider.getOwner1StorageId(), categoryId, modelId, resourceId, 1.0, 0.0);
+                    ConfigProvider.getPrimaryTestLocationId(), categoryId, modelId, resourceId, 1.0, 0.0);
         });
 
         register(ApiEndpointDefinition.PROJECT_PRODUCTION_TEMPLATE_POST_CREATE, context -> {
             Long categoryId = context.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
             Long modelId = context.get(ContextKey.PROJECT_EQUIPMENT_MODEL_ID);
             return ProjectProductionDataFactory.buildTemplateCreateRequest(
-                    ConfigProvider.getOwner1StorageId(), categoryId, modelId, null);
+                    ConfigProvider.getPrimaryTestLocationId(), categoryId, modelId, null);
         });
     }
 }

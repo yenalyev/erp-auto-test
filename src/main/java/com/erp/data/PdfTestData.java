@@ -8,6 +8,19 @@ import java.util.List;
 public final class PdfTestData {
     private PdfTestData() { }
 
+    public static byte[] image(String format) {
+        try {
+            var image = new java.awt.image.BufferedImage(2, 2, java.awt.image.BufferedImage.TYPE_INT_RGB);
+            var bytes = new java.io.ByteArrayOutputStream();
+            if (!javax.imageio.ImageIO.write(image, format, bytes)) {
+                throw new IllegalArgumentException("Unsupported image format: " + format);
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
     public static byte[] document(String text) {
         String escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)");
         String stream = "BT /F1 12 Tf 40 100 Td (" + escaped + ") Tj ET\n";

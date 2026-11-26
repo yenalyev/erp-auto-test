@@ -42,9 +42,9 @@ public class LocationProfileCatalogTest {
     }
 
     @Test
-    public void battalionParentPoolUsesConfiguredLocationIds() {
-        assertThat(LocationProfileCatalog.parentPool("BATTALION_PARENT_UNITS").candidates())
-                .containsExactly(156L);
+    public void battalionParentPoolUsesGeneratedLocations() {
+        assertThat(LocationProfileCatalog.parentPool("BATTALION_PARENT_UNITS").locations())
+                .containsExactly(com.erp.utils.config.RuntimeTestData.Location.UNIT);
     }
 
     @Test
@@ -62,7 +62,7 @@ public class LocationProfileCatalogTest {
                 .isEqualTo("TSUK_PARENT_UNITS");
         assertThat(LocationProfileCatalog.definition(LocationProfile.TSUK_PRODUCTION).parentPool())
                 .isEqualTo("TSUK_PARENT_UNITS");
-        assertThat(LocationProfileCatalog.parentPool("TSUK_PARENT_UNITS").candidates())
-                .containsExactly(2151L);
+        assertThat(LocationProfileCatalog.parentPool("TSUK_PARENT_UNITS").locations())
+                .containsExactly(com.erp.utils.config.RuntimeTestData.Location.CUKRARNIA_ROOT);
     }
 }

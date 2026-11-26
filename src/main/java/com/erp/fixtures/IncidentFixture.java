@@ -152,23 +152,23 @@ public class IncidentFixture extends BaseFixture {
         if (testContext.get(ContextKey.RELOCATION_RESOURCE_ID) == null) {
             prepareContext();
         }
-        Long owner1 = testContext.get(ContextKey.OWNER_1_STORAGE_ID);
-        Long owner2 = testContext.get(ContextKey.OWNER_2_STORAGE_ID);
+        Long owner1 = testContext.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
+        Long owner2 = testContext.get(ContextKey.SECONDARY_TEST_LOCATION_ID);
         Long resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         if (owner1 == null) {
-            owner1 = com.erp.utils.config.ConfigProvider.getOwner1StorageId();
+            owner1 = com.erp.utils.config.ConfigProvider.getPrimaryTestLocationId();
         }
         if (owner2 == null) {
-            owner2 = com.erp.utils.config.ConfigProvider.getOwner2StorageId();
+            owner2 = com.erp.utils.config.ConfigProvider.getSecondaryTestLocationId();
         }
 
         RelocationResponse forCreate = relocationFixture.createSend(
-                UserRole.OWNER_1, owner1, owner2, resourceId, 1.0);
+                UserRole.PRIMARY_LOCATION_OWNER, owner1, owner2, resourceId, 1.0);
         testContext.set(ContextKey.RELOCATION_FOR_INCIDENT_ID, forCreate.getId());
 
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse withIncident = sendAndCreateIncident(
-                UserRole.OWNER_1, owner1, owner2, resourceId, 1.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, owner1, owner2, resourceId, 1.0, marker);
         testContext.set(ContextKey.RELOCATION_WITH_INCIDENT_ID, withIncident.getId());
     }
 }

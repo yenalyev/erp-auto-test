@@ -18,6 +18,7 @@ public class InventoryProcessResponse {
     private Long id;
     private SimpleEntityResponse storage;
     private String state;
+    private String reason;
     private Instant requestedAt;
     private String requestedBy;
     private String requestedComment;
@@ -28,4 +29,7 @@ public class InventoryProcessResponse {
     private String completedBy;
     private String completedComment;
     private JsonNode diff;
+    private Instant revertedAt;
+    private String revertedBy;
+    private String revertComment;
 }

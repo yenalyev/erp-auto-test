@@ -65,7 +65,7 @@ public class OrderFreeStockApiTest extends OrderApiTestBase {
         resetGatheringOnHandKeepingOrders(TOTAL_STOCK);
         orderFixture.book(MANAGER, order.getId(), requesterStorageId, resourceId, HOLD_QTY);
 
-        Long elsewhereId = ConfigProvider.getOwner1StorageId();
+        Long elsewhereId = ConfigProvider.getPrimaryTestLocationId();
         RelocationOutputRequest send = RelocationDataFactory.buildSendRequest(
                 gatheringStorageId, elsewhereId, resourceId, 5.0);
         Response response = apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, GATHERER, send);

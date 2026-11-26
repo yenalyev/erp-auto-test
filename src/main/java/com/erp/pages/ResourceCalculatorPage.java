@@ -268,8 +268,11 @@ public class ResourceCalculatorPage extends BasePage {
                         [{
                           "id": 1,
                           "name": "stub-root",
-                          "amount": 10,
-                          "unit": "шт",
+                          "outputs": [{
+                            "resource": {"id": 9000, "name": "stub-output"},
+                            "amount": 10,
+                            "unit": "шт"
+                          }],
                           "storages": [],
                           "components": [{
                             "resource": {"id": 9001, "name": "%s"},

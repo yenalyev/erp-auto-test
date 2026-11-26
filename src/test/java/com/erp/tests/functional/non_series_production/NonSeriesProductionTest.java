@@ -43,7 +43,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         fixture = new NonSeriesProductionFixture(testContext, apiExecutor);
         fixture.prepareContext();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         resourceId = testContext.get(ContextKey.NON_SERIES_RESOURCE_ID);
 
         SchemaRegistry.logSchemaCoverage();
@@ -73,7 +73,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         Response response = Allure.step("POST create non-series production (1 unit)", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.NON_SERIES_PRODUCTION_POST_CREATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         createRequest));
 
         assertThat(response.statusCode()).isEqualTo(200);
@@ -86,7 +86,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         assertThat(created.getId()).isNotNull();
         assertThat(created.getProduct()).isEqualTo(product);
         assertThat(created.getAmount().doubleValue()).isCloseTo(productAmount, within(0.01));
-        assertThat(created.getStatus()).isEqualTo(NonSeriesProductionStatus.IN_PROGRESS);
+        assertThat(created.getStatus()).isNull();
 
         Allure.step("Verify stock decreased by usagePerUnit × productAmount", () -> {
             double expectedDeduction = usagePerUnit * productAmount;
@@ -105,7 +105,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         Allure.step("Verify GET /non-series-production/{id}?storageId= returns created record", () -> {
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     null,
                     String.valueOf(created.getId()),
                     String.valueOf(storageId));
@@ -119,7 +119,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
             assertThat(fetched.getId()).isEqualTo(created.getId());
             assertThat(fetched.getProduct()).isEqualTo(product);
             assertThat(fetched.getAmount().doubleValue()).isCloseTo(productAmount, within(0.01));
-            assertThat(fetched.getStatus()).isEqualTo(NonSeriesProductionStatus.IN_PROGRESS);
+            assertThat(fetched.getStatus()).isNull();
             assertThat(fetched.getResourceUsageList()).hasSize(1);
             assertThat(fetched.getResourceUsageList().getFirst().getResource().getId()).isEqualTo(resourceId);
 
@@ -157,7 +157,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         Response response = Allure.step("POST create with excessive resource usage", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.NON_SERIES_PRODUCTION_POST_CREATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         createRequest));
 
         Allure.step("Validate rejection", () -> {
@@ -206,7 +206,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         Response response = Allure.step("POST create non-series production (2 units)", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.NON_SERIES_PRODUCTION_POST_CREATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         createRequest));
 
         assertThat(response.statusCode()).isEqualTo(200);
@@ -229,7 +229,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         Allure.step("Verify GET /non-series-production/{id}?storageId= returns created record", () -> {
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     null,
                     String.valueOf(created.getId()),
                     String.valueOf(storageId));
@@ -261,23 +261,23 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
     @Story("Total volume calculation")
     @Description("""
             GET /non-series-production/total має повертати суму об'ємів записів,
-            що відповідають фільтрам productSearch та statuses (як і список).
+            що відповідають фільтру productSearch; API total і список застосовують той самий фільтр.
             """)
     @Severity(SeverityLevel.CRITICAL)
     public void testTotalAmountMatchesFilteredListSum() {
         String searchPrefix = NonSeriesProductionDataFactory.uniqueProductSearchPrefix();
         fixture.ensureStockAtLeast(storageId, resourceId, 20.0);
 
-        Allure.step("Створити тестові записи з різним об'ємом і статусом", () -> {
+        Allure.step("Створити тестові записи з різним об'ємом", () -> {
             fixture.createAs(
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     NonSeriesProductionStatus.IN_PROGRESS,
                     searchPrefix + "-A",
                     2,
                     resourceId,
                     1.0);
             fixture.createAs(
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     NonSeriesProductionStatus.DONE,
                     searchPrefix + "-B",
                     3,
@@ -292,7 +292,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                 .pageSize(500)
                 .build();
 
-        Allure.step("Без фільтра статусу: total = сума amount у списку", () -> {
+        Allure.step("Спільний префікс: total дорівнює сумі у списку", () -> {
             List<NonSeriesProductionResponse> list = fixture.getList(baseQuery);
             BigDecimal listSum = NonSeriesProductionFixture.sumAmounts(list);
             BigDecimal apiTotal = fixture.getTotalAmount(baseQuery);
@@ -305,11 +305,10 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
             Allure.parameter("apiTotal", apiTotal);
         });
 
-        Allure.step("Фільтр statuses=IN_PROGRESS: total = 2", () -> {
+        Allure.step("Фільтр точного виробу A: total = 2", () -> {
             NonSeriesProductionQuery query = NonSeriesProductionQuery.builder()
                     .storageId(storageId)
-                    .productSearch(searchPrefix)
-                    .statuses(List.of(NonSeriesProductionStatus.IN_PROGRESS))
+                    .productSearch(searchPrefix + "-A")
                     .pageSize(500)
                     .build();
 
@@ -320,11 +319,10 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
             assertThat(apiTotal).isEqualByComparingTo(listSum);
         });
 
-        Allure.step("Фільтр statuses=DONE: total = 3", () -> {
+        Allure.step("Фільтр точного виробу B: total = 3", () -> {
             NonSeriesProductionQuery query = NonSeriesProductionQuery.builder()
                     .storageId(storageId)
-                    .productSearch(searchPrefix)
-                    .statuses(List.of(NonSeriesProductionStatus.DONE))
+                    .productSearch(searchPrefix + "-B")
                     .pageSize(500)
                     .build();
 
@@ -360,7 +358,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         NonSeriesProductionResponse created = Allure.step(
                 "Створити несерійне виробництво «В роботі» з відомою витратою сировини", () ->
                         fixture.createAs(
-                                UserRole.OWNER_1,
+                                UserRole.PRIMARY_LOCATION_OWNER,
                                 NonSeriesProductionStatus.IN_PROGRESS,
                                 product,
                                 productAmount,
@@ -378,7 +376,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         });
 
         Allure.step("Видалити несерійне виробництво", () -> {
-            fixture.deleteAs(UserRole.OWNER_1, created.getId(), storageId);
+            fixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId);
             Allure.parameter("deletedId", created.getId());
         });
 
@@ -391,7 +389,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         Allure.step("Перевірити, що запис видалено з журналу", () -> {
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     null,
                     String.valueOf(created.getId()),
                     String.valueOf(storageId));
@@ -404,9 +402,9 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
 
     @Test(priority = 60)
     @TestCaseId("TC-NON-SER-MAN-004")
-    @Story("Delete completed non-series production")
+    @Story("Delete a recent non-series production")
     @Description("""
-            Owner може видалити несерійне виробництво в статусі «Завершено» протягом 2 днів
+            Owner може видалити несерійне виробництво протягом 2 днів
             з моменту start; сировина повертається на склад (REQ-NON-SER-MAN AC-02).
             """)
     @Severity(SeverityLevel.NORMAL)
@@ -420,28 +418,28 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         double stockBefore = fixture.getResourceStock(storageId, resourceId);
 
         NonSeriesProductionResponse created = Allure.step(
-                "Створити несерійне виробництво зі статусом «Завершено»", () ->
+                "Створити несерійне виробництво", () ->
                         fixture.createAs(
-                                UserRole.OWNER_1,
+                                UserRole.PRIMARY_LOCATION_OWNER,
                                 NonSeriesProductionStatus.DONE,
                                 product,
                                 productAmount,
                                 resourceId,
                                 usagePerUnit));
 
-        assertThat(created.getStatus()).isEqualTo(NonSeriesProductionStatus.DONE);
+        assertThat(created.getStatus()).isNull();
         assertThat(fixture.getResourceStock(storageId, resourceId))
                 .isCloseTo(stockBefore - expectedDeduction, within(0.01));
 
-        Allure.step("Видалити запис «Завершено» під Owner", () ->
-                fixture.deleteAs(UserRole.OWNER_1, created.getId(), storageId));
+        Allure.step("Видалити запис під Owner", () ->
+                fixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId));
 
         Allure.step("Сировина повернена, запис відсутній", () -> {
             assertThat(fixture.getResourceStock(storageId, resourceId))
                     .isCloseTo(stockBefore, within(0.01));
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     null,
                     String.valueOf(created.getId()),
                     String.valueOf(storageId));
@@ -451,10 +449,10 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
 
     @Test(priority = 70)
     @TestCaseId("TC-NON-SER-MAN-005")
-    @Story("Complete non-series production")
+    @Story("Edit non-series production with zero stock")
     @Description("""
-            Перехід «В роботі» → «Завершено» дозволений навіть коли залишок використаного
-            ресурсу вже 0 (без повторної валідації залишків) — REQ-NON-SER-MAN AC-07 / CPMA-517.
+            Зміна лише опису дозволена при нульовому залишку вже списаної сировини.
+            Повторне читання підтверджує опис і відсутність повторного списання.
             """)
     @Severity(SeverityLevel.NORMAL)
     public void testTransitionInProgressToDoneWithZeroStock() {
@@ -464,9 +462,9 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
         String product = NonSeriesProductionDataFactory.uniqueProductName();
 
         NonSeriesProductionResponse created = Allure.step(
-                "Створити «В роботі» з витратою всього залишку ресурсу", () ->
+                "Створити запис з витратою всього залишку ресурсу", () ->
                         fixture.createAs(
-                                UserRole.OWNER_1,
+                                UserRole.PRIMARY_LOCATION_OWNER,
                                 NonSeriesProductionStatus.IN_PROGRESS,
                                 product,
                                 1.0,
@@ -479,26 +477,26 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
             Allure.parameter("stockAfterCreate", stockAfterCreate);
         });
 
+        String description = "Опис після повного списання " + product;
         NonSeriesProductionRequest updateRequest = NonSeriesProductionFixture.toUpdateRequest(created, storageId)
-                .toBuilder()
-                .status(NonSeriesProductionStatus.DONE)
-                .build();
+                .toBuilder().status(null).description(description).build();
 
         NonSeriesProductionResponse updated = Allure.step(
-                "PUT: змінити статус на «Завершено» при нульовому залишку", () ->
-                        fixture.updateAs(UserRole.OWNER_1, created.getId(), updateRequest));
+                "PUT: оновити опис при нульовому залишку", () ->
+                        fixture.updateAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), updateRequest));
 
-        assertThat(updated.getStatus()).isEqualTo(NonSeriesProductionStatus.DONE);
+        assertThat(updated.getStatus()).isNull();
+        assertThat(fixture.getById(created.getId(), storageId).getDescription()).isEqualTo(description);
         assertThat(fixture.getResourceStock(storageId, resourceId))
-                .as("Після DONE залишок лишається 0 (rollback+produce)")
+                .as("Редагування опису залишає нульовий залишок")
                 .isCloseTo(0.0, within(0.01));
     }
 
     @Test(priority = 80)
     @TestCaseId("TC-NON-SER-MAN-010")
-    @Story("Owner 2-day window for DONE")
+    @Story("Owner 2-day window measured from production start")
     @Description("""
-            Owner не може оновлювати/видаляти «Завершено» якщо start старіший за 2 дні;
+            Owner не може оновлювати/видаляти виробництво, якщо start старіший за 2 дні;
             Admin може (REQ-NON-SER-MAN AC-02 / AC-03).
             Запис створює Admin із застарілим start (Owner не може створити поза вікном 2 днів).
             """)
@@ -523,7 +521,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                 .build();
 
         NonSeriesProductionResponse created = Allure.step(
-                "Admin створює «Завершено» зі start старше 2 днів", () -> {
+                "Admin створює запис зі start старше 2 днів", () -> {
                     Response response = apiExecutor.execute(
                             ApiEndpointDefinition.NON_SERIES_PRODUCTION_POST_CREATE,
                             UserRole.ADMIN,
@@ -532,7 +530,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                     return response.as(NonSeriesProductionResponse.class);
                 });
 
-        assertThat(created.getStatus()).isEqualTo(NonSeriesProductionStatus.DONE);
+        assertThat(created.getStatus()).isNull();
         assertThat(created.getStart()).isEqualTo(staleStart);
 
         NonSeriesProductionRequest updateRequest = NonSeriesProductionFixture.toUpdateRequest(created, storageId)
@@ -540,19 +538,19 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                 .description("erp-auto-test owner blocked after 2 days")
                 .build();
 
-        Allure.step("Owner PUT на застарілий DONE → 4xx", () -> {
-            Response response = fixture.updateRaw(UserRole.OWNER_1, created.getId(), updateRequest);
+        Allure.step("Owner PUT на застаріле виробництво → 4xx", () -> {
+            Response response = fixture.updateRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), updateRequest);
             assertThat(response.statusCode()).isBetween(400, 499);
             Allure.parameter("ownerPutStatus", response.statusCode());
         });
 
-        Allure.step("Owner DELETE на застарілий DONE → 4xx", () -> {
-            Response response = fixture.deleteRaw(UserRole.OWNER_1, created.getId(), storageId);
+        Allure.step("Owner DELETE на застаріле виробництво → 4xx", () -> {
+            Response response = fixture.deleteRaw(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId);
             assertThat(response.statusCode()).isBetween(400, 499);
             Allure.parameter("ownerDeleteStatus", response.statusCode());
         });
 
-        Allure.step("Admin DELETE на застарілий DONE → success", () -> {
+        Allure.step("Admin DELETE на застаріле виробництво → success", () -> {
             fixture.deleteAs(UserRole.ADMIN, created.getId(), storageId);
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
@@ -566,23 +564,17 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
 
     @Test(priority = 90)
     @TestCaseId("TC-NSP-005")
-    @Story("Owner edits IN_PROGRESS without time restriction")
-    @Description("""
-            Owner може редагувати несерійне виробництво в статусі «В роботі»
-            незалежно від давності start (REQ-NON-SER-MAN AC-04 / TC-NSP-005).
-            Контраст: для «Завершено» діє вікно 2 дні (див. TC-NON-SER-MAN-010).
-            Arrange: Admin створює IN_PROGRESS зі start старше 2 днів
-            (Owner не може створити поза вікном при create).
-            """)
+    @Story("Owner edits production on the two-day boundary")
+    @Description("Керівник може оновити опис виробництва, створеного за два дні до поточної дати включно.")
     @Severity(SeverityLevel.CRITICAL)
     public void testOwnerCanEditInProgressOlderThanTwoDays() {
         double productAmount = 1.0;
         double usagePerUnit = 2.0;
         fixture.ensureStockAtLeast(storageId, resourceId, usagePerUnit + 5.0);
 
-        LocalDate staleStart = LocalDate.now().minusDays(3);
+        LocalDate boundaryStart = LocalDate.now(java.time.ZoneId.of("Europe/Kyiv")).minusDays(2);
         String product = NonSeriesProductionDataFactory.uniqueProductName();
-        String updatedDescription = "erp-auto-test owner edit IN_PROGRESS after 2 days";
+        String updatedDescription = "Опис на межі двох днів";
 
         NonSeriesProductionRequest createRequest = NonSeriesProductionDataFactory.buildCreateRequest(
                         storageId,
@@ -591,12 +583,12 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                         productAmount,
                         List.of(NonSeriesProductionDataFactory.usage(resourceId, usagePerUnit)))
                 .toBuilder()
-                .start(staleStart)
-                .end(staleStart.plusDays(1))
+                .start(boundaryStart)
+                .end(boundaryStart.plusDays(1))
                 .build();
 
         NonSeriesProductionResponse created = Allure.step(
-                "Admin створює «В роботі» зі start старше 2 днів", () -> {
+                "Admin створює запис зі start рівно два дні тому", () -> {
                     Response response = apiExecutor.execute(
                             ApiEndpointDefinition.NON_SERIES_PRODUCTION_POST_CREATE,
                             UserRole.ADMIN,
@@ -605,8 +597,8 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                     return response.as(NonSeriesProductionResponse.class);
                 });
 
-        assertThat(created.getStatus()).isEqualTo(NonSeriesProductionStatus.IN_PROGRESS);
-        assertThat(created.getStart()).isEqualTo(staleStart);
+        assertThat(created.getStatus()).isNull();
+        assertThat(created.getStart()).isEqualTo(boundaryStart);
 
         NonSeriesProductionRequest updateRequest = NonSeriesProductionFixture.toUpdateRequest(created, storageId)
                 .toBuilder()
@@ -614,17 +606,19 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                 .build();
 
         NonSeriesProductionResponse updated = Allure.step(
-                "Owner PUT на застарілий IN_PROGRESS → 200", () ->
-                        fixture.updateAs(UserRole.OWNER_1, created.getId(), updateRequest));
+                "Owner PUT на межі двох днів → 200", () ->
+                        fixture.updateAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), updateRequest));
 
-        assertThat(updated.getStatus()).isEqualTo(NonSeriesProductionStatus.IN_PROGRESS);
+        assertThat(updated.getStatus()).isNull();
         assertThat(updated.getDescription()).isEqualTo(updatedDescription);
 
         Allure.step("GET by id підтверджує збережені зміни", () -> {
             NonSeriesProductionResponse fetched = fixture.getById(created.getId(), storageId);
             assertThat(fetched.getDescription()).isEqualTo(updatedDescription);
-            assertThat(fetched.getStatus()).isEqualTo(NonSeriesProductionStatus.IN_PROGRESS);
+            assertThat(fetched.getStatus()).isNull();
+            assertThat(fetched.getStart()).isEqualTo(boundaryStart);
         });
+        fixture.deleteAs(UserRole.ADMIN, created.getId(), storageId);
     }
 
     private long countNonSeriesProductions() {
@@ -634,7 +628,7 @@ public class NonSeriesProductionTest extends BaseFunctionalTest {
                 .build();
         Response listResponse = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_ALL,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 query.toListQueryParams());
         return DatabaseIntegrityValidator.extractPageTotalElements(listResponse);
     }

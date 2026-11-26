@@ -38,7 +38,7 @@ public class StorageNamesEndpointTest extends StorageApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_STR_NAMES_001)
     @Severity(SeverityLevel.CRITICAL)
     public void testActiveNamesResponseContract() {
-        Response response = storageFixture.getNamesRaw(UserRole.OWNER_1, true);
+        Response response = storageFixture.getNamesRaw(UserRole.PRIMARY_LOCATION_OWNER, true);
 
         assertThat(response.statusCode()).isEqualTo(200);
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.STORAGE_GET_NAMES);
@@ -56,7 +56,7 @@ public class StorageNamesEndpointTest extends StorageApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_STR_NAMES_002)
     @Severity(SeverityLevel.CRITICAL)
     public void testActiveNamesListHasUniqueStorageIds() {
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_1, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.PRIMARY_LOCATION_OWNER, true, null);
 
         List<Long> ids = names.stream().map(StorageResponse::getId).toList();
         Set<Long> uniqueIds = new HashSet<>(ids);

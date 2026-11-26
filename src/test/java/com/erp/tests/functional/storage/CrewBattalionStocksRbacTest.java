@@ -96,10 +96,10 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
     @Step("Cleanup: деактивувати тестових комірників і їхню локацію")
     public void cleanupBusinessActors() {
         if (crewStockReader != null) {
-            apiExecutor.evictSessionForRole(UserRole.CREW_READ);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.CREW_READ);
         }
         if (crewInventoryOperator != null) {
-            apiExecutor.evictSessionForRole(UserRole.CREW_WRITE);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.CREW_WRITE);
         }
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
@@ -123,7 +123,7 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, scenario.memberStorageId(), crewId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, scenario.memberStorageId(), crewId, resourceId, ISSUE_AMOUNT);
 
         refreshRoleSessions(UserRole.CREW_READ, UserRole.CREW_WRITE);
     }
@@ -175,7 +175,7 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
                 .contains(crewId);
 
         CrewRegionScenario outsider = crewFixture.prepareSingleCrewScenarioForMembers(
-                SCENARIO_PREFIX + "out-", ConfigProvider.getOwner2StorageId());
+                SCENARIO_PREFIX + "out-", ConfigProvider.getSecondaryTestLocationId());
         refreshRoleSessions(UserRole.CREW_READ);
 
         Response forbidden = crewFixture.getCrewAnalyticsResourceStocksRaw(
@@ -194,7 +194,7 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void crewReadDeniedWhenNotCrewRegionMember() {
         CrewRegionScenario noMember = crewFixture.prepareSingleCrewScenarioForMembers(
-                SCENARIO_PREFIX + "nomem-", ConfigProvider.getOwner1StorageId());
+                SCENARIO_PREFIX + "nomem-", ConfigProvider.getPrimaryTestLocationId());
         refreshRoleSessions(UserRole.CREW_READ);
 
         Response response = crewFixture.getCrewAnalyticsResourceStocksRaw(

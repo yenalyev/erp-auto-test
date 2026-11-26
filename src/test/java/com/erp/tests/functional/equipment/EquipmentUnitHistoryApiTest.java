@@ -36,8 +36,8 @@ public class EquipmentUnitHistoryApiTest extends BaseFunctionalTest {
     public void prepareEquipmentHistory() {
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         equipmentFixture.prepareContext();
-        senderStorageId = ConfigProvider.getOwner1StorageId();
-        recipientStorageId = ConfigProvider.getOwner2StorageId();
+        senderStorageId = ConfigProvider.getPrimaryTestLocationId();
+        recipientStorageId = ConfigProvider.getSecondaryTestLocationId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
     }
 

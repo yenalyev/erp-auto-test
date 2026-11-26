@@ -60,8 +60,8 @@ public class RelocationVisibilityUiTest extends BaseUITest {
     private ResourceFixture resourceFixture;
     private IsolatedRestrictedOwnerScope isolatedOwnerScope;
 
-    private Long owner2StorageId;
-    private String owner2StorageName;
+    private Long secondaryTestLocationId;
+    private String secondaryTestLocationName;
     private Long resourceId;
 
     @BeforeClass(alwaysRun = true)
@@ -79,9 +79,9 @@ public class RelocationVisibilityUiTest extends BaseUITest {
                 new UserFixture(testContext, apiExecutor),
                 apiExecutor,
                 getPlaywrightSessionProvider());
-        owner2StorageId = isolatedOwnerScope.acquire();
-        owner2StorageName = storageFixture.getById(UserRole.ADMIN, owner2StorageId).getName();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        secondaryTestLocationId = isolatedOwnerScope.acquire();
+        secondaryTestLocationName = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId).getName();
+        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
         regionFixture.purgeRegionsByNamePrefixes(
                 UserRole.ADMIN, SCENARIO_PREFIX, ALIAS_SEND_PREFIX, "ui-rel-vis-", "vis-", "rel-vis-");
     }
@@ -106,15 +106,15 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         InScopeOutsiderScenario scenario = prepareInScopeWithOutsiderScenario();
 
         List<StorageResponse> apiNames = storageFixture.getNamesInStorageContext(
-                UserRole.OWNER_2, owner2StorageId, true);
-        Set<String> expectedNames = expectedSendFormRecipientNames(apiNames, owner2StorageId);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, true);
+        Set<String> expectedNames = expectedSendFormRecipientNames(apiNames, secondaryTestLocationId);
 
         assertThat(expectedNames)
                 .contains(scenario.inScopeRecipient().getName())
                 .doesNotContain(scenario.outsider().getName());
 
         RelocationCreateOutputPage sendForm = Allure.step(
-                "UI: журнал → workspace OWNER_2 → Видати",
+                "UI: відкрити форму «Видати» з робочого простору створеної локації",
                 this::openSendFormAsOwner2);
         sendForm.attachScreenshot("TC-UI-REL-VIS-001 — send form");
 
@@ -143,18 +143,18 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         ResourceResponse granted = resourceFixture.createUniqueResource("ui-wms-res-in-");
         ResourceResponse hidden = resourceFixture.createUniqueResource("ui-wms-res-hid-");
 
-        StorageResponse owner2 = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
+        StorageResponse memberLocation = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId);
         StorageRegionResponse region = regionFixture.createRegion(
-                owner2, StorageAccessMode.RESOURCES, "ui-wms-res-reg-");
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+                memberLocation, StorageAccessMode.RESOURCES, "ui-wms-res-reg-");
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
         regionFixture.addRegionResources(region.getId(), granted.getId());
 
         // Only granted gets stock — receive auto-grants resources into visibility scope.
-        relocationFixture.ensureStock(owner2StorageId, granted.getId(), 25.0);
+        relocationFixture.ensureStock(secondaryTestLocationId, granted.getId(), 25.0);
 
-        injectOwner2Session(owner2StorageId);
+        injectOwner2Session(secondaryTestLocationId);
         RelocationCreateOutputPage sendForm = Allure.step(
-                "UI: журнал → Видати (OWNER_2 REGIONS)",
+                "UI: відкрити форму «Видати» для створеної локації у режимі REGIONS",
                 () -> new RelocationPage(page).open().clickSend());
         sendForm.attachScreenshot("TC-WMS-REG-RES-016 — send form");
 
@@ -182,12 +182,12 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         RegionsAliasScenario scenario = prepareRegionsAliasScenario();
 
         List<StorageResponse> apiNames = storageFixture.getNamesInStorageContext(
-                UserRole.OWNER_2, owner2StorageId, true);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, true);
         assertThat(apiNames.stream().map(StorageResponse::getName))
                 .contains(scenario.region().getName())
                 .doesNotContain(scenario.recipientAnchor().getName());
 
-        Set<String> expectedNames = expectedSendFormRecipientNames(apiNames, owner2StorageId);
+        Set<String> expectedNames = expectedSendFormRecipientNames(apiNames, secondaryTestLocationId);
         assertThat(expectedNames)
                 .contains(scenario.region().getName())
                 .doesNotContain(scenario.recipientAnchor().getName());
@@ -213,7 +213,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
     public void sendToRegionsAliasDeliversToRecipientStorageAnchor() throws InterruptedException {
         RegionsAliasSendScenario scenario = prepareRegionsAliasSendScenario();
         RelocationStockSeeder.receiveFromSupplier(
-                apiExecutor, UserRole.ADMIN, owner2StorageId, Map.of(resourceId, 50.0));
+                apiExecutor, UserRole.ADMIN, secondaryTestLocationId, Map.of(resourceId, 50.0));
         ResourceResponse resource = resourceFixture.getById(UserRole.ADMIN, resourceId);
 
         StorageResponse anchorFromApi = Allure.step(
@@ -237,10 +237,10 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         ProductionStockAssertions.StockSnapshot anchorStockBefore = RelocationStockAssertions.capture(
                 apiExecutor, anchorFromApi.getId(), UserRole.ADMIN, tracked, "anchor before send (CREATED)");
 
-        injectOwner2Session(owner2StorageId);
+        injectOwner2Session(secondaryTestLocationId);
 
         StorageResponse aliasEntry = findRegionsAliasNameEntry(
-                UserRole.OWNER_2, scenario.region(), anchorFromApi);
+                UserRole.SECONDARY_LOCATION_OWNER, scenario.region(), anchorFromApi);
         assertThat(aliasEntry.getId())
                 .as("id аліасу в /names ≠ sender location")
                 .isNotEqualTo(scenario.senderInRegion().getId());
@@ -274,7 +274,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
 
     private StorageResponse findRegionsAliasNameEntry(
             UserRole viewer, StorageRegionResponse region, StorageResponse anchorFromApi) {
-        List<StorageResponse> names = storageFixture.getNamesInStorageContext(viewer, owner2StorageId, true);
+        List<StorageResponse> names = storageFixture.getNamesInStorageContext(viewer, secondaryTestLocationId, true);
         StorageResponse aliasEntry = names.stream()
                 .filter(s -> region.getName().equals(s.getName()))
                 .findFirst()
@@ -294,7 +294,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
             String marker) {
         assertThat(sent.getRecipient()).isNotNull();
         assertThat(sent.getRecipient().getId())
-                .as("OWNER_2 journal: sent.recipient.id = anchor.id (GET /storages/%d)", anchorFromApi.getId())
+                .as("Журнал створеної локації повертає sent.recipient.id = anchor.id (GET /storages/%d)", anchorFromApi.getId())
                 .isEqualTo(anchorFromApi.getId());
         assertThat(regionFromApi.getRecipientStorage().getId())
                 .as("GET /storages/regions/{id}: recipientStorage.id = anchor.id")
@@ -304,7 +304,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
                 .isNotEqualTo(scenario.senderInRegion().getId());
 
         RelocationResponse sentAsAdmin = relocationFixture.findInTransitByDescription(
-                UserRole.ADMIN, owner2StorageId, marker);
+                UserRole.ADMIN, secondaryTestLocationId, marker);
         assertThat(sentAsAdmin)
                 .as("ADMIN journal: переміщення з маркером «%s»", marker)
                 .isNotNull();
@@ -365,7 +365,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         long deadline = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(timeoutSeconds);
         while (System.currentTimeMillis() < deadline) {
             RelocationResponse found = relocationFixture.findInTransitByDescription(
-                    UserRole.OWNER_2, owner2StorageId, marker);
+                    UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, marker);
             if (found != null) {
                 return found;
             }
@@ -381,7 +381,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         StorageRegionResponse region = regionFixture.createRegion(
                 anchor, StorageAccessMode.REGIONS, ALIAS_SEND_PREFIX + "reg-");
         regionFixture.addRegionLocations(region.getId(), senderInRegion.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
         return new RegionsAliasSendScenario(region, anchor, senderInRegion);
     }
@@ -394,7 +394,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         StorageRegionResponse region = regionFixture.createRegion(
                 anchor, StorageAccessMode.FULL_ACCESS, SCENARIO_PREFIX + "reg-");
         regionFixture.addRegionLocations(region.getId(), inScope.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
         return new InScopeOutsiderScenario(inScope, outsider);
     }
@@ -406,7 +406,7 @@ public class RelocationVisibilityUiTest extends BaseUITest {
         StorageRegionResponse region = regionFixture.createRegion(
                 recipientAnchor, StorageAccessMode.REGIONS, SCENARIO_PREFIX + "alias-reg-");
         regionFixture.addRegionLocations(region.getId(), recipientAnchor.getId(), sharedLocation.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
         return new RegionsAliasScenario(region, recipientAnchor);
     }
@@ -424,18 +424,18 @@ public class RelocationVisibilityUiTest extends BaseUITest {
     }
 
     private RelocationCreateOutputPage openSendFormAsOwner2() {
-        injectOwner2Session(owner2StorageId);
+        injectOwner2Session(secondaryTestLocationId);
         RelocationPage journal = new RelocationPage(page).open();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         // Isolated owner often has a single UNIT — workspace combobox is hidden.
         if (sidebar.isWorkspaceSelectorVisible()) {
-            sidebar.selectWorkspaceByName(owner2StorageName);
+            sidebar.selectWorkspaceByName(secondaryTestLocationName);
         }
         return journal.clickSend();
     }
 
     private void injectOwner2Session(long selectedStorageId) {
-        UserFixture.RestrictedOwnerUser owner = isolatedOwnerScope.boundOwner(UserRole.OWNER_2);
+        UserFixture.RestrictedOwnerUser owner = isolatedOwnerScope.boundOwner(UserRole.SECONDARY_LOCATION_OWNER);
         Map<String, String> cookies = getPlaywrightSessionProvider()
                 .getSession(owner.username(), owner.password());
         String domain = ConfigProvider.getBaseUrl()

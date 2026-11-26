@@ -118,6 +118,17 @@ public class RelocationCreateInputCrewPage extends BasePage {
         return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(SUBMIT)).isDisabled();
     }
 
+    public Locator cashPaymentCheckbox() {
+        return page.locator("form #isPaidByCash, form input[name='isPaidByCash']")
+                .or(page.getByRole(AriaRole.CHECKBOX,
+                        new Page.GetByRoleOptions().setName("Оплата готівкою").setExact(true)));
+    }
+
+    public Locator cashPaymentLabel() {
+        return page.locator("form").getByText("Оплата готівкою",
+                new Locator.GetByTextOptions().setExact(true));
+    }
+
     public RelocationPage submitAndWaitForJournal() {
         var response = page.waitForResponse(
                 r -> r.url().contains("/relocations/receive")

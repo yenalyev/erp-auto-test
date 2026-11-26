@@ -128,7 +128,7 @@ public class HttpClientInfrastructureTest {
     }
 
     @DataProvider(name = "requestKinds")
-    public Object[][] requestKinds() { return new Object[][]{{"JSON"}, {"POST"}, {"PUT"}, {"FILE"}}; }
+    public Object[][] requestKinds() { return new Object[][]{{"JSON"}, {"POST"}, {"PUT"}, {"FILE"}, {"JSON_FILE"}}; }
 
     @Test(dataProvider = "requestKinds")
     public void preservesJsonAndMultipartPayloads(String kind) {
@@ -141,6 +141,10 @@ public class HttpClientInfrastructureTest {
         assertThat(wire.contentType()).startsWith(kind.equals("JSON") ? "application/json" : "multipart/form-data");
         assertThat(wire.body()).contains("payload-kept");
         if (!kind.equals("FILE")) assertThat(wire.body()).contains(PASSWORD);
+        if (kind.equals("JSON_FILE")) {
+            assertThat(wire.body()).contains("name=\"request\"", "application/json",
+                    "name=\"file\"", "filename=\"sample.pdf\"", "application/pdf", "%PDF-payload-kept");
+        }
         assertThat(RequestDiagnostics.lastRequest()).doesNotContain(COOKIE, PASSWORD);
     }
 
@@ -192,6 +196,9 @@ public class HttpClientInfrastructureTest {
             case "PUT" -> client.executeMultipartPut(path, cookies, "request", Map.of("value", "payload-kept", "password", PASSWORD));
             case "FILE" -> client.executeMultipartFilePost(path, cookies, "file",
                     "payload-kept".getBytes(StandardCharsets.UTF_8), "sample.txt", "text/plain");
+            case "JSON_FILE" -> client.executeMultipartJsonFilePost(path, cookies,
+                    Map.of("value", "payload-kept", "password", PASSWORD),
+                    "%PDF-payload-kept".getBytes(StandardCharsets.UTF_8), "sample.pdf", "application/pdf");
             default -> throw new IllegalArgumentException(kind);
         };
     }

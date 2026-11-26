@@ -2,6 +2,7 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.MilUnitType;
 import com.erp.enums.UserRole;
@@ -16,7 +17,6 @@ import com.erp.pages.FlyPointClosePage;
 import com.erp.pages.FlyPointIncidentPage;
 import com.erp.pages.FlyPointsPage;
 import com.erp.pages.RelocationCreateOutputFlyPointPage;
-import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -59,9 +59,13 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         resources = new ResourceFixture(testContext, apiExecutor);
         users = new UserFixture(testContext, apiExecutor);
 
-        // POST /storages does not persist milUnitType, so use a read-only existing
-        // battalion as the parent of exclusively test-owned points.
-        battalion = findExistingBattalion();
+        StorageResponse parent = storages.createRootStorage("fpa-root-");
+        StorageResponse createdBattalion = storages.createStorage(StorageDataFactory
+                .unitStorage(parent.getId(), "fpa-battalion-")
+                .milUnitType(MilUnitType.BATALION)
+                .build());
+        battalion = storages.getById(UserRole.ADMIN, createdBattalion.getId());
+        assertThat(battalion.getMilUnitType()).isEqualTo(MilUnitType.BATALION.name());
         resources.fetchSharedUnit(3);
         resources.fetchSharedResourceCategory();
         resource = resources.createUniqueResource("fp-archive-");
@@ -117,7 +121,8 @@ public class FlyPointArchivingUiTest extends BaseUITest {
     @Test(priority = 20)
     @TestCaseId(value = "TC-FPA-002", roles = BusinessRole.UNIT_KOMIRNIK)
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Комірник тільки з ролями «Керівник локації» + «Екіпажі: облік» може архівувати свою порожню точку.")
+    @Description("Створений для тесту комірник з ролями «Керівник локації» та «Екіпажі: облік» "
+            + "архівує порожню точку у створеному батальйоні.")
     public void standardKeeperCanArchiveEmptyPoint() {
         StorageResponse point = point("keeper-empty-");
         loginKeeper();
@@ -373,21 +378,6 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         } while (System.nanoTime() < deadline);
         throw new AssertionError("Active crews still reported for point " + pointId
                 + ": " + (prerequisites == null ? "no response" : prerequisites.asString()));
-    }
-
-    private StorageResponse findExistingBattalion() {
-        for (long seed : List.of(ConfigProvider.getOwner1StorageId(),
-                ConfigProvider.getUnitStorageId(), 156L)) {
-            long id = seed;
-            for (int depth = 0; depth < 12 && id > 0; depth++) {
-                StorageResponse current = storages.getById(UserRole.ADMIN, id);
-                if (MilUnitType.BATALION.name().equals(current.getMilUnitType())) {
-                    return current;
-                }
-                id = current.getParent() == null ? 0 : current.getParent().getId();
-            }
-        }
-        throw new IllegalStateException("No existing BATALION in configured DEV storage ancestry");
     }
 
     private void loginAdmin() {

@@ -20,7 +20,17 @@ public class TechnologicalMapResourceUsageResponse {
     private Double amount;
     private String unit;
     @Builder.Default
+    private List<Output> outputs = new ArrayList<>();
+    @Builder.Default
     private List<SimpleEntityResponse> storages = new ArrayList<>();
     @Builder.Default
     private List<TechnologicalMapComponentResponse> components = new ArrayList<>();
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Output(SimpleEntityResponse resource, String unit, Double amount) { }
+
+    public Double getAmount() {
+        if (amount != null) return amount;
+        return outputs != null && outputs.size() == 1 ? outputs.getFirst().amount() : null;
+    }
 }

@@ -1,5 +1,26 @@
 ERP API Test Automation Framework
 
+**Історія операцій — таби «Ресурси», «Обладнання»**:
+[документація, 12 AC та 23 UI-кейси](docs/REQ-OPER-HIST-TABS.md).
+Набір `operation-history-tabs`, також у `ui` та `regression`.
+Запуск dev: `./scripts/run_operation_history_tabs_dev.ps1`.
+27.10.2026: [dev — 19 PASS / 1 FAIL, framework — 112 PASS; cleanup перевірено](docs/audits/2026-10-27/history-tabs-access-dev-report.md).
+Виявлено витік ресурсної історії дочірніх локацій через LOCATION-грант лише на батька; активний регресійний кейс `TC-HIST-TABS-UI-020`.
+TCM: [prod](http://tcm.lab/projects/1?feature=183), [stage](http://localhost:18100/projects/1?feature=178).
+Dev-результати опубліковано й перевірено в обох TCM: прогони **177/238**.
+Excel-регресія `TC-HIST-TABS-UI-021`: [PASS, витік через XLSX не відтворено](docs/audits/2026-10-27/history-export-dev-report.md); окремі прогони **178/239**.
+SUBTREE-експорт батька `TC-HIST-TABS-UI-022`: [FAIL — Excel 1 операція / 7 замість таблиці 4 / 24](docs/audits/2026-10-27/history-export-subtree-dev-report.md). Повтор LOCATION 021 — PASS; прогони **180/241**, framework — 112 PASS.
+SUBTREE «Обладнання» `TC-HIST-TABS-UI-023`: [PASS — історія P/A/B/D повна; Excel на цьому табі недоступний](docs/audits/2026-10-27/history-equipment-export-dev-report.md). Вміст XLSX обладнання не перевірений. Excel-набір: 2 PASS / 1 FAIL (відомий ресурсний 022), TCM **199/260**, framework — 112 PASS.
+
+**Локація адміна → «Від кого» / «Кому» у журналі переміщень**:
+[вимога та 5 UI-кейсів / 10 виконань](docs/REQ-REL-SIDEBAR.md).
+Набір `relocation-sidebar-location`: початкове перенесення, зміна A→B, всі локації,
+ручний вибір та reload. Реальні сайдбар, запити й контрольні передачі A→B→C→A.
+Запуск: `mvn test -Denv=dev -Dsuite=relocation-sidebar-location -Duse.database=false -Dssh.enabled=false -Dframework.browser.channel=chrome`.
+27.10.2026: [dev — 10 PASS, framework — 105 PASS; cleanup успішний](docs/audits/2026-10-27/relocation-sidebar-dev-report.md).
+Повтор dev 09:45–09:47 за Києвом — 10 PASS, cleanup PASS.
+TCM: [prod](http://tcm.lab/projects/1?feature=181), [dev](http://localhost:18100/projects/1?feature=176); актуальні прогони 172/233.
+
 **Списання ресурсів — МШП**: [контракт, 8 AC та 22 API/UI кейси](docs/REQ-MSHP-resource-write-off.md).
 Набір `low-value-write-off`: 39 виконань, ознака ресурсу, фільтр, валідація й атомарність,
 точні залишки/партії, Історія операцій, журнал, дві ролі та комбіновані фільтри.
@@ -46,6 +67,27 @@ JDBC лише читає конфігурацію. Класи додані та�
 TCM: [prod](http://tcm.lab/projects/1?feature=176), [stage](http://localhost:18100/projects/1?feature=171).
 22.10.2026 після погодження назв: [dev — 8 PASS / 0 FAIL / 0 SKIP; cleanup успішний](docs/audits/2026-10-22/relocation-export-columns-dev-report.md).
 
+**Видано/Отримано — повернення зі збереженими фільтрами після редагування**:
+[вимоги, 6 AC та 6 UI-кейсів / 12 виконань](docs/REQ-REL-EDIT-RETURN.md).
+Dev: `scripts/run_relocation_edit_return_dev.ps1` або `-Dsuite=relocation-edit-return-filters`.
+Клас входить також у `relocations`, `ui` та `regression`; TCM `REQ-WMS-006` → `REQ-REL-EDIT-RETURN`.
+[Dev 22.10.2026: підсумок 12 PASS / 0 FAIL / 0 SKIP після повторної перевірки; cleanup завершено](docs/audits/2026-10-21/relocation-edit-return-dev-report.md).
+
+**Виробництво — порожні inputs**: [вимоги, 4 AC і 9 API/UI кейсів](docs/REQ-PROD-EMPTY.md).
+Ролі: Керівник локації; Керівник локації + Екіпажі: облік.
+Dev: `mvn test -Denv=dev -Dsuite=production-empty-inputs -Duse.database=false -Dssh.enabled=false -Dframework.browser.channel=chrome`.
+30 виконань; негативні запити, атомарність, точні залишки, реальний UI та регресія редагування.
+21.10.2026: [dev — 24 PASS / 6 FAIL / 0 SKIP; 2 дефекти валідації](docs/audits/2026-10-21/production-empty-inputs-dev-report.md).
+TCM: [prod](http://tcm.lab/projects/1?feature=173), [stage](http://localhost:18100/projects/1?feature=168), документація й 9 кейсів; прогони 150/212.
+
+**Інвентаризація — експорт в Excel**: [контракт, 3 AC та 7 API/UI автотестів](docs/REQ-INV-EXPORT.md).
+Набір `inventory-process-export`, staging: `mvn test -Denv=staging -Dsuite=inventory-process-export -Duse.database=false -Dssh.enabled=false -Dframework.browser.channel=chrome`.
+Перевіряються всі 14 колонок, автори/коментарі, дати Kyiv, дробові дельти, merged regions,
+фільтри, повнота вибірки та справжнє завантаження через кнопку Excel.
+Dev: той самий runner `scripts/run_inventory_process_export_staging.ps1 -Environment dev`.
+Прогони 21.10.2026: [dev — 7 PASS / 0 FAIL / 0 SKIP; дані після 503 очищені](docs/audits/2026-10-21/inventory-process-export-dev-recheck-report.md),
+[staging — 7 FAIL, endpoint експорту повертає 404](docs/audits/2026-10-21/inventory-process-export-staging-report.md).
+
 **Інвентаризація → Закриті — фільтр по назві ресурсу**:
 [вимоги, 3 АС та 9 API/UI-кейсів](docs/REQ-INV-NAME.md), TCM `REQ-WMS-003` → `REQ-INV-NAME`.
 Запуск dev: `mvn test -Denv=dev -Dsuite=inventory-name-filter -Duse.database=false -Dssh.enabled=false`.
@@ -58,6 +100,11 @@ TCM: [prod](http://tcm.lab/projects/1?feature=176), [stage](http://localhost:181
 сума й назва кожного ресурсу, пробіли, нульова сума, необов'язкові поля,
 скасування та повторне відкриття збереженого документа. Ізольовані дані й cleanup;
 класи також включені до `relocations`, `ui` (UI-клас) та `regression`.
+
+Валідація попартійної сировини в готовій партії: [вимоги](docs/REQ-PROD-RAW-BATCH.md),
+[13 API та 4 UI тест-кейси](docs/PRODUCTION_RAW_BATCH_TEST_CASES.md).
+Погоджена поведінка UI від 20.10.2026 — [документація v2](docs/PRODUCTION_RAW_BATCH_VALIDATION.md): POST із конфліктною партією допускається, сервер відхиляє його без зміни даних.
+Запуск на dev: `-Dsuite=production-raw-batch-validation`; ізольована збірка — `scripts/run_production_raw_batch_dev.ps1`.
  
 Data-Driven фреймворк для автоматизації тестування REST API, з фокусом на перевірці безпеки (RBAC) та контрактному тестуванні (Contract Testing).
 
@@ -65,8 +112,19 @@ Data-Driven фреймворк для автоматизації тестува�
 [12 API/UI кейсів, 39 виконань](docs/RELOCATION_SUPPLIER_FILTERS_TEST_CASES.md).
 Запуск на dev: `mvn test -Denv=dev -Dsuite=relocation-supplier-filters`.
 
+Видимість передач між точками вильоту для складу-ініціатора та його батьківських локацій:
+[вимоги та 11 API/UI сценаріїв](docs/REQ-FPV-fly-point-relocation-visibility.md),
+набір `-Dsuite=fly-point-relocation-visibility`.
+
+PDF-вкладення техкарт: [вимоги](docs/REQ-MFG-PDF.md),
+[25 API/UI кейсів](docs/TECH_MAP_PDF_TEST_CASES.md). Запуск `-Dsuite=tech-map-pdf` на `dev`.
+
 Сортування ресурсів за «Змінено»: [вимоги, тест-кейси та запуск](docs/REQ-RES-SORT.md).
 Окремий набір API/UI — `-Dsuite=resource-modified-sort`.
+
+Редагування техкарт під Цукрарнею: [вимоги, 6 AC та 11 API/UI кейсів](docs/REQ-MFG-CUK-EDIT.md).
+Запуск на dev: `-Dsuite=tech-map-cukrarnia-edit`; 13 виконань із перевіркою версій, початкових локацій, прав і cleanup.
+Після виправлення GET/PUT контракту: **13/13 PASS** на dev, framework **112/112 PASS** — [звіт](docs/audits/2026-10-27/cukrarnia-contract-review/tm-cuk-dev-report.md).
 
 Фільтр техкарт «Категорія виробу»: [вимоги та 12 API/UI кейсів](docs/REQ-MFG-CATEGORY-FILTER.md).
 Запуск на dev: `mvn test -Denv=dev -Dsuite=tech-map-category-filter -Duse.database=false -Dframework.browser.channel=chrome`; для стейджу — `-Denv=staging`.
@@ -141,14 +199,41 @@ mvn clean test
 mvn clean test -Denv=dev -Dsuite=regression
 ```
 
-Підказка про перехід на відповідну локацію для редагування й клонування техкарт із Цукрарні та
-регресійні сценарії описані в [REQ-MFG-WORKSPACE-ACTIONS](docs/REQ-MFG-WORKSPACE-ACTIONS.md).
+Історична підказка про недоступну карту й перехід на відповідну локацію описана в
+[REQ-MFG-WORKSPACE-ACTIONS](docs/REQ-MFG-WORKSPACE-ACTIONS.md); нове редагування під Цукрарнею — у [REQ-MFG-CUK-EDIT](docs/REQ-MFG-CUK-EDIT.md).
 Перевірки входять до наборів `technological-maps`, `ui` та `regression`.
 
 Тематичні набори обираються через `-Dsuite=<назва XML без розширення>`:
 
+**Експорт даних → Залишки — «Тип локації» та «Приналежність»:** `-Dsuite=remainder-export-columns`.
+3 API-кейси та UI-завантаження перевіряють заголовки, рядки трьох kind, матрицю 3 × 4,
+повторний експорт після зміни parent з ПМ до СБС. Перетин груп не потрібен.
+Прийняті підписи: `ПМ без Цукрарня`, `СБС без ПМ`, `Цукрарня`, `Інші`.
+Повна матриця на dev запускається через прямий JDBC: `-Duse.database=true -Dssh.enabled=false`.
+Налаштований hostname БД доступний через чинний VPN; SSH-тунель для цього запуску не потрібен.
+БД лише читає налаштування груп; без БД цей кейс явно SKIP. Дані створюються на власних
+локаціях і прибираються після тесту. Наявні smoke експорту та перевірка доступу збережені.
+TCM: `REQ-REM-COL`, `TC-REM-COL-API-001..003`, `TC-REM-COL-UI-001`.
+
+**Експорт даних → Залишки — вибір дати:** [вимоги та 10 API/UI кейсів](docs/REQ-REM-DATE.md),
+`-Dsuite=remainder-export-date`. Дата за замовчуванням за вимогою — `2026-09-01`;
+історичний XLSX запитується через `atDate`. Для перевірки точних історичних кількостей
+і включних меж інтервалів: `-Duse.database=true -Dssh.enabled=false` (лише читання БД).
+Без БД цей кейс явно SKIP. У поточному фронтенді початкове порожнє поле суперечить вимозі.
+
+**Звіт для Шефа — тільки завершені переміщення (адмін):** `-Dsuite=for-boss-report`.
+Перевірки точних сум у п'яти API-представленнях, на екрані та в Excel для одного/двох місяців;
+`CANCELLED`, `CREATED`, `RETURNED`, `LOST` не враховуються. Класи входять до `regression`.
+Регресія Excel «не враховуються розхідники»: два ресурси різних категорій з кількостями
+7.25 і 11.5 перевіряються в `stuffAmount`, на екрані, у рядку «Розхідники» та в «Сумарно» XLSX.
+За один/два місяці внесок розхідників — 18.75/150, підсумок інших виробів — 23.75/190;
+постачальники «МОУ» та «Інші» не додаються до розхідників.
+
 Підказка класифікації при внесенні обладнання: [план](docs/REQ-EQU-HINT.md),
 [кейси](docs/EQUIPMENT_KIND_HINT_TEST_CASES.md); запуск `-Dsuite=equipment-kind-hint`.
+
+Довідник «Обладнання»: [вимоги й тест-план](docs/REQ-EQU-DICT.md),
+[13 автоматизованих кейсів](docs/EQUIPMENT_DICTIONARY_TEST_CASES.md); запуск `-Dsuite=equipment-dictionary`.
 
 Вимоги й API/UI-покриття експорту **Аналітика → Для плану → Експорт в Excel** описані в
 [REQ-PLAN-ANL-EXCEL](docs/REQ-PLAN-ANL-EXCEL.md).
@@ -158,6 +243,11 @@ mvn clean test -Denv=dev -Dsuite=regression
 Експорт **Несерійне виробництво → Excel** за активними фільтрами: [фіча, 7 АС і 11 автокейсів](docs/REQ-NSP-EXCEL.md).
 API/UI-класи `NonSeriesExcelExportApiTest` і `NonSeriesExcelExportUiTest` входять до `non-series-production` та `regression`.
 
+Фільтри **В дорозі / Видано / Отримано / Втрачено**: [вимоги](docs/REQ-REL-FILTERS.md),
+[17 API/UI тест-кейсів](docs/RELOCATION_FILTERS_TEST_CASES.md). Набір `-Dsuite=relocation-filters`
+перевіряє точний склад змішаного вантажу, Excel та повторну фільтрацію після зміни parent локації,
+назви й категорії ресурсу; класи також включені до `relocations` і `regression`.
+
 Підказки редагування техкарт за дозволом `global-plan::update`: [вимоги](docs/REQ-GP-HINT.md),
 [тест-план і 10 автокейсів](docs/GLOBAL_PLAN_TECH_MAP_HINTS_TEST_PLAN.md).
 Окремий набір — `-Dsuite=global-plan-tech-map-hints`.
@@ -165,11 +255,23 @@ API/UI-класи `NonSeriesExcelExportApiTest` і `NonSeriesExcelExportUiTest` 
 ```bash
 mvn test -Denv=dev -Dsuite=inventory
 mvn test -Denv=dev -Dsuite=inventory-process
+mvn test -Denv=dev -Dsuite=crew-inventory-access
 mvn test -Denv=dev -Dsuite=relocations
 mvn test -Denv=dev -Dsuite=ui
 ```
 
-Інвентаризація під час паралельної видачі: [контракт фікса та 7 API/UI сценаріїв](docs/REQ-WMS-003-concurrent-issue.md).
+Фактичний процес інвентаризації на dev та відповідні API/UI тест кейси описані в [INVENTORY_PROCESS_TEST_PLAN](docs/INVENTORY_PROCESS_TEST_PLAN.md).
+
+**403 при проведенні інвентаризації з ролями «Екіпажі: облік» та «Керівник локації»:**
+[правила доступу та 7 API/UI сценаріїв](docs/CREW_INVENTORY_ACCESS_TEST_PLAN.md).
+Ізольований dev-прогін: `scripts/run_crew_inventory_access_dev.ps1`; TCM `REQ-CREW-INVENTORY`, AC-25/26.
+[Прогін 21.10.2026: 5 PASS, 2 FAIL; prod TCM run 149, stage TCM run 211](docs/audits/2026-10-21/crew-inventory-access-dev-report.md).
+
+**Залишки (/inventory) → Експорт в Excel:** [контракт і автоматизовані сценарії](docs/INVENTORY_EXCEL_EXPORT_TEST_PLAN.md).
+`-Dsuite=inventory-excel-export` перевіряє точні рядки обох аркушів, дробові кількості,
+ненульову бронь, фільтри, порожню вибірку, повторний UI-експорт та ізоляцію чужих локацій.
+
+Інвентаризація під час паралельної видачі: [контракт фікса та API/UI сценарії](docs/REQ-WMS-003-concurrent-issue.md).
 Запуск: `-Dsuite=inventory-concurrent-issue`.
 
 Для разового запуску класу або методу використовуйте `-Dtest`, без створення нового XML:
@@ -245,3 +347,27 @@ src/test/resources/rbac-policy.yml — Матриця доступу.
 Локальні перевірки ізоляції cleanup і класифікації передумов входять у `mvn test -Dsuite=framework -Dtcm.enabled=false -Dgoogle.sheets.enabled=false`.
 
 Цей suite також перевіряє збереження UUID партій, відмову на помилкових відповідях залишків і числові стовпці Excel. Браузерні контракти Page Object запускаються окремо: `mvn test -Dsuite=framework-browser -Dtcm.enabled=false -Dgoogle.sheets.enabled=false`. Вони використовують локальний Chromium і підміняють усі запити, без ERP та авторизації. Для встановленого Chrome додайте `-Dframework.browser.channel=chrome`.
+
+### Користувачі й локації тестового прогону
+
+Єдиний налаштований тестовий обліковий запис ERP — ADMIN
+Для локального профілю пароль ADMIN можна задати як `user.admin.password` в ігнорованому файлі `.env`.
+(`user.admin.username`, `user.admin.password`). Під час прогону він через API створює
+локації та тимчасових користувачів. `RuntimeIdentityFixture` і `RuntimeTestData`
+готують потрібних спільних акторів та локації для поточного прогону. Для незалежних
+перевірок доступу фікстура сценарію створює власні сутності й задає гранти на їхні ID.
+
+У тесті використовуйте імена й облікові дані створених користувачів та ID із відповідей
+API. У передумовах і `@Description` називайте роль актора, його локацію та область гранту.
+Наприклад, для перевірки ізоляції створіть два склади й двох керівників. Кожному
+керівнику надайте доступ до його складу. Для тестів, які залежать від бізнес-кореня
+Цукрарні або доступності замовлень, читайте налаштування через `GET /app-config`
+під час прогону й створюйте тестові локації в потрібному піддереві.
+Сценарій `TC-ORD-052` перевіряє поведінку без налаштованого кореня доступності.
+Для нього потрібна окрема ізольована ERP з JDBC та явним допуском
+`-Dorder.availability.isolated-erp=true -Duse.database=true`.
+
+Очищення обробляє зареєстровані ID тестових сутностей. Фікстура відкликає гранти
+та деактивує тимчасових користувачів. Локації архівуються після прибирання залежних
+даних відповідно до правил suite. Для створення паролів потрібен Playwright.
+Локальні перевірки `-Dsuite=framework` працюють із синтетичними відповідями.

@@ -32,7 +32,7 @@ abstract class ProductionHashtagApiTestBase extends BaseFunctionalTest {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         techMapFixture = productionFixture.getTechMapFixture();
         techMapFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         log.info("Hashtag API tests ready — storageId={}", storageId);
     }
 
@@ -74,7 +74,7 @@ abstract class ProductionHashtagApiTestBase extends BaseFunctionalTest {
 
     protected ManufacturingItemResponse createProductionFrom(TaggedTechMapContext context) {
         return productionFixture.createWithUniqueBatch(
-                UserRole.OWNER_1, storageId, context.getTechMap(), PRODUCTION_AMOUNT);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, context.getTechMap(), PRODUCTION_AMOUNT);
     }
 
     protected void attachTagContext(String primaryTag, String secondaryTag, Long productionId) {

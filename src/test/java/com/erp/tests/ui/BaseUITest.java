@@ -134,14 +134,10 @@ public abstract class BaseUITest extends BaseTest {
     }
 
     /**
-     * Session cookies for {@code role} from the shared {@link com.erp.utils.auth.AuthService}
-     * cache — the same one {@code ApiExecutor} uses, so a test that mixes API arrange with UI
-     * assertions acts as one user. Calling {@code PlaywrightSessionProvider.getSession} directly
-     * instead forces a fresh headless Keycloak login on every role switch, which costs ~10s each
-     * and fails the test outright whenever the Keycloak form is slow to render.
+     * Reuse the API session of the user currently bound to the role for UI actions.
      */
     protected Map<String, String> cachedSessionCookies(UserRole role) {
-        return authService.getSessionForUser(role.getUsername(), role.getPassword());
+        return apiExecutor.sessionCookies(role);
     }
 
     /** Cookie domain of the frontend under test, for {@link #injectSessionCookies}. */
@@ -168,7 +164,7 @@ public abstract class BaseUITest extends BaseTest {
     }
 
     protected void injectWorkspaceView(UserRole role, Object selectedStorageId) {
-        injectWorkspaceView(role.getUsername(), selectedStorageId);
+        injectWorkspaceView(apiExecutor.usernameForRole(role), selectedStorageId);
     }
 
     /** Global plans and cross-location flows need tech maps from all permitted storages. */

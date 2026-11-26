@@ -119,11 +119,16 @@ public class RelocationCreateOutputFlyPointPage extends BasePage {
     }
 
     public RelocationPage submitAndWaitForJournal() {
-        page.waitForResponse(
+        submitAndGetResponse();
+        return new RelocationPage(page).waitForLoaded();
+    }
+
+    /** Return the persisted record before waiting for navigation, so callers can track cleanup. */
+    public com.microsoft.playwright.Response submitAndGetResponse() {
+        return page.waitForResponse(
                 response -> response.url().contains("/relocations/send")
                         && "POST".equals(response.request().method()),
                 () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(SUBMIT)).click());
-        return new RelocationPage(page).waitForLoaded();
     }
 
     public FlyPointClosePage submitAndWaitForReturn() {

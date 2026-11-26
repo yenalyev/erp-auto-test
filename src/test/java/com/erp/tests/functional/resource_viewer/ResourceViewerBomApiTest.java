@@ -2,6 +2,7 @@ package com.erp.tests.functional.resource_viewer;
 
 import com.erp.annotations.DynamicResourceViewer;
 import com.erp.annotations.TestCaseId;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.production.ProductionDataFactory;
 import com.erp.data.factories.storage.StorageDataFactory;
@@ -34,6 +35,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.SkipException;
+import org.assertj.core.api.SoftAssertions;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -41,11 +43,9 @@ import org.testng.annotations.Test;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -253,10 +253,14 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
 
     @Test(priority = 30)
     @TestCaseId("TC-RVW-BOM-003")
-    @Story("External finished good uses the historical tech-map fallback")
+    @Story("Confirmed external finished good remains atomic")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Підтверджена зовнішня партія розкладається за найновішою картою на момент переміщення; alternative group використовує default")
-    public void testExternalFinishedGoodUsesHistoricalTechMapFallback() {
+    @Description("""
+            REQ-RVW-BOM AC-03: підтверджена зовнішня партія атомарна навіть за наявності техкарти.
+            UI send передає конкретну batchUuid, amount та isProduced=false.
+            Відомий дефект: Resource Viewer застосовує внутрішню карту і додає її компоненти.
+            """)
+    public void testExternalFinishedGoodRemainsAtomic() {
         String suffix = uniqueSuffix();
         ResourceResponse fixed = resourceFixture.createUniqueResource("RVW-FIX-X-" + suffix);
         ResourceResponse defaultAlt = resourceFixture.createUniqueResource("RVW-DEF-X-" + suffix);
@@ -275,28 +279,35 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                 UserRole.ADMIN, productionStorageId, receiverUnitId, product.getId(), movedAmount,
                 externalBatch, false);
 
-        List<ResourceRelocationSumViewerResponse> sums = fetchSums(
-                List.of(fixed.getId(), defaultAlt.getId(), otherAlt.getId()));
-        assertAmount(sums, fixed.getId(), movedAmount);
-        assertAmount(sums, defaultAlt.getId(), movedAmount * 2.0);
-        assertAmount(sums, otherAlt.getId(), 0.0);
-
-        List<ResourceRelocationViewerResponse> productRows = rowsForRelocation(
-                fetchJournal(List.of(product.getId())), sent.getId());
-        assertThat(productRows).hasSize(1);
-        ResourceRelocationViewerResponse productRow = productRows.getFirst();
-        assertThat(productRow.getProduct().getId()).isEqualTo(product.getId());
-        assertThat(productRow.getAmount().doubleValue()).isCloseTo(movedAmount, within(0.001));
-        assertThat(productRow.getIsProduct())
-                .as("рядок кореневого ресурсу не є ingredient/product decomposition row")
-                .isFalse();
+        assertThat(sent.getItems().getFirst().getBatches()).hasSize(1);
+        assertThat(sent.getItems().getFirst().getBatches().getFirst().getIsProduced()).isFalse();
+        var components = readViewer(viewerParams(List.of(fixed.getId(), defaultAlt.getId(), otherAlt.getId())));
+        var root = readViewer(viewerParams(List.of(product.getId())));
+        evidence("TC-RVW-BOM-003 — external relocation", sent);
+        SoftAssertions softly = new SoftAssertions();
+        for (Long id : List.of(fixed.getId(), defaultAlt.getId(), otherAlt.getId())) {
+            softly.assertThat(amountOf(components.getSums(), id)).as("external component %s", id).isZero();
+        }
+        softly.assertThat(rowsForRelocation(components.getContent(), sent.getId())).isEmpty();
+        var roots = rowsForRelocation(root.getContent(), sent.getId());
+        softly.assertThat(roots).hasSize(1);
+        if (roots.size() == 1) {
+            softly.assertThat(roots.getFirst().getIsProduct()).isFalse();
+            softly.assertThat(roots.getFirst().getAmount().doubleValue()).isCloseTo(movedAmount, within(0.001));
+        }
+        softly.assertAll();
     }
 
     @Test(priority = 40)
     @TestCaseId("TC-RVW-BOM-004")
     @Story("Mixed produced and external origin")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Produced-частина використовує фактичну alternative, зовнішня — default alternative історичної карти")
+    @Description("""
+            REQ-RVW-BOM AC-04: UI send передає дві batchUuid з amount=5 та isProduced=true/false.
+            Лише 5 вироблених одиниць дають fixed=5, actual alternative=15, default alternative=0;
+            зовнішні 5 не додають компонентів; сам продукт має кількість 10.
+            Відомий дефект: explodeItem масштабує витрати виробленої частини на всі 10 одиниць.
+            """)
     public void testMixedProducedAndExternalProductUseIndependentAlgorithms() {
         String suffix = uniqueSuffix();
         ResourceResponse fixed = resourceFixture.createUniqueResource("RVW-FIX-M-" + suffix);
@@ -344,27 +355,33 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                                 .isProduced(false)
                                 .build()));
 
-        List<ResourceRelocationSumViewerResponse> sums = fetchSums(
-                List.of(fixed.getId(), defaultAlt.getId(), otherAlt.getId()));
-        assertAmount(sums, fixed.getId(), relocateTotal);
-        assertAmount(sums, defaultAlt.getId(), RELOCATE_AMOUNT * 2.0);
-        assertAmount(sums, otherAlt.getId(), PRODUCE_AMOUNT * 3.0);
-
-        List<ResourceRelocationViewerResponse> componentRows = rowsForRelocation(
-                fetchJournal(List.of(fixed.getId(), defaultAlt.getId(), otherAlt.getId())), sent.getId());
-        assertThat(componentRows).hasSize(1);
-        ResourceRelocationViewerResponse row = componentRows.getFirst();
-        assertThat(totallyUsageOf(row, fixed.getId())).isCloseTo(relocateTotal, within(0.001));
-        assertThat(totallyUsageOf(row, defaultAlt.getId()))
-                .isCloseTo(RELOCATE_AMOUNT * 2.0, within(0.001));
-        assertThat(totallyUsageOf(row, otherAlt.getId()))
+        evidence("TC-RVW-BOM-004 — persisted origin split", sent);
+        var batches = sent.getItems().getFirst().getBatches();
+        assertThat(batches).hasSize(2);
+        assertThat(batches).filteredOn(b -> Boolean.TRUE.equals(b.getIsProduced()))
+                .singleElement().satisfies(b -> assertThat(b.getAmount().doubleValue()).isEqualTo(PRODUCE_AMOUNT));
+        assertThat(batches).filteredOn(b -> Boolean.FALSE.equals(b.getIsProduced()))
+                .singleElement().satisfies(b -> assertThat(b.getAmount().doubleValue()).isEqualTo(RELOCATE_AMOUNT));
+        assertThat(batches).extracting(b -> b.getBatchUuid()).doesNotHaveDuplicates().doesNotContainNull();
+        var components = readViewer(viewerParams(List.of(fixed.getId(), defaultAlt.getId(), otherAlt.getId())));
+        var root = readViewer(viewerParams(List.of(product.getId())));
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(amountOf(components.getSums(), fixed.getId())).as("fixed: only produced quantity")
+                .isCloseTo(PRODUCE_AMOUNT, within(0.001));
+        softly.assertThat(amountOf(components.getSums(), defaultAlt.getId())).as("unused default alternative").isZero();
+        softly.assertThat(amountOf(components.getSums(), otherAlt.getId())).as("actual alternative: only produced quantity")
                 .isCloseTo(PRODUCE_AMOUNT * 3.0, within(0.001));
-
-        List<ResourceRelocationViewerResponse> productRows = rowsForRelocation(
-                fetchJournal(List.of(product.getId())), sent.getId());
-        assertThat(productRows).hasSize(1);
-        assertThat(productRows.getFirst().getAmount().doubleValue())
-                .isCloseTo(relocateTotal, within(0.001));
+        var rows = rowsForRelocation(components.getContent(), sent.getId());
+        softly.assertThat(rows).hasSize(1);
+        if (rows.size() == 1) {
+            softly.assertThat(totallyUsageOf(rows.getFirst(), fixed.getId())).isCloseTo(PRODUCE_AMOUNT, within(0.001));
+            softly.assertThat(totallyUsageOf(rows.getFirst(), otherAlt.getId())).isCloseTo(PRODUCE_AMOUNT * 3.0, within(0.001));
+            softly.assertThat(totallyUsageOf(rows.getFirst(), defaultAlt.getId())).isZero();
+        }
+        var roots = rowsForRelocation(root.getContent(), sent.getId());
+        softly.assertThat(roots).hasSize(1);
+        if (roots.size() == 1) softly.assertThat(roots.getFirst().getAmount().doubleValue()).isEqualTo(relocateTotal);
+        softly.assertAll();
     }
 
     // ───────────────────────────── Depth ─────────────────────────────
@@ -532,14 +549,16 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
 
     @Test(priority = 110)
     @TestCaseId("TC-RVW-BOM-030")
-    @Story("Latest production record wins for a shared batch")
+    @Story("Shared batch uses quantity-weighted factual consumption")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Два записи виробництва одного Product за тією самою техкартою і з однаковим batch number,
             але різними фактичними витратами Alcohol@2 та Alcohol@4.
-            Декомпозер використовує лише останній запис: sum = relocate × 4.
+            REQ-RVW-BOM AC-10: зважена норма (4×2 + 6×4)/(4+6) = 3.2;
+            переміщення 10 одиниць дає 32, а не 40 за останнім записом.
+            UI create передає amount кожного виробництва та per-unit inputs[].amount.
             """)
-    public void testSharedBatchUsesLatestProductionRecord() {
+    public void testSharedBatchUsesWeightedProductionConsumption() {
         String suffix = uniqueSuffix();
         ResourceResponse alcohol = resourceFixture.createUniqueResource("RVW-ALC-BL-" + suffix);
         ResourceResponse product = resourceFixture.createUniqueResource("RVW-P-BL-" + suffix);
@@ -553,22 +572,29 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         double qtyLow = 4.0;
         double qtyHigh = 6.0;
         productionFixture.ensureStockForTechMapInputs(productionStorageId, map, STOCK_PAD);
-        productionFixture.createAsWithInputAmounts(
+        var low = productionFixture.createAsWithInputAmounts(
                 UserRole.ADMIN, productionStorageId, map, qtyLow, sharedBatch,
                 Map.of(alcohol.getId(), 2.0));
-        productionFixture.createAsWithInputAmounts(
+        var high = productionFixture.createAsWithInputAmounts(
                 UserRole.ADMIN, productionStorageId, map, qtyHigh, sharedBatch,
                 Map.of(alcohol.getId(), 4.0));
 
         double relocateTotal = qtyLow + qtyHigh;
         RelocationResponse sent = relocateProduced(product.getId(), relocateTotal, sharedBatch);
 
-        double expected = relocateTotal * 4.0;
-        assertAmount(fetchSums(List.of(alcohol.getId())), alcohol.getId(), expected);
+        assertStoredProduction(low.getId(), alcohol.getId(), qtyLow, 2.0, sharedBatch);
+        assertStoredProduction(high.getId(), alcohol.getId(), qtyHigh, 4.0, sharedBatch);
+        evidence("TC-RVW-BOM-030 — shared-batch relocation", sent);
+        assertThat(sent.getItems().getFirst().getBatches()).hasSize(1);
+        double weightedUsage = (qtyLow * 2.0 + qtyHigh * 4.0) / (qtyLow + qtyHigh);
+        double expected = relocateTotal * weightedUsage;
+        var result = readViewer(viewerParams(List.of(alcohol.getId())));
+        assertAmount(result.getSums(), alcohol.getId(), expected);
 
         ResourceRelocationViewerResponse row = findByRelocationId(
-                fetchJournal(List.of(alcohol.getId())), sent.getId());
+                result.getContent(), sent.getId());
         assertThat(totallyUsageOf(row, alcohol.getId())).isCloseTo(expected, within(0.001));
+        assertThat(row.getIngredients().getFirst().getUsage().doubleValue()).isCloseTo(weightedUsage, within(0.001));
     }
 
     @Test(priority = 120)
@@ -577,27 +603,46 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Інвентаризація створює службову партію «Без №»; FIFO-видача розкладається за картою, що існувала на дату переміщення")
     public void testInventoryCreatedProductFallsBackToHistoricalTechMap() {
+        int mapAgeDays = Integer.getInteger("rvw.inventory.techMapAgeDays", 0);
+        assertThat(mapAgeDays).as("tech map age in days").isNotNegative();
+        if (mapAgeDays > 0) {
+            requireDatabase("TC-RVW-BOM-031 з історичною датою техкарти потребує БД");
+        }
         String suffix = uniqueSuffix();
         ResourceResponse alcohol = resourceFixture.createUniqueResource("RVW-ALC-NB-" + suffix);
         ResourceResponse product = resourceFixture.createUniqueResource("RVW-P-NB-" + suffix);
 
-        createMap(
+        TechnologicalMapResponse map = createMap(
                 "RVW-BOM-NB",
                 List.of(new ResourceUsageRequest(alcohol.getId(), ALC_PER_UNIT)),
                 List.of(new ResourceUsageRequest(product.getId(), 1.0)));
+
+        if (mapAgeDays > 0) {
+            LocalDate mapDate = LocalDate.now().minusDays(mapAgeDays);
+            backdateTechMap(map.getId(), mapDate);
+            Response mapResponse = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_GET_BY_ID,
+                    UserRole.ADMIN, null, map.getId(), productionStorageId);
+            assertThat(mapResponse.statusCode()).isEqualTo(200);
+            map = mapResponse.as(TechnologicalMapResponse.class);
+            assertThat(map.getDateTime().atZone(java.time.ZoneOffset.UTC).toLocalDate())
+                    .as("API confirms tech map date before inventory creation").isEqualTo(mapDate);
+        }
 
         createInventoryStock(product.getId(), 10.0);
         double movedAmount = 4.0;
         LocalDate movementDate = LocalDate.now();
         RelocationResponse sent = sendWithoutBatchAndDate(product.getId(), movedAmount, movementDate);
+        evidence("TC-RVW-BOM-031 — tech map before inventory and movement",
+                Map.of("map", map, "relocation", sent, "mapAgeDays", mapAgeDays));
 
         Map<String, Object> params = viewerParams(List.of(alcohol.getId()));
         params.put("end", movementDate.plusDays(1).toString());
         double expected = movedAmount * ALC_PER_UNIT;
-        assertAmount(fetchSumsWithParams(params), alcohol.getId(), expected);
+        var viewer = readViewer(params);
+        assertAmount(viewer.getSums(), alcohol.getId(), expected);
 
         ResourceRelocationViewerResponse row = findByRelocationId(
-                fetchJournalWithParams(params), sent.getId());
+                viewer.getContent(), sent.getId());
         assertThat(row.getIsProduct()).isTrue();
         assertThat(totallyUsageOf(row, alcohol.getId())).isCloseTo(expected, within(0.001));
     }
@@ -674,7 +719,12 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
     @TestCaseId("TC-RVW-BOM-035")
     @Story("Resource moved before its first tech map remains atomic")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Пізніше створена техкарта не застосовується до інвентаризаційного залишку, переміщеного до її появи")
+    @Description("""
+            REQ-RVW-BOM AC-15: FIFO send із business date до появи карти залишається атомарним.
+            Перед створенням карти перевірено порожні компоненти й атомарний root; після створення —
+            та сама relocation, інший end для обходу BOM cache, без зміни історії через БД.
+            Відомий дефект: lookupTmByDate повертає MIN(tm.id), якщо немає карти до referenceDate.
+            """)
     public void testMovementBeforeFirstTechMapRemainsAtomic() {
         String suffix = uniqueSuffix();
         ResourceResponse component = resourceFixture.createUniqueResource("RVW-ALC-PRE-TM-" + suffix);
@@ -686,6 +736,9 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         RelocationResponse sent = sendWithoutBatchAndDate(
                 resource.getId(), movedAmount, movementDate);
 
+        assertHistoricalAtomicity(sent, resource.getId(), component.getId(), movedAmount,
+                movementDate.plusDays(2), "TC-RVW-BOM-035 — before future map");
+
         TechnologicalMapResponse map = createMap(
                 "RVW-BOM-AFTER-MOVE",
                 List.of(new ResourceUsageRequest(component.getId(), ALC_PER_UNIT)),
@@ -695,27 +748,22 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                 .as("техкарта має бути створена після історичного переміщення")
                 .isAfter(sent.getCreatedAt());
 
-        Map<String, Object> componentParams = viewerParams(List.of(component.getId()));
-        componentParams.put("end", movementDate.plusDays(2).toString());
-        assertThat(fetchJournalWithParams(componentParams).stream()
-                .map(ResourceRelocationViewerResponse::getRelocationId))
-                .doesNotContain(sent.getId());
-        assertAmount(fetchSumsWithParams(componentParams), component.getId(), 0.0);
-
-        Map<String, Object> resourceParams = viewerParams(List.of(resource.getId()));
-        resourceParams.put("end", movementDate.plusDays(2).toString());
-        List<ResourceRelocationViewerResponse> rows = rowsForRelocation(
-                fetchJournalWithParams(resourceParams), sent.getId());
-        assertThat(rows).hasSize(1);
-        assertThat(rows.getFirst().getAmount().doubleValue()).isCloseTo(movedAmount, within(0.001));
-        assertThat(rows.getFirst().getIsProduct()).as("до першої техкарти ресурс атомарний").isFalse();
+        evidence("TC-RVW-BOM-035 — map created after movement", Map.of("relocation", sent, "map", map));
+        // A distinct end date bypasses the single-slot BOM cache while keeping the same isolated movement.
+        assertHistoricalAtomicity(sent, resource.getId(), component.getId(), movedAmount,
+                movementDate.plusDays(3), "TC-RVW-BOM-035 — after future map");
     }
 
     @Test(priority = 137)
     @TestCaseId("TC-RVW-BOM-036")
     @Story("External batch moved before its first tech map remains atomic")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Пізніше створена техкарта не застосовується до зовнішньо отриманої партії, переміщеної до її появи")
+    @Description("""
+            REQ-RVW-BOM AC-03/AC-15: зовнішня batchUuid з isProduced=false атомарна до й після появи карти.
+            UI send передає явну зовнішню партію та попередню business date.
+            Відомий дефект: непідтверджене виробництво спрямовується до fallback карти,
+            а lookupTmByDate обирає майбутню MIN(tm.id), змінюючи історичний результат.
+            """)
     public void testExternalBatchMovedBeforeFirstTechMapRemainsAtomic() {
         String suffix = uniqueSuffix();
         ResourceResponse component = resourceFixture.createUniqueResource("RVW-ALC-EXT-PRE-TM-" + suffix);
@@ -729,6 +777,9 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         RelocationResponse sent = sendExternalBatchWithDate(
                 resource.getId(), movedAmount, externalBatch, movementDate);
 
+        assertHistoricalAtomicity(sent, resource.getId(), component.getId(), movedAmount,
+                movementDate.plusDays(2), "TC-RVW-BOM-036 — before future map");
+
         TechnologicalMapResponse map = createMap(
                 "RVW-BOM-EXT-AFTER-MOVE",
                 List.of(new ResourceUsageRequest(component.getId(), ALC_PER_UNIT)),
@@ -738,22 +789,10 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                 .as("техкарта має бути створена після історичного переміщення зовнішньої партії")
                 .isAfter(sent.getCreatedAt());
 
-        Map<String, Object> componentParams = viewerParams(List.of(component.getId()));
-        componentParams.put("end", movementDate.plusDays(2).toString());
-        assertThat(fetchJournalWithParams(componentParams).stream()
-                .map(ResourceRelocationViewerResponse::getRelocationId))
-                .doesNotContain(sent.getId());
-        assertAmount(fetchSumsWithParams(componentParams), component.getId(), 0.0);
-
-        Map<String, Object> resourceParams = viewerParams(List.of(resource.getId()));
-        resourceParams.put("end", movementDate.plusDays(2).toString());
-        List<ResourceRelocationViewerResponse> rows = rowsForRelocation(
-                fetchJournalWithParams(resourceParams), sent.getId());
-        assertThat(rows).hasSize(1);
-        assertThat(rows.getFirst().getAmount().doubleValue()).isCloseTo(movedAmount, within(0.001));
-        assertThat(rows.getFirst().getIsProduct())
-                .as("до першої техкарти зовнішня партія ресурсу атомарна")
-                .isFalse();
+        evidence("TC-RVW-BOM-036 — map created after movement", Map.of("relocation", sent, "map", map));
+        // A distinct end date bypasses the single-slot BOM cache while keeping the same isolated movement.
+        assertHistoricalAtomicity(sent, resource.getId(), component.getId(), movedAmount,
+                movementDate.plusDays(3), "TC-RVW-BOM-036 — after future map");
     }
 
     @Test(priority = 140)
@@ -937,49 +976,19 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
 
     private void backdateTechMap(Long mapId, LocalDate date) {
         Allure.step("DB: встановити історичну дату техкарти " + mapId + " = " + date, () -> {
-            String metadataSql = """
-                    SELECT c.table_schema, c.table_name, c.column_name
-                    FROM information_schema.columns c
-                    WHERE c.column_name IN ('date_time', 'created_at')
-                      AND lower(c.table_name) LIKE '%technological%map%'
-                      AND EXISTS (
-                          SELECT 1 FROM information_schema.columns idc
-                          WHERE idc.table_schema = c.table_schema
-                            AND idc.table_name = c.table_name
-                            AND idc.column_name = 'id'
-                      )
-                    """;
-            int updated = 0;
-            try (PreparedStatement metadata = getDbHelper().getConnection().prepareStatement(metadataSql);
-                 ResultSet columns = metadata.executeQuery()) {
-                while (columns.next()) {
-                    String schema = columns.getString("table_schema");
-                    String table = columns.getString("table_name");
-                    String column = columns.getString("column_name");
-                    if (!safeIdentifier(schema) || !safeIdentifier(table) || !safeIdentifier(column)) {
-                        continue;
-                    }
-                    String updateSql = "UPDATE \"%s\".\"%s\" SET \"%s\" = ? WHERE id = ?"
-                            .formatted(schema, table, column);
-                    try (PreparedStatement update = getDbHelper().getConnection().prepareStatement(updateSql)) {
-                        LocalDateTime noon = date.atTime(12, 0);
-                        update.setTimestamp(1, Timestamp.valueOf(noon));
-                        update.setLong(2, mapId);
-                        updated += update.executeUpdate();
-                    }
-                }
+            assertThat(createdMaps).extracting(TechnologicalMapResponse::getId)
+                    .as("only a tech map created by this test class may be backdated").contains(mapId);
+            String updateSql = "UPDATE public.technological_map SET created_at = ? WHERE id = ?";
+            try (PreparedStatement update = getDbHelper().getConnection().prepareStatement(updateSql)) {
+                update.setTimestamp(1, Timestamp.from(date.atTime(12, 0).toInstant(java.time.ZoneOffset.UTC)));
+                update.setLong(2, mapId);
+                assertThat(update.executeUpdate())
+                        .as("one owned tech map id=%s must be backdated", mapId).isEqualTo(1);
             } catch (SQLException e) {
                 throw new IllegalStateException(
                         "Не вдалося змінити історичну дату техкарти id=" + mapId, e);
             }
-            assertThat(updated)
-                    .as("має бути оновлено date_time/created_at для tech map id=%s", mapId)
-                    .isPositive();
         });
-    }
-
-    private static boolean safeIdentifier(String value) {
-        return value != null && value.matches("[A-Za-z0-9_]+");
     }
 
     private List<ResourceRelocationSumViewerResponse> fetchSums(List<Long> resourceIds) {
@@ -1067,6 +1076,58 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                 .map(u -> u.setScale(6, RoundingMode.HALF_UP))
                 .mapToDouble(BigDecimal::doubleValue)
                 .sum();
+    }
+
+    private PagedResourceRelocationViewerResponse readViewer(Map<String, Object> params) {
+        Response response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_VIEWER_RELOCATIONS_GET,
+                UserRole.RESOURCE_VIEWER, params);
+        assertThat(response.statusCode()).isEqualTo(200);
+        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.RESOURCE_VIEWER_RELOCATIONS_GET);
+        Allure.addAttachment("BOM viewer " + params, "application/json", response.asPrettyString(), ".json");
+        return response.as(PagedResourceRelocationViewerResponse.class);
+    }
+
+    private void assertHistoricalAtomicity(RelocationResponse sent, Long resourceId, Long componentId,
+                                            double amount, LocalDate end, String label) {
+        Map<String, Object> componentParams = viewerParams(List.of(componentId));
+        componentParams.put("end", end.toString());
+        Map<String, Object> rootParams = viewerParams(List.of(resourceId));
+        rootParams.put("end", end.toString());
+        var component = readViewer(componentParams);
+        var root = readViewer(rootParams);
+        evidence(label, Map.of("relocation", sent, "components", component, "root", root));
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(rowsForRelocation(component.getContent(), sent.getId())).as(label + " component rows").isEmpty();
+        softly.assertThat(amountOf(component.getSums(), componentId)).as(label + " component sum").isZero();
+        var roots = rowsForRelocation(root.getContent(), sent.getId());
+        softly.assertThat(roots).as(label + " root rows").hasSize(1);
+        if (roots.size() == 1) {
+            softly.assertThat(roots.getFirst().getIsProduct()).as(label + " atomic root").isFalse();
+            softly.assertThat(roots.getFirst().getAmount().doubleValue()).isCloseTo(amount, within(0.001));
+        }
+        softly.assertThat(amountOf(root.getSums(), resourceId)).as(label + " root sum").isCloseTo(amount, within(0.001));
+        softly.assertAll();
+    }
+
+    private void assertStoredProduction(Long id, Long inputId, double quantity, double usage, String batch) {
+        Response response = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.ADMIN,
+                null, id, productionStorageId);
+        assertThat(response.statusCode()).isEqualTo(200);
+        Allure.addAttachment("Stored production " + id, "application/json", response.asPrettyString(), ".json");
+        var production = response.as(ManufacturingItemResponse.class);
+        assertThat(production.getAmount()).isEqualTo(quantity);
+        assertThat(production.getBatchNumber()).isEqualTo(batch);
+        assertThat(production.getInput()).filteredOn(i -> inputId.equals(i.getResource().getId()))
+                .singleElement().satisfies(i -> assertThat(i.getAmount()).isEqualTo(usage));
+    }
+
+    private void evidence(String label, Object value) {
+        try {
+            Allure.addAttachment(label, "application/json", new ObjectMapper().findAndRegisterModules()
+                    .writerWithDefaultPrettyPrinter().writeValueAsString(value), ".json");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     private static String uniqueSuffix() {

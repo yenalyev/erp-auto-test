@@ -94,8 +94,8 @@ public class ProductionGroupApiTest extends BaseFunctionalTest {
         } finally {
             try {
                 if (users != null) {
-                    apiExecutor.evictSessionForRole(UserRole.OWNER_1);
-                    apiExecutor.evictSessionForRole(UserRole.OWNER_2);
+                    apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
+                    apiExecutor.restoreDefaultSessionForRole(UserRole.SECONDARY_LOCATION_OWNER);
                     users.deactivateTrackedUsers();
                 }
                 if (mapId != 0) {
@@ -362,11 +362,11 @@ public class ProductionGroupApiTest extends BaseFunctionalTest {
         assertThat(access.hasEffectivePermission(first.userId(), firstPermission, otherGroup.getId())).isFalse();
         assertThat(access.hasEffectivePermission(second.userId(), secondPermission, otherGroup.getId())).isTrue();
         assertThat(access.hasEffectivePermission(second.userId(), secondPermission, group)).isFalse();
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, first.username(), first.password());
-        apiExecutor.setSessionForRole(UserRole.OWNER_2, second.username(), second.password());
-        assertThat(ok(apiExecutor.execute(PRODUCTION_DELEGATION_QUEUE, UserRole.OWNER_1))
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, first.username(), first.password());
+        apiExecutor.setSessionForRole(UserRole.SECONDARY_LOCATION_OWNER, second.username(), second.password());
+        assertThat(ok(apiExecutor.execute(PRODUCTION_DELEGATION_QUEUE, UserRole.PRIMARY_LOCATION_OWNER))
                 .jsonPath().getList("id", Long.class)).containsExactly(id);
-        assertThat(ok(apiExecutor.execute(PRODUCTION_DELEGATION_QUEUE, UserRole.OWNER_2))
+        assertThat(ok(apiExecutor.execute(PRODUCTION_DELEGATION_QUEUE, UserRole.SECONDARY_LOCATION_OWNER))
                 .jsonPath().getList("$" )).isEmpty();
         Map<String, Object> before = snapshot();
         for (ApiEndpointDefinition endpoint : List.of(PRODUCTION_DELEGATION_GET_PLAN,
@@ -374,20 +374,20 @@ public class ProductionGroupApiTest extends BaseFunctionalTest {
             Object body = endpoint == PRODUCTION_DELEGATION_GET_PLAN ? null
                     : endpoint == PRODUCTION_DELEGATION_ANSWER
                     ? Map.of("baseVersion", version(id), "blocks", plan(produce(member1, 10)).getBlocks()) : plan();
-            assertThat(apiExecutor.execute(endpoint, UserRole.OWNER_2, body, id).statusCode())
+            assertThat(apiExecutor.execute(endpoint, UserRole.SECONDARY_LOCATION_OWNER, body, id).statusCode())
                     .as("Foreign group: %s", endpoint).isEqualTo(403);
         }
-        assertThat(apiExecutor.execute(PRODUCTION_ORDER_PUT_UPDATE, UserRole.OWNER_1, createRequest, orderId)
+        assertThat(apiExecutor.execute(PRODUCTION_ORDER_PUT_UPDATE, UserRole.PRIMARY_LOCATION_OWNER, createRequest, orderId)
                 .statusCode()).isEqualTo(403);
-        assertThat(apiExecutor.execute(PRODUCTION_ORDER_DELETE, UserRole.OWNER_1, null, orderId)
+        assertThat(apiExecutor.execute(PRODUCTION_ORDER_DELETE, UserRole.PRIMARY_LOCATION_OWNER, null, orderId)
                 .statusCode()).isEqualTo(403);
         assertThat(snapshot()).isEqualTo(before);
-        ok(apiExecutor.execute(PRODUCTION_DELEGATION_GET_PLAN, UserRole.OWNER_1, null, id));
-        assertThat(apiExecutor.execute(PRODUCTION_DELEGATION_ANSWER, UserRole.OWNER_1,
+        ok(apiExecutor.execute(PRODUCTION_DELEGATION_GET_PLAN, UserRole.PRIMARY_LOCATION_OWNER, null, id));
+        assertThat(apiExecutor.execute(PRODUCTION_DELEGATION_ANSWER, UserRole.PRIMARY_LOCATION_OWNER,
                 Map.of("baseVersion", version(id), "blocks", plan(produce(outside, 10)).getBlocks()), id)
                 .statusCode()).isEqualTo(400);
         assertThat(snapshot()).isEqualTo(before);
-        ok(apiExecutor.execute(PRODUCTION_DELEGATION_ANSWER, UserRole.OWNER_1,
+        ok(apiExecutor.execute(PRODUCTION_DELEGATION_ANSWER, UserRole.PRIMARY_LOCATION_OWNER,
                 Map.of("baseVersion", version(id), "blocks", plan(produce(member1, 10)).getBlocks()), id));
         assertThat(requestIds()).isEmpty();
     }

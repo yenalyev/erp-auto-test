@@ -15,7 +15,10 @@ public class ResourceResponse {
         private Long id;
         private String name;
         private Boolean active;
+        private Boolean nonSeries;
         private MeasurementUnitResponse unit;
         private SimpleEntityResponse category;
         private String imagePath;
+        private Long productWeight;
+        private String productWeightSource;
 }

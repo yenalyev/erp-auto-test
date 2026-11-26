@@ -61,8 +61,8 @@ public class TechnologicalMapFixture extends BaseFixture {
         ensureTechMapResources(REQUIRED_RESOURCES);
     }
 
-    public Long getOwner1StorageId() {
-        return ConfigProvider.getOwner1StorageId();
+    public Long getPrimaryTestLocationId() {
+        return ConfigProvider.getPrimaryTestLocationId();
     }
 
     /**
@@ -169,7 +169,7 @@ public class TechnologicalMapFixture extends BaseFixture {
                 setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
             }
         } else {
-            setMode(getOwner1StorageId(), StorageTechnologicalMapMode.EDIT_ALLOWED);
+            setMode(getPrimaryTestLocationId(), StorageTechnologicalMapMode.EDIT_ALLOWED);
         }
 
         Response response = apiExecutor.execute(
@@ -344,7 +344,7 @@ public class TechnologicalMapFixture extends BaseFixture {
 
     @Step("API: GET technological-maps з query-фільтрами")
     public List<TechnologicalMapResponse> listByQuery(TechnologicalMapListQuery query) {
-        return listByQuery(UserRole.OWNER_1, query);
+        return listByQuery(UserRole.PRIMARY_LOCATION_OWNER, query);
     }
 
     @Step("{role}: GET technological-maps з query-фільтрами")
@@ -364,14 +364,14 @@ public class TechnologicalMapFixture extends BaseFixture {
 
     @Step("API: GET tag-statistics для tech maps")
     public List<ProductionProcessTagStatisticResponse> getTagStatistics(TechnologicalMapListQuery query) {
-        return getTagStatistics(UserRole.OWNER_1, query);
+        return getTagStatistics(UserRole.PRIMARY_LOCATION_OWNER, query);
     }
 
     public List<ProductionProcessTagStatisticResponse> getTagStatistics(UserRole role, TechnologicalMapListQuery query) {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.TECH_MAP_TAG_STATISTICS_GET,
                 role,
-                query.toQueryParams());
+                query.toTagStatisticsQueryParams());
         validateSuccess(response, "Get technological map tag statistics");
         return DatabaseIntegrityValidator.extractList(response, ProductionProcessTagStatisticResponse.class);
     }
@@ -380,7 +380,7 @@ public class TechnologicalMapFixture extends BaseFixture {
     public Collection<String> getTechnologicalMapTags(long storageId) {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.APP_CONFIG_TECHNOLOGICAL_MAP_TAGS_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 String.valueOf(storageId));
         validateSuccess(response, "Get technological map tags catalog");
         List<String> tags = response.jsonPath().getList("$", String.class);
@@ -486,7 +486,7 @@ public class TechnologicalMapFixture extends BaseFixture {
             throw new IllegalStateException("SHARED_AVAILABLE_RESOURCES missing or too small");
         }
         return TechnologicalMapDataFactory
-                .createProductionTechMap(resources, getOwner1StorageId())
+                .createProductionTechMap(resources, getPrimaryTestLocationId())
                 .build();
     }
 

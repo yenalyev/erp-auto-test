@@ -45,7 +45,7 @@ SUT: backend `tk`, frontend `tk-ui`. Автотести: `erp-auto-test`.
 | **Auto-forward** | Після FINISHED (або AUTO_FINISHED) видачі на attached CREW stock зараховується на FLY_POINT; CREW ≈ 0 |
 | **Proxy (цільовий контракт)** | PUT `/storages/{crewId}/inventory` для attached CREW **має** мутувати parent FLY_POINT |
 | **CREWS region** | Область видимості `accessMode=CREWS` (локації UNIT/FP/CREW + members) |
-| **Crew-Manager** | Роль з `inventory-list::{crew}::read` / правами conduct на екіпажі (`UserRole.CREW_MANAGER`, username `argument` у конфігу) |
+| **Crew-Manager** | Тимчасовий користувач із `inventory-list::{crew}::read` і правом проведення інвентаризації на екіпажі |
 
 ### 1.2. Ієрархія локацій (типові fixture)
 
@@ -56,7 +56,7 @@ UNIT (батьківський підрозділ)
 └── CREW (unattached)                 ← prepareSingleCrewScenario
 ```
 
-`CrewRegionFixture` створює CREWS region на UNIT, додає locations (unit, fp, crew) і members (OWNER_1 storage тощо).
+`CrewRegionFixture` створює область CREWS для тестового UNIT, додає локації UNIT, FLY_POINT і CREW та реєструє тестовий склад учасника.
 
 ### 1.3. Життєвий цикл сесії
 
@@ -118,14 +118,14 @@ Inventory PUT (`StorageItemFacade.inventory`) такого resolve **немає*
 
 ### 2.4. RBAC (ролі в автотестах)
 
-Конфіг: `UserRole.ADMIN`, `OWNER_1` (alkatras), `OWNER_2` (bar), `CREW_MANAGER` (argument).
+ADMIN створює локації й область сценарію. Для рольових сценаріїв фікстура використовує створених під час прогону керівника складу-учасника, оператора інвентаризації екіпажу й керівника окремої локації без членства у цій області. Кожен актор отримує гранти на локації своєї ролі.
 
-| Дія | ADMIN | OWNER_1 у CREWS | Crew-Manager | OWNER_2 / outsider |
+| Дія | ADMIN | Керівник складу-учасника CREWS | Crew-Manager | Керівник сторонньої локації |
 |-----|-------|-----------------|--------------|---------------------|
 | GET `/inventory/crews` STOCK/INCOME | ✓ | ✓ (своя область) | ✓ | обмежено / порожньо |
 | GET `/storages/{crew}/inventory` | ✓ | часто **403** без `inventory-list::{crew}` (див. AC-04) | ✓ | 403/404 |
 | GET `/storages/{fp}/inventory` | ✓ | за BU / region | за grants | 403 |
-| PUT status open/close | ✓ | OWNER_2 на чужий CREW — ✗ | ✓ (CREWS) | 403 |
+| PUT status open/close | ✓ | за правами локації | ✓ (CREWS) | 403 |
 | PUT inventory (open) | ✓ | за правами | ✓ | 403 |
 
 Деталі — AC-04…07, AC-21 і відповідні TC.
@@ -225,7 +225,7 @@ flowchart TD
 
 **TCM:** `GET /storages/inventory/crews?requestType=STOCK` показує amount після видачі UNIT→CREW.
 
-**Сценарій:** OWNER_1 send amount=N → FINISHED/AUTO; звіт містить рядок crew+resource з amount≈N.
+**Сценарій:** керівник тестового складу видає N одиниць → FINISHED/AUTO; звіт містить рядок crew+resource з amount≈N.
 
 **Факт:** OK.
 
@@ -253,11 +253,11 @@ flowchart TD
 
 ---
 
-### AC-04 — OWNER_1 без direct read
+### AC-04 — Керівник складу без прямого читання екіпажу
 
-**TCM:** OWNER_1 не має `inventory-list::{crew}::read` → GET direct inventory заборонено (403).
+**TCM:** керівник складу без гранту `inventory-list::{crew}::read` отримує 403 на GET прямої інвентаризації екіпажу.
 
-**Сценарій:** unattached CREW у області CREWS після видачі; `GET /storages/{crewId}/inventory` як OWNER_1.
+**Сценарій:** unattached CREW у області CREWS після видачі; `GET /storages/{crewId}/inventory` від керівника тестового складу.
 
 **Факт:** OK — Business_Unit_Owner має лише `inventory-list::{business_unit_id}::read`, без crew-scoped perm (на відміну від Crew-Manager). Staging 2026-07-27: **PASS** (`GET …/inventory` → 403).
 
@@ -269,7 +269,7 @@ flowchart TD
 
 **TCM:** Crew-Manager читає direct inventory; може open + PUT.
 
-**Факт:** OK (потрібен користувач `argument` / `CREW_MANAGER` у Keycloak).
+**Передумова:** створити тимчасового оператора з потрібними правами в області CREWS.
 
 **Автотести:** `TC-CREW-INV-007b`, `TC-CREW-INV-015`.
 
@@ -281,8 +281,8 @@ flowchart TD
 
 | Підкейс | Опис | TC |
 |---------|------|-----|
-| OWNER_2 | Crew у області OWNER_1 | `TC-CREW-INV-008` |
-| OWNER_1 | Окремий UNIT+CREW **без** CREWS region / без member | `TC-CREW-INV-008B` |
+| Керівник сторонньої локації | Екіпаж у тестовій області іншого керівника | `TC-CREW-INV-008` |
+| Керівник тестового складу | Окремий UNIT і CREW без спільної області або членства в ній | `TC-CREW-INV-008B` |
 
 **Факт:** OK. TCM automation id нормалізується до `TC-CREW-INV-008B`; у коді `@TestCaseId("TC-CREW-INV-008B")`.
 
@@ -290,7 +290,7 @@ flowchart TD
 
 ### AC-07 — Session open RBAC + closed PUT
 
-**TCM:** ADMIN відкриває session; OWNER_2 на чужий crew — ні; PUT при closed → 403.
+**TCM:** ADMIN відкриває сесію. Керівник сторонньої локації отримує відмову для чужого екіпажу. PUT при закритій сесії → 403.
 
 **Автотести:** `TC-CREW-INV-009` (open RBAC), `TC-CREW-INV-014` (closed → 403).
 
@@ -754,5 +754,5 @@ mvn test -Denv=dev -Dsuite=crew-fly-inventory-ui
 | 2026-07-25 | Перша повна версія SSOT: API/UI, AC expected vs fact, AC-18 staging evidence, карта TC, suite |
 | 2026-07-25 | Розширення: повні секції AC, бізнес-потоки, повні таблиці TC, gaps G1–G5 |
 | 2026-07-25 | Повний текст перенесено в TCM feature documentation (REQ-CREW-003); репо — дзеркало |
-| 2026-07-27 | AC-04: TC-CREW-INV-007 вирівняно під TCM (OWNER_1 direct GET → 403); метод `owner1DeniedDirectCrewInventoryWithoutInventoryListPerm` |
+| 2026-07-27 | AC-04: TC-CREW-INV-007 вирівняно під TCM (прямий GET керівника складу → 403); метод `owner1DeniedDirectCrewInventoryWithoutInventoryListPerm` |
 | 2026-09-02 | AC-26: лоадінг `/fly-point-dashboard` (спінер vs таблиця Залишків); TC-UI-FLY-LOAD-* / TC-FLY-DASH-* |

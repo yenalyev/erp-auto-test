@@ -61,12 +61,12 @@ public class ProductionTest extends BaseFunctionalTest {
     public void setupProductionTest() {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         StorageResponse storage = storageFixture.createProductionStorage(
-                ConfigProvider.getOwner1StorageId(), "prd-isolated-");
+                ConfigProvider.getPrimaryTestLocationId(), "prd-isolated-");
         storageId = storage.getId();
         userFixture = new UserFixture(testContext, apiExecutor);
         UserFixture.BusinessActor owner = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, owner.username(), owner.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, owner.username(), owner.password());
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         productionFixture.prepareContext(storageId);
         techMap = testContext.get(ContextKey.PRODUCTION_TECH_MAP);
@@ -108,7 +108,7 @@ public class ProductionTest extends BaseFunctionalTest {
             }
         }
         if (apiExecutor != null) {
-            apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         }
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
@@ -150,12 +150,12 @@ public class ProductionTest extends BaseFunctionalTest {
 
         Set<Long> trackedResources = Set.of(inputResourceId1, inputResourceId2, outputResourceId);
         ProductionStockAssertions.StockSnapshot stockBefore = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, trackedResources, "до виробництва");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, trackedResources, "до виробництва");
 
         Response response = Allure.step("POST create production", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.PRODUCTION_POST_CREATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         request,
                         String.valueOf(storageId))
         );
@@ -176,7 +176,7 @@ public class ProductionTest extends BaseFunctionalTest {
         Allure.step("Verify production appears in list", () -> {
             Response listResponse = apiExecutor.execute(
                     ApiEndpointDefinition.PRODUCTION_GET_ALL_BY_STORE_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     String.valueOf(storageId));
             List<ManufacturingItemResponse> list = DatabaseIntegrityValidator.extractList(
                     listResponse, ManufacturingItemResponse.class);
@@ -186,7 +186,7 @@ public class ProductionTest extends BaseFunctionalTest {
         Allure.step("Verify GET by id", () -> {
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.PRODUCTION_GET_BY_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     null,
                     item.getId(),
                     storageId);
@@ -197,7 +197,7 @@ public class ProductionTest extends BaseFunctionalTest {
         });
 
         ProductionStockAssertions.StockSnapshot stockAfter = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, trackedResources, "після виробництва");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, trackedResources, "після виробництва");
 
         double inputCoef1 = techMap.getInput().get(0).getAmount();
         double inputCoef2 = techMap.getInput().get(1).getAmount();
@@ -221,7 +221,7 @@ public class ProductionTest extends BaseFunctionalTest {
         ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(techMap, 3.0);
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.PRODUCTION_POST_CREATE,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 request,
                 String.valueOf(storageId));
         assertThat(response.statusCode()).isEqualTo(200);
@@ -262,7 +262,7 @@ public class ProductionTest extends BaseFunctionalTest {
         Response response = Allure.step("POST invalid: " + scenario, () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.PRODUCTION_POST_CREATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         request,
                         String.valueOf(storageId))
         );
@@ -303,14 +303,14 @@ public class ProductionTest extends BaseFunctionalTest {
         long countBefore = getProductionListSize();
         Set<Long> tracked = trackedResources();
         ProductionStockAssertions.StockSnapshot stockBefore = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "до відхиленого виробництва");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "до відхиленого виробництва");
 
         Response response = Allure.step(String.format(
                 "POST create production amount=%.0f (потрібно сировини > залишку; maxAffordable=%.2f)",
                 excessiveAmount, maxAffordable), () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.PRODUCTION_POST_CREATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         request,
                         String.valueOf(storageId))
         );
@@ -329,7 +329,7 @@ public class ProductionTest extends BaseFunctionalTest {
 
         Allure.step("Verify stock unchanged", () -> {
             ProductionStockAssertions.StockSnapshot stockAfter = ProductionStockAssertions.capture(
-                    apiExecutor, storageId, UserRole.OWNER_1, tracked, "після відхиленого виробництва");
+                    apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після відхиленого виробництва");
             ProductionStockAssertions.assertDelta(stockBefore, stockAfter, Map.of(
                     inputResourceId1, 0.0,
                     inputResourceId2, 0.0,
@@ -357,14 +357,14 @@ public class ProductionTest extends BaseFunctionalTest {
 
         Response createResponse = apiExecutor.execute(
                 ApiEndpointDefinition.PRODUCTION_POST_CREATE,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 request,
                 String.valueOf(storageId));
         assertThat(createResponse.statusCode()).isEqualTo(200);
 
         List<StorageItemBatchResponse> batches = Allure.step("GET produced batches", () ->
                 ProductionStockAssertions.queryBatches(
-                        apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, true, null)
+                        apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, true, null)
         );
 
         assertThat(batches).isNotNull();
@@ -405,12 +405,12 @@ public class ProductionTest extends BaseFunctionalTest {
 
         Set<Long> tracked = trackedResources();
         ProductionStockAssertions.StockSnapshot stockBaseline = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "базовий знімок перед сценарієм");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "базовий знімок перед сценарієм");
 
         ManufacturingItemResponse first = Allure.step(String.format(
                 "Крок 1: створити виробництво %.0f од. → партія «%s»", firstAmount, batchNumber), () -> {
             ManufacturingItemResponse created = productionFixture.createAs(
-                    UserRole.OWNER_1, storageId, techMap, firstAmount, batchNumber);
+                    UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, firstAmount, batchNumber);
             Allure.parameter("productionId1", created.getId());
             Allure.step(String.format(
                     "Списання сировини: компонент id=%d × %.0f × %.1f = %.0f од.; "
@@ -424,7 +424,7 @@ public class ProductionTest extends BaseFunctionalTest {
         });
 
         ProductionBatchAssertions.BatchSnapshot batchAfterFirst = ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                 "після 1-го виробництва");
         ProductionBatchAssertions.assertProducedBatchAmount(
                 new ProductionBatchAssertions.BatchSnapshot(batchNumber, 0, outputResourceId),
@@ -433,7 +433,7 @@ public class ProductionTest extends BaseFunctionalTest {
                 "після першого запису журналу");
 
         ProductionStockAssertions.StockSnapshot stockAfterFirst = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після 1-го виробництва");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після 1-го виробництва");
         ProductionStockAssertions.assertDelta(stockBaseline, stockAfterFirst, Map.of(
                 inputResourceId1, -firstAmount * inputCoef1,
                 inputResourceId2, -firstAmount * inputCoef2,
@@ -444,7 +444,7 @@ public class ProductionTest extends BaseFunctionalTest {
                 "Крок 2: створити друге виробництво %.0f од. з тією ж партією «%s»", secondAmount, batchNumber),
                 () -> {
                     ManufacturingItemResponse created = productionFixture.createAs(
-                            UserRole.OWNER_1, storageId, techMap, secondAmount, batchNumber);
+                            UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, secondAmount, batchNumber);
                     Allure.parameter("productionId2", created.getId());
                     Allure.step(String.format(
                             "Додаткове списання: компонент id=%d −%.0f од., компонент id=%d −%.0f од.",
@@ -457,7 +457,7 @@ public class ProductionTest extends BaseFunctionalTest {
                 });
 
         ProductionBatchAssertions.BatchSnapshot batchAfterSecond = ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                 "після 2-го виробництва");
 
         ProductionBatchAssertions.assertProducedBatchIncreasedBy(
@@ -465,7 +465,7 @@ public class ProductionTest extends BaseFunctionalTest {
                 "другий запис журналу додає обсяг до існуючої партії, а не створює нову");
 
         ProductionStockAssertions.StockSnapshot stockAfterSecond = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після 2-го виробництва");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після 2-го виробництва");
         ProductionStockAssertions.assertDelta(stockAfterFirst, stockAfterSecond, Map.of(
                 inputResourceId1, -secondAmount * inputCoef1,
                 inputResourceId2, -secondAmount * inputCoef2,
@@ -484,7 +484,7 @@ public class ProductionTest extends BaseFunctionalTest {
     })
     @Story("Update production amount")
     @Description("""
-            Керівник виробництва (OWNER_1) змінює обсяг існуючого запису:
+            Керівник виробництва (PRIMARY_LOCATION_OWNER) змінює обсяг існуючого запису:
             спочатку збільшення 3→5 од., потім зменшення 5→2 од.
             Перевіряється корекція produced-партії та залишків сировини/продукції.
             """)
@@ -500,14 +500,14 @@ public class ProductionTest extends BaseFunctionalTest {
 
         Set<Long> tracked = trackedResources();
         ProductionStockAssertions.StockSnapshot stockBefore = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "до створення");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "до створення");
 
         ManufacturingItemResponse created = Allure.step(String.format(
                 "Крок 1: створити виробництво %.0f од., партія «%s»", createAmount, batchNumber), () ->
-                productionFixture.createAs(UserRole.OWNER_1, storageId, techMap, createAmount, batchNumber));
+                productionFixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, createAmount, batchNumber));
 
         ProductionStockAssertions.StockSnapshot stockAfterCreate = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після створення (3 од.)");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після створення (3 од.)");
         ProductionStockAssertions.assertDelta(stockBefore, stockAfterCreate, Map.of(
                 inputResourceId1, -createAmount * inputCoef1,
                 inputResourceId2, -createAmount * inputCoef2,
@@ -515,7 +515,7 @@ public class ProductionTest extends BaseFunctionalTest {
         ), outputResourceId);
 
         ProductionBatchAssertions.BatchSnapshot batchAfterCreate = ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                 "після створення");
 
         ManufacturingItemResponse increased = Allure.step(String.format(
@@ -529,13 +529,13 @@ public class ProductionTest extends BaseFunctionalTest {
                     "Очікуване додаткове нарахування продукції id=%d +%.0f од. у партію «%s»",
                     outputResourceId, (increaseTo - createAmount) * outputCoef, batchNumber));
             return productionFixture.updateAs(
-                    UserRole.OWNER_1, created.getId(), storageId, techMap, increaseTo, batchNumber);
+                    UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId, techMap, increaseTo, batchNumber);
         });
 
         assertThat(increased.getAmount()).isEqualTo(increaseTo);
 
         ProductionStockAssertions.StockSnapshot stockAfterIncrease = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після збільшення до 5 од.");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після збільшення до 5 од.");
         ProductionStockAssertions.assertDelta(stockAfterCreate, stockAfterIncrease, Map.of(
                 inputResourceId1, -(increaseTo - createAmount) * inputCoef1,
                 inputResourceId2, -(increaseTo - createAmount) * inputCoef2,
@@ -543,7 +543,7 @@ public class ProductionTest extends BaseFunctionalTest {
         ), outputResourceId);
 
         ProductionBatchAssertions.BatchSnapshot batchAfterIncrease = ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                 "після збільшення");
         ProductionBatchAssertions.assertProducedBatchAmount(
                 batchAfterCreate, batchAfterIncrease, increaseTo * outputCoef,
@@ -560,13 +560,13 @@ public class ProductionTest extends BaseFunctionalTest {
                     "Очікуване зменшення продукції id=%d −%.0f од. у партії «%s»",
                     outputResourceId, (increaseTo - decreaseTo) * outputCoef, batchNumber));
             return productionFixture.updateAs(
-                    UserRole.OWNER_1, created.getId(), storageId, techMap, decreaseTo, batchNumber);
+                    UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId, techMap, decreaseTo, batchNumber);
         });
 
         assertThat(decreased.getAmount()).isEqualTo(decreaseTo);
 
         ProductionStockAssertions.StockSnapshot stockAfterDecrease = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після зменшення до 2 од.");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після зменшення до 2 од.");
         ProductionStockAssertions.assertDelta(stockAfterIncrease, stockAfterDecrease, Map.of(
                 inputResourceId1, (increaseTo - decreaseTo) * inputCoef1,
                 inputResourceId2, (increaseTo - decreaseTo) * inputCoef2,
@@ -574,7 +574,7 @@ public class ProductionTest extends BaseFunctionalTest {
         ), outputResourceId);
 
         ProductionBatchAssertions.BatchSnapshot batchAfterDecrease = ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                 "після зменшення");
         ProductionBatchAssertions.assertProducedBatchAmount(
                 batchAfterIncrease, batchAfterDecrease, decreaseTo * outputCoef,
@@ -591,7 +591,7 @@ public class ProductionTest extends BaseFunctionalTest {
     @Story("Delete production")
     @Description("""
             Створено виробництво з унікальним номером партії.
-            OWNER_1 видаляє запис → produced-партія зникає,
+            PRIMARY_LOCATION_OWNER видаляє запис → produced-партія зникає,
             сировина повертається на склад, готова продукція списується.
             """)
     @Severity(SeverityLevel.CRITICAL)
@@ -604,18 +604,18 @@ public class ProductionTest extends BaseFunctionalTest {
 
         Set<Long> tracked = trackedResources();
         ProductionStockAssertions.StockSnapshot stockBefore = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "до створення");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "до створення");
 
         ManufacturingItemResponse created = Allure.step(String.format(
                 "Крок 1: створити виробництво %.0f од., унікальна партія «%s»", amount, batchNumber), () ->
-                productionFixture.createAs(UserRole.OWNER_1, storageId, techMap, amount, batchNumber));
+                productionFixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, amount, batchNumber));
 
         ProductionBatchAssertions.captureProducedBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                 "після створення — партія існує");
 
         ProductionStockAssertions.StockSnapshot stockAfterCreate = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після створення");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після створення");
         ProductionStockAssertions.assertDelta(stockBefore, stockAfterCreate, Map.of(
                 inputResourceId1, -amount * inputCoef1,
                 inputResourceId2, -amount * inputCoef2,
@@ -633,10 +633,10 @@ public class ProductionTest extends BaseFunctionalTest {
                 inputResourceId2, amount * inputCoef2,
                 outputResourceId, amount * outputCoef,
                 batchNumber), () ->
-                productionFixture.deleteAs(UserRole.OWNER_1, created.getId(), storageId));
+                productionFixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId));
 
         ProductionStockAssertions.StockSnapshot stockAfterDelete = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "після видалення");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "після видалення");
         ProductionStockAssertions.assertDelta(stockAfterCreate, stockAfterDelete, Map.of(
                 inputResourceId1, amount * inputCoef1,
                 inputResourceId2, amount * inputCoef2,
@@ -644,7 +644,7 @@ public class ProductionTest extends BaseFunctionalTest {
         ), outputResourceId);
 
         ProductionBatchAssertions.assertProducedBatchAbsent(
-                apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber);
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber);
 
         Allure.step("Перевірити, що запис видалено з журналу", () -> {
             long journalAfterDelete = getProductionListSize();
@@ -654,7 +654,7 @@ public class ProductionTest extends BaseFunctionalTest {
 
             Response getResponse = apiExecutor.execute(
                     ApiEndpointDefinition.PRODUCTION_GET_BY_ID,
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     null,
                     created.getId(),
                     storageId);
@@ -681,11 +681,11 @@ public class ProductionTest extends BaseFunctionalTest {
 
         ManufacturingItemResponse recordA = Allure.step(String.format(
                 "Крок 1: запис A — %.0f од., партія «%s»", amountA, batchNumber), () ->
-                productionFixture.createAs(UserRole.OWNER_1, storageId, techMap, amountA, batchNumber));
+                productionFixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, amountA, batchNumber));
 
         ManufacturingItemResponse recordB = Allure.step(String.format(
                 "Крок 2: запис B — %.0f од., та сама партія «%s»", amountB, batchNumber), () ->
-                productionFixture.createAs(UserRole.OWNER_1, storageId, techMap, amountB, batchNumber));
+                productionFixture.createAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, amountB, batchNumber));
 
         Allure.step(String.format(
                 "Крок 3: перевірка — партія «%s» = %.0f (A) + %.0f (B) = %.0f од. продукції id=%d",
@@ -697,7 +697,7 @@ public class ProductionTest extends BaseFunctionalTest {
             Allure.parameter("expectedBatchTotal", expectedBatchTotal);
 
             ProductionBatchAssertions.BatchSnapshot batch = ProductionBatchAssertions.captureProducedBatch(
-                    apiExecutor, storageId, UserRole.OWNER_1, outputResourceId, batchNumber,
+                    apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId, batchNumber,
                     "після двох записів");
 
             assertThat(batch.amount())
@@ -725,7 +725,7 @@ public class ProductionTest extends BaseFunctionalTest {
     private long getProductionListSize() {
         Response listResponse = apiExecutor.execute(
                 ApiEndpointDefinition.PRODUCTION_GET_PAGE_BY_STORE_ID,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 String.valueOf(storageId));
         return DatabaseIntegrityValidator.extractPageTotalElements(listResponse);
     }

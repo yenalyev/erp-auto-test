@@ -73,4 +73,16 @@ public class TechnologicalMapListQuery {
         }
         return params;
     }
+
+    /** tk-ui getTagStatistics sends empty search strings, without paging or selected tags. */
+    public Map<String, Object> toTagStatisticsQueryParams() {
+        Map<String, Object> params = new LinkedHashMap<>(toQueryParams());
+        params.remove("page");
+        params.remove("size");
+        params.remove("tags");
+        params.put("name", name == null ? "" : name);
+        params.put("productTerm", productTerm == null ? "" : productTerm);
+        params.put("ingredientTerm", ingredientTerm == null ? "" : ingredientTerm);
+        return params;
+    }
 }

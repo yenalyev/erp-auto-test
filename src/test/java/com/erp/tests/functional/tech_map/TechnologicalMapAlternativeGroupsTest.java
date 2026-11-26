@@ -45,7 +45,7 @@ public class TechnologicalMapAlternativeGroupsTest extends BaseFunctionalTest {
     public void setupAlternativeGroupsTest() {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
 
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
         techMapFixture.assertMode(storageId, UserRole.ADMIN, StorageTechnologicalMapMode.EDIT_ALLOWED);
@@ -68,7 +68,7 @@ public class TechnologicalMapAlternativeGroupsTest extends BaseFunctionalTest {
         }
         for (TechnologicalMapResponse map : createdMaps) {
             try {
-                techMapFixture.deactivateTechMap(UserRole.OWNER_1, map.getId(), storageId);
+                techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, map.getId(), storageId);
             } catch (Exception e) {
                 log.warn("Failed to deactivate tech map {}: {}", map.getId(), e.getMessage());
             }

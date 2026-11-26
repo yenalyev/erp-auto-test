@@ -41,8 +41,8 @@ public class AccessManagementApiTest extends BaseFunctionalTest {
         access = new AccessFixture(testContext, apiExecutor);
         users = new UserFixture(testContext, apiExecutor);
         user = users.createTestUser("access-api-");
-        allowedStorageId = ConfigProvider.getOwner1StorageId();
-        foreignStorageId = ConfigProvider.getOwner2StorageId();
+        allowedStorageId = ConfigProvider.getPrimaryTestLocationId();
+        foreignStorageId = ConfigProvider.getSecondaryTestLocationId();
         assertThat(foreignStorageId).isNotEqualTo(allowedStorageId);
     }
 

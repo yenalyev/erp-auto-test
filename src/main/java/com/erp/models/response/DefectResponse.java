@@ -36,6 +36,7 @@ public class DefectResponse {
     private Long productionProcessId;
     private SimpleEntityResponse sender;
     private Boolean isProduced;
+    private Boolean resourceNonSeries;
     @Builder.Default
     private List<DefectBatchItem> defectBatches = new ArrayList<>();
     private BigDecimal writeOffAmount;

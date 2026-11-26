@@ -31,6 +31,7 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,9 +52,11 @@ public class PlanAnalyticsUiTest extends BaseUITest {
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final List<String> METRIC_KEYS = List.of(
-            "produced", "relocated", "used", "stockTotal", "stockInRoot");
-    private static final int[] FIRST_UNIT_VALUES = {10, 4, 2, 7, 3};
-    private static final int[] SECOND_UNIT_VALUES = {5, 1, 3, 8, 6};
+            "produced", "relocated", "used", "usedPm", "usedSbs", "stockTotal", "stockInRoot");
+    private static final List<String> WIZARD_KEYS = List.of("produced", "relocated", "used", "stockTotal", "stockInRoot");
+    private static final List<String> WIZARD_LABELS = List.of("Вироблено", "Відвантажено", "Використано", "Залишок усього", PlanAnalyticsPage.STOCK_IN_ROOT_LABEL);
+    private static final int[] FIRST_UNIT_VALUES = {10, 4, 9, 2, 7, 15, 3};
+    private static final int[] SECOND_UNIT_VALUES = {5, 1, 14, 6, 8, 21, 4};
     private static final String SUPPLIER_MOU = "МОУ";
     private static final String SUPPLIER_OTHER = "Інші";
 
@@ -61,7 +64,7 @@ public class PlanAnalyticsUiTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        long storageId = ConfigProvider.getOwner1StorageId();
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         browserContext.addInitScript(
                 "localStorage.setItem('selectedStorageId', '" + storageId + "');");
@@ -75,7 +78,8 @@ public class PlanAnalyticsUiTest extends BaseUITest {
     @Description("""
             REQ-PLAN-ANL / AC-03.
             Сайдбар «Аналітика» → «Для плану». За замовчуванням — категорія «Боєприпас».
-            Пресети «Місяць» (попередній повний місяць) і «3 місяці».
+            Пресети «Місяць» (попередній повний місяць) і «3 місяці»;
+            стрілки періоду перемикають повні тримісячні блоки.
             Після вибору ресурсу — підсумки Вироблено / Відвантажено / Використано /
             Залишок усього / Залишок (Цукрарня); розгортання рядка — Цукрарня / Інші локації.
             """)
@@ -84,9 +88,8 @@ public class PlanAnalyticsUiTest extends BaseUITest {
         page.waitForLoadState();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         sidebar.openCollapsibleItem(AppSidebarPage.GROUP_ANALYTICS, AppSidebarPage.NAV_PLAN_ANALYTICS);
-
+        page.waitForURL(Pattern.compile("/analytics/plan(?:[?#].*)?$"));
         PlanAnalyticsPage analytics = new PlanAnalyticsPage(page).waitForLoaded();
-        assertThat(page.url()).contains("/analytics/plan");
         page.waitForCondition(() -> analytics.selectedCategoryNames().contains(PlanAnalyticsPage.DEFAULT_CATEGORY));
         assertThat(analytics.selectedCategoryNames()).containsExactly(PlanAnalyticsPage.DEFAULT_CATEGORY);
         assertThat(analytics.isEmptyStateVisible()).isFalse();
@@ -115,6 +118,19 @@ public class PlanAnalyticsUiTest extends BaseUITest {
                 .as("«3 місяці»: from")
                 .isEqualTo(PlanAnalyticsPage.threeFullMonthsFrom(today).toString());
         assertThat(picker.getToIso()).as("«3 місяці»: to").isEqualTo(monthTo.toString());
+
+        page.keyboard().press("Escape");
+        analytics.previousPeriod();
+        LocalDate previousBlockFrom = PlanAnalyticsPage.threeFullMonthsFrom(today).minusMonths(3);
+        LocalDate previousBlockTo = previousBlockFrom.plusMonths(3).minusDays(1);
+        picker.waitUntilRange(previousBlockFrom, previousBlockTo);
+        assertThat(picker.getFromIso()).isEqualTo(previousBlockFrom.toString());
+        assertThat(picker.getToIso()).isEqualTo(previousBlockTo.toString());
+        analytics.nextPeriod();
+        picker.waitUntilRange(PlanAnalyticsPage.threeFullMonthsFrom(today), monthTo);
+        assertThat(picker.getFromIso()).isEqualTo(PlanAnalyticsPage.threeFullMonthsFrom(today).toString());
+        assertThat(picker.getToIso()).isEqualTo(monthTo.toString());
+        analytics.attachScreenshot("TC-PLAN-ANL-UI-001 — period arrows preserve three-month blocks");
 
         picker.clickPreset(DateRangePickerComponent.PRESET_MONTH);
         picker.waitUntilRange(monthFrom, monthTo);
@@ -453,9 +469,19 @@ public class PlanAnalyticsUiTest extends BaseUITest {
     public void defaultCategoryCanBeClearedReplacedAndRestoredOnReopen() throws Exception {
         var categories = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.ADMIN);
         assertThat(categories.statusCode()).isEqualTo(200);
+        JsonNode categoryTree = JSON.readTree(categories.asString());
+        Set<Long> parentIds = new HashSet<>();
+        for (JsonNode category : categoryTree) {
+            JsonNode parent = category.path("parent").path("id");
+            if (parent.isIntegralNumber()) {
+                parentIds.add(parent.asLong());
+            }
+        }
         JsonNode other = null;
-        for (JsonNode category : JSON.readTree(categories.asString())) {
-            if (!PlanAnalyticsPage.DEFAULT_CATEGORY.equals(category.path("name").asText())) {
+        for (JsonNode category : categoryTree) {
+            String name = category.path("name").asText();
+            if (!name.isBlank() && !name.equals(PlanAnalyticsPage.DEFAULT_CATEGORY)
+                    && !name.equals("Ресурс") && !parentIds.contains(category.path("id").asLong())) {
                 other = category;
                 break;
             }
@@ -513,9 +539,9 @@ public class PlanAnalyticsUiTest extends BaseUITest {
                 break;
             }
         }
-        for (int i = 0; i < METRIC_KEYS.size(); i++) {
-            String key = METRIC_KEYS.get(i);
-            String label = PlanAnalyticsPage.TOTAL_LABELS.get(i);
+        for (int i = 0; i < WIZARD_KEYS.size(); i++) {
+            String key = WIZARD_KEYS.get(i);
+            String label = WIZARD_LABELS.get(i);
             BigDecimal expected = row == null ? BigDecimal.ZERO : row.path(key).decimalValue();
             page.waitForCondition(() -> {
                 try {

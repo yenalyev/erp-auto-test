@@ -2,23 +2,22 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.relocation.RelocationStockSeeder;
-import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.RelocationState;
 import com.erp.enums.StorageAccessMode;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.InvoiceFixture;
+import com.erp.fixtures.IsolatedRestrictedOwnerScope;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TestArtifactCleanup;
-import com.erp.models.request.StorageRequest;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.StorageRegionResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.pages.RelocationPage;
 import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.storage.StorageRegionsAllureDescriptions;
-import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.UiDownloadAssertions;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
@@ -36,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * з {@code accessMode=REGIONS}.
  *
  * <p>TC-UI-REL-011/013 — API ({@link com.erp.tests.functional.storage.RelocationInvoiceVisibilityTest}).
- * Тут лишаються UI-сценарії на workspace OWNER_2 (ПМ БАР): видача з UNIT (014) та отримання (012).
+ * Для UI-сценаріїв створюємо підрозділ у режимі REGIONS та його керівника.
  */
 @Slf4j
 @Epic("Relocation")
@@ -44,7 +43,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Story("Invoice download in visibility regions")
 public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
 
-    private static final Object OWNER2_ACCESS_LOCK = new Object();
     private static final String SCENARIO_PREFIX = "ui-inv-vis-";
     private static final double SEND_AMOUNT = 1.0;
     private static final int INVOICE_MAX_ATTEMPTS = 5;
@@ -54,10 +52,9 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
     private StorageRegionFixture regionFixture;
     private RelocationFixture relocationFixture;
     private InvoiceFixture invoiceFixture;
+    private IsolatedRestrictedOwnerScope restrictedOwnerScope;
 
-    private Long owner2StorageId;
-    private String originalOwner2AccessMode;
-    private boolean owner2AccessModeChanged;
+    private Long secondaryTestLocationId;
 
     private Long scenarioSenderId;
     private Long scenarioRecipientId;
@@ -74,14 +71,14 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         invoiceFixture = new InvoiceFixture(testContext, apiExecutor);
         relocationFixture.prepareContext();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
-        ensureOwner2RestrictedAccess();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        restrictedOwnerScope = new IsolatedRestrictedOwnerScope(storageFixture, new UserFixture(testContext, apiExecutor),
+                apiExecutor, getPlaywrightSessionProvider());
+        secondaryTestLocationId = restrictedOwnerScope.acquire();
     }
 
     @AfterClass(alwaysRun = true)
-    public void restoreOwner2AccessMode() {
-        restoreOwner2AccessIfChanged();
+    public void cleanupRestrictedOwner() {
+        if (restrictedOwnerScope != null) restrictedOwnerScope.release();
     }
 
     @AfterMethod(alwaysRun = true)
@@ -98,20 +95,20 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
     public void senderUnitCanDownloadInvoiceInTransitAndSentTabs() {
         InvoiceScenario scenario = prepareRegionsUnitSendScenario();
 
-        injectOwner2Session(owner2StorageId);
+        injectRestrictedOwnerSession(secondaryTestLocationId);
 
         String invoiceNumber = Allure.step(
-                "API (setup): № накладної після generateInvoice (OWNER_2, workspace=unit)",
+                "API: номер накладної після generateInvoice як керівник створеного підрозділу",
                 () -> {
                     RelocationResponse inTransit = relocationFixture.waitForInTransitWithInvoiceNumberAttempts(
-                            UserRole.OWNER_2,
-                            owner2StorageId,
+                            UserRole.SECONDARY_LOCATION_OWNER,
+                            secondaryTestLocationId,
                             scenario.description(),
                             INVOICE_MAX_ATTEMPTS);
                     invoiceFixture.waitUntilExistsAttempts(
-                            UserRole.OWNER_2,
+                            UserRole.SECONDARY_LOCATION_OWNER,
                             scenario.relocation().getId(),
-                            owner2StorageId,
+                            secondaryTestLocationId,
                             INVOICE_MAX_ATTEMPTS);
                     assertThat(inTransit.getCanGenerateInvoice())
                             .as("canGenerateInvoice для UNIT sender")
@@ -120,7 +117,7 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
                 });
 
         RelocationPage journal = Allure.step(
-                "UI: журнал → вкладка «В дорозі» (workspace = ПМ БАР)",
+                "UI: відкрити вкладку «В дорозі» у робочому просторі відправника",
                 () -> new RelocationPage(page)
                         .open()
                         .openInTransitTab()
@@ -134,10 +131,10 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
 
         acceptRelocationAsRecipient(scenario, UserRole.ADMIN);
 
-        Allure.step("API (setup): переміщення у журналі «Видано» (OWNER_2)", () -> {
+        Allure.step("API: переміщення в журналі «Видано» створеного підрозділу", () -> {
             RelocationResponse sentHistory = relocationFixture.waitForSentHistoryWithInvoiceNumberAttempts(
-                    UserRole.OWNER_2,
-                    owner2StorageId,
+                    UserRole.SECONDARY_LOCATION_OWNER,
+                    secondaryTestLocationId,
                     scenario.description(),
                     INVOICE_MAX_ATTEMPTS);
             assertThat(sentHistory.getState()).isEqualTo(RelocationState.FINISHED);
@@ -162,24 +159,24 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
         InvoiceScenario scenario = prepareRegionsReceiveScenario();
 
         relocationFixture.waitForInTransitWithInvoiceNumberAttempts(
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 scenario.recipientStorageId(),
                 scenario.description(),
                 INVOICE_MAX_ATTEMPTS);
 
-        acceptRelocationAsRecipient(scenario, UserRole.OWNER_2);
+        acceptRelocationAsRecipient(scenario, UserRole.SECONDARY_LOCATION_OWNER);
 
         RelocationResponse receivedHistory = Allure.step(
                 "API: № накладної у журналі «Отримано» (scope отримувача)",
                 () -> relocationFixture.waitForReceivedHistoryWithInvoiceNumberAttempts(
-                        UserRole.OWNER_2,
+                        UserRole.SECONDARY_LOCATION_OWNER,
                         scenario.recipientStorageId(),
                         scenario.description(),
                         INVOICE_MAX_ATTEMPTS));
 
         assertThat(receivedHistory.getState()).isEqualTo(RelocationState.FINISHED);
 
-        injectOwner2Session(scenario.recipientStorageId());
+        injectRestrictedOwnerSession(scenario.recipientStorageId());
 
         RelocationPage journal = Allure.step(
                 "UI: журнал → вкладка «Отримано» (workspace = локація-отримувач)",
@@ -192,28 +189,29 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
                 "TC-UI-REL-012 — received tab");
     }
 
-    /** Видача з UNIT OWNER_2 → ephemeral recipient у FULL_ACCESS region (як ручний UI з ПМ БАР). */
+    /** Видача зі створеного підрозділу до створеного отримувача в області FULL_ACCESS. */
     private InvoiceScenario prepareRegionsUnitSendScenario() {
-        StorageResponse regionAnchor = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
+        StorageResponse regionAnchor = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId);
         StorageResponse recipientStorage = storageFixture.createUniqueStorage(SCENARIO_PREFIX + "to-");
 
         StorageRegionResponse region = regionFixture.createRegion(
                 regionAnchor, StorageAccessMode.FULL_ACCESS, SCENARIO_PREFIX + "unit-");
         regionFixture.addRegionLocations(region.getId(), recipientStorage.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
+        apiExecutor.evictSessionForRole(UserRole.SECONDARY_LOCATION_OWNER);
 
         Long resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         RelocationStockSeeder.receiveFromSupplier(
-                apiExecutor, UserRole.OWNER_2, owner2StorageId, Map.of(resourceId, 50.0));
+                apiExecutor, UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, Map.of(resourceId, 50.0));
 
         scenarioDescription = SCENARIO_PREFIX + "unit-" + System.currentTimeMillis();
-        scenarioSenderId = owner2StorageId;
+        scenarioSenderId = secondaryTestLocationId;
         scenarioRecipientId = recipientStorage.getId();
         scenarioFinished = false;
 
         RelocationResponse sent = relocationFixture.createSendWithInvoice(
-                UserRole.OWNER_2,
-                owner2StorageId,
+                UserRole.SECONDARY_LOCATION_OWNER,
+                secondaryTestLocationId,
                 recipientStorage.getId(),
                 resourceId,
                 SEND_AMOUNT,
@@ -221,21 +219,22 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
         scenarioRelocationId = sent.getId();
 
         return new InvoiceScenario(
-                owner2StorageId,
+                secondaryTestLocationId,
                 recipientStorage,
                 scenarioDescription,
                 sent);
     }
 
-    /** Видача з локації області → підрозділ OWNER_2 (отримувач у REGIONS). */
+    /** Видача з локації області до створеного підрозділу-отримувача в режимі REGIONS. */
     private InvoiceScenario prepareRegionsReceiveScenario() {
-        StorageResponse recipientStorage = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
+        StorageResponse recipientStorage = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId);
         StorageResponse senderInRegion = storageFixture.createUniqueStorage(SCENARIO_PREFIX + "from-");
 
         StorageRegionResponse region = regionFixture.createRegion(
                 recipientStorage, StorageAccessMode.FULL_ACCESS, SCENARIO_PREFIX + "recv-reg-");
         regionFixture.addRegionLocations(region.getId(), senderInRegion.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
+        apiExecutor.evictSessionForRole(UserRole.SECONDARY_LOCATION_OWNER);
 
         Long resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         RelocationStockSeeder.receiveFromSupplier(
@@ -243,13 +242,13 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
 
         scenarioDescription = SCENARIO_PREFIX + "recv-" + System.currentTimeMillis();
         scenarioSenderId = senderInRegion.getId();
-        scenarioRecipientId = owner2StorageId;
+        scenarioRecipientId = secondaryTestLocationId;
         scenarioFinished = false;
 
         RelocationResponse sent = relocationFixture.createSendWithInvoice(
                 UserRole.ADMIN,
                 senderInRegion.getId(),
-                owner2StorageId,
+                secondaryTestLocationId,
                 resourceId,
                 SEND_AMOUNT,
                 scenarioDescription);
@@ -359,46 +358,11 @@ public class RelocationInvoiceVisibilityUiTest extends BaseUITest {
         scenarioFinished = false;
     }
 
-    private void injectOwner2Session(long selectedStorageId) {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_2.getUsername(), UserRole.OWNER_2.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');");
-    }
-
-    private void ensureOwner2RestrictedAccess() {
-        synchronized (OWNER2_ACCESS_LOCK) {
-            StorageResponse owner2Storage = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
-            originalOwner2AccessMode = owner2Storage.getAccessMode();
-            if (!StorageAccessMode.REGIONS.name().equals(originalOwner2AccessMode)) {
-                StorageRequest update = StorageDataFactory.withAccessMode(
-                        owner2Storage, StorageAccessMode.REGIONS);
-                storageFixture.update(UserRole.ADMIN, owner2StorageId, update);
-                owner2AccessModeChanged = true;
-                log.info("OWNER_2 storage {} set to REGIONS for invoice visibility UI tests", owner2StorageId);
-            }
-        }
-    }
-
-    private void restoreOwner2AccessIfChanged() {
-        if (!owner2AccessModeChanged || originalOwner2AccessMode == null) {
-            return;
-        }
-        synchronized (OWNER2_ACCESS_LOCK) {
-            try {
-                StorageResponse current = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
-                StorageRequest restore = StorageDataFactory.withAccessMode(
-                        current, StorageAccessMode.valueOf(originalOwner2AccessMode));
-                storageFixture.update(UserRole.ADMIN, owner2StorageId, restore);
-                log.info("OWNER_2 storage {} accessMode restored to {}", owner2StorageId, originalOwner2AccessMode);
-            } catch (Exception e) {
-                log.warn("Failed to restore OWNER_2 storage accessMode: {}", e.getMessage());
-            }
-        }
+    private void injectRestrictedOwnerSession(long selectedStorageId) {
+        UserRole owner = UserRole.SECONDARY_LOCATION_OWNER;
+        browserContext.clearCookies();
+        injectSessionCookies(cachedSessionCookies(owner), sessionCookieDomain());
+        injectWorkspaceView(owner, selectedStorageId);
     }
 
     private record InvoiceScenario(

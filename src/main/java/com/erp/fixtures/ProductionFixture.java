@@ -39,16 +39,22 @@ public class ProductionFixture extends BaseFixture {
 
     private final TechnologicalMapFixture techMapFixture;
     private final ResourceFixture resourceFixture;
+    private final UserRole journalReader;
 
     public ProductionFixture(TestContext testContext, ApiExecutor apiExecutor) {
+        this(testContext, apiExecutor, UserRole.PRIMARY_LOCATION_OWNER);
+    }
+
+    public ProductionFixture(TestContext testContext, ApiExecutor apiExecutor, UserRole journalReader) {
         super(testContext, apiExecutor);
         this.techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         this.resourceFixture = new ResourceFixture(testContext, apiExecutor);
+        this.journalReader = journalReader;
     }
 
     @Step("FIXTURE: Підготовка середовища для тестів виробництва")
     public void prepareContext() {
-        prepareContext(ConfigProvider.getOwner1StorageId());
+        prepareContext(ConfigProvider.getPrimaryTestLocationId());
     }
 
     /** Uses an isolated owner location while preserving the default setup for other suites. */
@@ -88,7 +94,7 @@ public class ProductionFixture extends BaseFixture {
     public List<ManufacturingItemResponse> getJournalPage(ProductionJournalQuery query) {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.PRODUCTION_GET_JOURNAL_PAGE,
-                UserRole.OWNER_1,
+                journalReader,
                 query.toQueryParams());
         validateSuccess(response, "Get production journal page");
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.PRODUCTION_GET_JOURNAL_PAGE);
@@ -99,7 +105,7 @@ public class ProductionFixture extends BaseFixture {
     public long getJournalTotalElements(ProductionJournalQuery query) {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.PRODUCTION_GET_JOURNAL_PAGE,
-                UserRole.OWNER_1,
+                journalReader,
                 query.toQueryParams());
         validateSuccess(response, "Get production journal total elements");
         return DatabaseIntegrityValidator.extractPageTotalElements(response);
@@ -107,7 +113,7 @@ public class ProductionFixture extends BaseFixture {
 
     @Step("API: GET категорії ресурсів")
     public List<ResourceCategoryResponse> getResourceCategories() {
-        Response response = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.OWNER_1);
+        Response response = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, journalReader);
         validateSuccess(response, "Get resource categories");
         return DatabaseIntegrityValidator.extractList(response, ResourceCategoryResponse.class);
     }
@@ -122,7 +128,7 @@ public class ProductionFixture extends BaseFixture {
             if (resourceId == null || productCategoryMap.containsKey(resourceId)) {
                 continue;
             }
-            ResourceResponse resource = resourceFixture.getById(UserRole.OWNER_1, resourceId);
+            ResourceResponse resource = resourceFixture.getById(journalReader, resourceId);
             if (resource.getCategory() != null && resource.getCategory().getId() != null) {
                 productCategoryMap.put(resourceId, resource.getCategory().getId());
             }
@@ -142,7 +148,7 @@ public class ProductionFixture extends BaseFixture {
             params.put("page", page);
             params.put("size", pageSize);
             Response response = apiExecutor.executeWithQueryParams(
-                    ApiEndpointDefinition.RESOURCE_GET_ALL, UserRole.OWNER_1, params);
+                    ApiEndpointDefinition.RESOURCE_GET_ALL, UserRole.PRIMARY_LOCATION_OWNER, params);
             validateSuccess(response, "Get resources for category map page=" + page);
             mergeResourceCategoryPage(response, productCategoryMap);
             Integer pages = response.jsonPath().getInt("page.totalPages");
@@ -204,7 +210,7 @@ public class ProductionFixture extends BaseFixture {
     public List<ProductionProcessTagStatisticResponse> getTagStatistics(ProductionJournalQuery query) {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.PRODUCTION_TAG_STATISTICS_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 query.toQueryParams());
         validateSuccess(response, "Get production tag statistics");
         return DatabaseIntegrityValidator.extractList(response, ProductionProcessTagStatisticResponse.class);
@@ -214,7 +220,7 @@ public class ProductionFixture extends BaseFixture {
     public Collection<String> getProductionProcessTags(long storageId) {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.APP_CONFIG_PRODUCTION_PROCESS_TAGS_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 String.valueOf(storageId));
         validateSuccess(response, "Get production process tags catalog");
         List<String> tags = response.jsonPath().getList("$", String.class);

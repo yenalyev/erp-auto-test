@@ -34,7 +34,6 @@ public class UnitManagementPage extends BasePage {
             Pattern.compile("^(Управління запасами|Ресурси та залишки)");
     private static final String OPEN_INVENTORY_BUTTON_TEXT = "Відкрити інвентаризацію";
     private static final String CLOSE_INVENTORY_BUTTON_TEXT = "Закрити інвентаризацію";
-    private static final String CONDUCT_INVENTORY_BUTTON_TEXT = "Інвентаризація";
     private static final String EXPORT_TO_EXCEL_BUTTON_TEXT = "Експорт в Excel";
     private static final String COPY_BUTTON_TEXT = "Скопіювати";
     private static final String COPIED_FEEDBACK_TEXT = "Скопійовано";
@@ -145,9 +144,17 @@ public class UnitManagementPage extends BasePage {
         return conductButton().count() > 0 && conductButton().first().isVisible();
     }
 
+    public String conductInventoryButtonText() {
+        return conductButton().innerText().trim();
+    }
+
     public boolean isInventoryRequestButtonVisible() {
         Locator button = page.getByTestId("inventory-request-open");
         return button.count() > 0 && button.first().isVisible();
+    }
+
+    public String inventoryRequestButtonText() {
+        return page.getByTestId("inventory-request-open").innerText().trim();
     }
 
     public boolean isInventoryRequestPendingVisible() {
@@ -166,8 +173,19 @@ public class UnitManagementPage extends BasePage {
         return page.getByTestId("inventory-request-submit").isEnabled();
     }
 
-    public UnitManagementPage submitInventoryRequest(String reason) {
-        page.getByTestId("inventory-request-comment").fill(reason);
+    public UnitManagementPage fillInventoryRequestComment(String comment) {
+        page.getByTestId("inventory-request-comment").fill(comment);
+        return this;
+    }
+
+    public UnitManagementPage selectInventoryRequestReason(String reasonCode) {
+        page.getByTestId("inventory-request-reason").click();
+        page.getByTestId("inventory-request-reason-" + reasonCode).click();
+        return this;
+    }
+
+    public UnitManagementPage submitInventoryRequest(String comment) {
+        fillInventoryRequestComment(comment);
         page.waitForResponse(
                 response -> response.url().contains("/storages/inventory")
                         && "POST".equals(response.request().method())
@@ -179,11 +197,16 @@ public class UnitManagementPage extends BasePage {
         return this;
     }
 
-    public boolean isRejectedInventoryRequestButtonVisible() {
-        Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
-                .setName("Запит на інвентаризацію відхилено")
-                .setExact(true));
-        return button.count() > 0 && button.first().isVisible();
+    public boolean isRejectedInventoryHintVisible() {
+        Locator hint = page.getByTestId("inventory-request-rejected-hint");
+        return hint.count() > 0 && hint.isVisible();
+    }
+
+    public String rejectedInventoryHintText() {
+        page.getByTestId("inventory-request-rejected-hint").hover();
+        Locator tooltip = page.getByRole(AriaRole.TOOLTIP);
+        tooltip.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        return tooltip.innerText().trim();
     }
 
     public boolean isExportToExcelButtonVisible() {
@@ -591,14 +614,6 @@ public class UnitManagementPage extends BasePage {
                 .toList();
     }
 
-    public boolean isTechMapHeaderImmediatelyAfterBatchNumber() {
-        List<String> headers = getBatchTableHeaders();
-        int batchNumberIndex = headers.indexOf("Номер партії");
-        return batchNumberIndex >= 0
-                && batchNumberIndex + 1 < headers.size()
-                && "Техкарта".equals(headers.get(batchNumberIndex + 1));
-    }
-
     public String getBatchTechMapText(String batchNumber) {
         return normalizedText(batchCell(batchNumber, "Техкарта").innerText());
     }
@@ -857,8 +872,10 @@ public class UnitManagementPage extends BasePage {
         Locator headers = stockTable().locator("thead th");
         int count = headers.count();
         for (int i = 0; i < count; i++) {
-            String text = headers.nth(i).innerText();
-            if (text != null && headerText.equals(text.trim().replaceAll("\\s+", " "))) {
+            Locator header = headers.nth(i);
+            String text = normalizedText(header.innerText());
+            if (headerText.equals(text) || (AMOUNT_HEADER.equals(headerText)
+                    && text.startsWith(AMOUNT_HEADER + " ") && header.getByTestId("inventory-hint-total").count() == 1)) {
                 return i;
             }
         }
@@ -878,6 +895,17 @@ public class UnitManagementPage extends BasePage {
         row.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return parseAmountFromCellText(
                 row.locator("td").nth(columnIndexByHeader("Всього")).innerText());
+    }
+
+    /** Quantity under a named location; resolves the header rather than a fixed cell index. */
+    public double getResourceLocationAmount(String resourceName, String locationName) {
+        List<String> headers = stockTable().locator("thead th").allInnerTexts();
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).contains(locationName)) {
+                return parseAmountFromCellText(resourceRow(resourceName).first().locator("td").nth(i).innerText());
+            }
+        }
+        throw new AssertionError("Location column not found: " + locationName + "; headers=" + headers);
     }
 
     /** Status text shown in the inventory row for a specific resource. */
@@ -941,8 +969,7 @@ public class UnitManagementPage extends BasePage {
     }
 
     private Locator conductButton() {
-        return page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName(CONDUCT_INVENTORY_BUTTON_TEXT).setExact(true));
+        return page.getByTestId("inventory-start");
     }
 
     private Locator exportToExcelButton() {

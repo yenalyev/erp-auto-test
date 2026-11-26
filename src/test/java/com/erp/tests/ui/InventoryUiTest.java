@@ -3,6 +3,7 @@ package com.erp.tests.ui;
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
 import com.erp.enums.BusinessRole;
+import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
@@ -10,6 +11,7 @@ import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.InventoryProcessResponse;
+import com.erp.models.request.InventoryRequest;
 import com.erp.models.response.StorageItemResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.pages.AccessForbiddenPage;
@@ -25,11 +27,13 @@ import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.helpers.XlsxContentAssertions;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
+import org.assertj.core.api.SoftAssertions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import org.testng.annotations.DataProvider;
 import org.testng.SkipException;
 
 import java.util.ArrayList;
@@ -70,7 +74,7 @@ public class InventoryUiTest extends BaseUITest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
         StorageResponse storage = storageFixture.createChildStorage(
-                ConfigProvider.getOwner1StorageId(), "inv-ui-");
+                ConfigProvider.getPrimaryTestLocationId(), "inv-ui-");
         storageId = storage.getId();
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
@@ -78,7 +82,7 @@ public class InventoryUiTest extends BaseUITest {
         resourceId = resource.getId();
         ownerActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, ownerActor.username(), ownerActor.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, ownerActor.username(), ownerActor.password());
         relocationFixture.ensureStock(storageId, resourceId, 50.0);
 
         StorageItemResponse item = inventoryFixture.requireItemForResourceWithRetry(
@@ -132,7 +136,7 @@ public class InventoryUiTest extends BaseUITest {
             }
         }
         if (apiExecutor != null) {
-            apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         }
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
@@ -179,8 +183,8 @@ public class InventoryUiTest extends BaseUITest {
             """)
     public void ownerRequestsInventoryWithReasonUi() {
         Allure.parameter("storageId", storageId);
-        Allure.parameter("role", UserRole.OWNER_1.name());
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        Allure.parameter("role", UserRole.PRIMARY_LOCATION_OWNER.name());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         UnitManagementPage stock = Allure.step("Відкрити «Залишки» керівником локації", () -> {
@@ -192,15 +196,36 @@ public class InventoryUiTest extends BaseUITest {
         Allure.step("Перевірити mandatory reason і надіслати запит", () -> {
             assertThat(stock.isInventoryRequestButtonVisible()).isTrue();
             stock.openInventoryRequestDialog();
+            stock.fillInventoryRequestComment("Розбіжність фактичного залишку");
             assertThat(stock.isInventoryRequestSubmitEnabled())
                     .as("Submit без причини має бути disabled")
                     .isFalse();
+            stock.selectInventoryRequestReason("PARTIAL_RECOUNT");
+            stock.fillInventoryRequestComment("   ");
+            assertThat(stock.isInventoryRequestSubmitEnabled())
+                    .as("UI не надсилає коментар з одних пробілів")
+                    .isFalse();
             stock.submitInventoryRequest("Розбіжність фактичного залишку");
             assertThat(stock.isInventoryRequestPendingVisible()).isTrue();
-            assertThat(inventoryFixture.getInventoryState(storageId, UserRole.OWNER_1).getState())
+            assertThat(inventoryFixture.getInventoryState(storageId, UserRole.PRIMARY_LOCATION_OWNER).getState())
                     .isEqualTo("REQUESTED");
             stock.attachScreenshot("TC-INV-PROC-UI-001 — request pending");
         });
+    }
+
+    @Test(priority = 11)
+    @TestCaseId("TC-INV-PROC-UI-009")
+    @Story("Admin cannot submit an inventory request without a reason")
+    @Severity(SeverityLevel.CRITICAL)
+    public void adminCannotRequestInventoryWithoutReasonUi() {
+        UnitManagementPage stock = new UnitManagementPage(page).openForStorage(storageId);
+        stock.openInventoryRequestDialog();
+
+        assertThat(stock.isInventoryRequestSubmitEnabled()).isFalse();
+        stock.fillInventoryRequestComment("   ");
+        assertThat(stock.isInventoryRequestSubmitEnabled()).isFalse();
+        assertThat(inventoryFixture.getInventoryState(storageId, UserRole.ADMIN).getState())
+                .isNotEqualTo("REQUESTED");
     }
 
     @Test(priority = 20)
@@ -213,7 +238,7 @@ public class InventoryUiTest extends BaseUITest {
             """)
     public void adminApprovesInventoryRequestUi() {
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                storageId, UserRole.OWNER_1, "Планова звірка через UI");
+                storageId, UserRole.PRIMARY_LOCATION_OWNER, "Планова звірка через UI");
         Allure.parameter("storageId", storageId);
 
         InventoryProcessesPage processes = Allure.step("Відкрити вкладку запитів", () -> {
@@ -231,29 +256,162 @@ public class InventoryUiTest extends BaseUITest {
         });
     }
 
+    @Test(priority = 21)
+    @TestCaseId("TC-INV-PROC-UI-005")
+    @Story("Admin sees request details in the current inventory tabs")
+    @Severity(SeverityLevel.CRITICAL)
+    public void adminInventoryRequestPageShowsRequiredDetailsUi() {
+        String reason = "Контроль залишків після зміни";
+        InventoryProcessResponse requested = inventoryFixture.requestInventory(
+                storageId, UserRole.PRIMARY_LOCATION_OWNER, reason);
+        String locationName = storageFixture.getById(UserRole.ADMIN, storageId).getName();
+
+        InventoryProcessesPage processes = new InventoryProcessesPage(page).open();
+        String row = processes.processRowText(requested.getId());
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(page.locator("a[href='/inventory-processes']").count())
+                .as("У сайдбарі адміністратора є вкладка «Інвентаризація»")
+                .isPositive();
+        softly.assertThat(processes.requestedTabText()).isEqualTo("Запити");
+        softly.assertThat(processes.openTabText()).isEqualTo("Відкриті");
+        softly.assertThat(processes.closedTabText()).isEqualTo("Закриті");
+        softly.assertThat(row).contains(reason, requested.getRequestedBy(), locationName);
+        softly.assertThat(row).containsPattern("\\d{2}\\.\\d{2}\\.\\d{4}");
+        processes.expectRequestedActions(requested.getId());
+        processes.attachScreenshot("TC-INV-PROC-UI-005 — admin request and tabs");
+        softly.assertAll();
+    }
+
+    @DataProvider(name = "closedHistoryComments")
+    public Object[][] closedHistoryComments() {
+        return new Object[][] {
+                {"Звірено залишки\nДругий рядок: <b>текст</b> & 'лапки'"},
+                {"я".repeat(1000)},
+                {""}
+        };
+    }
+
+    @Test(priority = 22, dataProvider = "closedHistoryComments")
+    @TestCaseId({"TC-INV-PROC-UI-006", "TC-INV-CLOSED-UI-001"})
+    @Story("Completed inventory shows changed resource and delta in closed history")
+    @Severity(SeverityLevel.CRITICAL)
+    public void adminCompletedInventoryHistoryShowsResultUi(String comment) {
+        String reason = "Звірка фактичного залишку";
+        InventoryProcessResponse requested = inventoryFixture.requestInventory(
+                storageId, UserRole.PRIMARY_LOCATION_OWNER, reason);
+        String locationName = storageFixture.getById(UserRole.ADMIN, storageId).getName();
+        InventoryProcessResponse opened = inventoryFixture.approveInventory(
+                storageId, UserRole.ADMIN, "Дозволено");
+        double before = inventoryFixture.getResourceStock(storageId, resourceId, UserRole.ADMIN);
+        double after = before + 3.0;
+        UnitManagementPage stock = new UnitManagementPage(page).openForStorage(storageId);
+        String returnUrl = page.url();
+        stock.clickConductInventory();
+        InventoryEditPage form = new InventoryEditPage(page).waitForLoaded();
+        form.updateAmountForResource(resourceName, String.valueOf((int) after)).fillComment(comment);
+        form.attachScreenshot("TC-INV-CLOSED-UI-001 — completion comment before save");
+        form.saveChanges();
+        page.waitForURL(url -> url.equals(returnUrl));
+
+        InventoryProcessesPage processes = new InventoryProcessesPage(page).open().showClosed();
+        String row = processes.processRowText(requested.getId());
+        assertThat(row).contains(requested.getRequestedBy(), locationName);
+        processes.expectRequestComment(requested.getId(), reason);
+        assertThat(processes.resolutionCellText(requested.getId())).contains(opened.getResolutionBy(), "Дозволено");
+        String expectedCell = UserRole.ADMIN.getUsername() + (comment.isEmpty() ? "" : "\n" + comment);
+        assertThat(processes.completionCellText(requested.getId())).isEqualTo(expectedCell);
+        assertThat(processes.completionCellText(requested.getId())).doesNotContain(reason, "Дозволено");
+        InventoryProcessResponse completed = inventoryFixture.requireInventoryProcess(requested.getId(), UserRole.ADMIN);
+        assertThat(completed.getCompletedComment()).isEqualTo(comment.isEmpty() ? null : comment);
+        assertThat(completed.getCompletedBy()).isEqualTo(UserRole.ADMIN.getUsername());
+        assertThat(java.util.regex.Pattern.compile("\\d{2}\\.\\d{2}\\.\\d{4}")
+                .matcher(row).results().count()).isGreaterThanOrEqualTo(2);
+        assertThat(processes.resultCellText(requested.getId()))
+                .contains(resourceName, "+3");
+        processes.attachScreenshot("TC-INV-PROC-UI-006 — inline delta");
+        page.reload();
+        processes.waitForLoaded().showClosed();
+        assertThat(processes.completionCellText(requested.getId())).isEqualTo(expectedCell);
+        assertThat(processes.resultCellText(requested.getId())).contains(resourceName, "+3");
+    }
+
+    @Test(priority = 23)
+    @TestCaseId("TC-INV-PROC-UI-008")
+    @Story("Admin can open a request without a decision comment")
+    @Severity(SeverityLevel.NORMAL)
+    public void adminOpensInventoryWithoutDecisionCommentUi() {
+        InventoryProcessResponse requested = inventoryFixture.requestInventory(
+                storageId, UserRole.PRIMARY_LOCATION_OWNER, "Звірка без коментаря рішення");
+
+        new InventoryProcessesPage(page).open().approve(requested.getId(), "");
+
+        InventoryProcessResponse opened = inventoryFixture.requireInventoryProcess(
+                requested.getId(), UserRole.ADMIN);
+        assertThat(opened.getState()).isEqualTo("OPEN");
+        assertThat(opened.getResolutionComment()).isNull();
+    }
+
     @Test(priority = 30)
     @TestCaseId("TC-INV-PROC-UI-003")
-    @Story("Rejected request is shown as a red one-time explanation button")
+    @Story("Rejected request shows a hint and allows a new request")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після відхилення owner бачить червону кнопку «Запит на інвентаризацію відхилено».
-            Клік має показати пояснення адміністратора.
+            Після відхилення owner бачить звичайну кнопку нового запиту й жовту підказку.
+            Наведення на підказку показує пояснення адміністратора; новий запит можна надіслати.
             """)
     public void ownerSeesRejectedInventoryRequestUi() {
-        inventoryFixture.requestInventory(storageId, UserRole.OWNER_1, "Позапланова звірка");
+        inventoryFixture.requestInventory(storageId, UserRole.PRIMARY_LOCATION_OWNER, "Позапланова звірка");
         inventoryFixture.rejectInventory(storageId, UserRole.ADMIN, "Перевірку відкладено");
 
         UnitManagementPage stock = Allure.step("Відкрити «Залишки» після відхилення", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId);
             pageObj.attachScreenshot("TC-INV-PROC-UI-003 — rejected request");
             return pageObj;
         });
 
-        assertThat(stock.isRejectedInventoryRequestButtonVisible())
-                .as("Очікується червона кнопка з текстом про відхилення")
-                .isTrue();
+        assertThat(stock.isInventoryRequestButtonVisible()).isTrue();
+        assertThat(stock.inventoryRequestButtonText()).isEqualTo("Запит на інвентаризацію");
+        assertThat(stock.isRejectedInventoryHintVisible()).isTrue();
+        assertThat(stock.rejectedInventoryHintText()).contains("Перевірку відкладено");
+        stock.openInventoryRequestDialog().selectInventoryRequestReason("PARTIAL_RECOUNT")
+                .submitInventoryRequest("Повторна звірка");
+        assertThat(inventoryFixture.getInventoryState(storageId, UserRole.PRIMARY_LOCATION_OWNER).getState())
+                .isEqualTo("REQUESTED");
+    }
+
+    @Test(priority = 31)
+    @TestCaseId("TC-INV-PROC-UI-007")
+    @Story("Rejected request remains visible in the closed admin tab")
+    @Severity(SeverityLevel.NORMAL)
+    public void adminClosedInventoryTabIncludesRejectedRequestUi() {
+        InventoryProcessResponse requested = inventoryFixture.requestInventory(
+                storageId, UserRole.PRIMARY_LOCATION_OWNER, "Звірка для відхилення");
+        inventoryFixture.rejectInventory(storageId, UserRole.ADMIN, "Проведення відкладено");
+
+        InventoryProcessesPage processes = new InventoryProcessesPage(page).open().showClosed();
+        assertThat(processes.processRowText(requested.getId())).contains("Відхилена");
+        processes.expectRequestComment(requested.getId(), "Звірка для відхилення");
+        assertThat(processes.resolutionCellText(requested.getId())).contains("Проведення відкладено");
+        assertThat(processes.completionCellText(requested.getId())).isEqualTo("—");
+        processes.attachScreenshot("TC-INV-PROC-UI-007 — rejected process has no completion comment");
+    }
+
+    @Test(priority = 32)
+    @TestCaseId("TC-INV-CLOSED-UI-002")
+    @Story("Manual closure has no completion author or comment")
+    @Severity(SeverityLevel.NORMAL)
+    public void manuallyClosedInventoryHasNoCompletionCommentUi() {
+        InventoryProcessResponse requested = inventoryFixture.requestInventory(
+                storageId, UserRole.PRIMARY_LOCATION_OWNER, "Ручне закриття без проведення");
+        inventoryFixture.approveInventory(storageId, UserRole.ADMIN, "Погоджено без проведення");
+        inventoryFixture.closeSession(storageId);
+        InventoryProcessesPage processes = new InventoryProcessesPage(page).open().showClosed();
+        assertThat(processes.processRowText(requested.getId())).contains("Закрита");
+        assertThat(processes.completionCellText(requested.getId())).isEqualTo("—");
+        processes.expectRequestComment(requested.getId(), "Ручне закриття без проведення");
+        processes.attachScreenshot("TC-INV-CLOSED-UI-002 — manually closed process");
     }
 
     @Test(priority = 40)
@@ -281,14 +439,14 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Owner conduct button active when session open")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після відкриття сесії Admin-ом Owner 1 бачить активну кнопку «Провести інвентаризацію»
+            Після відкриття сесії адміністратором керівник створеної локації бачить активну кнопку «Інвентаризація»
             і може перейти на форму проведення.
             """)
     public void ownerConductButtonActiveUi() {
         inventoryFixture.openSession(storageId);
 
-        UnitManagementPage stock = Allure.step("Owner 1 відкриває «Залишки»", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        UnitManagementPage stock = Allure.step("Керівник створеної локації відкриває «Залишки»", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             return new UnitManagementPage(page).openForStorage(storageId);
         });
@@ -296,10 +454,12 @@ public class InventoryUiTest extends BaseUITest {
         Allure.step("Перевірити активну кнопку проведення та перехід на форму", () -> {
             stock.waitForConductButtonEnabled();
             assertThat(stock.isConductInventoryButtonEnabled()).isTrue();
+            String buttonText = stock.conductInventoryButtonText();
             stock.attachScreenshot("TC-WMS-003-005 — conduct button enabled");
             stock.clickConductInventory();
             new InventoryEditPage(page).waitForLoaded();
             new InventoryEditPage(page).attachScreenshot("TC-WMS-003-005 — inventory form");
+            assertThat(buttonText).isEqualTo("Інвентаризація");
         });
     }
 
@@ -315,12 +475,12 @@ public class InventoryUiTest extends BaseUITest {
             """)
     public void ownerUpdatesAmountUi() {
         inventoryFixture.openSession(storageId);
-        double before = inventoryFixture.getResourceStock(storageId, resourceId, UserRole.OWNER_1);
+        double before = inventoryFixture.getResourceStock(storageId, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
         double target = before + 5.0;
         Allure.parameter("resourceName", resourceName);
         Allure.parameter("targetAmount", target);
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         Allure.step("Відкрити форму проведення інвентаризації", () -> {
@@ -383,7 +543,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Conduct blocked when session closed UI")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            При закритій сесії кнопка «Провести інвентаризацію» disabled;
+            При закритій сесії кнопка «Інвентаризація» недоступна;
             прямий перехід на форму не дозволяє зберегти зміни.
             """)
     public void conductBlockedWhenClosedUi() {
@@ -396,15 +556,17 @@ public class InventoryUiTest extends BaseUITest {
             stock.attachScreenshot("TC-WMS-003-008 — conduct disabled");
         });
 
+        List<StorageItemResponse> before = inventoryFixture.listItems(storageId, UserRole.ADMIN);
         Allure.step("Спроба зберегти зміни на формі при закритій сесії", () -> {
             InventoryEditPage edit = new InventoryEditPage(page).open(storageId);
             edit.updateAmountForResource(resourceName, "99");
-            page.getByRole(com.microsoft.playwright.options.AriaRole.BUTTON,
-                    new com.microsoft.playwright.Page.GetByRoleOptions().setName("Зберегти")).click();
-            page.waitForLoadState(com.microsoft.playwright.options.LoadState.DOMCONTENTLOADED);
-            assertThat(edit.hasSaveError() || page.url().contains("/inventory")).isTrue();
-            edit.attachScreenshot("TC-WMS-003-008 — save blocked or error");
+            assertThat(edit.saveChangesRaw().status()).as("Closed process must reject inventory PUT").isEqualTo(403);
+            edit.waitForSaveError();
+            edit.attachScreenshot("TC-WMS-003-008 — save rejected with visible error");
         });
+        assertThat(inventoryFixture.listItems(storageId, UserRole.ADMIN))
+                .as("Rejected UI save must leave all stock unchanged")
+                .usingRecursiveComparison().isEqualTo(before);
     }
 
     @Test(priority = 90)
@@ -595,7 +757,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Owner and Admin access stock page")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Admin і Owner 1 можуть відкрити сторінку «Залишки» без помилки доступу;
+            Адміністратор і керівник створеної локації можуть відкрити сторінку «Залишки» без помилки доступу;
             таблиця з заголовками та рядками відображається.
             """)
     public void rolesAccessStockPageUi() {
@@ -606,8 +768,8 @@ public class InventoryUiTest extends BaseUITest {
             adminStock.assertHasStockRows();
         });
 
-        Allure.step("Owner 1 відкриває «Залишки»", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        Allure.step("Керівник створеної локації відкриває «Залишки»", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage ownerStock = new UnitManagementPage(page).openForStorage(storageId).waitForLoaded();
             ownerStock.attachScreenshot("TC-WMS-007-001 — owner stock page");
@@ -621,7 +783,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("View stock UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Owner 1 переглядає залишки на обраній локації: ресурс з ненульовою кількістю
+            Керівник створеної локації переглядає залишки на обраній локації: ресурс з ненульовою кількістю
             відображається в таблиці після пошуку за назвою.
             """)
     public void viewStockUi() {
@@ -629,8 +791,8 @@ public class InventoryUiTest extends BaseUITest {
         Allure.parameter("resourceId", resourceId);
         Allure.parameter("resourceName", resourceName);
 
-        UnitManagementPage stock = Allure.step("Owner 1 відкриває «Залишки»", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        UnitManagementPage stock = Allure.step("Керівник створеної локації відкриває «Залишки»", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId).waitForLoaded();
             pageObj.attachScreenshot("TC-WMS-007-002 — stock initial");
@@ -654,7 +816,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Search filter UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Owner 1 фільтрує таблицю «Залишки» за повною назвою ресурсу.
+            Керівник створеної локації фільтрує таблицю «Залишки» за повною назвою ресурсу.
             Очікується: у результаті лишається відповідний рядок.
             """)
     public void searchFilterUi() {
@@ -663,7 +825,7 @@ public class InventoryUiTest extends BaseUITest {
         Allure.parameter("resourceName", resourceName);
 
         UnitManagementPage stock = Allure.step("Відкрити «Залишки»", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId).waitForLoaded();
             pageObj.attachScreenshot("TC-WMS-007-003 — before search");
@@ -706,11 +868,11 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Batch dialog UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Owner 1 клікає по кількості ресурсу з amount > 0 і бачить modal «Партії ресурсу».
+            Керівник створеної локації клікає по кількості ресурсу з amount > 0 і бачить modal «Партії ресурсу».
             """)
     public void batchDialogUi() {
         UnitManagementPage stock = Allure.step("Знайти ресурс у таблиці", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId);
             pageObj.searchAndWaitForResource(resourceName, resourceName);
@@ -734,7 +896,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Copy remainders to clipboard UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Owner 1 на сторінці «Залишки» (/inventory) для конкретної локації натискає
+            Керівник створеної локації на сторінці «Залишки» (/inventory) для конкретної локації натискає
             «Скопіювати». Arrange: унікальний ресурс із залишком на локації.
             Очікується:
             1) кнопка активна, фідбек «Скопійовано»;
@@ -757,8 +919,8 @@ public class InventoryUiTest extends BaseUITest {
         Allure.parameter("seededAmount", seededItem.getAmount());
         Allure.parameter("seededUnit", seededItem.getResource().getUnit().getShortName());
 
-        UnitManagementPage stock = Allure.step("Owner 1 відкриває «Залишки» локації", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        UnitManagementPage stock = Allure.step("Керівник створеної локації відкриває «Залишки» локації", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page)
                     .openForStorage(storageId)
@@ -796,7 +958,7 @@ public class InventoryUiTest extends BaseUITest {
 
         Allure.step("Пошук унікального ресурсу — буфер = залишки локації з API", () -> {
             List<StorageItemResponse> searchedItems = inventoryFixture.listItems(
-                    storageId, UserRole.OWNER_1, Map.of("searchTerm", seededName));
+                    storageId, UserRole.PRIMARY_LOCATION_OWNER, Map.of("searchTerm", seededName));
             assertThat(searchedItems)
                     .as("API searchTerm=%s має повернути залишок на локації", seededName)
                     .isNotEmpty();
@@ -885,14 +1047,14 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Export remainders UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Owner 1 на сторінці «Залишки» (/inventory) натискає «Експорт в Excel»
+            Керівник створеної локації на сторінці «Залишки» (/inventory) натискає «Експорт в Excel»
             для обраної локації. Очікується: завантаження непорожнього XLSX (ZIP magic).
             Ім'я файлу через Playwright suggestedFilename не assertиться — для кириличних
             blob-download Chromium часто повертає літерал «download».
             """)
     public void exportRemaindersUi() {
-        UnitManagementPage stock = Allure.step("Owner 1 відкриває «Залишки»", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        UnitManagementPage stock = Allure.step("Керівник створеної локації відкриває «Залишки»", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId).waitForLoaded();
             pageObj.attachScreenshot("TC-WMS-007-006 — stock page");
@@ -926,7 +1088,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Export remainders UI with and without zero stock")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Owner 1 на /inventory: тогл «Показувати нульові залишки» керує Excel.
+            Керівник створеної локації на /inventory: тогл «Показувати нульові залишки» керує Excel.
             Arrange: унікальний ресурс з залишком і унікальний вичерпаний (amount=0).
             Тогл off → таблиця і XLSX без нуля; on → обидва в таблиці і в файлі.
             """)
@@ -950,8 +1112,8 @@ public class InventoryUiTest extends BaseUITest {
         Allure.parameter("plusResource", plusName);
         Allure.parameter("zeroResource", zeroName);
 
-        UnitManagementPage stock = Allure.step("Owner 1 відкриває «Залишки» і шукає префікс", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        UnitManagementPage stock = Allure.step("Керівник створеної локації відкриває «Залишки» і шукає префікс", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page)
                     .openForStorage(storageId)
@@ -1001,8 +1163,8 @@ public class InventoryUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("""
             Сторінка «Експорт даних» (/export-analytics) доступна лише Admin:
-            пункт sidebar видимий для Admin, прихований для Owner 1;
-            Owner 1 при прямому переході не може виконати експорт (403 → toast помилки).
+            пункт sidebar видимий для Admin, прихований для керівника створеної локації;
+            Керівник створеної локації при прямому переході не може виконати експорт (403 → toast помилки).
             """)
     public void exportAnalyticsAdminOnlyUi() {
         Allure.step("Admin бачить «Експорт даних» у sidebar і відкриває сторінку", () -> {
@@ -1018,13 +1180,13 @@ public class InventoryUiTest extends BaseUITest {
             exportPage.attachScreenshot("TC-WMS-007-008 — admin export analytics");
         });
 
-        Allure.step("Owner 1 не має доступу до /export-analytics", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+        Allure.step("Керівник створеної локації не має доступу до /export-analytics", () -> {
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             ExportAnalyticsPage exportPage = new ExportAnalyticsPage(page).navigateWithoutAccessCheck();
 
             assertThat(exportPage.isSidebarLinkVisible())
-                    .as("Owner 1 не має бачити пункт sidebar «Експорт даних»")
+                    .as("Керівник створеної локації не бачить пункт «Експорт даних»")
                     .isFalse();
 
             AccessForbiddenPage forbidden = new AccessForbiddenPage(page);
@@ -1039,7 +1201,7 @@ public class InventoryUiTest extends BaseUITest {
                 exportPage.attachScreenshot("TC-WMS-007-008 — owner redirected away from export");
             } else {
                 throw new AssertionError(
-                        "Owner 1: очікувався RouteGuard 403, redirect або сторінка експорту з помилкою API");
+                        "Очікувана відмова для керівника створеної локації — RouteGuard 403, перенаправлення або помилка API на сторінці експорту");
             }
         });
     }
@@ -1049,7 +1211,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Operation history after inventory UI")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Після проведення інвентаризації (setup через API) Owner 1 відкриває «Історія операцій»
+            Після проведення інвентаризації (setup через API) керівник створеної локації відкриває «Історія операцій»
             і бачить запис типу інвентаризації.
             """)
     public void operationHistoryAfterInventoryUi() {
@@ -1061,7 +1223,7 @@ public class InventoryUiTest extends BaseUITest {
         });
 
         Allure.step("Відкрити «Історія операцій» і знайти маркер інвентаризації", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             OperationHistoryPage history = new OperationHistoryPage(page).open().waitForLoaded();
             assertThat(history.isLoaded()).isTrue();
@@ -1075,7 +1237,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Inventory tag chips OR filter UI")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Owner 1 на «Залишках» (/inventory) обирає два інфочіпи тегів ресурсів.
+            Керівник створеної локації на «Залишках» (/inventory) обирає два інфочіпи тегів ресурсів.
             Таблиця показує union (OR): ресурси A і B, без C. Зняття чіпа A лишає лише B.
             Cross-check: GET /storages/inventory?parentStorageId=&tags=A,B.
             """)
@@ -1097,7 +1259,7 @@ public class InventoryUiTest extends BaseUITest {
 
         Allure.step("Перевірити API union для динамічних тегів", () -> {
             var union = inventoryFixture.listHierarchyByTags(
-                    storageId, UserRole.OWNER_1, List.of(seed.tagA(), seed.tagB()));
+                    storageId, UserRole.PRIMARY_LOCATION_OWNER, List.of(seed.tagA(), seed.tagB()));
             assertThat(union.stream().filter(row -> row.getResource() != null)
                     .map(row -> row.getResource().getId()).toList())
                     .contains(seed.resourceA().getId(), seed.resourceB().getId())
@@ -1105,7 +1267,7 @@ public class InventoryUiTest extends BaseUITest {
         });
 
         UnitManagementPage stock = Allure.step("Відкрити «Залишки» і дочекатися інфочіпів", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
             UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId).waitForLoaded();
             pageObj.waitForTagBadge(seed.tagA()).waitForTagBadge(seed.tagB());
@@ -1155,7 +1317,7 @@ public class InventoryUiTest extends BaseUITest {
 
         Allure.step("Cross-check API hierarchy GET tags=A,B", () -> {
             var union = inventoryFixture.listHierarchyByTags(
-                    storageId, UserRole.OWNER_1, List.of(seed.tagA(), seed.tagB()));
+                    storageId, UserRole.PRIMARY_LOCATION_OWNER, List.of(seed.tagA(), seed.tagB()));
             assertThat(union.stream().anyMatch(row -> row.getResource() != null
                     && seed.resourceA().getId().equals(row.getResource().getId())))
                     .as("API union містить A")
@@ -1172,34 +1334,12 @@ public class InventoryUiTest extends BaseUITest {
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        String username = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.username() : role.getUsername();
-        String password = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.password() : role.getPassword();
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(username, password);
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');"
-                        + "localStorage.setItem('selectedStorageId:" + username
-                        + "', '" + selectedStorageId + "');");
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectWorkspaceView(role, selectedStorageId);
     }
 
     private void injectAllLocationsSession(UserRole role) {
-        String username = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.username() : role.getUsername();
-        String password = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.password() : role.getPassword();
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(username, password);
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript("localStorage.setItem('selectedStorageId', 'all');"
-                + "localStorage.setItem('selectedStorageId:" + username + "', 'all');");
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectAllLocationsView(role);
     }
 }

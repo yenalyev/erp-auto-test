@@ -6,9 +6,9 @@
     mvn test -Denv=dev -Dsuite=storage-regions
 
   Ordering notes:
-    - parallel="none" — спільний owner2.storage.id (ПМ БАР) у visibility/UI тестах.
+    - parallel="none" — порядок перевірок видимості й ізольованих областей.
     - StorageRegionTest перед StorageVisibilityTest (CRUD областей → видимість у /names).
-    - StorageVisibilityTest @BeforeClass purge member/grants для owner2.
+    - StorageVisibilityTest створює окремих користувачів і гранти для своїх локацій.
 -->
 <suite name="Storage Regions Test Suite" parallel="none" verbose="1">
 
@@ -23,7 +23,10 @@
     <test name="Storage Regions API">
         <classes>
             <class name="com.erp.tests.functional.storage.StorageRegionTest"/>
-            <class name="com.erp.tests.functional.storage.Owner2ScopePreflightTest"/>
+            <class name="com.erp.tests.functional.storage.StorageRegionArchiveTest"/>
+            <class name="com.erp.tests.ui.StorageRegionArchiveUiTest"/>
+            <class name="com.erp.tests.ui.StorageRegionArchiveMarkingUiTest"/>
+            <class name="com.erp.tests.functional.storage.GeneratedOwnerScopePreflightTest"/>
             <class name="com.erp.tests.functional.storage.StorageVisibilityTest"/>
             <class name="com.erp.tests.functional.storage.StorageNamesEndpointTest"/>
             <class name="com.erp.tests.functional.storage.StorageResourceVisibilityTest"/>

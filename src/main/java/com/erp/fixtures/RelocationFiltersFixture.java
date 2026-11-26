@@ -70,7 +70,7 @@ public class RelocationFiltersFixture extends BaseFixture {
         first = resource("first", categoryA);
         sameCategory = resource("same", categoryA);
         otherCategory = resource("other", categoryB);
-        Long supplier = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN);
+        Long supplier = RelocationStockSeeder.resolveSupplierStorageId();
         List<ResourceUsageRequest> seedItems = ownedResources.stream().map(r ->
                 RelocationDataFactory.usageForExternalBatch(r.getId(), 100,
                         marker + "-batch-" + r.getId(), false)).toList();

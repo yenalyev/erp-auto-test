@@ -55,8 +55,8 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     private StorageFixture storageFixture;
     private StorageRegionFixture regionFixture;
     private UserFixture users;
-    private Long owner1Storage;
-    private Long owner2Storage;
+    private Long primaryTestLocation;
+    private Long secondaryTestLocation;
     private Long resourceId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
@@ -66,19 +66,19 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         regionFixture = new StorageRegionFixture(testContext, apiExecutor);
         users = new UserFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        owner1Storage = ConfigProvider.getOwner1StorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void ensureStock() {
-        fixture.ensureStock(owner1Storage, resourceId, 200.0);
+        fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
     }
 
     @AfterMethod(alwaysRun = true)
     public void cleanupRelationTestStorages() {
-        apiExecutor.restoreDefaultSessionForRole(UserRole.OWNER_1);
+        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         archiveRelationTestStorages();
     }
 
@@ -115,25 +115,25 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse sent = fixture.createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker);
         ProductionStockAssertions.StockSnapshot senderBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО overstock edit");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО overstock edit");
 
         Response response = fixture.editSendRaw(
-                UserRole.ADMIN, sent.getId(), owner1Storage,
+                UserRole.ADMIN, sent.getId(), primaryTestLocation,
                 RelocationDataFactory.buildSendEditRequest(resourceId, 5000.0, marker));
         assertThat(response.statusCode()).isEqualTo(400);
 
         RelocationResponse still = fixture.findInTransitByDescription(
-                UserRole.ADMIN, owner1Storage, marker);
+                UserRole.ADMIN, primaryTestLocation, marker);
         assertThat(still).isNotNull();
         assertThat(still.getItems().getFirst().getAmount())
                 .isEqualByComparingTo(BigDecimal.valueOf(8.0));
         RelocationStockAssertions.assertUnchanged(
                 senderBefore,
                 RelocationStockAssertions.capture(
-                        apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ overstock edit"),
-                owner1Storage, resourceId, "sender stock after rejected overstock");
+                        apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ overstock edit"),
+                primaryTestLocation, resourceId, "sender stock after rejected overstock");
     }
 
     @Test(priority = 76)
@@ -145,18 +145,18 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     public void testEditInTransitEmptyItemsReturns400() {
         String marker = "empty-items-" + System.currentTimeMillis();
         RelocationResponse sent = fixture.createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker);
 
         RelocationOutputEditRequest empty = RelocationOutputEditRequest.builder()
                 .description(marker)
                 .date(LocalDate.now())
                 .items(List.of())
                 .build();
-        Response response = fixture.editSendRaw(UserRole.ADMIN, sent.getId(), owner1Storage, empty);
+        Response response = fixture.editSendRaw(UserRole.ADMIN, sent.getId(), primaryTestLocation, empty);
         assertThat(response.statusCode()).isEqualTo(400);
 
         RelocationResponse still = fixture.findInTransitByDescription(
-                UserRole.ADMIN, owner1Storage, marker);
+                UserRole.ADMIN, primaryTestLocation, marker);
         assertThat(still).isNotNull();
         assertThat(still.getItems()).isNotEmpty();
         assertThat(still.getItems().getFirst().getAmount())
@@ -172,19 +172,19 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     public void testEditInTransitSenderImmutableReturns400() {
         String marker = "sender-immutable-" + System.currentTimeMillis();
         RelocationResponse sent = fixture.createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker);
 
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, 8.0, marker).toBuilder()
-                .senderId(owner2Storage)
+                .senderId(secondaryTestLocation)
                 .build();
-        Response response = fixture.editSendRaw(UserRole.ADMIN, sent.getId(), owner1Storage, edit);
+        Response response = fixture.editSendRaw(UserRole.ADMIN, sent.getId(), primaryTestLocation, edit);
         assertThat(response.statusCode()).isEqualTo(400);
 
         RelocationResponse still = fixture.findInTransitByDescription(
-                UserRole.ADMIN, owner1Storage, marker);
+                UserRole.ADMIN, primaryTestLocation, marker);
         assertThat(still).isNotNull();
-        assertThat(still.getSender().getId()).isEqualTo(owner1Storage);
+        assertThat(still.getSender().getId()).isEqualTo(primaryTestLocation);
     }
 
     @Test(priority = 78)
@@ -200,16 +200,16 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         StorageResponse newRecipient = storageFixture.createChildStorage(parent.getId(), "rel-it-rcv-");
 
         RelocationResponse sent = fixture.createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker);
 
         RelocationResponse updated = fixture.editSend(
-                UserRole.ADMIN, sent.getId(), owner1Storage,
+                UserRole.ADMIN, sent.getId(), primaryTestLocation,
                 RelocationDataFactory.buildSendEditRequest(
                         resourceId, 8.0, marker, newRecipient.getId()));
         assertThat(updated.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(updated.getRecipient().getId()).isEqualTo(newRecipient.getId());
 
-        assertThat(fixture.findInTransitByDescription(UserRole.ADMIN, owner2Storage, marker))
+        assertThat(fixture.findInTransitByDescription(UserRole.ADMIN, secondaryTestLocation, marker))
                 .as("старий отримувач більше не бачить видачу «В дорозі»")
                 .isNull();
         RelocationResponse onNewRecipient = fixture.findInTransitByDescription(
@@ -232,18 +232,18 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         assertThat(external.getRelation()).isEqualTo(StorageRelation.EXTERNAL.name());
 
         RelocationResponse sent = fixture.createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker);
 
         Response response = fixture.editSendRaw(
-                UserRole.ADMIN, sent.getId(), owner1Storage,
+                UserRole.ADMIN, sent.getId(), primaryTestLocation,
                 RelocationDataFactory.buildSendEditRequest(
                         resourceId, 8.0, marker, external.getId()));
         assertThat(response.statusCode()).isEqualTo(400);
 
         RelocationResponse still = fixture.findInTransitByDescription(
-                UserRole.ADMIN, owner1Storage, marker);
+                UserRole.ADMIN, primaryTestLocation, marker);
         assertThat(still).isNotNull();
-        assertThat(still.getRecipient().getId()).isEqualTo(owner2Storage);
+        assertThat(still.getRecipient().getId()).isEqualTo(secondaryTestLocation);
     }
 
     @Test(priority = 79)
@@ -263,10 +263,10 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         for (StorageResponse recipient : List.of(unit, crew, flyPoint)) {
             String marker = "redirect-kind-" + recipient.getKind() + "-" + System.currentTimeMillis();
             RelocationResponse sent = fixture.createSendWithDescription(
-                    UserRole.ADMIN, owner1Storage, owner2Storage, resourceId, 8.0, marker);
+                    UserRole.ADMIN, primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker);
 
             RelocationResponse updated = fixture.editSend(
-                    UserRole.ADMIN, sent.getId(), owner1Storage,
+                    UserRole.ADMIN, sent.getId(), primaryTestLocation,
                     RelocationDataFactory.buildSendEditRequest(
                             resourceId, 8.0, marker, recipient.getId()));
 
@@ -274,11 +274,11 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
                     .isEqualTo(RelocationState.CREATED);
             assertThat(updated.getRecipient().getId()).as("новий отримувач %s", recipient.getKind())
                     .isEqualTo(recipient.getId());
-            assertThat(fixture.findInTransitByDescription(UserRole.ADMIN, owner1Storage, marker))
+            assertThat(fixture.findInTransitByDescription(UserRole.ADMIN, primaryTestLocation, marker))
                     .as("видача до %s лишається в дорозі", recipient.getKind())
                     .isNotNull();
             fixture.resolve(UserRole.ADMIN, sent.getId(), recipient.getId(), RelocationState.CANCELLED);
-            fixture.resolve(UserRole.ADMIN, sent.getId(), owner1Storage, RelocationState.RETURNED);
+            fixture.resolve(UserRole.ADMIN, sent.getId(), primaryTestLocation, RelocationState.RETURNED);
         }
     }
 
@@ -293,24 +293,24 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         assertThat(resources).as("потрібні два спільні ресурси").hasSizeGreaterThan(1);
         Long resource2 = resources.get(1).getId();
-        fixture.ensureStock(owner1Storage, resource2, 50.0);
+        fixture.ensureStock(primaryTestLocation, resource2, 50.0);
 
         Set<Long> tracked1 = fixture.trackedResource(resourceId);
         Set<Long> tracked2 = fixture.trackedResource(resource2);
 
         ProductionStockAssertions.StockSnapshot senderR1Before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked1, "ДО send R1");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked1, "ДО send R1");
         ProductionStockAssertions.StockSnapshot senderR2Before = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked2, "ДО send R2");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked2, "ДО send R2");
         ProductionStockAssertions.StockSnapshot recipientR1Before = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.ADMIN, tracked1, "отримувач R1 ДО");
+                apiExecutor, secondaryTestLocation, UserRole.ADMIN, tracked1, "отримувач R1 ДО");
         ProductionStockAssertions.StockSnapshot recipientR2Before = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.ADMIN, tracked2, "отримувач R2 ДО");
+                apiExecutor, secondaryTestLocation, UserRole.ADMIN, tracked2, "отримувач R2 ДО");
 
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0);
         RelocationResponse updated = fixture.editSend(
-                UserRole.ADMIN, sent.getId(), owner1Storage,
+                UserRole.ADMIN, sent.getId(), primaryTestLocation,
                 RelocationDataFactory.buildSendEditRequest(resource2, 5.0, "replaced nomenclature"));
         assertThat(updated.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(updated.getItems()).hasSize(1);
@@ -321,23 +321,23 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         RelocationStockAssertions.assertUnchanged(
                 senderR1Before,
                 RelocationStockAssertions.capture(
-                        apiExecutor, owner1Storage, UserRole.OWNER_1, tracked1, "ПІСЛЯ replace R1"),
-                owner1Storage, resourceId, "resource 1 returned to sender");
+                        apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked1, "ПІСЛЯ replace R1"),
+                primaryTestLocation, resourceId, "resource 1 returned to sender");
         RelocationStockAssertions.assertDebitedFromSender(
                 senderR2Before,
                 RelocationStockAssertions.capture(
-                        apiExecutor, owner1Storage, UserRole.OWNER_1, tracked2, "ПІСЛЯ replace R2"),
-                owner1Storage, resource2, 5.0, "resource 2 taken from sender");
+                        apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked2, "ПІСЛЯ replace R2"),
+                primaryTestLocation, resource2, 5.0, "resource 2 taken from sender");
         RelocationStockAssertions.assertUnchanged(
                 recipientR1Before,
                 RelocationStockAssertions.capture(
-                        apiExecutor, owner2Storage, UserRole.ADMIN, tracked1, "отримувач R1 ПІСЛЯ"),
-                owner2Storage, resourceId, "recipient has no resource 1");
+                        apiExecutor, secondaryTestLocation, UserRole.ADMIN, tracked1, "отримувач R1 ПІСЛЯ"),
+                secondaryTestLocation, resourceId, "recipient has no resource 1");
         RelocationStockAssertions.assertUnchanged(
                 recipientR2Before,
                 RelocationStockAssertions.capture(
-                        apiExecutor, owner2Storage, UserRole.ADMIN, tracked2, "отримувач R2 ПІСЛЯ"),
-                owner2Storage, resource2, "recipient has no resource 2");
+                        apiExecutor, secondaryTestLocation, UserRole.ADMIN, tracked2, "отримувач R2 ПІСЛЯ"),
+                secondaryTestLocation, resource2, "recipient has no resource 2");
     }
 
     @Test(priority = 84)
@@ -349,15 +349,15 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
             """)
     public void testRecipientOverstockEditReturns403Not400() {
         String batch = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(owner1Storage, resourceId, 20.0, batch);
+        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 20.0, batch);
 
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 8.0);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 8.0);
         RelocationOutputEditRequest edit = RelocationDataFactory.buildSendEditRequest(
                 resourceId, 999.0, "recipient leak check");
 
         Response response = fixture.editSendRaw(
-                UserRole.OWNER_2, sent.getId(), owner2Storage, edit);
+                UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocation, edit);
         assertThat(response.statusCode()).isEqualTo(403);
         String body = response.getBody().asString();
         assertThat(body).doesNotContain("Недостатньо");
@@ -390,12 +390,12 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     @TestCaseId("TC-REL-087")
     @Story("Owner UNIT sender edits own in-transit")
     @Description("""
-            REQ-EDIT_REL-007 AC-01: Owner підрозділу (3bat, order.requester.unit.name)
+            REQ-EDIT_REL-007 AC-01: Owner підрозділу (динамічний requester)
             зберігає правку видачі, яку відправив зі свого UNIT.
             """)
     public void ownerUnitSenderEditsOwnInTransit() {
         StorageResponse unit = resolveRequesterUnit();
-        StorageResponse recipient = storageFixture.createChildStorage(unit.getId(), "rel-it-3bat-rcv-");
+        StorageResponse recipient = storageFixture.createChildStorage(unit.getId(), "rel-it-requester-rcv-");
         assertOwnerEditsUnitSendTo(unit, recipient, UnitType.STORAGE);
     }
 
@@ -405,7 +405,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         StorageResponse sender = createTypedSender(parent.getId(), senderType);
         UserFixture.BusinessActor senderOwner = users.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(sender));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, senderOwner.username(), senderOwner.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, senderOwner.username(), senderOwner.password());
         assertThat(sender.getKind()).isEqualTo(StorageKind.LOCATION);
         assertThat(sender.getFeatures()).contains(LocationFeature.RELOCATIONS);
         if (senderType == UnitType.PRODUCTION) {
@@ -425,7 +425,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         assertThat(sent.getSender().getId()).isEqualTo(sender.getId());
 
         RelocationResponse updated = fixture.editSend(
-                UserRole.OWNER_1, sent.getId(), sender.getId(),
+                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), sender.getId(),
                 RelocationDataFactory.buildSendEditRequest(
                         resourceId, 3.0, "owner edit from " + senderType.name()));
         assertThat(updated.getState()).isEqualTo(RelocationState.CREATED);
@@ -448,7 +448,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     @TestCaseId("TC-REL-088")
     @Story("Owner UNIT sender edits in-transit send to CREW")
     @Description("""
-            REQ-EDIT_REL-007 AC-01: Owner підрозділу (3bat) править видачу «в дорозі» на екіпаж.
+            REQ-EDIT_REL-007 AC-01: Owner підрозділу (requester) править видачу «в дорозі» на екіпаж.
             Підтверджує відправник; до цього екіпаж без залишку.
             """)
     public void ownerUnitSenderEditsInTransitToCrew() {
@@ -461,7 +461,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     @TestCaseId("TC-REL-089")
     @Story("Owner UNIT sender edits in-transit send to FLY_POINT")
     @Description("""
-            REQ-EDIT_REL-007 AC-01: Owner підрозділу (3bat) править видачу «в дорозі» на точку вильоту.
+            REQ-EDIT_REL-007 AC-01: Owner підрозділу (requester) править видачу «в дорозі» на точку вильоту.
             Підтверджує відправник; до цього точка без залишку.
             """)
     public void ownerUnitSenderEditsInTransitToFlyPoint() {
@@ -497,7 +497,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         RelocationResponse updated = fixture.editSend(
                 UserRole.UNIT_ANALYST, sent.getId(), unit.getId(),
                 RelocationDataFactory.buildSendEditRequest(
-                        resourceId, 3.0, "3bat unit edit to " + recipientType.name()));
+                        resourceId, 3.0, "requester unit edit to " + recipientType.name()));
         assertThat(updated.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(updated.getSender().getId()).isEqualTo(unit.getId());
         assertThat(updated.getRecipient().getId()).isEqualTo(recipient.getId());
@@ -507,14 +507,11 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
 
     private StorageResponse resolveRequesterUnit() {
         Long unitId = new OrderFixture(testContext, apiExecutor).resolveRequesterUnitStorageId();
-        new UserFixture(testContext, apiExecutor).ensureExistingUserIsUnitOwner(
-                UserRole.UNIT_ANALYST.getUsername(), unitId);
         StorageResponse unit = storageFixture.getById(UserRole.ADMIN, unitId);
         Allure.parameter("requesterUnitId", unit.getId());
         Allure.parameter("requesterUnitName", unit.getName());
-        Allure.parameter("unitHint", ConfigProvider.getOrderRequesterUnitName());
         assertThat(unit.getFeatures())
-                .as("order.requester.unit.name має резолвитись у локацію з ORDERS")
+                .as("Створений підрозділ повинен мати ORDERS")
                 .contains(LocationFeature.ORDERS);
         return unit;
     }
@@ -529,12 +526,12 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
     public void testEditInTransitOneDayAfterIssueDate() {
         LocalDate issueDate = LocalDate.now().minusDays(1);
         String marker = "edit-one-day-" + System.currentTimeMillis();
-        RelocationResponse sent = createSendDated(UserRole.OWNER_1, issueDate, marker);
+        RelocationResponse sent = createSendDated(UserRole.PRIMARY_LOCATION_OWNER, issueDate, marker);
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(sent.getDate()).isEqualTo(issueDate);
 
         RelocationResponse updated = fixture.editSend(
-                UserRole.OWNER_1, sent.getId(), owner1Storage,
+                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), primaryTestLocation,
                 RelocationDataFactory.buildSendEditRequest(resourceId, 3.0, marker + "-edited")
                         .toBuilder().date(issueDate).build());
 
@@ -557,7 +554,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         String marker = "edit-two-days-" + System.currentTimeMillis();
         Long tsukParentId = LocationProfileCatalog.parentPool("TSUK_PARENT_UNITS")
                 .candidates().getFirst();
-        StorageResponse sender = storageFixture.getById(UserRole.ADMIN, owner1Storage);
+        StorageResponse sender = storageFixture.getById(UserRole.ADMIN, primaryTestLocation);
         assertThat(sender.getParent()).isNotNull();
         assertThat(sender.getParent().getId())
                 .as("TC-REL-091 requires direct TSUK parent")
@@ -567,10 +564,10 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         assertThat(sent.getDate()).isEqualTo(issueDate);
         Set<Long> tracked = fixture.trackedResource(resourceId);
         ProductionStockAssertions.StockSnapshot senderBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ДО простроченої правки");
+                apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО простроченої правки");
 
         Response response = fixture.editSendRaw(
-                UserRole.OWNER_1, sent.getId(), owner1Storage,
+                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), primaryTestLocation,
                 RelocationDataFactory.buildSendEditRequest(resourceId, 3.0, marker + "-edited")
                         .toBuilder().date(LocalDate.now()).build());
         assertThat(response.statusCode()).isEqualTo(400);
@@ -580,7 +577,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         assertThat(response.asString()).contains("1 дн");
 
         RelocationResponse still = fixture.findInTransitById(
-                UserRole.ADMIN, owner1Storage, sent.getId());
+                UserRole.ADMIN, primaryTestLocation, sent.getId());
         assertThat(still).isNotNull();
         assertThat(still.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(still.getDate()).isEqualTo(issueDate);
@@ -590,13 +587,13 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         RelocationStockAssertions.assertUnchanged(
                 senderBefore,
                 RelocationStockAssertions.capture(
-                        apiExecutor, owner1Storage, UserRole.OWNER_1, tracked, "ПІСЛЯ простроченої правки"),
-                owner1Storage, resourceId, "sender stock after rejected late edit");
+                        apiExecutor, primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ простроченої правки"),
+                primaryTestLocation, resourceId, "sender stock after rejected late edit");
     }
 
     private RelocationResponse createSendDated(UserRole role, LocalDate issueDate, String marker) {
         RelocationOutputRequest request = RelocationDataFactory.buildSendRequest(
-                owner1Storage, owner2Storage, resourceId, 8.0, marker)
+                primaryTestLocation, secondaryTestLocation, resourceId, 8.0, marker)
                 .toBuilder().date(issueDate).build();
         Response response = fixture.sendRaw(role, request);
         assertThat(response.statusCode())

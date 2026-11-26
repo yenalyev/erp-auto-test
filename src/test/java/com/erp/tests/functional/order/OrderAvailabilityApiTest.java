@@ -1,10 +1,13 @@
 package com.erp.tests.functional.order;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.UserRole;
+import com.erp.fixtures.StorageFixture;
 import com.erp.models.response.OrderAvailabilityLocationResponse;
 import com.erp.models.response.OrderAvailabilityResponse;
 import com.erp.models.response.OrderResponse;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
@@ -40,7 +43,7 @@ public class OrderAvailabilityApiTest extends OrderApiTestBase {
         OrderAvailabilityLocationResponse location = line.getLocations().stream()
                 .filter(l -> gatheringStorageId.equals(l.getStorageId()))
                 .findFirst()
-                .orElse(line.getLocations().getFirst());
+                .orElseThrow(() -> new AssertionError("У доступності немає створеного складу збору " + gatheringStorageId));
         assertThat(location.getAmount()).isNotNull();
         assertThat(location.getAmount().doubleValue()).isGreaterThan(0);
         if (location.getHeldByThisOrder() != null) {
@@ -54,40 +57,64 @@ public class OrderAvailabilityApiTest extends OrderApiTestBase {
     @Test(priority = 11)
     @TestCaseId("TC-ORD-051")
     @Story("Availability scope")
-    @Description("Availability обмежений order_availability_root_storage (+ children).")
+    @Description("Запас того самого ресурсу всередині дерева доступний, а запас підрозділу за межами дерева виключений.")
     public void testAvailabilityScopedToConfiguredRoot() {
         OrderResponse order = prepareManagedInProgress();
-        List<OrderAvailabilityResponse> availability = orderFixture.getAvailability(
-                MANAGER, order.getId(), requesterStorageId);
-        assertThat(availability).isNotEmpty();
-        assertThat(availability.getFirst().getLocations()).isNotEmpty();
-        assertThat(availability.getFirst().getLocations())
-                .allMatch(loc -> loc.getStorageId() != null);
+        long root = ConfigProvider.getOrderAvailabilityRootStorageId();
+        var storages = new StorageFixture(testContext, apiExecutor);
+        assertThat(hasAncestor(storages, gatheringStorageId, root)).isTrue();
+        assertThat(hasAncestor(storages, requesterStorageId, root)).isFalse();
+
+        try {
+            relocationFixture.seedExactStock(requesterStorageId, resourceId, 3.0, MANAGER);
+            List<OrderAvailabilityResponse> availability = orderFixture.getAvailability(
+                    MANAGER, order.getId(), requesterStorageId);
+            assertThat(availability).filteredOn(line -> resourceId.equals(line.getResourceId()))
+                    .singleElement().satisfies(line -> assertThat(line.getLocations())
+                            .extracting(OrderAvailabilityLocationResponse::getStorageId)
+                            .contains(gatheringStorageId).doesNotContain(requesterStorageId));
+        } finally {
+            inventoryFixture.resetResourceStock(requesterStorageId, resourceId, 0.0, MANAGER);
+        }
+    }
+
+    private static boolean hasAncestor(StorageFixture storages, Long id, long root) {
+        while (id != null) {
+            if (id == root) return true;
+            var parent = storages.getById(UserRole.ADMIN, id).getParent();
+            id = parent == null ? null : parent.getId();
+        }
+        return false;
     }
 
     @Test(priority = 12)
     @TestCaseId("TC-ORD-052")
     @Story("Availability without root config")
     @Description("""
-            Без order_availability_root_storage — availability по всіх локаціях зі stock.
-            На стенді root заданий: тест тимчасово DELETE рядок у БД і відновлює його в finally.
+            Ізольована ERP з JDBC. ADMIN готує замовлення та залишки на створених для тесту локаціях.
+            Без order_availability_root_storage API повертає доступність для обох локацій із запасом.
+            Фікстура після перевірки відновлює початкове глобальне налаштування з його знімка.
             """)
     public void testAvailabilityWithoutRootConfig() {
-        if (getDbHelper() == null) {
-            throw new SkipException(
-                    "TC-ORD-052 потребує БД, щоб тимчасово зняти order_availability_root_storage");
+        if (!Boolean.getBoolean("order.availability.isolated-erp")
+                || !ConfigProvider.useDatabase() || getDbHelper() == null) {
+            throw new SkipException("TC-ORD-052 змінює глобальний параметр. Запустіть на ізольованій ERP "
+                    + "з -Dorder.availability.isolated-erp=true -Duse.database=true");
         }
         OrderResponse order = prepareManagedInProgress();
         try {
-            orderFixture.clearAvailabilityRootConfig(getDbHelper());
-            List<OrderAvailabilityResponse> availability = orderFixture.getAvailability(
-                    MANAGER, order.getId(), requesterStorageId);
-            assertThat(availability)
-                    .as("без root config availability не порожня (усі локації зі stock)")
-                    .isNotEmpty();
-            assertThat(availability.getFirst().getLocations()).isNotEmpty();
+            relocationFixture.seedExactStock(requesterStorageId, resourceId, 3.0, MANAGER);
+            orderFixture.withoutAvailabilityRootConfig(getDbHelper(), () -> {
+                List<OrderAvailabilityResponse> availability = orderFixture.getAvailability(
+                        MANAGER, order.getId(), requesterStorageId);
+                assertThat(availability)
+                        .filteredOn(line -> resourceId.equals(line.getResourceId()))
+                        .singleElement().satisfies(line -> assertThat(line.getLocations())
+                                .extracting(OrderAvailabilityLocationResponse::getStorageId)
+                                .contains(gatheringStorageId, requesterStorageId));
+            });
         } finally {
-            orderFixture.ensureAvailabilityRootConfig(getDbHelper());
+            inventoryFixture.resetResourceStock(requesterStorageId, resourceId, 0.0, MANAGER);
         }
     }
 

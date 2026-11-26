@@ -52,7 +52,7 @@ public class CrewOperationHistoryTest extends CrewApiTestBase {
         double beforeRemoved = extractRemovedAmount(scenario.memberStorageId(), resourceId);
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
@@ -65,7 +65,7 @@ public class CrewOperationHistoryTest extends CrewApiTestBase {
     }
 
     private double extractRemovedAmount(long storageId, long resourceId) {
-        Response history = inventoryFixture.getOperationHistoryToday(storageId, UserRole.OWNER_1);
+        Response history = inventoryFixture.getOperationHistoryToday(storageId, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(history.statusCode()).isEqualTo(200);
         return extractAmountFromSummaryList(history, "totalRemovedResources", resourceId);
     }

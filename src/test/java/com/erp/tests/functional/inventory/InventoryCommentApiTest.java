@@ -70,7 +70,7 @@ public class InventoryCommentApiTest extends CrewApiTestBase {
         resourceFixture.fetchSharedResourceCategory();
         relocationFixture.prepareContext();
 
-        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         parentId = member.getParent() != null ? member.getParent().getId() : member.getId();
 
         unitSeed = seedSimpleLocation(UnitType.UNIT, PREFIX + "unit-");
@@ -267,12 +267,12 @@ public class InventoryCommentApiTest extends CrewApiTestBase {
         ResourceResponse resource = resourceFixture.createUniqueResource(prefix + "res-");
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 scenario.flyPoint().getId(),
                 resource.getId(),
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
         return new LocationSeed(
                 UnitType.FLY_POINT.name(),
                 UnitType.FLY_POINT,
@@ -285,12 +285,12 @@ public class InventoryCommentApiTest extends CrewApiTestBase {
         ResourceResponse resource = resourceFixture.createUniqueResource(prefix + "res-");
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resource.getId(),
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
         return new LocationSeed(
                 UnitType.CREW.name(),
                 UnitType.CREW,

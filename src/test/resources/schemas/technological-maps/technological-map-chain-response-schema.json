@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["forTechMapId", "elements"],
+  "properties": {
+    "forTechMapId": {"type": "integer", "minimum": 1},
+    "elements": {"type": "array", "items": {"type": "object", "required": ["id", "input", "output"], "properties": {
+      "id": {"type": "integer", "minimum": 1},
+      "input": {"type": "array"}, "output": {"type": "array"}
+    }}}
+  }
+}

@@ -30,7 +30,8 @@ public class PlanAnalyticsExportContractTest {
     @DataProvider(name = "regressions")
     public Object[][] regressions() {
         return new Object[][] {{"missing row"}, {"extra row"}, {"wrong total"}, {"text number"},
-                {"swapped sheets"}, {"wrong category"}, {"wrong resource amount"}};
+                {"swapped sheets"}, {"wrong category"}, {"wrong resource amount"},
+                {"swapped usage groups"}, {"wrong PM total"}, {"text SBS number"}};
     }
 
     @Test(dataProvider = "regressions")
@@ -39,12 +40,36 @@ public class PlanAnalyticsExportContractTest {
                 .isInstanceOf(AssertionError.class);
     }
 
+    @Test
+    public void primaryUsageIsIndependentOfLiveStock() throws Exception {
+        var audit=PlanAnalyticsExportAssertions.assertUsageMatches(workbook("live stock changed"),rawCatalog());
+        org.assertj.core.api.Assertions.assertThat(audit.rows()).hasSize(2);
+    }
+
+    @DataProvider(name="primaryRegressions")
+    public Object[][] primaryRegressions() {
+        return new Object[][] {{"missing row"},{"extra row"},{"wrong usage total"},{"text SBS number"},
+                {"swapped usage groups"},{"wrong PM total"},{"wrong category"}};
+    }
+
+    @Test(dataProvider="primaryRegressions")
+    public void primaryUsageRejectsIncorrectCells(String mutation) {
+        assertThatThrownBy(()->PlanAnalyticsExportAssertions.assertUsageMatches(workbook(mutation),rawCatalog())).isInstanceOf(AssertionError.class);
+    }
+
+    private static List<Map<String,Object>> rawCatalog() {
+        var catalog=new java.util.ArrayList<Map<String,Object>>();
+        for(int i=0;i<ROWS.size();i++){var r=new LinkedHashMap<>(ROWS.get(i));r.put("resourceId",(long)i+1);catalog.add(r);}
+        return catalog;
+    }
+
     private static Map<String, Object> row(String name, String unit, double amount) {
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("resourceName", name);
         row.put("resourceCategoryName", "Category");
         row.put("unit", unit);
-        for (String key : PlanAnalyticsExportAssertions.KEYS) row.put(key, key.equals("used") ? 0 : amount);
+        for (String key : PlanAnalyticsExportAssertions.KEYS) row.put(key,
+                key.equals("produced") ? 0 : key.equals("used") ? amount*3 : key.equals("usedSbs") ? amount*2 : amount);
         return row;
     }
 
@@ -62,14 +87,14 @@ public class PlanAnalyticsExportContractTest {
                 row.createCell(0).setCellValue(expected.get("resourceName").toString());
                 row.createCell(1).setCellValue("Category");
                 row.createCell(2).setCellValue(expected.get("unit").toString());
-                for (int metric = 0; metric < 5; metric++) row.createCell(metric + 3)
+                for (int metric = 0; metric < PlanAnalyticsExportAssertions.KEYS.size(); metric++) row.createCell(metric + 3)
                         .setCellValue(((Number) expected.get(PlanAnalyticsExportAssertions.KEYS.get(metric))).doubleValue());
             }
             var totalHeader = summary.createRow(0);
             totalHeader.createCell(0).setCellValue("В загальному");
             for (int col = 0; col < TOTALS.size(); col++) totalHeader.createCell(col + 1)
                     .setCellValue(TOTALS.get(col).get("unit").toString());
-            for (int metric = 0; metric < 5; metric++) {
+            for (int metric = 0; metric < PlanAnalyticsExportAssertions.KEYS.size(); metric++) {
                 var row = summary.createRow(metric + 1);
                 row.createCell(0).setCellValue(PlanAnalyticsExportAssertions.LABELS.get(metric));
                 for (int col = 0; col < TOTALS.size(); col++) row.createCell(col + 1).setCellValue(
@@ -83,6 +108,18 @@ public class PlanAnalyticsExportContractTest {
                 case "swapped sheets" -> workbook.setSheetOrder("Ресурси", 0);
                 case "wrong category" -> resources.getRow(1).getCell(1).setCellValue("Other");
                 case "wrong resource amount" -> resources.getRow(1).getCell(3).setCellValue(99);
+                case "swapped usage groups" -> {
+                    double pm=resources.getRow(1).getCell(6).getNumericCellValue();
+                    resources.getRow(1).getCell(6).setCellValue(resources.getRow(1).getCell(7).getNumericCellValue());
+                    resources.getRow(1).getCell(7).setCellValue(pm);
+                }
+                case "wrong PM total" -> summary.getRow(4).getCell(1).setCellValue(99);
+                case "text SBS number" -> resources.getRow(1).getCell(7).setCellValue("6.5");
+                case "wrong usage total" -> summary.getRow(3).getCell(1).setCellValue(99);
+                case "live stock changed" -> {
+                    resources.getRow(1).getCell(8).setCellValue(1000);
+                    summary.getRow(6).getCell(1).setCellValue(1000);
+                }
                 default -> { }
             }
             workbook.write(out);

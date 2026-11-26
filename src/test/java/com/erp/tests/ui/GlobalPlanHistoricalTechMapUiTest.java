@@ -57,7 +57,7 @@ public class GlobalPlanHistoricalTechMapUiTest extends BaseUITest {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         globalPlanFixture.getResourceFixture().fetchSharedUnit(1);
         globalPlanFixture.getResourceFixture().fetchSharedResourceCategory();
-        l1StorageId = ConfigProvider.getOwner1StorageId();
+        l1StorageId = ConfigProvider.getPrimaryTestLocationId();
         l1StorageName = globalPlanFixture.resolveStorageName(l1StorageId);
         techMapFixture.setMode(l1StorageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
 
