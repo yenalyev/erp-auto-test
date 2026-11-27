@@ -35,7 +35,7 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     private UserFixture ownerFixture;
     private UserFixture.BusinessActor inventoryOwner;
 
-    @BeforeClass(alwaysRun = true)
+    @BeforeClass(dependsOnMethods = "setupInventoryApiSuite")
     public void assignLocationOwnerWithInventoryWriteAccess() {
         ownerFixture = new UserFixture(testContext, apiExecutor);
         StorageResponse storage = new StorageFixture(testContext, apiExecutor)
@@ -48,9 +48,12 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
 
     @AfterClass(alwaysRun = true)
     public void cleanupLocationOwner() {
-        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         if (ownerFixture != null) {
-            ownerFixture.deactivateTrackedUsers();
+            try {
+                apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
+            } finally {
+                ownerFixture.deactivateTrackedUsers();
+            }
         }
     }
 
@@ -356,7 +359,6 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void removeResourceFromStorage() {
         inventoryFixture.openSession(primaryTestLocationId);
-        relocationFixture.ensureStock(primaryTestLocationId, anchorResourceId, 10.0);
 
         List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN);
         InventoryRequest request = InventoryDataFactory.copyExcept(items, anchorResourceId);

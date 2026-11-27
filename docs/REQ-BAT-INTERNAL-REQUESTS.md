@@ -22,7 +22,7 @@
 - **TC-BIR-API-002 [AC-02]:** `BattalionInternalRequestApiTest#suppliersAndSourcesStayInBattalion` — список, джерела, зворотний вибір батальйону, заборона міжбатальйонного batch.
 - **TC-BIR-API-003 [AC-04]:** `BattalionInternalRequestApiTest#stockIsVisibleWithoutSupplierInventoryGrant` — власні 3, постачальник 10, сторонні 99; прямий inventory постачальника заборонений.
 - **TC-BIR-API-004 [AC-06, AC-07]:** `BattalionInternalRequestApiTest#commentsAndListsPersist` — реальний batch, note як коментар, наступний коментар, обидва списки й ізоляція стороннього користувача.
-- **TC-BIR-API-005 [AC-05]:** `BattalionInternalRequestApiTest#invalidAndStaleAmountsAreAtomic` — -1/0 відхиляються без нового запису; 11 при залишку 10 та підготовлений payload на 7 після зменшення 10→2 зберігаються з повторним GET; фізичні залишки незмінні. Поточні assertions методу потребують адаптації до уточнення від 2026-11-25.
+- **TC-BIR-API-005 [AC-05]** `BattalionInternalRequestApiTest#rejectsNonPositiveAmountsAndSavesRequestsAboveStock` перевіряє, що −1 і 0 відхиляються без нового запису. Запит на 11 при залишку 10 та заздалегідь підготовлений запит на 7 після зменшення залишку з 10 до 2 зберігаються з точними кількостями за повторним GET. Створення запитів не змінює фізичних залишків.
 - **TC-BIR-API-006 [AC-07]:** `BattalionInternalRequestApiTest#declineNeedsReasonAndResponderPermission` — порожня причина, чужий/неповноважний actor, валідне відхилення і GET.
 - **TC-BIR-API-007 [AC-07]:** `BattalionInternalRequestApiTest#shipAndReceiveChangeOnlyParticipantStock` — відправлення з locationRequestId, підтвердження отримання, точні дельти та контроль.
 - **TC-BIR-API-008 [AC-08]:** `BattalionInternalRequestApiTest#concurrentCompatibleRequestsKeepDistinctIds` — barrier, перекриття, GET обох запитів, Δstock=0.
@@ -34,9 +34,9 @@
 - **TC-BIR-UI-005 [AC-01, AC-07]:** `BattalionInternalRequestUiTest#requestOnlyPermissionsOpenRequestsTab` — право location-request.read/create на власний склад без relocation.read повинно дозволяти побачити свої запити; окрема перевірка доступу до об'єднаного маршруту.
 
 До виконання всі сценарії позначені запланованими. Наявність коду не є PASS.
-Для TC-BIR-API-005 та TC-BIR-UI-002 документацію оновлено за новим контрактом;
-історичні FAIL відображають попередні очікування. Нового прогону за уточненим
-контрактом немає; PASS не присвоюється на підставі самого уточнення.
+Історичні FAIL для TC-BIR-API-005 та TC-BIR-UI-002 відображають попередні
+очікування. TC-BIR-API-005 пройшов цільовий dev-ретест 27 листопада 2026 року
+за уточненим контрактом. Для TC-BIR-UI-002 потрібне окреме підтвердження.
 Регресія: framework suite, повнота regression.xml, існуючий battalion-relocation-access.
 Сумісність цукрарні потребує окремої динамічної групи; сценарії двох груп перевіряють
 той самий механізм, але не доводять повний legacy-flow цукрарні.

@@ -117,26 +117,47 @@ public class BattalionInternalRequestApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-BIR-API-005")
-    @Description("Submit the real batch snapshot with -1, 0 and 11 against stock=10; then replay the SAME payload amount=7 after supplier stock changes 10→2. Agreed requirement forbids oversize at creation, regardless of current UI warning behavior.")
-    public void invalidAndStaleAmountsAreAtomic() {
+    @Description("Reject -1 and 0 atomically. Save 11 against stock=10 and the previously prepared request for 7 after supplier stock changes from 10 to 2. Both positive quantities survive readback without changing stock.")
+    public void rejectsNonPositiveAmountsAndSavesRequestsAboveStock() {
         f.resetStock();
         Set<Long> before = f.ids(f.requester.getId());
         Map<String, Double> original = f.stock();
+        String supplierStock = f.supplier.getId() + ":" + f.resource.getId();
+        assertThat(original).containsEntry(supplierStock, 10.0);
         SoftAssertions checks = new SoftAssertions();
-        for (double amount : List.of(-1.0, 0.0, 11.0)) {
+        for (double amount : List.of(-1.0, 0.0)) {
             Response r = f.create(REQUESTER, f.payload(amount));
             checks.assertThat(r.statusCode()).as("Reject amount %s: %s", amount, r.asString()).isEqualTo(400);
             checks.assertThat(f.ids(f.requester.getId())).as("No partial save for %s", amount).isEqualTo(before);
             checks.assertThat(f.stock()).isEqualTo(original);
         }
+        checks.assertAll();
+
+        long aboveStock = assertSavedAmount(f.create(REQUESTER, f.payload(11)), 11.0);
+        Set<Long> afterFirst = union(before, aboveStock);
+        assertThat(f.ids(f.requester.getId())).isEqualTo(afterFirst);
+        assertThat(f.stock()).isEqualTo(original);
+
         Map<String, Object> snapshot = f.payload(7);
         f.setSupplierStock(2);
         Map<String, Double> changed = f.stock();
-        Response stale = f.create(REQUESTER, snapshot);
-        checks.assertThat(stale.statusCode()).as("Revalidate stale stock: %s", stale.asString()).isEqualTo(400);
-        checks.assertThat(f.ids(f.requester.getId())).isEqualTo(before);
-        checks.assertThat(f.stock()).isEqualTo(changed);
-        checks.assertAll();
+        Map<String, Double> expected = new TreeMap<>(original);
+        expected.put(supplierStock, 2.0);
+        assertThat(changed).isEqualTo(expected);
+        long afterStockChange = assertSavedAmount(f.create(REQUESTER, snapshot), 7.0);
+        assertThat(afterStockChange).isNotEqualTo(aboveStock);
+        assertThat(f.ids(f.requester.getId())).isEqualTo(union(afterFirst, afterStockChange));
+        assertThat(f.stock()).isEqualTo(changed);
+    }
+
+    private long assertSavedAmount(Response created, double amount) {
+        success(created);
+        assertThat(created.jsonPath().getList("id")).hasSize(1);
+        long id = created.jsonPath().getLong("[0].id");
+        Response saved = f.get(REQUESTER, id);
+        success(saved);
+        assertThat(saved.jsonPath().getDouble("lines[0].requestedAmount")).isEqualTo(amount);
+        return id;
     }
 
     @Test @TestCaseId("TC-BIR-API-006")
