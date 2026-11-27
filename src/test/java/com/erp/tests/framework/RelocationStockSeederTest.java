@@ -44,7 +44,8 @@ public class RelocationStockSeederTest {
                 "documentDate", api.receipt.getDate().toString()));
         assertThat(ImageIO.read(new ByteArrayInputStream(api.attachment))).isNotNull();
         assertThat(api.updates).isEqualTo(Map.of("lines", List.of(Map.of(
-                "batchId", "batch-42", "documentId", 2L, "documentAmount", new BigDecimal("2.25"), "version", 3L))));
+                "batchId", "batch-42", "documentId", 2L, "documentAmount", new BigDecimal("2.25"),
+                "confirmDiscrepancy", false, "version", 3L))));
     }
 
     @Test

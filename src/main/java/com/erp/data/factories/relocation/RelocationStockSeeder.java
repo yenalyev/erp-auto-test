@@ -95,7 +95,8 @@ public class RelocationStockSeeder {
 
         List<Map<String, Object>> updates = lines.stream()
                 .map(line -> Map.<String, Object>of("batchId", line.batchId(), "documentId", documents.getFirst(),
-                        "documentAmount", line.acceptedAmount(), "version", line.version()))
+                        "documentAmount", line.acceptedAmount(), "confirmDiscrepancy", false,
+                        "version", line.version()))
                 .toList();
         Response reconciled = apiExecutor.updateReceiptReconciliationLines(relocationId, storageId,
                 Map.of("lines", updates));

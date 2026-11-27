@@ -28,6 +28,12 @@ FRONTEND = "http://localhost:5173"
 KEYCLOAK = "http://keycloak:8090"
 STATES = ("total", "completed", "passed", "failed", "skipped")
 FRAMEWORK_FINGERPRINT_LABEL = "com.erp.test.framework.source-sha256"
+PROGRESS_INTERVAL_SECONDS = 4
+CONTAINER_STATS_INTERVAL_SECONDS = 90
+CONTAINER_STATS_MIN_AVAILABLE_BYTES = 2 * 1024**3
+MEMINFO = Path("/proc/meminfo")
+REGRESSION_JAVA_OPTIONS = "-Xms128m -Xmx768m -XX:ActiveProcessorCount=2"
+REGRESSION_MAVEN_OPTIONS = "-Dfile.encoding=UTF-8 -Xms64m -Xmx256m"
 WORKER_SERVICES = ("postgres", "keycloak", "tests", "backend", "frontend")
 WORKER_VOLUME_MOUNTS = {
     "postgres": ("pg", "/var/lib/postgresql/data"),
@@ -186,6 +192,8 @@ class Run:
         self.terminating = False
         self.children = []
         self.samples = []
+        self.last_container_metrics = {}
+        self.next_container_stats_at = 0.0
         self.snapshot_lock = threading.Lock()
         self.stop_metrics = threading.Event()
         self.workers = []
@@ -286,6 +294,9 @@ class Run:
         eta_seconds = max(eta) if eta and None not in eta else None
         if self.phase in ("PREFLIGHT", "COLLECT") and self.run_duration and self.run_duration > run_elapsed:
             eta_seconds = round(self.run_duration - run_elapsed)
+        metrics = self.samples[-120:]
+        if metrics and not metrics[-1]["containers"]:
+            metrics[-1] = {**metrics[-1], **self.last_container_metrics}
         snapshot = {
             "runId": self.args.run_id, "suite": self.suite_name, "phase": self.phase, "updatedAt": now(),
             "elapsedSeconds": run_elapsed,
@@ -295,7 +306,7 @@ class Run:
             "activeWorkers": sum(w["state"] == "TESTS" for w in workers),
             "etaSeconds": eta_seconds,
             "aut": self.manifest["aut"], "framework": self.manifest.get("framework"),
-            "workers": workers, "metrics": self.samples[-120:],
+            "workers": workers, "metrics": metrics,
             "error": self.error, "exitCode": self.exit_code, **counts,
         }
         write_json(self.output / ("summary.json" if final else "progress.json"), snapshot)
@@ -675,8 +686,16 @@ class Run:
         destination = "/artifacts"
         worker["state"] = "TESTS"
         worker.setdefault("testStart", time.monotonic())
+        exec_options = []
+        if self.suite_name == "regression":
+            # Maven sets its launcher heap via command-line options. Its Surefire fork
+            # only picks up JAVA_TOOL_OPTIONS, leaving the POM's argLine intact.
+            exec_options = [
+                "--env", f"JAVA_TOOL_OPTIONS={REGRESSION_JAVA_OPTIONS}",
+                "--env", f"MAVEN_OPTS={REGRESSION_MAVEN_OPTIONS}",
+            ]
         args = [
-            "docker", "exec", worker["containers"]["tests"], "sh", "-c",
+            "docker", "exec", *exec_options, worker["containers"]["tests"], "sh", "-c",
             'echo "$$" > /tmp/erp-local-maven.pid && exec "$@"', "local-test-maven",
             "mvn", "-o", "-B", "surefire:test",
             "-Denv=local-parallel", f"-Dsuite={suite}", "-Duse.docker=false", "-Dssh.enabled=false",
@@ -711,28 +730,44 @@ class Run:
             worker["progress"].update(worker["regressionResults"])
 
     def metrics(self):
-        containers = {container: worker["name"] for worker in self.workers
-                      for container in worker["containers"].copy().values()}
-        postgres = next((w["containers"].get("postgres") for w in self.workers
-                         if "postgres" in w["containers"]), None)
-        if postgres is None:
-            return
         try:
-            stats = docker("stats", "--no-stream", "--format", "{{json .}}", *containers, timeout=10)
-            memory = docker("exec", postgres, "cat", "/proc/meminfo", timeout=5)
+            memory = MEMINFO.read_text(encoding="ascii")
             mem = {key: int(value) * 1024 for key, value in re.findall(
                 r"^(MemAvailable|SwapTotal|SwapFree):\s*(\d+)\s*kB$", memory, re.MULTILINE)}
-            self.samples.append({"at": now(), "availableBytes": mem.get("MemAvailable"),
-                                 "usedSwapBytes": mem["SwapTotal"] - mem["SwapFree"],
-                                 "containers": [{**row, "worker": containers[row["Name"]]}
-                                                for row in map(json.loads, stats.splitlines())]})
-        except (RuntimeError, subprocess.TimeoutExpired, KeyError, ValueError):
+            self.samples.append({"at": now(), "availableBytes": mem["MemAvailable"],
+                                 "usedSwapBytes": mem["SwapTotal"] - mem["SwapFree"], "containers": []})
+            del self.samples[:-120]
+        except (OSError, KeyError, ValueError):
+            return None
+        return mem
+
+    def sample_container_metrics(self, mem):
+        current = time.monotonic()
+        if (current < self.next_container_stats_at or mem["MemAvailable"] < CONTAINER_STATS_MIN_AVAILABLE_BYTES
+                or (mem["SwapTotal"] and mem["SwapFree"] * 4 <= mem["SwapTotal"])):
             return
+        containers = {container: worker["name"] for worker in self.workers
+                      for container in worker["containers"].copy().values()}
+        if not containers:
+            return
+        # Throttle failed and timed-out calls as well, so Docker can recover.
+        self.next_container_stats_at = current + CONTAINER_STATS_INTERVAL_SECONDS
+        try:
+            stats = docker("stats", "--no-stream", "--format", "{{json .}}", *containers, timeout=5)
+            rows = [{**row, "worker": containers[row["Name"]]}
+                    for row in map(json.loads, stats.splitlines()) if row["Name"] in containers]
+            if rows:
+                self.last_container_metrics = {"containers": rows, "containerStatsAt": now()}
+                self.samples[-1] = {**self.samples[-1], **self.last_container_metrics}
+        except (RuntimeError, subprocess.TimeoutExpired, KeyError, ValueError):
+            pass
 
     def sample_until_stopped(self):
-        while not self.stop_metrics.wait(4):
-            self.metrics()
+        while not self.stop_metrics.wait(PROGRESS_INTERVAL_SECONDS):
+            memory = self.metrics()
             self.snapshot()
+            if memory is not None:
+                self.sample_container_metrics(memory)
 
     def tests(self):
         self.phase = "TESTS"
