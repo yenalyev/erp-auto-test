@@ -7,7 +7,6 @@ import com.erp.enums.BusinessRole;
 import com.erp.fixtures.CrewMovesFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.fixtures.ResourceFixture;
-import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.models.response.ResourceResponse;
 import com.erp.utils.config.ConfigProvider;
@@ -38,11 +37,12 @@ public class CrewMovesApiTest extends StorageApiTestBase {
     private ResourceFixture resources;
     private ResourceResponse resource;
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void prepareHistory() throws SQLException {
         if (!"dev".equals(System.getProperty("env"))) throw new SkipException("Owned synthetic history: dev only");
-        if (getDbHelper() == null) throw new SkipException("Requires use.database=true for isolated historical periods");
-        data = new CrewMovesFixture(getDbHelper().getConnection(), storageFixture);
+        var database = getDbHelper();
+        if (database == null) throw new SkipException("Requires use.database=true for isolated historical periods");
+        data = new CrewMovesFixture(database, storageFixture);
         data.prepare(ConfigProvider.getPrimaryTestLocationId());
     }
 
@@ -131,9 +131,8 @@ public class CrewMovesApiTest extends StorageApiTestBase {
         resources.fetchSharedResourceCategory();
         resource = resources.createUniqueResource("crew-moves-ignore-");
         var inventory = new InventoryFixture(testContext, apiExecutor);
-        var relocations = new RelocationFixture(testContext, apiExecutor);
-        relocations.seedExactStock(data.pointA.getId(), resource.getId(), 7);
-        relocations.seedExactStock(data.pointB.getId(), resource.getId(), 5);
+        inventory.resetResourceStock(data.pointA.getId(), resource.getId(), 7, UserRole.ADMIN);
+        inventory.resetResourceStock(data.pointB.getId(), resource.getId(), 5, UserRole.ADMIN);
         var sibling = rows(history(Map.of("crewName", data.crewB.getName())));
         var siblingDate = data.managedUntil(data.crewB.getId());
         assertThat(ignore(Map.of("date", data.middle.toString())).statusCode()).isEqualTo(200);

@@ -84,7 +84,7 @@ public class RemainderExportDateApiTest extends BaseFunctionalTest {
         java.math.BigDecimal amount;
         LocalDate from;
         LocalDate to;
-        try (var statement = getDbHelper().getConnection().prepareStatement(sql);
+        try (var statement = getDbHelper().getValidatedConnection().prepareStatement(sql);
              var result = statement.executeQuery()) {
             assertThat(result.next()).as("Існує ненульовий завершений історичний інтервал").isTrue();
             storage = result.getString(1);

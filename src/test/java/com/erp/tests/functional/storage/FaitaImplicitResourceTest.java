@@ -20,10 +20,10 @@ import io.qameta.allure.Step;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.assertj.core.api.SoftAssertions;
 import org.testng.SkipException;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.sql.PreparedStatement;
@@ -32,11 +32,14 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -52,7 +55,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class FaitaImplicitResourceTest extends CrewApiTestBase {
 
     private static final String RESOURCE_PREFIX = "faita-impl-";
-    private static final double ISSUE_AMOUNT = 15.0;
+    private static final String WRITE_OFF_COMMENT = "erp-auto-test FAITA implicit write-off";
+    private static final double STARTING_STOCK = 15.0;
     private static final double WRITE_OFF_AMOUNT = 4.0;
     private static final int IMPLICIT_1_COUNT = 2;
     private static final int IMPLICIT_2_COUNT = 3;
@@ -73,18 +77,15 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
     private FaitaResourceFixture faitaFixture;
 
     private final List<Long> reconciliationIdsToCleanup = new ArrayList<>();
+    private final Map<Long, String> writeOffSourcesToCleanup = new LinkedHashMap<>();
+    private boolean implicitConfigurationTouched;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
-    @Step("Підготовка ресурсів і FLIGHT reconciliations для FAITA implicit")
+    @Step("Перевірити доступність FAITA API")
     public void setupFaitaImplicitTests() {
         faitaFixture = new FaitaResourceFixture(testContext, apiExecutor);
         faitaApiAvailable = faitaFixture.probeAvailable();
         if (!faitaApiAvailable) return;
-
-        storageFixture.prepareContext();
-        resourceFixture.fetchSharedUnit(3);
-        resourceFixture.fetchSharedResourceCategory();
-        relocationFixture.prepareContext();
 
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         productExternalId = "erp-prod-" + suffix;
@@ -94,41 +95,52 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
         implicit2ExternalId = "erp-impl2-" + suffix;
         implicit2ExternalName = "ERP implicit 2 " + suffix;
 
-        productResource = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "p-");
-        implicitResource1 = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "i1-");
-        implicitResource2 = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "i2-");
-
-        reconciliationIdsToCleanup.addAll(faitaFixture.createFlightReconciliation(
-                productExternalId, productExternalName, productResource.getId()));
-        reconciliationIdsToCleanup.addAll(faitaFixture.createFlightReconciliation(
-                implicit1ExternalId, implicit1ExternalName, implicitResource1.getId()));
-        reconciliationIdsToCleanup.addAll(faitaFixture.createFlightReconciliation(
-                implicit2ExternalId, implicit2ExternalName, implicitResource2.getId()));
-
-        faitaFixture.requireByExternalId(productExternalId);
-
         refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
     }
 
-    @BeforeMethod(alwaysRun = true)
-    public void ensureSenderStock() {
-        if (!faitaApiAvailable || productResource == null) {
-            return;
-        }
-        relocationFixture.ensureStock(primaryTestLocationId, productResource.getId(), 100.0);
-        relocationFixture.ensureStock(primaryTestLocationId, implicitResource1.getId(), 100.0);
-        relocationFixture.ensureStock(primaryTestLocationId, implicitResource2.getId(), 100.0);
-        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
+    @Step("Підготувати власні ресурси для FAITA implicit")
+    private void prepareOwnedResources() {
+        if (implicitResource2 != null) return;
+        resourceFixture.fetchSharedUnit(3);
+        resourceFixture.fetchSharedResourceCategory();
+        if (productResource == null) productResource = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "p-");
+        if (implicitResource1 == null) implicitResource1 = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "i1-");
+        implicitResource2 = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "i2-");
     }
 
     @AfterClass(alwaysRun = true)
-    @Step("Cleanup: clear implicit config + delete test reconciliations")
+    @Step("Cleanup: clear owned implicit config, write-offs, reconciliations and resources")
     public void cleanupFaitaImplicitArtifacts() {
         if (faitaFixture == null) {
             return;
         }
-        faitaFixture.clearImplicitQuietly(productExternalId, productExternalName);
-        faitaFixture.deleteReconciliationsQuietly(reconciliationIdsToCleanup);
+        SoftAssertions.assertSoftly(softly -> {
+            writeOffSourcesToCleanup.forEach((id, sourceId) ->
+                    cleanup(softly, "Delete owned FAITA write-off " + id, () -> deleteOwnedWriteOff(id, sourceId)));
+            if (implicitConfigurationTouched) {
+                cleanup(softly, "Clear owned implicit configuration " + productExternalId, () -> {
+                    faitaFixture.putImplicitResources(productExternalId, productExternalName, List.of());
+                    assertThat(faitaFixture.requireByExternalId(productExternalId).getImplicitResources()).isNullOrEmpty();
+                });
+            }
+            for (Long id : reconciliationIdsToCleanup) {
+                cleanup(softly, "Delete owned FAITA reconciliation " + id, () -> faitaFixture.deleteReconciliationById(id));
+            }
+            Stream.of(productResource, implicitResource1, implicitResource2).filter(Objects::nonNull)
+                    .forEach(resource -> cleanup(softly, "Deactivate owned FAITA resource " + resource.getId(), () -> {
+                        assertThat(resourceFixture.deactivate(UserRole.ADMIN, resource.getId()).statusCode())
+                                .isBetween(200, 299);
+                        assertThat(resourceFixture.getById(UserRole.ADMIN, resource.getId()).getActive()).isFalse();
+                    }));
+        });
+    }
+
+    private static void cleanup(SoftAssertions errors, String operation, Runnable action) {
+        try {
+            action.run();
+        } catch (RuntimeException | AssertionError error) {
+            errors.fail(operation, error);
+        }
     }
 
     @Test(priority = 10)
@@ -137,6 +149,15 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testSaveMultipleImplicitResourcesForProduct() {
         requireFaitaApi();
+        prepareOwnedResources();
+
+        reconciliationIdsToCleanup.addAll(faitaFixture.createFlightReconciliation(
+                productExternalId, productExternalName, productResource.getId()));
+        reconciliationIdsToCleanup.addAll(faitaFixture.createFlightReconciliation(
+                implicit1ExternalId, implicit1ExternalName, implicitResource1.getId()));
+        reconciliationIdsToCleanup.addAll(faitaFixture.createFlightReconciliation(
+                implicit2ExternalId, implicit2ExternalName, implicitResource2.getId()));
+        faitaFixture.requireByExternalId(productExternalId);
 
         SaveImplicitResourcesRequest body = SaveImplicitResourcesRequest.builder()
                 .externalId(productExternalId)
@@ -154,6 +175,7 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
                                 .build()))
                 .build();
 
+        implicitConfigurationTouched = true;
         Response put = apiExecutor.execute(
                 ApiEndpointDefinition.FAITA_IMPLICIT_RESOURCES_PUT,
                 UserRole.ADMIN,
@@ -196,7 +218,7 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
         }
     }
 
-    @Test(priority = 20, dependsOnMethods = "testSaveMultipleImplicitResourcesForProduct")
+    @Test(priority = 20)
     @TestCaseId("TC-FAITA-IMPL-002")
     @Description(StorageRegionsAllureDescriptions.TC_FAITA_IMPL_002)
     @Severity(SeverityLevel.CRITICAL)
@@ -208,29 +230,27 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
                             + "(увімкніть use.database=true)");
         }
 
+        prepareOwnedResources();
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario("faita-wo-");
         refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
 
         Long crewId = scenario.crew().getId();
         Long flyPointId = scenario.flyPoint().getId();
-        Long memberStorageId = scenario.memberStorageId();
-
-        for (ResourceResponse resource : List.of(productResource, implicitResource1, implicitResource2)) {
-            relocationFixture.createSendAndFinishBySender(
-                    UserRole.ADMIN,
-                    memberStorageId,
-                    crewId,
-                    resource.getId(),
-                    ISSUE_AMOUNT);
-        }
 
         Set<Long> resourceIds = Set.of(
                 productResource.getId(),
                 implicitResource1.getId(),
                 implicitResource2.getId());
+        for (long resourceId : resourceIds) {
+            inventoryFixture.resetResourceStock(flyPointId, resourceId, STARTING_STOCK, UserRole.ADMIN);
+        }
         refreshRoleSessions(STOCK_READER);
         ProductionStockAssertions.StockSnapshot beforeFp = RelocationStockAssertions.capture(
                 apiExecutor, flyPointId, STOCK_READER, resourceIds, "fp before implicit write-offs");
+        for (long resourceId : resourceIds) {
+            assertThat(beforeFp.amountOf(resourceId)).as("Starting stock at fly point for resource %s", resourceId)
+                    .isEqualTo(STARTING_STOCK);
+        }
 
         String sourceId = "erp-impl-src-" + UUID.randomUUID().toString().substring(0, 8);
         long productWoId = seedPendingCrewWriteOff(
@@ -348,17 +368,33 @@ public class FaitaImplicitResourceTest extends CrewApiTestBase {
             ps.setString(4, externalId);
             ps.setString(5, truncate(externalName != null ? externalName : "erp-resource", 100));
             ps.setBigDecimal(6, java.math.BigDecimal.valueOf(amount));
-            ps.setString(7, "erp-auto-test FAITA implicit write-off");
+            ps.setString(7, WRITE_OFF_COMMENT);
             ps.setString(8, sourceId);
             try (ResultSet rs = ps.executeQuery()) {
                 assertThat(rs.next()).as("INSERT storage_item_write_off RETURNING id").isTrue();
                 long id = rs.getLong(1);
+                writeOffSourcesToCleanup.put(id, sourceId);
                 log.info("Seeded PENDING write-off id={} externalId={} sourceId={}", id, externalId, sourceId);
                 return id;
             }
         } catch (SQLException e) {
             throw new IllegalStateException(
                     "Не вдалося seed storage_item_write_off для crewId=" + crewId + ": " + e.getMessage(), e);
+        }
+    }
+
+    private void deleteOwnedWriteOff(long id, String sourceId) {
+        String sql = """
+                DELETE FROM storage_item_write_off
+                WHERE id = ? AND source_id = ? AND source = 'FLIGHT' AND operation_comment = ?
+                """;
+        try (PreparedStatement ps = getDbHelper().getConnection().prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.setString(2, sourceId);
+            ps.setString(3, WRITE_OFF_COMMENT);
+            assertThat(ps.executeUpdate()).as("Delete owned FAITA write-off %s", id).isEqualTo(1);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not delete owned FAITA write-off " + id, e);
         }
     }
 

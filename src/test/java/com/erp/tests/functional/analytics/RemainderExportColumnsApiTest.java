@@ -54,7 +54,7 @@ public class RemainderExportColumnsApiTest extends BaseFunctionalTest {
     public void affiliationMatrixAndParentChangeFollowCurrentHierarchy() throws Exception {
         if (getDbHelper() == null) throw new SkipException(
                 "Read-only oracle приналежності потребує -Duse.database=true; це не підтверджує покриття груп");
-        var parents = RemainderExportParents.resolve(getDbHelper().getConnection());
+        var parents = RemainderExportParents.resolve(getDbHelper().getValidatedConnection());
         data = new RemainderExportFixture(testContext, apiExecutor);
         for (var group : parents.entrySet()) data.addKinds(group.getValue(), group.getKey());
         var softly = new SoftAssertions();

@@ -14,8 +14,8 @@ public final class CrewMovesSourceFixture implements AutoCloseable {
     private boolean sourceEnabled;
     private boolean flightSeeded;
 
-    public CrewMovesSourceFixture(Connection db, CrewMovesFixture history) throws SQLException {
-        this.db = db;
+    public CrewMovesSourceFixture(CrewMovesFixture history) throws SQLException {
+        this.db = history.scenarioConnection();
         this.history = history;
         try (var ps = db.prepareStatement("SELECT team_id FROM crew.team WHERE team_storage_id = ?")) {
             ps.setLong(1, history.crewA.getId());

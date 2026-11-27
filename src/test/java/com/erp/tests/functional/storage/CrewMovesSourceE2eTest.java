@@ -26,15 +26,16 @@ public class CrewMovesSourceE2eTest extends StorageApiTestBase {
     private CrewMovesFixture data;
     private CrewMovesSourceFixture source;
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void prepareSource() throws SQLException {
         if (!Boolean.getBoolean("crew.moves.source.e2e.enabled"))
             throw new SkipException("Global DEV sync opt-in: crew.moves.source.e2e.enabled=true");
         assertThat(System.getProperty("env")).isEqualTo("dev");
-        if (getDbHelper() == null) throw new SkipException("Requires use.database=true");
-        data = new CrewMovesFixture(getDbHelper().getConnection(), storageFixture);
+        var database = getDbHelper();
+        if (database == null) throw new SkipException("Requires use.database=true");
+        data = new CrewMovesFixture(database, storageFixture);
         data.prepare(ConfigProvider.getPrimaryTestLocationId());
-        source = new CrewMovesSourceFixture(getDbHelper().getConnection(), data);
+        source = new CrewMovesSourceFixture(data);
         source.preparePlanning();
     }
 

@@ -477,10 +477,11 @@ public abstract class BaseTest {
      * ({@code use.database=false} on dev). Historical GP seeds need a live connection.
      */
     protected DatabaseHelper ensureDatabaseHelper() {
-        if (dbHelper != null) {
-            return dbHelper;
-        }
         try {
+            if (dbHelper != null) {
+                dbHelper.getValidatedConnection();
+                return dbHelper;
+            }
             DatabaseHelper helper = new DatabaseHelper();
             if (!helper.ping()) {
                 helper.closeConnection();

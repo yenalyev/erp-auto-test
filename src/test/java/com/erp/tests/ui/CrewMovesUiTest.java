@@ -5,7 +5,6 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewMovesFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.ResourceFixture;
-import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.fixtures.CrewMovesFixture.Period;
@@ -40,12 +39,13 @@ public class CrewMovesUiTest extends BaseUITest {
     private ResourceResponse resource;
     private UserFixture users;
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void prepareHistoryAndLogin() throws SQLException {
         if (!"dev".equals(System.getProperty("env"))) throw new SkipException("Owned synthetic history: dev only");
-        if (getDbHelper() == null) throw new SkipException("Requires use.database=true for isolated historical periods");
+        var database = getDbHelper();
+        if (database == null) throw new SkipException("Requires use.database=true for isolated historical periods");
         storages = new StorageFixture(testContext, apiExecutor);
-        data = new CrewMovesFixture(getDbHelper().getConnection(), storages);
+        data = new CrewMovesFixture(database, storages);
         data.prepare(ConfigProvider.getPrimaryTestLocationId());
         injectSessionCookies(authService.getSessionForUser(UserRole.ADMIN.getUsername(), UserRole.ADMIN.getPassword()), sessionCookieDomain());
         injectWorkspaceView(UserRole.ADMIN, data.root.getId());
@@ -345,7 +345,8 @@ public class CrewMovesUiTest extends BaseUITest {
         resources.fetchSharedUnit(3);
         resources.fetchSharedResourceCategory();
         resource = resources.createUniqueResource("crew-moves-form-");
-        new RelocationFixture(testContext, apiExecutor).seedExactStock(data.pointA.getId(), resource.getId(), 7);
-        new RelocationFixture(testContext, apiExecutor).seedExactStock(data.pointB.getId(), resource.getId(), 5);
+        var inventory = new InventoryFixture(testContext, apiExecutor);
+        inventory.resetResourceStock(data.pointA.getId(), resource.getId(), 7, UserRole.ADMIN);
+        inventory.resetResourceStock(data.pointB.getId(), resource.getId(), 5, UserRole.ADMIN);
     }
 }
