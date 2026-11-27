@@ -5,6 +5,7 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.enums.BusinessRole;
+import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.GlobalBusinessActorScope;
 import com.erp.fixtures.RelocationFixture;
@@ -27,7 +28,6 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -43,12 +43,12 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** API contract behind «Всього» on /logistics and /relocations. */
-@Slf4j
 @Epic("Relocation")
 @Feature("Filtered relocation totals")
 public class RelocationTotalsApiTest extends BaseFunctionalTest {
 
-    private final List<Long> relocationIds = new ArrayList<>();
+    private final List<Long> activeSendIds = new ArrayList<>();
+    private final List<Long> receiptIds = new ArrayList<>();
     private final List<Long> resourceIds = new ArrayList<>();
 
     private GlobalBusinessActorScope logistScope;
@@ -61,6 +61,7 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
     private ResourceResponse first;
     private ResourceResponse second;
     private ResourceResponse third;
+    private ResourceResponse unrelated;
     private String firstUnit;
     private String secondUnit;
     private LocalDate startDate;
@@ -98,15 +99,16 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
         first = createResource("rel-totals-first-", distinctUnits.get(0).getId(), categoryId);
         second = createResource("rel-totals-second-", distinctUnits.get(0).getId(), categoryId);
         third = createResource("rel-totals-third-", distinctUnits.get(1).getId(), categoryId);
+        unrelated = createResource("rel-totals-unrelated-", distinctUnits.get(0).getId(), categoryId);
 
-        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN);
+        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId();
         receive(supplierId, first, 8);
         receive(supplierId, second, 2);
         receive(supplierId, third, 4);
-        relocationIds.add(relocations.createSendWithDescription(
+        activeSendIds.add(relocations.createSendWithDescription(
                 UserRole.ADMIN, source.getId(), destination.getId(), first.getId(), 4.0,
                 "rel-totals-active-first").getId());
-        relocationIds.add(relocations.createSendWithDescription(
+        activeSendIds.add(relocations.createSendWithDescription(
                 UserRole.ADMIN, source.getId(), destination.getId(), third.getId(), 1,
                 "rel-totals-active-third").getId());
 
@@ -121,29 +123,48 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
 
     @AfterClass(alwaysRun = true)
     public void cleanupTotalsData() {
-        for (int i = relocationIds.size() - 1; i >= 0; i--) {
-            Long id = relocationIds.get(i);
-            try {
-                Response deleted = relocations.deleteRelocationRaw(UserRole.ADMIN, id, source.getId());
-                if (deleted.statusCode() < 200 || deleted.statusCode() >= 300) {
-                    log.warn("Cleanup relocation {} returned HTTP {}", id, deleted.statusCode());
-                }
-            } catch (Exception error) {
-                log.warn("Cleanup relocation {} failed: {}", id, error.getMessage());
+        List<Throwable> failures = new ArrayList<>();
+        for (Long id : activeSendIds.reversed()) {
+            attemptCleanup(failures, () -> {
+                var cancelled = relocations.resolve(UserRole.ADMIN, id, destination.getId(), RelocationState.CANCELLED);
+                assertThat(cancelled.getState()).isEqualTo(RelocationState.CANCELLED);
+                var returned = relocations.resolve(UserRole.ADMIN, id, source.getId(), RelocationState.RETURNED);
+                assertThat(returned.getState()).isEqualTo(RelocationState.RETURNED);
+            });
+        }
+        for (Long id : receiptIds.reversed()) {
+            attemptCleanup(failures, () -> relocations.deleteRelocation(UserRole.ADMIN, id, source.getId()));
+        }
+        for (Long id : resourceIds) {
+            attemptCleanup(failures, () -> {
+                Response archived = resources.deactivate(UserRole.ADMIN, id);
+                assertThat(archived.statusCode()).as("Archive owned resource %s: %s", id, archived.asString())
+                        .isBetween(200, 299);
+            });
+        }
+        attemptCleanup(failures, () -> TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages));
+        if (!TestArtifactCleanup.shouldSkipApiCleanup()) {
+            for (StorageResponse storage : new StorageResponse[]{destination, source}) {
+                if (storage != null) attemptCleanup(failures, () -> assertThat(
+                        storages.getById(UserRole.ADMIN, storage.getId()).getActive())
+                        .as("Archive owned location %s", storage.getId()).isFalse());
             }
         }
-        if (resources != null) {
-            for (Long id : resourceIds) {
-                try {
-                    resources.deactivate(UserRole.ADMIN, id);
-                } catch (Exception error) {
-                    log.warn("Cleanup resource {} failed: {}", id, error.getMessage());
-                }
-            }
-        }
-        TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages);
         if (logistScope != null) {
-            logistScope.release();
+            attemptCleanup(failures, logistScope::release);
+        }
+        if (!failures.isEmpty()) {
+            var failure = new AssertionError("Relocation totals fixture cleanup failed");
+            failures.forEach(failure::addSuppressed);
+            throw failure;
+        }
+    }
+
+    private static void attemptCleanup(List<Throwable> failures, Runnable action) {
+        try {
+            action.run();
+        } catch (RuntimeException | AssertionError failure) {
+            failures.add(failure);
         }
     }
 
@@ -151,9 +172,9 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
     @TestCaseId("TC-REL-TOTAL-API-001")
     @Story("History totals by measurement unit")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("History totals use states=AUTO_FINISHED, toIds, dates and isOr=false. " +
+    @Description("History totals use states=AUTO_FINISHED, toIds and dates. " +
             "Three isolated received relocations total 10 in one unit and 4 in another; " +
-            "productIds/productName narrow the total to the matching resource item.")
+            "productIds restricts totals to one or multiple selected resources; a resource with no rows gives zero totals.")
     public void historyTotalsGroupUnitsAndRespectProductFilters() {
         Map<String, Object> filter = historyFilter();
         assertTotals(totals(UserRole.ADMIN, filter), Map.of(firstUnit, "10", secondUnit, "4"));
@@ -161,11 +182,10 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
         filter.put("productIds", List.of(first.getId()));
         assertTotals(totals(UserRole.ADMIN, filter), Map.of(firstUnit, "8"));
 
-        filter.remove("productIds");
-        filter.put("productName", first.getName());
-        assertTotals(totals(UserRole.ADMIN, filter), Map.of(firstUnit, "8"));
+        filter.put("productIds", List.of(second.getId(), third.getId()));
+        assertTotals(totals(UserRole.ADMIN, filter), Map.of(firstUnit, "2", secondUnit, "4"));
 
-        filter.put("productName", "rel-totals-no-matching-resource");
+        filter.put("productIds", List.of(unrelated.getId()));
         assertTotals(totals(UserRole.ADMIN, filter), Map.of());
     }
 
@@ -209,7 +229,7 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
                 ApiEndpointDefinition.RELOCATION_GET_PAGE, UserRole.DYNAMIC_GLOBAL_ACTOR, pageFilter).statusCode())
                 .as("logistician journal access").isEqualTo(200);
         assertThat(totals(UserRole.DYNAMIC_GLOBAL_ACTOR, filter).statusCode()).isEqualTo(200);
-        assertThat(totals(UserRole.OWNER_1, filter).statusCode()).isEqualTo(403);
+        assertThat(totals(UserRole.PRIMARY_LOCATION_OWNER, filter).statusCode()).isEqualTo(403);
     }
 
     private ResourceResponse createResource(String prefix, Long unitId, Long categoryId) {
@@ -228,7 +248,7 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
                 .isBetween(200, 299);
         RelocationResponse created = response.as(RelocationResponse.class);
         assertThat(created.getState().name()).isEqualTo("AUTO_FINISHED");
-        relocationIds.add(created.getId());
+        receiptIds.add(created.getId());
     }
 
     private Map<String, Object> historyFilter() {
@@ -240,7 +260,6 @@ public class RelocationTotalsApiTest extends BaseFunctionalTest {
     private Map<String, Object> baseFilter(List<String> states) {
         Map<String, Object> filter = new LinkedHashMap<>();
         filter.put("states", states);
-        filter.put("isOr", false);
         filter.put("startDate", startDate.toString());
         filter.put("endDate", endDate.toString());
         return filter;

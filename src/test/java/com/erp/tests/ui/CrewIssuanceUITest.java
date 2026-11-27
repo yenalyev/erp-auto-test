@@ -12,6 +12,7 @@ import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceResponse;
+import com.erp.models.response.StorageResponse;
 import com.erp.pages.*;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
@@ -68,7 +69,7 @@ public class CrewIssuanceUITest extends BaseUITest {
         resourceFixture.fetchSharedResourceCategory();
         relocationFixture.prepareContext();
 
-        memberStorageId = ConfigProvider.getOwner1StorageId();
+        memberStorageId = ConfigProvider.getPrimaryTestLocationId();
         unitStorageId = ConfigProvider.getUnitStorageId();
         flatScenario = crewFixture.prepareSingleCrewScenario("ui-crew-flat-");
         hierarchyScenario = crewFixture.prepareHierarchyScenario("ui-crew-hier-");
@@ -87,14 +88,14 @@ public class CrewIssuanceUITest extends BaseUITest {
     @BeforeMethod(alwaysRun = true)
     public void prepareUiSession() {
         relocationFixture.ensureStock(memberStorageId, resourceId, 100.0);
-        injectRoleSession(UserRole.OWNER_1, memberStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, memberStorageId);
     }
 
     @Test(priority = 10)
     @TestCaseId("TC-UI-CREW-001")
     @Story("Issue to crew button visibility")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1 на member storage з CREWS region — кнопка «Видати на екіпаж» видима")
+    @Description("Керівник створеної локації-учасника області CREWS бачить кнопку «Видати на екіпаж».")
     public void testIssueToCrewButtonVisible() {
         RelocationPage relocationPage = new RelocationPage(page).open();
         assertThat(relocationPage.isIssueToCrewButtonVisible())
@@ -132,10 +133,10 @@ public class CrewIssuanceUITest extends BaseUITest {
         relocationPage.attachScreenshot("TC-UI-CREW-002 — in transit after send");
 
         RelocationResponse inTransit = relocationFixture.findInTransitByDescription(
-                UserRole.OWNER_1, memberStorageId, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, memberStorageId, marker);
         assertThat(inTransit).isNotNull();
         relocationFixture.resolve(
-                UserRole.OWNER_1, inTransit.getId(), memberStorageId, RelocationState.FINISHED);
+                UserRole.PRIMARY_LOCATION_OWNER, inTransit.getId(), memberStorageId, RelocationState.FINISHED);
 
         page.reload();
         relocationPage.waitForLoaded();
@@ -158,8 +159,8 @@ public class CrewIssuanceUITest extends BaseUITest {
     @Description("«Всі локації» — кнопка «Видати на екіпаж» прихована")
     public void testIssueToCrewHiddenForAllLocations() {
         browserContext.clearCookies();
-        injectRoleSession(UserRole.OWNER_1, memberStorageId);
-        injectAllLocationsView(UserRole.OWNER_1);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, memberStorageId);
+        injectAllLocationsView(UserRole.PRIMARY_LOCATION_OWNER);
 
         RelocationPage relocationPage = new RelocationPage(page);
         page.navigate(ConfigProvider.getBaseUrl() + RelocationPage.PATH);
@@ -251,20 +252,22 @@ public class CrewIssuanceUITest extends BaseUITest {
     @TestCaseId("TC-UI-CREW-029")
     @Story("Search fly points in crew issuance")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Видача на екіпаж: пошук точки за частиною назви фільтрує список; очищення відновлює варіанти; знайдену точку можна обрати.")
+    @Description("У формі видачі пошук фільтрує дві створені точки вильоту. Очищення відновлює "
+            + "обидва варіанти, знайдену точку можна обрати.")
     public void testFlyPointTextSearchInCrewIssuance() {
-        String otherName = "ui-crew-search-other";
+        StorageResponse otherPoint = storageFixture.createFlyPointStorage(
+                attachedScenario.unit().getId(), "ui-crew-search-other-");
+        String otherName = otherPoint.getName();
 
-        // Search is client-side; serve a deterministic tree so this test does not depend on
-        // the dev account's current crew-unit grants.
+        // Serve the two test-owned points in the client-side search fixture.
         String units = """
                 [{"id":%d,"name":"%s","kind":"LOCATION","children":[
                   {"id":%d,"name":"%s","kind":"FLY_POINT","children":[]},
-                  {"id":99999999,"name":"%s","kind":"FLY_POINT","children":[]}
+                  {"id":%d,"name":"%s","kind":"FLY_POINT","children":[]}
                 ]}]
                 """.formatted(attachedScenario.unit().getId(), attachedScenario.unit().getName(),
                 attachedScenario.flyPoint().getId(), attachedScenario.flyPoint().getName(),
-                otherName);
+                otherPoint.getId(), otherName);
         page.route("**/api/v1/storages/names/crew-units**", route -> route.fulfill(
                 new Route.FulfillOptions().setContentType("application/json").setBody(units)));
 
@@ -304,14 +307,14 @@ public class CrewIssuanceUITest extends BaseUITest {
     @TestCaseId("TC-UI-CREW-006")
     @Story("No CREWS membership")
     @Severity(SeverityLevel.NORMAL)
-    @Description("OWNER_2 storage поза CREWS — кнопки «Видати на екіпаж» немає")
+    @Description("Керівник створеної локації поза областю CREWS не бачить кнопку «Видати на екіпаж».")
     public void testIssueToCrewHiddenWithoutCrewsMembership() {
-        long owner2StorageId = ConfigProvider.getOwner2StorageId();
-        injectRoleSession(UserRole.OWNER_2, owner2StorageId);
+        long secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
+        injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
 
         RelocationPage relocationPage = new RelocationPage(page).open();
         assertThat(relocationPage.isIssueToCrewButtonVisible()).isFalse();
-        relocationPage.attachScreenshot("TC-UI-CREW-006 — owner2 without crews membership");
+        relocationPage.attachScreenshot("TC-UI-CREW-006 — location outside the CREWS region");
     }
 
     @Test(priority = 60)
@@ -346,7 +349,7 @@ public class CrewIssuanceUITest extends BaseUITest {
     @Description("API setup createSend → UI /history картка «Видано» delta")
     public void testIssuedSummaryCardAfterCrewSend() {
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 memberStorageId,
                 flatScenario.crew().getId(),
                 resourceId,

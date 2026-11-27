@@ -56,7 +56,7 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
 
         String suffix = String.valueOf(System.currentTimeMillis());
         fixedInput = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "F_" + suffix);
@@ -76,13 +76,13 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
 
     @BeforeMethod(alwaysRun = true)
     public void prepareUiSession() {
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     @AfterMethod(alwaysRun = true)
     public void cleanupArtifacts() {
         if (techMapForCleanup != null && techMapFixture != null && storageId != null) {
-            techMapFixture.deactivateTechMap(UserRole.OWNER_1, techMapForCleanup.getId(), storageId);
+            techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, techMapForCleanup.getId(), storageId);
             techMapForCleanup = null;
         }
     }
@@ -117,7 +117,7 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
     @Story("Create tech map with alternative group via UI")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            OWNER_1 створює PRODUCTION техкарту з групою «Клей»:
+            PRIMARY_LOCATION_OWNER створює PRODUCTION техкарту з групою «Клей»:
             default ресурс D@2, alt E@2.5, fixed input + output.
             Після збереження API GET підтверджує groups і рівно один isDefault.
             Перший ресурс у новій групі — default (преселект UI).
@@ -266,8 +266,9 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
     @TestCaseId("TC-UI-TM-ALT-005")
     @Story("List shows interchangeable column")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Список техкарт: колонка «Взаємозамінні» показує назву групи та ★ default")
+    @Description("У широкому режимі списку техкарт колонка «Взаємозамінні» показує назву групи та ★ default")
     public void testListShowsInterchangeableColumnForAltGroup() {
+        page.setViewportSize(1600, 1000);
         TechnologicalMapResponse created = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
         techMapForCleanup = created;
 
@@ -288,7 +289,7 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
         TechnologicalMapResponse source = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
         techMapForCleanup = source;
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         TechnologicalMapFormPage form = new TechnologicalMapFormPage(page).openClone(source.getId());
         assertThat(form.isAlternativeGroupsSectionVisible()).isTrue();
         assertThat(page.getByPlaceholder("Назва групи (напр.: Пальне)").inputValue()).contains("Клей");

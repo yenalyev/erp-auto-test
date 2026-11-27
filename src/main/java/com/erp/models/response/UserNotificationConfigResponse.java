@@ -18,7 +18,13 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class UserNotificationConfigResponse {
     @Builder.Default
+    private List<Recipient> recipients = new ArrayList<>();
+    @Builder.Default
     private Map<String, List<NotificationAvailableTemplateResponse>> templates = new LinkedHashMap<>();
     @Builder.Default
     private List<NotificationUserSubscriptionResponse> subscriptions = new ArrayList<>();
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Recipient(String type, Integer recipientId) {
+    }
 }

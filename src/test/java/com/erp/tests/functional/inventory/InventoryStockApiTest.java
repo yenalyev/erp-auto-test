@@ -37,8 +37,8 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
     @Story("Roles can access inventory list API")
     @Severity(SeverityLevel.NORMAL)
     public void ownerAndAdminCanAccessStockList() {
-        for (UserRole role : List.of(UserRole.OWNER_1, UserRole.ADMIN)) {
-            List<StorageItemResponse> items = inventoryFixture.listItems(owner1StorageId, role);
+        for (UserRole role : List.of(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN)) {
+            List<StorageItemResponse> items = inventoryFixture.listItems(primaryTestLocationId, role);
             assertThat(items).isNotNull();
         }
         log.info("TC-WMS-007-001: Audit role skipped — no credentials in test config");
@@ -65,7 +65,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
         long resourceId = anchor.getResource().getId();
 
         List<StorageItemResponse> filtered = inventoryFixture.listItems(
-                owner1StorageId, UserRole.OWNER_1, Map.of("searchTerm", searchTerm));
+                primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of("searchTerm", searchTerm));
         assertThat(filtered).isNotEmpty();
         assertThat(filtered.stream().anyMatch(i ->
                 resourceId == i.getResource().getId())).isTrue();
@@ -76,7 +76,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
     @Story("Multi-location inventory aggregate")
     @Severity(SeverityLevel.NORMAL)
     public void multiLocationInventoryView() {
-        String locations = owner1StorageId + "," + owner2StorageId;
+        String locations = primaryTestLocationId + "," + secondaryTestLocationId;
         Response response = inventoryFixture.getMultiLocationInventory(UserRole.ADMIN, locations);
         assertThat(response.statusCode()).isEqualTo(200);
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.STORAGE_INVENTORY_MULTI_GET);
@@ -89,7 +89,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
     @Story("Export remainders XLSX")
     @Severity(SeverityLevel.NORMAL)
     public void exportRemaindersExcel() {
-        Response response = inventoryFixture.exportRemainders(owner1StorageId, UserRole.OWNER_1);
+        Response response = inventoryFixture.exportRemainders(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.getContentType()).contains("octet-stream");
         assertThat(response.asByteArray().length).isGreaterThan(100);
@@ -108,17 +108,17 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
     public void exportExcelWithAndWithoutZeroStock() {
         String prefix = "InvExpZ_" + System.currentTimeMillis() + "_";
         ResourceResponse plus = inventoryFixture.createUniqueCatalogResourceAbsentFromStorage(
-                owner1StorageId, UserRole.ADMIN, prefix + "p_");
+                primaryTestLocationId, UserRole.ADMIN, prefix + "p_");
         ResourceResponse zero = inventoryFixture.createUniqueCatalogResourceAbsentFromStorage(
-                owner1StorageId, UserRole.ADMIN, prefix + "z_");
+                primaryTestLocationId, UserRole.ADMIN, prefix + "z_");
         trackStorageResourceForCleanup(plus.getId());
         trackStorageResourceForCleanup(zero.getId());
 
-        relocationFixture.ensureStock(owner1StorageId, plus.getId(), 7.0);
-        relocationFixture.ensureStock(owner1StorageId, zero.getId(), 3.0);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, plus.getId(), 7.0, UserRole.ADMIN);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, zero.getId(), 3.0, UserRole.ADMIN);
         inventoryFixture.requireItemForResourceWithRetry(
-                owner1StorageId, plus.getId(), UserRole.ADMIN, 15_000);
-        inventoryFixture.depleteToZero(owner1StorageId, zero.getId());
+                primaryTestLocationId, plus.getId(), UserRole.ADMIN, 15_000);
+        inventoryFixture.depleteToZero(primaryTestLocationId, zero.getId());
 
         Allure.parameter("plusResource", plus.getName());
         Allure.parameter("zeroResource", zero.getName());
@@ -126,7 +126,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
 
         Allure.step("Експорт без нулів — є ненуль, немає вичерпаного", () -> {
             Response response = inventoryFixture.exportRemaindersHierarchy(
-                    UserRole.OWNER_1, owner1StorageId, Map.of(
+                    UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, Map.of(
                             "searchTerm", prefix,
                             "showZeroStock", false));
             assertThat(response.statusCode()).isEqualTo(200);
@@ -148,7 +148,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
 
         Allure.step("Експорт з нулями — обидва ресурси", () -> {
             Response response = inventoryFixture.exportRemaindersHierarchy(
-                    UserRole.OWNER_1, owner1StorageId, Map.of(
+                    UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, Map.of(
                             "searchTerm", prefix,
                             "showZeroStock", true));
             assertThat(response.statusCode()).isEqualTo(200);
@@ -187,7 +187,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
             + "перемикачу нульових залишків: у файлі є потрібні ресурси й немає зайвих.")
     public void perStorageExcelUsesCurrentFiltersAndZeroStockMode() {
         InventoryFixture.TagOrFilterSeed tagged =
-                inventoryFixture.seedTagOrFilterResources(owner1StorageId, relocationFixture);
+                inventoryFixture.seedTagOrFilterResources(primaryTestLocationId, relocationFixture);
         for (ResourceResponse resource : List.of(
                 tagged.resourceA(), tagged.resourceB(), tagged.resourceC())) {
             trackStorageResourceForCleanup(resource.getId());
@@ -201,31 +201,31 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
                 .filter(id -> !id.equals(selectedCategory)).findFirst().orElseThrow();
         ResourceResponse other = resources.createUniqueResource("inv-excel-other-category-", otherCategory);
         trackStorageResourceForCleanup(other.getId());
-        relocationFixture.seedExactStock(owner1StorageId, other.getId(), 5.0);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, other.getId(), 5.0, UserRole.ADMIN);
         ResourceResponse depleted = resources.createUniqueResource("inv-excel-zero-");
         trackStorageResourceForCleanup(depleted.getId());
-        relocationFixture.seedExactStock(owner1StorageId, depleted.getId(), 3.0);
-        inventoryFixture.depleteToZero(owner1StorageId, depleted.getId());
+        inventoryFixture.resetResourceStock(primaryTestLocationId, depleted.getId(), 3.0, UserRole.ADMIN);
+        inventoryFixture.depleteToZero(primaryTestLocationId, depleted.getId());
 
         assertWorkbookResourceSelection(
-                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, owner1StorageId,
+                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, primaryTestLocationId,
                         Map.of("searchTerm", tagged.resourceA().getName())),
                 tagged.resourceA().getName(), tagged.resourceB().getName());
         assertWorkbookResourceSelection(
-                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, owner1StorageId,
+                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, primaryTestLocationId,
                         Map.of("categories", List.of(selectedCategory))),
                 tagged.resourceA().getName(), other.getName());
         assertWorkbookResourceSelection(
-                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, owner1StorageId,
+                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, primaryTestLocationId,
                         Map.of("tags", List.of(tagged.tagA()))),
                 tagged.resourceA().getName(), tagged.resourceB().getName());
         assertWorkbookResourceSelection(
-                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, owner1StorageId,
+                inventoryFixture.exportRemaindersHierarchy(UserRole.ADMIN, primaryTestLocationId,
                         Map.of("searchTerm", depleted.getName(), "showZeroStock", true)),
                 depleted.getName(), tagged.resourceA().getName());
 
         Response withoutZeros = inventoryFixture.exportRemaindersHierarchy(
-                UserRole.ADMIN, owner1StorageId,
+                UserRole.ADMIN, primaryTestLocationId,
                 Map.of("searchTerm", depleted.getName(), "showZeroStock", false));
         assertThat(withoutZeros.statusCode()).isEqualTo(200);
         Map<String, List<List<String>>> workbook = XlsxWorkbookReader.sheets(withoutZeros.asByteArray());
@@ -253,11 +253,11 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
     @Story("Inventory operations in history")
     @Severity(SeverityLevel.NORMAL)
     public void inventoryRecordedInOperationHistory() {
-        inventoryFixture.openSession(owner1StorageId);
-        double before = inventoryFixture.getResourceStock(owner1StorageId, anchorResourceId, UserRole.ADMIN);
-        inventoryFixture.setResourceAmount(owner1StorageId, UserRole.ADMIN, anchorResourceId, before + 3.0);
+        inventoryFixture.openSession(primaryTestLocationId);
+        double before = inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN);
+        inventoryFixture.setResourceAmount(primaryTestLocationId, UserRole.ADMIN, anchorResourceId, before + 3.0);
 
-        Response history = inventoryFixture.getOperationHistoryToday(owner1StorageId, UserRole.ADMIN);
+        Response history = inventoryFixture.getOperationHistoryToday(primaryTestLocationId, UserRole.ADMIN);
         if (history.statusCode() == 403) {
             throw new SkipException("Current role lacks resource-operation-history read permission");
         }
@@ -277,7 +277,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
             """)
     public void tagFilterTwoTagsUsesOrNotAnd() {
         InventoryFixture.TagOrFilterSeed seed =
-                inventoryFixture.seedTagOrFilterResources(owner1StorageId, relocationFixture);
+                inventoryFixture.seedTagOrFilterResources(primaryTestLocationId, relocationFixture);
         trackStorageResourceForCleanup(seed.resourceA().getId());
         trackStorageResourceForCleanup(seed.resourceB().getId());
         trackStorageResourceForCleanup(seed.resourceC().getId());
@@ -290,7 +290,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
 
         Allure.step("tag-statistics містить обидва унікальні теги", () -> {
             List<ProductionProcessTagStatisticResponse> stats =
-                    inventoryFixture.getTagStatistics(owner1StorageId, UserRole.OWNER_1);
+                    inventoryFixture.getTagStatistics(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
             Set<String> tags = stats.stream()
                     .map(ProductionProcessTagStatisticResponse::getTag)
                     .filter(Objects::nonNull)
@@ -302,13 +302,13 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
 
         Allure.step("Два теги — union OR: A і B є, C немає", () -> {
             List<MultiLocationStorageItemResponse> union = inventoryFixture.listHierarchyByTags(
-                    owner1StorageId, UserRole.OWNER_1, List.of(seed.tagA(), seed.tagB()));
+                    primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, List.of(seed.tagA(), seed.tagB()));
             assertContainsResource(union, seed.resourceA().getId(), "union tags A+B");
             assertContainsResource(union, seed.resourceB().getId(), "union tags A+B");
             assertDoesNotContainResource(union, seed.resourceC().getId(), "union tags A+B");
 
             List<StorageItemResponse> single = inventoryFixture.listItems(
-                    owner1StorageId, UserRole.OWNER_1, Map.of("tags", List.of(seed.tagA(), seed.tagB())));
+                    primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of("tags", List.of(seed.tagA(), seed.tagB())));
             assertThat(single.stream().anyMatch(i -> resourceIdEquals(i, seed.resourceA().getId())))
                     .as("single-storage GET tags A+B містить A")
                     .isTrue();
@@ -322,7 +322,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
 
         Allure.step("Один тег A — лише ресурс A", () -> {
             List<MultiLocationStorageItemResponse> onlyA = inventoryFixture.listHierarchyByTags(
-                    owner1StorageId, UserRole.OWNER_1, List.of(seed.tagA()));
+                    primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, List.of(seed.tagA()));
             assertContainsResource(onlyA, seed.resourceA().getId(), "tags=A");
             assertDoesNotContainResource(onlyA, seed.resourceB().getId(), "tags=A");
             assertDoesNotContainResource(onlyA, seed.resourceC().getId(), "tags=A");
@@ -330,7 +330,7 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
 
         Allure.step("Один тег B — лише ресурс B", () -> {
             List<MultiLocationStorageItemResponse> onlyB = inventoryFixture.listHierarchyByTags(
-                    owner1StorageId, UserRole.OWNER_1, List.of(seed.tagB()));
+                    primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, List.of(seed.tagB()));
             assertContainsResource(onlyB, seed.resourceB().getId(), "tags=B");
             assertDoesNotContainResource(onlyB, seed.resourceA().getId(), "tags=B");
             assertDoesNotContainResource(onlyB, seed.resourceC().getId(), "tags=B");

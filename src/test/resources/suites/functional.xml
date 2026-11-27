@@ -14,8 +14,12 @@
             <class name="com.erp.tests.functional.inventory.InventoryNameFilterApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConcurrentIssueApiTest"/>
             <class name="com.erp.tests.functional.access.AccessManagementApiTest"/>
+            <class name="com.erp.tests.functional.access.UserPasswordResetApiTest"/>
             <class name="com.erp.tests.functional.measurement_unit.MeasurementUnitTest"/>
             <class name="com.erp.tests.functional.resource.ResourceTest"/>
+            <class name="com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest"/>
+            <class name="com.erp.tests.functional.resource.ProductWeightApiTest"/>
+            <class name="com.erp.tests.functional.resource.ResourceExcelExportApiTest"/>
             <class name="com.erp.tests.functional.resource.ResourceModifiedSortApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentDictionaryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest"/>
@@ -69,8 +73,17 @@
             <class name="com.erp.tests.functional.assembly_readiness.AssemblyReadinessComponentTechMapsApiTest"/>
             <class name="com.erp.tests.functional.statistics.PlanNeededResourcesApiTest"/>
             <class name="com.erp.tests.functional.analytics.PlanAnalyticApiTest"/>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest"/>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest"/>
             <class name="com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest"/>
+            <class name="com.erp.tests.functional.analytics.RemainderExportDateApiTest"/>
             <class name="com.erp.tests.functional.tech_map.TechnologicalMapResourceCalculatorApiTest"/>
+        </classes>
+    </test>
+    <!-- Global report deltas require isolation from parallel stock-mutating classes above. -->
+    <test name="Boss report API" parallel="none">
+        <classes>
+            <class name="com.erp.tests.functional.analytics.ForBossReportApiTest"/>
         </classes>
     </test>
 </suite>

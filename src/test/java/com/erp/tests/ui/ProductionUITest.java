@@ -21,7 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * UI smoke tests for the Production Journal page.
  *
- * TC-UI-PROD-001 — OWNER_1 opens the production journal, verifies key UI sections
+ * TC-UI-PROD-001 — the generated location owner opens the production journal, verifies key UI sections
  * and that production records are displayed in the table.
  */
 @Slf4j
@@ -37,12 +37,12 @@ public class ProductionUITest extends BaseUITest {
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
         productionFixture = new ProductionFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
 
-        log.info("Injecting OWNER_1 session cookies into BrowserContext");
+        log.info("Injecting the generated location owner's session cookies into BrowserContext");
 
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
+                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
 
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
@@ -53,7 +53,7 @@ public class ProductionUITest extends BaseUITest {
                 "localStorage.setItem('selectedStorageId', '" + storageId + "');"
                         + "localStorage.setItem('" + ProductionPage.pageSizeStorageKey() + "', '"
                         + ProductionJournalQuery.DEFAULT_UI_PAGE_SIZE + "');");
-        log.info("OWNER_1 session injected — domain: {}, storageId: {}", domain, storageId);
+        log.info("Generated location owner session injected — domain: {}, storageId: {}", domain, storageId);
     }
 
     @Test
@@ -61,7 +61,7 @@ public class ProductionUITest extends BaseUITest {
     @Story("Production Journal — page structure and data smoke")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після логіну OWNER_1 відкриває сторінку журналу виробництва (/production).
+            Після логіну PRIMARY_LOCATION_OWNER відкриває сторінку журналу виробництва (/production).
             Перевіряється наявність:
             — кнопок «Виготовлення» та «Розбір»
             — фільтрів: поле «Продукт», «Період» (DateRangePicker), кнопка «Очистити»
@@ -148,7 +148,7 @@ public class ProductionUITest extends BaseUITest {
 
         productionPage.attachScreenshot("Production Journal — all assertions passed");
 
-        Allure.parameter("User", UserRole.OWNER_1.getUsername());
+        Allure.parameter("User", UserRole.PRIMARY_LOCATION_OWNER.getUsername());
         Allure.parameter("URL", productionPage.currentUrl());
 
         log.info("TC-UI-PROD-001 PASSED — url: {}", productionPage.currentUrl());

@@ -70,7 +70,7 @@ public class CrewInventoryTest extends CrewApiTestBase {
             throw new SkipException("Crew inventory class fixture setup did not complete");
         }
         StorageResponse stockSource = storageFixture.createChildStorage(
-                owner1StorageId, "crew-inv-source-");
+                primaryTestLocationId, "crew-inv-source-");
         scenario = crewFixture.prepareSingleCrewScenario("crew-inv-", stockSource.getId());
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
@@ -82,7 +82,7 @@ public class CrewInventoryTest extends CrewApiTestBase {
                 scenario.crew().getId(),
                 resourceId,
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.CREW_MANAGER);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.CREW_MANAGER);
         waitForCrewStock(ISSUE_AMOUNT);
     }
 
@@ -116,11 +116,11 @@ public class CrewInventoryTest extends CrewApiTestBase {
     public void owner1DeniedDirectCrewInventoryWithoutInventoryListPerm() {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.STORAGE_INVENTORY_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 uiInventoryParams(),
                 String.valueOf(scenario.crew().getId()));
         assertThat(response.statusCode())
-                .as("OWNER_1 без inventory-list::{crew}::read — direct GET inventory екіпажу заборонено (AC-04)")
+                .as("PRIMARY_LOCATION_OWNER без inventory-list::{crew}::read — direct GET inventory екіпажу заборонено (AC-04)")
                 .isEqualTo(403);
     }
 
@@ -151,11 +151,11 @@ public class CrewInventoryTest extends CrewApiTestBase {
     public void testOwner2DeniedCrewDirectInventory() {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.STORAGE_INVENTORY_GET,
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 uiInventoryParams(),
                 String.valueOf(scenario.crew().getId()));
         assertThat(response.statusCode())
-                .as("OWNER_2 поза областю CREWS — доступ до inventory екіпажу заборонено")
+                .as("SECONDARY_LOCATION_OWNER поза областю CREWS — доступ до inventory екіпажу заборонено")
                 .isIn(403, 404);
     }
 
@@ -171,11 +171,11 @@ public class CrewInventoryTest extends CrewApiTestBase {
 
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.STORAGE_INVENTORY_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 uiInventoryParams(),
                 String.valueOf(unattachedCrew.getId()));
         assertThat(response.statusCode())
-                .as("OWNER_1 — inventory екіпажу поза CREWS локації заборонено")
+                .as("PRIMARY_LOCATION_OWNER — inventory екіпажу поза CREWS локації заборонено")
                 .isEqualTo(403);
     }
 
@@ -236,9 +236,9 @@ public class CrewInventoryTest extends CrewApiTestBase {
         inventoryFixture.ensureClosed(scenario.crew().getId());
 
         Response owner2Open = inventoryFixture.putStatus(
-                scenario.crew().getId(), UserRole.OWNER_2, true);
+                scenario.crew().getId(), UserRole.SECONDARY_LOCATION_OWNER, true);
         assertThat(owner2Open.statusCode())
-                .as("OWNER_2 поза CREWS — відкриття сесії заборонено")
+                .as("SECONDARY_LOCATION_OWNER поза CREWS — відкриття сесії заборонено")
                 .isIn(403, 404);
     }
 
@@ -335,7 +335,7 @@ public class CrewInventoryTest extends CrewApiTestBase {
             }
         }
         if (dynamicUserFixture != null) {
-            apiExecutor.evictSessionForRole(UserRole.CREW_READ);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.CREW_READ);
             dynamicUserFixture.deactivateTrackedUsers();
             dynamicUserFixture = null;
         }

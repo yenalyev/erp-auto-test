@@ -56,12 +56,12 @@ public class DefectFixture extends BaseFixture {
         super(testContext, apiExecutor);
         this.productionFixture = new ProductionFixture(testContext, apiExecutor);
         this.relocationFixture = new RelocationFixture(testContext, apiExecutor);
-        this.storageId = ConfigProvider.getOwner1StorageId();
+        this.storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @Step("FIXTURE: Підготовка середовища для тестів браку")
     public void prepareContext() {
-        prepareContext(ConfigProvider.getOwner1StorageId());
+        prepareContext(ConfigProvider.getPrimaryTestLocationId());
     }
 
     /** Creates a location and a scoped business actor without changing an existing test account. */
@@ -73,13 +73,13 @@ public class DefectFixture extends BaseFixture {
         isolatedStorageFixture = new StorageFixture(testContext, apiExecutor);
         isolatedUserFixture = new UserFixture(testContext, apiExecutor);
         StorageResponse location = isolatedStorageFixture.createStorage(
-                StorageDataFactory.childStorage(ConfigProvider.getOwner1StorageId(), "defect-")
+                StorageDataFactory.childStorage(ConfigProvider.getPrimaryTestLocationId(), "defect-")
                         .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.PRODUCE,
                                 LocationFeature.EQUIPMENT))
                         .build());
         UserFixture.BusinessActor actor = isolatedUserFixture.createBusinessActor(
                 playwright, BusinessRole.BUSINESS_UNIT_OWNER, List.of(location));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, actor.username(), actor.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, actor.username(), actor.password());
         prepareContext(location.getId());
     }
 
@@ -118,13 +118,13 @@ public class DefectFixture extends BaseFixture {
     }
 
     private void verifyOwner1LocationAccess() {
-        UserMeResponse owner = new UserFixture(testContext, apiExecutor).getMe(UserRole.OWNER_1);
+        UserMeResponse owner = new UserFixture(testContext, apiExecutor).getMe(UserRole.PRIMARY_LOCATION_OWNER);
         boolean hasOwnerGrant = owner.getGrants() != null && owner.getGrants().stream()
                 .anyMatch(grant -> UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME.equals(grant.getName())
                         && grant.getStorage() != null
                         && storageId.equals(grant.getStorage().getId()));
         if (!hasOwnerGrant || !owner.hasMutateOn(storageId)) {
-            throw new IllegalStateException("Defect fixture requires OWNER_1 (" + owner.getUsername()
+            throw new IllegalStateException("Defect fixture requires PRIMARY_LOCATION_OWNER (" + owner.getUsername()
                     + ") to have '" + UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME
                     + "' on location " + storageId + ". GET /users/me allowedStorageIds="
                     + owner.getAllowedStorageIds() + ". Check the active test actor's location grant.");
@@ -165,12 +165,12 @@ public class DefectFixture extends BaseFixture {
 
     @Step("FIXTURE: створити виробництво {amount} од., партія «{batchNumber}» (для браку на виробництві)")
     public ManufacturingItemResponse createProduction(double amount, String batchNumber) {
-        return createProductionAs(UserRole.OWNER_1, amount, batchNumber, LocalDate.now(ZoneOffset.UTC));
+        return createProductionAs(UserRole.PRIMARY_LOCATION_OWNER, amount, batchNumber, LocalDate.now(ZoneOffset.UTC));
     }
 
     @Step("FIXTURE: створити виробництво {amount} од. з датою {date}")
     public ManufacturingItemResponse createProduction(double amount, String batchNumber, LocalDate date) {
-        return createProductionAs(UserRole.OWNER_1, amount, batchNumber, date);
+        return createProductionAs(UserRole.PRIMARY_LOCATION_OWNER, amount, batchNumber, date);
     }
 
     @Step("FIXTURE: створити виробництво роллю {role}, {amount} од., дата {date}")
@@ -201,7 +201,7 @@ public class DefectFixture extends BaseFixture {
                                                     String batchNumber,
                                                     boolean isProduced) {
         return relocationFixture.createExternalReceive(
-                UserRole.OWNER_1, storageId, resourceId, amount, batchNumber, isProduced);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId, amount, batchNumber, isProduced);
     }
 
     /** Creates a brand-new resource with zero starting stock (для чистих FIFO-сценаріїв). */
@@ -230,7 +230,7 @@ public class DefectFixture extends BaseFixture {
                         RelocationDataFactory.usageForExternalBatch(resourceA, amountA, batchA, false),
                         RelocationDataFactory.usageForExternalBatch(resourceB, amountB, batchB, false)))
                 .build();
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
+        Response response = apiExecutor.executeRelocationReceive(request, UserRole.PRIMARY_LOCATION_OWNER);
         validateSuccess(response, "Create multi-resource receipt");
         return response.as(RelocationResponse.class);
     }
@@ -240,26 +240,32 @@ public class DefectFixture extends BaseFixture {
     public RelocationResponse sendFromBatch(Long recipientId, Long resourceId, double amount,
                                             String batchNumber, boolean isProduced) {
         return relocationFixture.createSendWithBatch(
-                UserRole.OWNER_1, storageId, recipientId, resourceId, amount, batchNumber, isProduced);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, recipientId, resourceId, amount, batchNumber, isProduced);
     }
 
     /**
-     * Issue to UNIT (OWNER_1), return to main storage (ADMIN — unit sender requires elevated scope on staging).
+     * Issue to UNIT (PRIMARY_LOCATION_OWNER), return to main storage (ADMIN — unit sender requires elevated scope on staging).
      * Returns the return relocation for {@code RELOCATION_FROM_UNIT} defect source.
      */
     @Step("FIXTURE: видача на підрозділ і повернення партії «{batchNumber}»")
     public RelocationResponse sendToUnitAndReturn(Long resourceId, double amount, String batchNumber) {
         Long unitId = unitStorageId();
         RelocationResponse toUnit = relocationFixture.createSendWithBatch(
-                UserRole.OWNER_1, storageId, unitId, resourceId, amount, batchNumber, false);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, unitId, resourceId, amount, batchNumber, false);
         if (toUnit.getState() == RelocationState.CREATED) {
             relocationFixture.resolve(UserRole.ADMIN, toUnit.getId(), unitId, RelocationState.FINISHED);
         }
-        RelocationResponse fromUnit = relocationFixture.createSendWithBatch(
-                UserRole.ADMIN, unitId, storageId, resourceId, amount, batchNumber, false);
+        var sentBatch = toUnit.getItems().getFirst().getBatches().getFirst();
+        // This recipient is external. The outbound document records its batch, but there is no stock to query there.
+        var returnRequest = RelocationDataFactory.buildSendWithBatch(
+                unitId, storageId, resourceId, amount, sentBatch.getBatchUuid(), batchNumber, false);
+        Response returnResponse = apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND,
+                UserRole.ADMIN, returnRequest);
+        validateSuccess(returnResponse, "Return batch from external unit");
+        RelocationResponse fromUnit = returnResponse.as(RelocationResponse.class);
         if (fromUnit.getState() == RelocationState.CREATED) {
             return relocationFixture.resolve(
-                    UserRole.OWNER_1, fromUnit.getId(), storageId, RelocationState.FINISHED);
+                    UserRole.PRIMARY_LOCATION_OWNER, fromUnit.getId(), storageId, RelocationState.FINISHED);
         }
         return fromUnit;
     }
@@ -341,7 +347,7 @@ public class DefectFixture extends BaseFixture {
 
     @Step("API: GET список браку")
     public List<DefectResponse> listDefects(DefectQuery query) {
-        return listDefectsAs(UserRole.OWNER_1, query);
+        return listDefectsAs(UserRole.PRIMARY_LOCATION_OWNER, query);
     }
 
     @Step("API: GET список браку роллю {role}")
@@ -411,7 +417,7 @@ public class DefectFixture extends BaseFixture {
     }
 
     public double resourceStock(Long resourceId) {
-        return relocationFixture.getResourceStock(storageId, resourceId, UserRole.OWNER_1);
+        return relocationFixture.getResourceStock(storageId, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     /** Seeds a defect record (for RBAC matrix) and stores {@code DEFECT_ID}. */
@@ -421,6 +427,6 @@ public class DefectFixture extends BaseFixture {
         ensureStock(resourceId, 50.0);
         DefectRequest request = com.erp.data.factories.defect.DefectDataFactory.buildStorageFifoDefect(
                 storageId, resourceId, 2.0);
-        return createAs(UserRole.OWNER_1, request);
+        return createAs(UserRole.PRIMARY_LOCATION_OWNER, request);
     }
 }

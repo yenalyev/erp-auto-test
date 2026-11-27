@@ -59,7 +59,7 @@ public class ProductionHashtagApiTest extends ProductionHashtagApiTestBase {
 
         String plainNotes = "Звичайна примітка без тегів " + System.currentTimeMillis();
         ManufacturingItemResponse updated = productionFixture.updateNotes(
-                UserRole.OWNER_1, production.getId(), storageId, plainNotes);
+                UserRole.PRIMARY_LOCATION_OWNER, production.getId(), storageId, plainNotes);
 
         assertThat(updated.getNotes())
                 .as("Текст примітки без # має зберегтися")
@@ -111,7 +111,7 @@ public class ProductionHashtagApiTest extends ProductionHashtagApiTestBase {
 
         String manualTag = HashtagTestData.uniqueTag("ручний");
         String manualNotes = manualTag + " додано вручну";
-        productionFixture.updateNotes(UserRole.OWNER_1, tagged.getId(), storageId, manualNotes);
+        productionFixture.updateNotes(UserRole.PRIMARY_LOCATION_OWNER, tagged.getId(), storageId, manualNotes);
         attachTagContext(manualTag, null, tagged.getId());
 
         ProductionTagAssertions.assertFilteredByTag(productionFixture, storageId, manualTag, tagged.getId());

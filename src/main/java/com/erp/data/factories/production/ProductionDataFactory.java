@@ -41,8 +41,8 @@ public class ProductionDataFactory {
         if (techMap == null) {
             throw new IllegalStateException("ERROR - Test Setup Error: 'techMap' is null");
         }
-        if (techMap.getOutput() == null || techMap.getOutput().isEmpty()) {
-            throw new IllegalStateException("ERROR - Test Setup Error: tech map has no output resources");
+        if (techMap.getOutput() == null || techMap.getOutput().size() != 1) {
+            throw new IllegalStateException("This fixture requires exactly one output. Use ManufacturingRunRequest for multiple outputs.");
         }
 
         ResourceUsageResponse outputUsage = techMap.getOutput().getFirst();

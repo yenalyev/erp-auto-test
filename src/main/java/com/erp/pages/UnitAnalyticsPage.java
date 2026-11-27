@@ -37,6 +37,7 @@ public class UnitAnalyticsPage extends BasePage {
     private static final String TABLE_ERROR_TEXT = "Не вдалося завантажити дані";
     private static final String TOAST_ERROR_FRAGMENT = "Не вдалося завантажити аналітику";
     private static final String TOTALS_ROW = "Разом";
+    private static final String EMPTY_ROW = "Немає записів";
     private static final String UNIT_COLUMN = "Підрозділ";
 
     public UnitAnalyticsPage(Page page) {
@@ -139,6 +140,31 @@ public class UnitAnalyticsPage extends BasePage {
         return hasTableLoadError() || hasErrorToast();
     }
 
+    @io.qameta.allure.Step("Прочитати заголовок оборотів за період")
+    public String periodHeading() {
+        return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions()
+                .setName(java.util.regex.Pattern.compile("Використано та отримано"))).innerText();
+    }
+
+    @io.qameta.allure.Step("UI: зняти всі категорії ресурсу та ініціатора")
+    public void clearCategories() {
+        Locator selected = page.locator("[data-slot='toggle-group-item'][data-state='on']");
+        if (selected.count() == 0) throw new AssertionError("No selected category toggles");
+        while (selected.count() > 0) selected.first().click();
+        page.getByText(EMPTY_CATEGORY_TEXT).waitFor();
+    }
+
+    @io.qameta.allure.Step("UI: перейти на вкладку Залишки")
+    public void openStockTab() {
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(TAB_STOCK).setExact(true)).click();
+        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Поточний залишок")).waitFor();
+        waitUntil(() -> !isLoadingVisible());
+    }
+
+    public Locator visibleAnalyticsTable() {
+        return page.locator("table:visible").filter(new Locator.FilterOptions().setHasText(UNIT_COLUMN)).first();
+    }
+
     /** Імена з колонки «Підрозділ» вкладки «За період» (без рядка «Разом»). */
     public List<String> collectPeriodUnitNames() {
         if (!hasPeriodTable()) {
@@ -185,7 +211,7 @@ public class UnitAnalyticsPage extends BasePage {
             } else {
                 name = normalize(cells.first().innerText());
             }
-            if (name.isBlank() || TOTALS_ROW.equals(name) || UNIT_COLUMN.equals(name)) {
+            if (name.isBlank() || TOTALS_ROW.equals(name) || UNIT_COLUMN.equals(name) || EMPTY_ROW.equals(name)) {
                 continue;
             }
             names.add(name);

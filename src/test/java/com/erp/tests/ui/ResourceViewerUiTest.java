@@ -1,6 +1,5 @@
 package com.erp.tests.ui;
 
-import com.erp.annotations.DynamicResourceViewer;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
@@ -11,6 +10,7 @@ import com.erp.fixtures.LocationProfileFixture;
 import com.erp.fixtures.ProductionFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.fixtures.ResourceTrackerActorScope;
 import com.erp.fixtures.TechnologicalMapFixture;
 import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.request.TechnologicalMapRequest;
@@ -38,18 +38,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicReference;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
 /**
- * UI coverage for a dynamically created Resource Viewer — sidebar smoke + journal search/sum.
+ * UI coverage for an isolated user with the built-in Resource Viewer role — sidebar smoke + journal search/sum.
  */
 @Slf4j
 @Epic("Resource Viewer")
 @Feature("UI — Відстеження ресурсів")
-@DynamicResourceViewer
 public class ResourceViewerUiTest extends BaseUITest {
 
     private static final String SIDEBAR_LABEL = "Відстеження ресурсів";
@@ -63,10 +63,13 @@ public class ResourceViewerUiTest extends BaseUITest {
     private RelocationFixture relocationFixture;
     private ResourceFixture resourceFixture;
     private LocationProfileFixture locationProfileFixture;
+    private ResourceTrackerActorScope trackerActorScope;
 
     private Long productionStorageId;
     private Long receiverUnitId;
     private String receiverUnitName;
+    private Long receiverParentId;
+    private String receiverParentName;
     private TechnologicalMapResponse techMap;
     private ResourceResponse alcohol;
     private ResourceResponse product;
@@ -91,9 +94,10 @@ public class ResourceViewerUiTest extends BaseUITest {
         productionStorageId = locationProfileFixture
                 .create(LocationProfile.TSUK_PRODUCTION, 1)
                 .locations().getFirst().getId();
-        var receiver = locationProfileFixture
-                .create(LocationProfile.BATTALION_UNIT, 1)
-                .locations().getFirst();
+        var receivers = locationProfileFixture.create(LocationProfile.BATTALION_WARENHAUSE_UNIT, 1);
+        var receiver = receivers.locations().getFirst();
+        receiverParentId = receivers.parent().getId();
+        receiverParentName = receivers.parent().getName();
         receiverUnitId = receiver.getId();
         receiverUnitName = receiver.getName();
         techMapFixture.setMode(productionStorageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
@@ -129,6 +133,7 @@ public class ResourceViewerUiTest extends BaseUITest {
                 true);
         expectedAlcoholSum = RELOCATE_AMOUNT * ALC_PER_UNIT;
 
+        trackerActorScope = new ResourceTrackerActorScope(testContext, apiExecutor, getPlaywrightSessionProvider());
         injectResourceViewerSession();
     }
 
@@ -148,6 +153,14 @@ public class ResourceViewerUiTest extends BaseUITest {
         }
         if (locationProfileFixture != null) {
             locationProfileFixture.cleanup();
+        }
+        try {
+            if (resourceFixture != null) {
+                if (alcohol != null) resourceFixture.deactivate(UserRole.ADMIN, alcohol.getId());
+                if (product != null) resourceFixture.deactivate(UserRole.ADMIN, product.getId());
+            }
+        } finally {
+            if (trackerActorScope != null) trackerActorScope.release();
         }
     }
 
@@ -232,20 +245,24 @@ public class ResourceViewerUiTest extends BaseUITest {
     @TestCaseId("TC-UI-RVW-003")
     @Story("Excel export uses current Resource Viewer filters")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Після пошуку за Компонентом Б і конкретним зовнішнім отримувачем UI завантажує непорожній XLSX")
+    @Description("Excel використовує застосоване дерево отримувачів; незастосоване виключення дитини не змінює експорт")
     public void resourceViewerExportsCurrentFilteredResult() {
         ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open()
                 .restoreResourceFilters(
                         Map.of(alcohol.getId(), alcohol.getName()),
-                        receiverUnitId,
-                        receiverUnitName)
+                        receiverParentId,
+                        receiverParentName)
                 .waitForJournalRowCount(product.getName(), 1);
-
-        ResourceRelocationViewerPage.ExportDownloadResult download = Allure.step(
-                "Завантажити Excel поточного результату",
-                viewer::exportCurrentResult);
+        viewer.selectReceiver(receiverUnitName); // draft exclusion, before Search
+        viewer.attachScreenshot("TC-UI-RVW-003 — draft exclusion before export");
+        var download = new ResourceRelocationViewerPage.ExportDownloadResult[1];
+        var exportRequest = page.waitForRequest(r -> r.url().contains("/resources-viewer/export"),
+                () -> download[0] = Allure.step("Завантажити Excel застосованого пошуку", viewer::exportCurrentResult));
+        String query = URLDecoder.decode(exportRequest.url(), StandardCharsets.UTF_8);
+        assertThat(query).contains("receiverIds=" + receiverParentId, "resourceIds=" + alcohol.getId())
+                .doesNotContain("excludedReceiverIds=", "receiverIds=-");
         UiDownloadAssertions.assertNonEmptyXlsx(
-                download.path(), download.sizeBytes(), "Resource Viewer Excel");
+                download[0].path(), download[0].sizeBytes(), "Resource Viewer Excel");
     }
 
     @Test(priority = 40)
@@ -312,97 +329,163 @@ public class ResourceViewerUiTest extends BaseUITest {
 
     @Test(priority = 60)
     @TestCaseId("TC-UI-RVW-006")
-    @Story("Receiver battalion selector contains PM battalions")
+    @Story("Receiver tree roots and default selection")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Селектор «Отримувач - батальйон» видимий і містить непорожній список без дублікатів")
-    public void receiverBattalionSelectorHasOptions() {
-        injectAdminSession();
+    @Description("RESOURCE_VIEWER бачить дерево Отримувачі з трьома групами; за замовчуванням вибрано ПМ 414")
+    public void receiverTreeHasUnitGroups() {
         ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open().clearFilters();
-        assertThat(viewer.isBattalionSelectorVisible())
-                .as("на сторінці є селектор «Отримувач - батальйон»")
-                .isTrue();
-        List<String> battalions = viewer.battalionOptions();
-        assertThat(battalions).as("доступні батальйони ПМ").isNotEmpty();
-        assertThat(battalions).as("батальйони ПМ без дублікатів").doesNotHaveDuplicates();
-        viewer.attachScreenshot("TC-UI-RVW-006 — battalion options");
+        assertThat(viewer.receiverRootNames()).containsExactly("ПМ 414", "СБС без ПМ 414", "Інші");
+        assertThat(viewer.savedFilters().get("selectedReceivers")).isEqualTo(List.of(-1));
+        assertThat(page.locator("#isPm414, #isSbs, #isOthers").count()).isZero();
+        viewer.attachScreenshot("TC-UI-RVW-006 — receiver tree roots");
     }
 
-    @Test(priority = 70, dependsOnMethods = "receiverBattalionSelectorHasOptions")
+    @Test(priority = 70)
     @TestCaseId("TC-UI-RVW-007")
-    @Story("Battalion selection disables receiver and group filters")
+    @Story("Roots and individual receivers can be combined")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Після вибору батальйону Отримувачі, ПМ, СБС та Інші неактивні; попередня група Інші не передається в пошук")
-    public void battalionSelectionDisablesOtherReceiverFilters() {
-        injectAdminSession();
-        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open().clearFilters();
-        assertThat(viewer.isBattalionSelectorVisible()).isTrue();
-        viewer.restoreResourceOnlyFilter(alcohol.getId(), alcohol.getName()).enableOthersReceivers();
-        List<String> options = viewer.battalionOptions();
-        assertThat(options).as("батальйони ПМ доступні для вибору").isNotEmpty();
-        String battalion = options.getFirst();
-        viewer.selectBattalion(battalion);
-
-        assertThat(viewer.isReceiverSelectorDisabled()).as("Отримувачі неактивні").isTrue();
-        assertThat(viewer.areReceiverGroupsDisabled()).as("ПМ, СБС та Інші неактивні").isTrue();
-
-        AtomicReference<String> searchUrl = new AtomicReference<>();
-        page.onRequest(request -> {
-            if (request.url().contains("/resources-viewer/relocations")) {
-                searchUrl.set(request.url());
-            }
-        });
-        viewer.search();
-        assertThat(searchUrl.get()).as("пошуковий запит виконався").isNotBlank();
-        String decodedUrl = URLDecoder.decode(searchUrl.get(), StandardCharsets.UTF_8);
-        assertThat(decodedUrl).as("попередній вибір «Інші» не впливає на батальйон")
-                .doesNotContain("unitsOther=Інші");
-        viewer.attachScreenshot("TC-UI-RVW-007 — battalion filter");
+    @Description("Дерево дозволяє спільний вибір групи Інші і конкретного отримувача; запит передає unitsOther та receiverIds")
+    public void receiverTreeCombinesGroupAndStorage() {
+        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open()
+                .restoreResourceOnlyFilter(alcohol.getId(), alcohol.getName())
+                .selectReceiver("Інші").selectReceiver(receiverUnitName);
+        assertThat(viewer.savedFilters().get("selectedReceivers"))
+                .isEqualTo(List.of(-3, receiverUnitId.intValue()));
+        String query = searchUrl(viewer);
+        assertThat(query).contains("unitsOther=Інші", "receiverIds=" + receiverUnitId)
+                .doesNotContain("unit414Pm=", "unitSbsExcept414Pm=", "receiverIds=-");
+        viewer.waitForJournalRowCount(product.getName(), 1);
+        viewer.attachScreenshot("TC-UI-RVW-007 — group and individual receiver");
     }
 
     @Test(priority = 80)
     @TestCaseId("TC-UI-RVW-008")
-    @Story("Receiver selection disables battalion selector")
+    @Story("Exclude and restore a descendant of a selected receiver")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Після вибору конкретного отримувача селектор батальйону стає неактивним")
-    public void receiverSelectionDisablesBattalionSelector() {
-        injectAdminSession();
-        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open().clearFilters();
-        assertThat(viewer.isBattalionSelectorVisible()).isTrue();
-        viewer.restoreReceiverOnlyFilter(receiverUnitId, receiverUnitName);
-        assertThat(viewer.isBattalionSelectorDisabled())
-                .as("після вибору Отримувача батальйон неактивний")
-                .isTrue();
-        viewer.attachScreenshot("TC-UI-RVW-008 — receiver selected");
+    @Description("Вибір батька включає дочірнього отримувача; повторний клік по дочірньому виключає його через excludedReceiverIds; Повернути відновлює дані")
+    public void receiverTreeExcludesAndRestoresDescendant() {
+        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open()
+                .restoreResourceOnlyFilter(alcohol.getId(), alcohol.getName())
+                .selectReceiver(receiverParentName);
+        searchUrl(viewer);
+        viewer.waitForJournalRowCount(product.getName(), 1);
+        assertThat(viewer.summaryAmountForResource(alcohol.getName())).isCloseTo(expectedAlcoholSum, within(0.05));
+
+        viewer.selectReceiver(receiverUnitName);
+        assertThat(viewer.savedFilters().get("selectedReceivers")).isEqualTo(List.of(receiverParentId.intValue()));
+        assertThat(viewer.savedFilters().get("excludedReceivers")).isEqualTo(List.of(receiverUnitId.intValue()));
+        String query = searchUrl(viewer);
+        assertThat(query).contains("receiverIds=" + receiverParentId, "excludedReceiverIds=" + receiverUnitId);
+        viewer.waitForJournalRowCount(product.getName(), 0);
+        assertThat(viewer.summaryAmountForResource(alcohol.getName())).isNull();
+        assertThat(page.getByText("Немає даних", new Page.GetByTextOptions().setExact(true)).isVisible()).isTrue();
+        viewer.attachScreenshot("TC-UI-RVW-008 — descendant excluded");
+
+        page.reload();
+        viewer.waitForLoaded();
+        assertThat(viewer.savedFilters().get("excludedReceivers")).isEqualTo(List.of(receiverUnitId.intValue()));
+        viewer.returnExcludedReceiver(receiverUnitName);
+        assertThat(searchUrl(viewer)).doesNotContain("excludedReceiverIds=");
+        viewer.waitForJournalRowCount(product.getName(), 1);
+        assertThat(viewer.summaryAmountForResource(alcohol.getName())).isCloseTo(expectedAlcoholSum, within(0.05));
+        viewer.attachScreenshot("TC-UI-RVW-008 — descendant restored");
     }
 
-    @Test(priority = 90, dependsOnMethods = "receiverBattalionSelectorHasOptions")
+    @Test(priority = 90)
     @TestCaseId("TC-UI-RVW-009")
-    @Story("Clear restores receiver filters")
+    @Story("Receiver reset and full filter clear")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Очистити після вибору батальйону знову активує Отримувачі, ПМ, СБС та Інші")
-    public void clearingBattalionRestoresReceiverFilters() {
-        injectAdminSession();
-        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open().clearFilters();
-        assertThat(viewer.isBattalionSelectorVisible()).isTrue();
-        List<String> options = viewer.battalionOptions();
-        assertThat(options).as("батальйони ПМ доступні для вибору").isNotEmpty();
-        viewer.selectBattalion(options.getFirst());
-        assertThat(viewer.isReceiverSelectorDisabled()).isTrue();
-        viewer.clearFilters();
-        assertThat(viewer.isReceiverSelectorDisabled()).as("Отримувачі знову доступні").isFalse();
-        assertThat(viewer.areReceiverGroupsEnabled()).as("ПМ, СБС та Інші знову доступні").isTrue();
-        assertThat(viewer.isBattalionSelectorDisabled()).as("селектор батальйону знову доступний").isFalse();
+    @Description("Скинути в дереві прибирає вибір і виключення; Очистити повертає ПМ 414, поточний місяць і порожні фільтри")
+    public void clearingRestoresDefaultReceiverTree() {
+        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open()
+                .restoreResourceOnlyFilter(alcohol.getId(), alcohol.getName())
+                .selectReceiver(receiverParentName).selectReceiver(receiverUnitName);
+        viewer.resetReceivers();
+        assertThat(viewer.savedFilters().get("selectedReceivers")).isEqualTo(List.of());
+        assertThat(viewer.savedFilters().get("excludedReceivers")).isEqualTo(List.of());
+        assertThat(viewer.savedFilters().get("selectedResources")).isNotEqualTo(List.of());
+        viewer.selectReceiver(receiverParentName).selectReceiver(receiverUnitName).clearFilters();
+        Map<String, Object> filters = viewer.savedFilters();
+        assertThat(filters.get("selectedReceivers")).isEqualTo(List.of(-1));
+        for (String field : List.of("selectedSenders", "selectedResources", "selectedCategories", "excludedReceivers")) {
+            assertThat(filters.get(field)).as(field).isEqualTo(List.of());
+        }
+        assertThat(filters.get("selectedSupplier")).isEqualTo("");
+        assertThat(filters.get("groupByLowestComponents")).isEqualTo(true);
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Kyiv"));
+        assertThat(filters.get("startDate")).isEqualTo(today.withDayOfMonth(1).toString());
+        assertThat(filters.get("endDate")).isEqualTo(today.withDayOfMonth(today.lengthOfMonth()).toString());
+        viewer.attachScreenshot("TC-UI-RVW-009 — default filters restored");
+    }
 
-        viewer.restoreReceiverOnlyFilter(receiverUnitId, receiverUnitName);
-        assertThat(viewer.isBattalionSelectorDisabled()).isTrue();
-        viewer.clearFilters();
-        assertThat(viewer.isBattalionSelectorDisabled())
-                .as("після очищення Отримувачів батальйон знову доступний")
-                .isFalse();
+    @Test(priority = 100)
+    @TestCaseId("TC-UI-RVW-018")
+    @Story("Migrate saved filters from the flat receiver selector")
+    @Description("Старі Option[] отримувачів і батальйонів мігрують у numeric IDs; явний вибір має пріоритет над групами")
+    public void legacyReceiverFiltersMigrateToTree() {
+        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open();
+        Map<String, Object> legacy = Map.of(
+                "selectedReceivers", List.of(Map.of("value", receiverUnitId.toString(), "label", receiverUnitName)),
+                "selectedBattalions", List.of(Map.of("value", receiverParentId.toString(), "label", receiverParentName)),
+                "isPm414", true, "isOthers", true,
+                "selectedResources", List.of(Map.of("id", alcohol.getId().intValue(), "name", alcohol.getName())));
+        page.evaluate("f => localStorage.setItem('resourceRelocationFilters', JSON.stringify(f))", legacy);
+        var migratedRequest = page.waitForRequest(
+                r -> r.url().contains("/resources-viewer/relocations"), () -> page.reload());
+        viewer.waitForLoaded();
+        String query = URLDecoder.decode(migratedRequest.url(), StandardCharsets.UTF_8);
+        assertThat(query).contains("receiverIds=" + receiverUnitId, "receiverIds=" + receiverParentId)
+                .doesNotContain("unitsOther=", "unit414Pm=", "selectedBattalions=");
+        viewer.selectReceiver("Інші"); // persist the migrated state through a real UI edit
+        assertThat(viewer.savedFilters()).doesNotContainKeys("isPm414", "isOthers", "selectedBattalions");
+        assertThat(viewer.savedFilters().get("selectedReceivers"))
+                .isEqualTo(List.of(receiverUnitId.intValue(), receiverParentId.intValue(), -3));
+        viewer.attachScreenshot("TC-UI-RVW-018 — legacy receiver filters migrated");
+    }
+
+    @Test(priority = 110)
+    @TestCaseId("TC-UI-RVW-019")
+    @Story("Optional invoice and status columns persist after reload")
+    public void optionalColumnsPersistAfterReload() {
+        ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open();
+        for (String name : List.of("Накладна", "Статус")) {
+            var option = openColumnOption(name);
+            boolean wasVisible = "true".equals(option.getAttribute("aria-checked"));
+            option.click();
+            closeColumnMenu();
+            page.reload();
+            viewer.waitForLoaded();
+            assertThat(page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(name).setExact(true)).count())
+                    .as("column %s after reload", name).isEqualTo(wasVisible ? 0 : 1);
+            openColumnOption(name).click();
+            closeColumnMenu();
+        }
+        viewer.attachScreenshot("TC-UI-RVW-019 — optional columns restored");
+    }
+
+    private com.microsoft.playwright.Locator openColumnOption(String name) {
+        var option = page.getByRole(AriaRole.MENUITEMCHECKBOX,
+                new Page.GetByRoleOptions().setName(name).setExact(true));
+        if (!option.isVisible()) {
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Колонки").setExact(true)).click();
+        }
+        option.waitFor();
+        return option;
+    }
+
+    private void closeColumnMenu() {
+        page.keyboard().press("Escape");
+        page.getByRole(AriaRole.MENU).waitFor(new com.microsoft.playwright.Locator.WaitForOptions()
+                .setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN));
+    }
+
+    private String searchUrl(ResourceRelocationViewerPage viewer) {
+        var request = page.waitForRequest(r -> r.url().contains("/resources-viewer/relocations"), viewer::search);
+        return URLDecoder.decode(request.url(), StandardCharsets.UTF_8);
     }
 
     private void injectResourceViewerSession() {
-        var actor = dynamicResourceViewerActor();
+        var actor = trackerActorScope.acquire();
         log.info("Injecting dynamic RESOURCE_VIEWER session for UI tests: {}", actor.username());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
@@ -412,10 +495,6 @@ public class ResourceViewerUiTest extends BaseUITest {
                         actor.username(),
                         actor.password()),
                 domain);
-    }
-
-    private void injectAdminSession() {
-        injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
     }
 
     private double fetchApiSum(Long resourceId) {

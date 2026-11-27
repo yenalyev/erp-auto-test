@@ -18,12 +18,14 @@ import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceCategoryResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.StorageResponse;
+import com.erp.models.response.StorageItemBatchResponse;
 import com.erp.enums.LocationFeature;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.erp.utils.helpers.PollUtils;
+import com.erp.utils.helpers.ProductionStockAssertions;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
@@ -35,10 +37,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @Slf4j
 public class RelocationFixture extends BaseFixture {
 
     private static final double DEFAULT_SEED_STOCK = 200.0;
+    private static final String UNKNOWN_ORIGIN_BATCH_NAME = "Партія невідомого походження";
 
     public RelocationFixture(TestContext testContext, ApiExecutor apiExecutor) {
         super(testContext, apiExecutor);
@@ -46,11 +51,11 @@ public class RelocationFixture extends BaseFixture {
 
     @Step("FIXTURE: Підготовка середовища для тестів переміщень")
     public void prepareContext() {
-        prepareContext(ConfigProvider.getOwner1StorageId());
+        prepareContext(ConfigProvider.getPrimaryTestLocationId());
     }
 
     /** Uses an isolated owner location while preserving the default setup for other suites. */
-    public void prepareContext(Long owner1Storage) {
+    public void prepareContext(Long primaryTestLocation) {
         if (testContext.get(ContextKey.RELOCATION_RESOURCE_ID) != null) {
             return;
         }
@@ -58,21 +63,21 @@ public class RelocationFixture extends BaseFixture {
         fetchSharedResourceCategory();
         setupSharedResourceList(3);
 
-        Long owner2Storage = ConfigProvider.getOwner2StorageId();
-        testContext.set(ContextKey.OWNER_1_STORAGE_ID, owner1Storage);
-        testContext.set(ContextKey.OWNER_2_STORAGE_ID, owner2Storage);
+        Long secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
+        testContext.set(ContextKey.PRIMARY_TEST_LOCATION_ID, primaryTestLocation);
+        testContext.set(ContextKey.SECONDARY_TEST_LOCATION_ID, secondaryTestLocation);
 
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         Long resourceId = resources.getFirst().getId();
         testContext.set(ContextKey.RELOCATION_RESOURCE_ID, resourceId);
 
-        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN);
+        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId();
         testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, supplierId);
 
         Long recipientId = createAutoFinishedRecipientStorageId();
         testContext.set(ContextKey.RELOCATION_UNIT_STORAGE_ID, recipientId);
 
-        ensureStock(owner1Storage, resourceId, DEFAULT_SEED_STOCK);
+        ensureStock(primaryTestLocation, resourceId, DEFAULT_SEED_STOCK);
         log.info("Relocation fixture ready: resource={}, supplier={}, externalRecipient={}",
                 resourceId, supplierId, recipientId);
     }
@@ -135,7 +140,7 @@ public class RelocationFixture extends BaseFixture {
                                  UserRole role) {
         Long supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
         if (supplierId == null) {
-            supplierId = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, role);
+            supplierId = RelocationStockSeeder.resolveSupplierStorageId();
             testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, supplierId);
         }
         RelocationInputRequest request = RelocationDataFactory.buildReceiveRequest(
@@ -557,6 +562,41 @@ public class RelocationFixture extends BaseFixture {
         return response.as(RelocationResponse.class);
     }
 
+    @Step("FIXTURE: підготувати партію невідомого походження для ресурсу {resourceId} на {recipientId}")
+    public StorageItemBatchResponse seedUnknownOriginBatch(long recipientId, long resourceId, double amount) {
+        var storages = new StorageFixture(testContext, apiExecutor);
+        long sourceId = storages.createRootStorage("unknown-batch-source").getId();
+        try {
+            new InventoryFixture(testContext, apiExecutor).resetResourceStock(sourceId, resourceId, amount, UserRole.ADMIN);
+            var sourceBatches = ProductionStockAssertions.queryBatches(
+                    apiExecutor, sourceId, UserRole.ADMIN, resourceId, false, null);
+            assertThat(sourceBatches).singleElement().satisfies(batch -> {
+                assertThat(batch.getBatchNumber()).isEqualTo(UNKNOWN_ORIGIN_BATCH_NAME);
+                assertThat(batch.getAmount()).isEqualTo(amount);
+                assertThat(batch.getBatchUuid()).isNotNull();
+            });
+            var sourceBatch = sourceBatches.getFirst();
+            var relocation = createSendWithBatch(UserRole.ADMIN, sourceId, recipientId, resourceId,
+                    amount, sourceBatch.getBatchNumber(), false);
+            if (relocation.getState() == RelocationState.CREATED) {
+                relocation = resolve(UserRole.ADMIN, relocation.getId(), recipientId, RelocationState.FINISHED);
+            }
+            assertThat(relocation.getState()).isEqualTo(RelocationState.FINISHED);
+
+            var delivered = ProductionStockAssertions.queryBatches(
+                    apiExecutor, recipientId, UserRole.ADMIN, resourceId, false, null).stream()
+                    .filter(batch -> sourceBatch.getBatchUuid().equals(batch.getBatchUuid())).toList();
+            assertThat(delivered).singleElement().satisfies(batch -> {
+                assertThat(batch.getBatchNumber()).isEqualTo(UNKNOWN_ORIGIN_BATCH_NAME);
+                assertThat(batch.getAmount()).isGreaterThanOrEqualTo(amount);
+            });
+            return delivered.getFirst();
+        } finally {
+            assertThat(storages.archiveStorage(UserRole.ADMIN, sourceId)).isTrue();
+            assertThat(storages.getById(UserRole.ADMIN, sourceId).getActive()).isFalse();
+        }
+    }
+
     @Step("API: видача з кількома партіями (amount={amount})")
     public RelocationResponse createSendWithBatches(UserRole role,
                                                     Long senderId,
@@ -754,7 +794,7 @@ public class RelocationFixture extends BaseFixture {
     @Step("Створити зовнішнього отримувача для автоматично завершених переміщень")
     public Long createAutoFinishedRecipientStorageId() {
         StorageResponse recipient = new StorageFixture(testContext, apiExecutor).createStorage(
-                StorageDataFactory.externalStorage(ConfigProvider.getOwner1StorageId(), "rel-recipient-")
+                StorageDataFactory.externalStorage(ConfigProvider.getPrimaryTestLocationId(), "rel-recipient-")
                         .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.EQUIPMENT))
                         .build());
         if (!StorageRelation.EXTERNAL.name().equals(recipient.getRelation())

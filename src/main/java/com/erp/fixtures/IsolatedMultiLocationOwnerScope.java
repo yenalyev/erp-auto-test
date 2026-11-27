@@ -101,9 +101,9 @@ public class IsolatedMultiLocationOwnerScope {
         synchronized (LOCK) {
             if (boundRole != null) {
                 try {
-                    apiExecutor.evictSessionForRole(boundRole);
+                    apiExecutor.restoreDefaultSessionForRole(boundRole);
                 } catch (Exception e) {
-                    log.warn("Failed to evict {} session: {}", boundRole, e.getMessage());
+                    log.warn("Failed to restore the default actor for {}: {}", boundRole, e.getMessage());
                 }
             }
             boundRole = null;

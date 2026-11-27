@@ -31,7 +31,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class UsersAdminUiTest extends BaseUITest {
 
     private static final String UI_USER_PREFIX = "ui-usr-";
-    private static final String SIDEBAR_ITEM = "Користувачі";
 
     private UserFixture userFixture;
     private AccessFixture accessFixture;
@@ -104,7 +103,7 @@ public class UsersAdminUiTest extends BaseUITest {
         UserModelResponse viewer = arrangeUser(prefix + "viewer-");
         UserModelResponse crewReader = arrangeUser(prefix + "crew-");
         UserModelResponse withoutRole = arrangeUser(prefix + "none-");
-        long storageId = ConfigProvider.getOwner1StorageId();
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
         accessFixture.ensureGrants(viewer.getId(),
                 List.of(UserFixture.BUSINESS_UNIT_VIEWER_ROLE_NAME), List.of(),
                 GrantScopeKind.LOCATION, storageId);
@@ -206,7 +205,7 @@ public class UsersAdminUiTest extends BaseUITest {
     @Description("ADMIN: збереження профілю не змінює DB-backed access grants користувача")
     public void profileSavePreservesAccessGrants() {
         arrangedUser = arrangeUser(UI_USER_PREFIX + "profile-access-");
-        long storageId = ConfigProvider.getOwner1StorageId();
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
         accessFixture.ensureGrants(arrangedUser.getId(),
                 List.of(UserFixture.BUSINESS_UNIT_VIEWER_ROLE_NAME), List.of(),
                 GrantScopeKind.LOCATION, storageId);
@@ -253,10 +252,7 @@ public class UsersAdminUiTest extends BaseUITest {
         prepareAdminSession();
         openProductionWithSidebar();
 
-        page.locator("[data-sidebar='sidebar']")
-                .getByRole(com.microsoft.playwright.options.AriaRole.LINK,
-                        new com.microsoft.playwright.Locator.GetByRoleOptions().setName(SIDEBAR_ITEM))
-                .click();
+        new AppSidebarPage(page).openCollapsiblePath("Доступ", UsersAdminPage.LIST_PATH);
 
         UsersAdminPage usersPage = new UsersAdminPage(page).waitForListLoaded();
 

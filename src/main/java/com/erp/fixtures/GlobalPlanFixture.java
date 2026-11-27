@@ -74,8 +74,8 @@ public class GlobalPlanFixture extends BaseFixture {
         ResourceResponse y = resourceFixture.createUniqueResource("GP-y-" + suffix);
         ResourceResponse z = resourceFixture.createUniqueResource("GP-z-" + suffix);
 
-        Long l1 = ConfigProvider.getOwner1StorageId();
-        Long l2 = ConfigProvider.getOwner2StorageId();
+        Long l1 = ConfigProvider.getPrimaryTestLocationId();
+        Long l2 = ConfigProvider.getSecondaryTestLocationId();
 
         // Single output per PRODUCTION map (product rule / UI constraint).
         // M1: 2B + 3x -> 1A @L1
@@ -131,7 +131,7 @@ public class GlobalPlanFixture extends BaseFixture {
         ResourceResponse e = resourceFixture.createUniqueResource("GP-ALT-E-" + suffix);
         ResourceResponse f = resourceFixture.createUniqueResource("GP-ALT-F-" + suffix);
 
-        Long l1 = ConfigProvider.getOwner1StorageId();
+        Long l1 = ConfigProvider.getPrimaryTestLocationId();
 
         TechnologicalMapAlternativeGroupRequest group = TechnologicalMapDataFactory.alternativeGroup(
                 "Клей",

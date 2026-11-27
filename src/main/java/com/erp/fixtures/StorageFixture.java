@@ -5,6 +5,7 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.StorageAccessMode;
+import com.erp.enums.StorageKind;
 import com.erp.enums.StorageRelation;
 import com.erp.enums.UnitType;
 import com.erp.enums.UserRole;
@@ -13,6 +14,7 @@ import com.erp.models.response.StorageResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.RuntimeTestData;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
@@ -69,84 +71,46 @@ public class StorageFixture extends BaseFixture {
         return response;
     }
 
-    @Step("FIXTURE: Забезпечення наявності списку складів (мінімум {count})")
+    @Step("FIXTURE: створити щонайменше {count} тестових складів")
     public List<StorageResponse> setupSharedStorageList(int count) {
-        Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_ALL, UserRole.ADMIN);
-
-        List<StorageResponse> allStorages = new ArrayList<>();
-        if (response.statusCode() == 200) {
-            List<StorageResponse> existing = DatabaseIntegrityValidator.extractList(response, StorageResponse.class);
-            if (existing != null) {
-                allStorages.addAll(existing);
-            }
+        List<StorageResponse> testStorages = new ArrayList<>();
+        List<StorageResponse> current = testContext.get(ContextKey.SHARED_STORAGE_LIST);
+        if (current != null) {
+            current.stream()
+                    .filter(storage -> apiExecutor.getArtifactRegistry().isPending(
+                            TestArtifactRegistry.Kind.STORAGE, storage.getId()))
+                    .forEach(testStorages::add);
         }
-
-        if (allStorages.size() < count) {
-            int needed = count - allStorages.size();
-            log.info("Database has {} storages. Creating {} more to reach {}", allStorages.size(), needed, count);
-
-            for (int i = 0; i < needed; i++) {
-                allStorages.add(setupSharedStorage());
-            }
+        while (testStorages.size() < count) {
+            testStorages.add(setupSharedStorage());
         }
-
-        testContext.set(ContextKey.SHARED_STORAGE_LIST, allStorages);
-
-        if (!allStorages.isEmpty()) {
-            testContext.set(ContextKey.DYNAMIC_STORAGE, allStorages.getFirst());
+        testContext.set(ContextKey.SHARED_STORAGE_LIST, testStorages);
+        if (!testStorages.isEmpty()) {
+            testContext.set(ContextKey.DYNAMIC_STORAGE, testStorages.getFirst());
         }
-
-        return allStorages;
+        return testStorages;
     }
 
-    @Step("API: альтернативний parent (SUPPLIER) для оновлення ієрархії")
+    @Step("API: отримати постачальника, створеного для прогону")
     public StorageResponse resolveSupplierParent() {
-        Response supplierResponse = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, UserRole.ADMIN);
-        validateSuccess(supplierResponse, "Get SUPPLIER storage for alternate parent");
-        List<StorageResponse> suppliers = DatabaseIntegrityValidator.extractList(supplierResponse, StorageResponse.class);
-        if (suppliers == null || suppliers.isEmpty()) {
-            throw new IllegalStateException("No SUPPLIER storage available for alternate parent");
-        }
-        return suppliers.getFirst();
+        return getById(UserRole.ADMIN, RuntimeTestData.location(RuntimeTestData.Location.EXTERNAL_SUPPLIER));
     }
 
-    @Step("API: альтернативний parent з /storages/names (як у формі оновлення UI)")
+    @Step("API: створити альтернативну батьківську локацію й знайти її в /storages/names")
     public StorageResponse resolveAlternateParent(Long currentParentId, Long selfId) {
-        List<StorageResponse> names = getNames(UserRole.ADMIN, true, null);
-        return names.stream()
-                .filter(s -> !Objects.equals(s.getId(), selfId))
-                .filter(s -> !Objects.equals(s.getId(), currentParentId))
+        StorageResponse alternate = createRootStorage("alternate-parent");
+        return getNames(UserRole.ADMIN, true, alternate.getName()).stream()
+                .filter(storage -> Objects.equals(storage.getId(), alternate.getId()))
+                .filter(storage -> !Objects.equals(storage.getId(), selfId))
+                .filter(storage -> !Objects.equals(storage.getId(), currentParentId))
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException(
-                        "No alternate parent in /storages/names (currentParentId=" + currentParentId + ")"));
+                        "Generated alternate parent " + alternate.getId() + " missing from /storages/names"));
     }
 
-    @Step("API: знайти батьківську локацію для дочірнього STORAGE")
+    @Step("API: отримати батьківську локацію, створену для прогону")
     public StorageResponse resolveParentUnit() {
-        Long ownerStorageId = ConfigProvider.getOwner1StorageId();
-        if (ownerStorageId != null) {
-            Response byId = apiExecutor.execute(
-                    ApiEndpointDefinition.STORAGE_GET_BY_ID, UserRole.ADMIN, String.valueOf(ownerStorageId));
-            if (byId.statusCode() == 200) {
-                return byId.as(StorageResponse.class);
-            }
-            log.warn("OWNER_1 storage {} not available as parent, status={}", ownerStorageId, byId.statusCode());
-        }
-
-        Response supplierResponse = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, UserRole.ADMIN);
-        validateSuccess(supplierResponse, "Get SUPPLIER storage for parent");
-        List<StorageResponse> suppliers = DatabaseIntegrityValidator.extractList(supplierResponse, StorageResponse.class);
-        if (suppliers != null && !suppliers.isEmpty()) {
-            return suppliers.getFirst();
-        }
-
-        Response allResponse = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_ALL, UserRole.ADMIN);
-        validateSuccess(allResponse, "Get storages for parent fallback");
-        List<StorageResponse> all = DatabaseIntegrityValidator.extractList(allResponse, StorageResponse.class);
-        if (all == null || all.isEmpty()) {
-            throw new IllegalStateException("No storages available to use as parent");
-        }
-        return all.getFirst();
+        return getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
     }
 
     @Step("API: створити дочірню локацію «{namePrefix}»")
@@ -163,6 +127,27 @@ public class StorageFixture extends BaseFixture {
         StorageResponse created = response.as(StorageResponse.class);
         trackForCleanup(created.getId());
         return created;
+    }
+
+    @Step("API: створити ізольовану батьківську локацію «{namePrefix}»")
+    public StorageResponse createRootStorage(String namePrefix) {
+        return createStorage(StorageRequest.builder()
+                .name(StorageDataFactory.uniqueName(namePrefix))
+                .kind(StorageKind.LOCATION)
+                .features(Set.of(LocationFeature.RELOCATIONS))
+                .relation(StorageRelation.INTERNAL)
+                .accessMode(StorageAccessMode.FULL_ACCESS).build());
+    }
+
+    @Step("API: створити тестового постачальника «{namePrefix}»")
+    public StorageResponse createSupplierStorage(String namePrefix) {
+        return createStorage(StorageRequest.builder()
+                .name(StorageDataFactory.uniqueName(namePrefix))
+                .kind(StorageKind.LOCATION)
+                .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.EQUIPMENT))
+                .relation(StorageRelation.EXTERNAL)
+                .accessMode(StorageAccessMode.FULL_ACCESS)
+                .build());
     }
 
     public void trackForCleanup(Long storageId) {
@@ -187,7 +172,9 @@ public class StorageFixture extends BaseFixture {
         if (storagesToCleanup.isEmpty()) {
             return;
         }
-        for (Long storageId : List.copyOf(storagesToCleanup)) {
+        // Registry ordering handles child locations before the parents created for them.
+        for (Long storageId : apiExecutor.getArtifactRegistry().pendingIds(TestArtifactRegistry.Kind.STORAGE)
+                .stream().filter(storagesToCleanup::contains).toList()) {
             if (archiveStorage(role, storageId)) {
                 untrackForCleanup(storageId);
             } else {

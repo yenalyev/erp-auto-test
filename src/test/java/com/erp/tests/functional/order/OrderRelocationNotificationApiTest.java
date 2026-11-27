@@ -110,7 +110,7 @@ public class OrderRelocationNotificationApiTest extends OrderApiTestBase {
             if (notifications != null && templateCode != null) {
                 notifications.unsubscribeMy(role, templateCode);
             }
-            apiExecutor.evictSessionForRole(role);
+            apiExecutor.restoreDefaultSessionForRole(role);
         }
         if (users != null) users.deactivateTrackedUsers();
         if (storages != null) {

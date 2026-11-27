@@ -149,7 +149,7 @@ def main():
         if not case_id:
             continue
         role = next((p.get("value", "") for p in result.get("parameters", []) if "ROLE" in p.get("value", "")
-                     or p.get("value") in ("ADMIN", "OWNER_1")), "default")
+                     or p.get("value") in ("ADMIN", "PRIMARY_LOCATION_OWNER", "OWNER_1")), "default")
         for attachment in result["attachments"]:
             if attachment.get("type") == "image/png":
                 destination = evidence / f"{case_id}-{role}.png"

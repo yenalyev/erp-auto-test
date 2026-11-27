@@ -64,7 +64,7 @@ public class InventoryMultiLocationExportApiTest extends BaseFunctionalTest {
     private ResourceResponse resourceB;
     private ResourceResponse sharedResource;
     private ResourceResponse decoyResource;
-    private static final UserRole OWNER = UserRole.OWNER_2;
+    private static final UserRole OWNER = UserRole.SECONDARY_LOCATION_OWNER;
     private static final double STOCK_A = 12.0;
     private static final double STOCK_B = 18.0;
 

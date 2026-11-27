@@ -19,6 +19,7 @@ public class RelocationCreateInputPage extends BasePage {
     private static final String RESOURCE_SEARCH_PLACEHOLDER = "Пошук...";
     private static final String QUANTITY_PLACEHOLDER = "Кількість";
     private static final String ACCOUNTING_SEARCH_PLACEHOLDER = "Пошук або нова назва...";
+    private static final String PAID_TOTAL_LABEL = "Сплачена сума";
 
     public RelocationCreateInputPage(Page page) {
         super(page);
@@ -94,6 +95,29 @@ public class RelocationCreateInputPage extends BasePage {
         return this;
     }
 
+    public RelocationCreateInputPage typePaidAmount(int rowIndex, String amount) {
+        paidAmountInput(rowIndex).fill("");
+        paidAmountInput(rowIndex).pressSequentially(amount);
+        return this;
+    }
+
+    /** Uses browser copy/paste shortcuts so the application's real paste handler runs. */
+    public RelocationCreateInputPage pastePaidAmount(int rowIndex, String text, boolean replaceAll) {
+        try (Page source = page.context().newPage()) {
+            source.setContent("<textarea aria-label='Clipboard source'></textarea>");
+            Locator clipboard = source.getByLabel("Clipboard source");
+            clipboard.fill(text);
+            clipboard.press("ControlOrMeta+A");
+            clipboard.press("ControlOrMeta+C");
+        }
+        Locator input = paidAmountInput(rowIndex);
+        input.focus();
+        if (replaceAll) input.press("ControlOrMeta+A");
+        else input.press("End");
+        input.press("ControlOrMeta+V");
+        return this;
+    }
+
     public boolean isPaidAmountVisible(int rowIndex) {
         return paidAmountInput(rowIndex).isVisible();
     }
@@ -121,15 +145,7 @@ public class RelocationCreateInputPage extends BasePage {
     }
 
     public RelocationCreateInputPage selectAccountingName(int rowIndex, String accountingName) {
-        accountingSelect(rowIndex).click();
-        Locator search = page.getByPlaceholder(ACCOUNTING_SEARCH_PLACEHOLDER);
-        search.fill(accountingName);
-        waitForComboboxOptionsSettled();
-        page.getByRole(AriaRole.OPTION)
-                .filter(new Locator.FilterOptions().setHasText(accountingName))
-                .first()
-                .click();
-        return this;
+        return selectAccountingNameExact(rowIndex, accountingName);
     }
 
     public RelocationCreateInputPage selectAccountingNameExact(int rowIndex, String accountingName) {
@@ -167,6 +183,12 @@ public class RelocationCreateInputPage extends BasePage {
         return paidTotal.count() > 0 && paidTotal.isVisible();
     }
 
+    public boolean isPaidTotalLabelVisible() {
+        Locator label = paidTotalInput().locator("xpath=preceding-sibling::label");
+        return label.count() > 0 && label.isVisible()
+                && label.innerText().contains(PAID_TOTAL_LABEL);
+    }
+
     public String paidTotalValue() {
         return paidTotalInput().inputValue();
     }
@@ -181,10 +203,7 @@ public class RelocationCreateInputPage extends BasePage {
     }
 
     private Locator paidTotalInput() {
-        return page.locator("div.space-y-2")
-                .filter(new Locator.FilterOptions().setHasText("Сплачена сума"))
-                .locator("input")
-                .first();
+        return page.getByTestId("relocation-input-paid-amount");
     }
 
     private Locator accountingSelect(int rowIndex) {

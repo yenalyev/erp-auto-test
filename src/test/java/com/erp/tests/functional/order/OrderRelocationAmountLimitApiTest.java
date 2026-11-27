@@ -53,7 +53,7 @@ public class OrderRelocationAmountLimitApiTest extends OrderApiTestBase {
 
     @AfterClass(alwaysRun = true)
     public void cleanupRelocationAmountLimit() {
-        apiExecutor.evictSessionForRole(ORDER_ADMIN);
+        apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
         }

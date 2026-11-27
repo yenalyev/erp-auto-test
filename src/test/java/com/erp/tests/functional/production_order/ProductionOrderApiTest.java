@@ -139,7 +139,7 @@ public class ProductionOrderApiTest extends BaseFunctionalTest {
     public void outsiderCreateDenied() {
         Response denied = apiExecutor.execute(
                 ApiEndpointDefinition.PRODUCTION_ORDER_POST_CREATE,
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 fixture.buildCreateRequest(storageId, resourceId, 1.0));
         assertThat(denied.statusCode()).isIn(403, 400);
     }

@@ -28,7 +28,7 @@ import java.util.Set;
  * <pre>
  * - endpointName: "RESOURCE_CREATE"
  *   allowedRoles: [ ADMIN ]
- *   deniedRoles: [ OWNER_1, ANONYMOUS ]
+ *   deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
  *   bodyType: "CREATE"
  * </pre>
  */

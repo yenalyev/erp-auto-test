@@ -66,14 +66,16 @@ public class OrderCrudApiTest extends OrderApiTestBase {
         Response emptyLines = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_POST_CREATE,
                 REQUESTER,
-                OrderRequest.builder().storageId(requesterStorageId).lines(List.of()).build());
+                OrderRequest.builder().storageId(requesterStorageId).needBy(OrderDataFactory.defaultNeedBy())
+                        .lines(List.of()).build());
         assertThat(emptyLines.statusCode()).isEqualTo(400);
 
         // null storageId fails PreAuthorize(hasPermission(#request.storageId, ...)) → 403 before validation
         Response missingStorage = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_POST_CREATE,
                 REQUESTER,
-                OrderRequest.builder().lines(List.of(OrderDataFactory.line(resourceId, 1.0))).build());
+                OrderRequest.builder().needBy(OrderDataFactory.defaultNeedBy())
+                        .lines(List.of(OrderDataFactory.line(resourceId, 1.0))).build());
         assertThat(missingStorage.statusCode()).isIn(400, 403);
     }
 
@@ -92,6 +94,7 @@ public class OrderCrudApiTest extends OrderApiTestBase {
     public void testCreateDuplicateResourceInLinesReturns400() {
         OrderRequest request = OrderRequest.builder()
                 .storageId(requesterStorageId)
+                .needBy(OrderDataFactory.defaultNeedBy())
                 .lines(List.of(
                         OrderDataFactory.line(resourceId, 1.0),
                         OrderDataFactory.line(resourceId, 2.0)))
@@ -208,14 +211,14 @@ public class OrderCrudApiTest extends OrderApiTestBase {
             assertThat(createdOrderId).isNotNull();
             assertThat(created.getLines().getFirst().getResource().getId()).isEqualTo(ungranted.getId());
         } finally {
-            if (createdOrderId != null) {
-                try {
-                    orderFixture.cancel(MANAGER, createdOrderId, requesterStorageId);
-                } catch (RuntimeException cleanupError) {
-                    log.warn("Could not cancel order {} with dynamic catalog resource", createdOrderId, cleanupError);
+            try {
+                if (createdOrderId != null) {
+                    assertThat(orderFixture.cancel(MANAGER, createdOrderId, requesterStorageId).getState())
+                            .isEqualTo(OrderState.CANCELLED);
                 }
+            } finally {
+                assertThat(resourceFixture.deactivate(UserRole.ADMIN, ungranted.getId()).statusCode()).isIn(200, 204);
             }
-            resourceFixture.deactivate(UserRole.ADMIN, ungranted.getId());
         }
     }
 

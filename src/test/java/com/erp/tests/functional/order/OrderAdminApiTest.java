@@ -123,13 +123,13 @@ public class OrderAdminApiTest extends OrderApiTestBase {
     @AfterClass(alwaysRun = true)
     public void cleanupOrderAdmin() {
         if (orderAdmin != null) {
-            apiExecutor.evictSessionForRole(ORDER_ADMIN);
+            apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
         }
         if (sourceKeeper != null) {
-            apiExecutor.evictSessionForRole(SOURCE_KEEPER);
+            apiExecutor.restoreDefaultSessionForRole(SOURCE_KEEPER);
         }
         if (isolatedGatherer != null) {
-            apiExecutor.evictSessionForRole(ISOLATED_GATHERER);
+            apiExecutor.restoreDefaultSessionForRole(ISOLATED_GATHERER);
         }
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
@@ -280,7 +280,7 @@ public class OrderAdminApiTest extends OrderApiTestBase {
         Response requesterDenied = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_PUT_CANCEL,
                 REQUESTER,
-                null,
+                OrderDataFactory.buildCommentRequest("Перевірка права на скасування тестового замовлення"),
                 order.getId(),
                 requesterStorageId);
         assertThat(requesterDenied.statusCode()).isEqualTo(403);

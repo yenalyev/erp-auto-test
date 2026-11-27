@@ -39,7 +39,8 @@ public class RelocationPage extends BasePage {
     private static final String INCIDENT_DETAILS_BUTTON = "Деталі інциденту";
     private static final String DELETE_INCIDENT_BUTTON = "Видалити інцидент";
     private static final String CATEGORY_LABEL_TEXT = "Категорія";
-    private static final String PRODUCT_LABEL_TEXT = "Продукт";
+    private static final java.util.regex.Pattern PRODUCT_LABEL_TEXT =
+            java.util.regex.Pattern.compile("(?:Продукт|Виріб)");
     private static final String EQUIPMENT_LABEL_TEXT = "Обладнання";
     private static final String LOADING_TEXT = "Завантаження...";
     private static final String TABLE_CONTAINER_SELECTOR = "[data-slot='table-container']";
@@ -412,6 +413,42 @@ public class RelocationPage extends BasePage {
         }
     }
 
+    @io.qameta.allure.Step("UI: Експорт переміщень → Попартійно")
+    public ExcelDownloadResult exportByBatches() {
+        page.getByTestId("relocation-export-menu").click();
+        Download download = page.waitForDownload(new Page.WaitForDownloadOptions().setTimeout(120_000),
+                () -> page.getByTestId("relocation-export-batches").click());
+        try { return new ExcelDownloadResult(download.suggestedFilename(), Files.size(download.path()), download.path()); }
+        catch (IOException e) { throw new IllegalStateException("Cannot read detailed relocation Excel", e); }
+    }
+
+    public RelocationPage openExportOptions() {
+        page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName(EXPORT_EXCEL_BUTTON).setExact(true)).click();
+        // An immediate download or a split-menu is a product failure against the modal AC.
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByRole(AriaRole.DIALOG)).isVisible();
+        return this;
+    }
+
+    public Locator exportBatchesCheckbox() {
+        return page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.CHECKBOX,
+                new Locator.GetByRoleOptions().setName("Включити партії та техкарти").setExact(true));
+    }
+
+    public RelocationPage cancelExportOptions() {
+        page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Скасувати").setExact(true)).click();
+        return this;
+    }
+
+    public ExcelDownloadResult confirmExportOptions() {
+        Download download = page.waitForDownload(new Page.WaitForDownloadOptions().setTimeout(120_000),
+                () -> page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON,
+                        new Locator.GetByRoleOptions().setName(java.util.regex.Pattern.compile("Експорт|Завантажити"))).click());
+        try { return new ExcelDownloadResult(download.suggestedFilename(), Files.size(download.path()), download.path()); }
+        catch (IOException e) { throw new IllegalStateException("Cannot read relocation Excel", e); }
+    }
+
     public record ExcelDownloadResult(String suggestedFilename, long sizeBytes, Path path) {}
 
     public RelocationPage openReceivedTab() {
@@ -557,7 +594,11 @@ public class RelocationPage extends BasePage {
     }
 
     public Locator rowContainingText(String text) {
-        return page.locator("table tbody tr").filter(new Locator.FilterOptions().setHasText(text)).first();
+        return rowsContainingText(text).first();
+    }
+
+    public Locator rowsContainingText(String text) {
+        return page.locator("table tbody tr").filter(new Locator.FilterOptions().setHasText(text));
     }
 
     public boolean hasOrderBadgeInRow(String rowText) {
@@ -690,11 +731,27 @@ public class RelocationPage extends BasePage {
     }
 
     /**
-     * Recipient accepts an in-transit send («Прийняти» → «Підтвердити прийом?»).
+     * Recipient accepts an in-transit send with one click.
      */
     public RelocationPage acceptInTransitAsRecipient(String rowText) {
-        openAcceptDialog(rowText);
-        return confirmAcceptDialog();
+        clickAcceptWithoutDateDialog(rowText);
+        if (hasAcceptDateDialog()) throw new AssertionError("Прийняття не повинно відкривати модалку вибору дати");
+        return waitForJournalDataSettled();
+    }
+
+    /** Feature contract: a single click accepts immediately, without a receipt-date dialog. */
+    public RelocationPage clickAcceptWithoutDateDialog(String rowText) {
+        acceptButtonInRow(rowText).click();
+        page.waitForCondition(() -> hasAcceptDateDialog()
+                        || acceptButtonInRow(rowText).count() == 0 || hasResolveErrorBanner(),
+                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        attachScreenshot("Acceptance — first click result");
+        return this;
+    }
+
+    public boolean hasAcceptDateDialog() {
+        return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions()
+                .setName("Підтвердити прийом?").setExact(true)).isVisible();
     }
 
     public RelocationPage openAcceptDialog(String rowText) {

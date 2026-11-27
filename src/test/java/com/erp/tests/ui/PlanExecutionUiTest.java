@@ -33,7 +33,6 @@ import org.testng.annotations.Test;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.LinkedHashSet;
-import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -98,16 +97,16 @@ public class PlanExecutionUiTest extends BaseUITest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         classStorageFixture = new StorageFixture(testContext, apiExecutor);
         StorageResponse ownerStorage = classStorageFixture.createProductionStorage(
-                ConfigProvider.getOwner1StorageId(), "planexec-owner-");
+                ConfigProvider.getPrimaryTestLocationId(), "planexec-owner-");
         StorageResponse adminStorage = classStorageFixture.createProductionStorage(
-                ConfigProvider.getOwner2StorageId(), "planexec-admin-");
+                ConfigProvider.getSecondaryTestLocationId(), "planexec-admin-");
         ownerStorageId = ownerStorage.getId();
         adminViewStorageId = adminStorage.getId();
         userFixture = new UserFixture(testContext, apiExecutor);
         ownerActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
                 List.of(ownerStorage));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, ownerActor.username(), ownerActor.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, ownerActor.username(), ownerActor.password());
     }
 
     @AfterClass(alwaysRun = true)
@@ -129,7 +128,7 @@ public class PlanExecutionUiTest extends BaseUITest {
             }
         }
         if (apiExecutor != null) {
-            apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+            apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         }
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
@@ -196,7 +195,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     }
 
     // -------------------------------------------------------------------
-    // Owner persona — OWNER_1's own storage
+    // Location owner working in their assigned test location
     // -------------------------------------------------------------------
 
     @Test(priority = 10)
@@ -204,7 +203,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Story("No plan and no production => zero summary and empty table (Owner)")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Arrange: свіжий дочірній склад OWNER_1 без плану і виробництва (не shared warehouse).
+            Arrange: свіжий дочірній склад PRIMARY_LOCATION_OWNER без плану і виробництва (не shared warehouse).
             Assert: summary-картки показують нульове виконання, показано порожній стан
             «Дані про виконання плану за цей місяць відсутні».""")
     public void testOwnerNoPlanNoProduction() {
@@ -214,7 +213,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         fixture.assertNoProductionThisMonth(currentStorageId);
         currentContext = fixture.createIsolatedProduct(currentStorageId);
 
-        injectRoleSession(UserRole.OWNER_1, currentStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, currentStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isTempoSummaryVisible()).isTrue();
@@ -241,7 +240,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         currentProduction = fixture.createCurrentMonthProduction(ownerStorageId, currentContext.getTechMap(), 5.0);
         String productName = currentContext.getProduct().getName().trim();
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isTempoSummaryVisible()).isTrue();
@@ -270,7 +269,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         currentProduction = fixture.createCurrentMonthProduction(ownerStorageId, currentContext.getTechMap(), 5.0);
         String productName = currentContext.getProduct().getName().trim();
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isTempoSummaryVisible())
@@ -298,7 +297,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         currentPlan = fixture.createCurrentMonthPlan(ownerStorageId, currentContext.getProduct().getId(), 15.0);
         String productName = currentContext.getProduct().getName().trim();
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isTempoSummaryVisible())
@@ -322,7 +321,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         currentContext = fixture.createIsolatedProduct(ownerStorageId);
         String productName = currentContext.getProduct().getName().trim();
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isProductRowVisible(productName))
@@ -345,7 +344,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         currentPlan = fixture.createCurrentMonthPlan(ownerStorageId, currentContext.getProduct().getId(), 15.0);
         String productName = currentContext.getProduct().getName().trim();
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isProductRowVisible(productName))
@@ -392,7 +391,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         String kgProductName = secondContext.getProduct().getName().trim();
         String expectedPcsTotal = BigDecimal.valueOf(pcsAmount).stripTrailingZeros().toPlainString();
 
-        injectRoleSession(UserRole.OWNER_1, currentStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, currentStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isProductRowVisible(pcsProductName))
@@ -437,7 +436,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         String amountText = BigDecimal.valueOf(producedAmount).stripTrailingZeros().toPlainString();
         String expectedLine = productName + " - " + amountText + " " + unitShortName;
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isProductRowVisible(productName))
@@ -467,7 +466,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Issue("CPMA-587")
     @Description("""
-            Arrange: очистити обрані продукти на локації OWNER_1 через
+            Arrange: очистити обрані продукти на локації PRIMARY_LOCATION_OWNER через
             PUT /storages/{storageId}/favourite-resources; створити ізольований продукт з виробництвом
             за поточний місяць (щоб вкладка «Виконання» не була порожньою).
             Assert: кнопки «Лише обрані» і «Керувати обраними (0)» видимі; «Лише обрані» disabled,
@@ -475,7 +474,7 @@ public class PlanExecutionUiTest extends BaseUITest {
             """)
     public void testOwnerFavouritesOnlyDisabledWhenEmpty() {
         currentStorageId = ownerStorageId;
-        favouritesRole = UserRole.OWNER_1;
+        favouritesRole = UserRole.PRIMARY_LOCATION_OWNER;
         previousFavouriteIds = fixture.snapshotFavouriteResourceIds(favouritesRole, ownerStorageId);
         favouritesMutated = true;
         fixture.saveFavouriteResources(favouritesRole, ownerStorageId, List.of());
@@ -485,7 +484,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         currentProduction = fixture.createCurrentMonthProduction(
                 ownerStorageId, currentContext.getTechMap(), 3.0);
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isFavouritesOnlyButtonVisible())
@@ -509,7 +508,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Issue("CPMA-587")
     @Description("""
-            Arrange: очистити обрані OWNER_1; створити два ізольовані продукти з виробництвом;
+            Arrange: очистити обрані PRIMARY_LOCATION_OWNER; створити два ізольовані продукти з виробництвом;
             через API PUT /storages/{storageId}/favourite-resources зберегти лише перший як обраний.
             Act (UI): відкрити сторінку → «Керувати обраними» (модалка) → закрити →
             «Лише обрані».
@@ -522,7 +521,7 @@ public class PlanExecutionUiTest extends BaseUITest {
             UI покриває модалку + фільтр таблиці виконання.""")
     public void testOwnerConfigureFavouritesAndFilter() {
         currentStorageId = ownerStorageId;
-        favouritesRole = UserRole.OWNER_1;
+        favouritesRole = UserRole.PRIMARY_LOCATION_OWNER;
         previousFavouriteIds = fixture.snapshotFavouriteResourceIds(favouritesRole, ownerStorageId);
         favouritesMutated = true;
         fixture.saveFavouriteResources(favouritesRole, ownerStorageId, List.of());
@@ -542,7 +541,7 @@ public class PlanExecutionUiTest extends BaseUITest {
 
         fixture.saveFavouriteResources(favouritesRole, ownerStorageId, List.of(favouriteId));
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.isProductRowVisible(favouriteProduct)).isTrue();
@@ -579,7 +578,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Issue("CPMA-587")
     @Description("""
-            Arrange: очистити обрані на локації OWNER_1; створити два ізольовані продукти з виробництвом;
+            Arrange: очистити обрані на локації PRIMARY_LOCATION_OWNER; створити два ізольовані продукти з виробництвом;
             через API /storages/{storageId}/favourite-resources зберегти лише перший як обраний
             (щоб стартовий стан був непорожнім).
             Act (UI): «Керувати обраними» → у каталозі знайти другий продукт → зірка/рядок →
@@ -592,7 +591,7 @@ public class PlanExecutionUiTest extends BaseUITest {
             /resources/with-technological-map, не фіксований sleep.""")
     public void testOwnerAddFavouriteViaManageDialog() {
         currentStorageId = ownerStorageId;
-        favouritesRole = UserRole.OWNER_1;
+        favouritesRole = UserRole.PRIMARY_LOCATION_OWNER;
         previousFavouriteIds = fixture.snapshotFavouriteResourceIds(favouritesRole, ownerStorageId);
         favouritesMutated = true;
         fixture.saveFavouriteResources(favouritesRole, ownerStorageId, List.of());
@@ -617,7 +616,7 @@ public class PlanExecutionUiTest extends BaseUITest {
                 .extracting(ResourceResponse::getId)
                 .contains(secondContext.getProduct().getId());
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.getManageFavouritesButtonText())
@@ -667,7 +666,7 @@ public class PlanExecutionUiTest extends BaseUITest {
             обрані рендеряться з props (resourceInfo) у режимі «Лише обрані» модалки.""")
     public void testOwnerEditExistingFavouritesViaManageDialog() {
         currentStorageId = ownerStorageId;
-        favouritesRole = UserRole.OWNER_1;
+        favouritesRole = UserRole.PRIMARY_LOCATION_OWNER;
         previousFavouriteIds = fixture.snapshotFavouriteResourceIds(favouritesRole, ownerStorageId);
         favouritesMutated = true;
         fixture.saveFavouriteResources(favouritesRole, ownerStorageId, List.of());
@@ -687,7 +686,7 @@ public class PlanExecutionUiTest extends BaseUITest {
                 currentContext.getProduct().getId(),
                 secondContext.getProduct().getId()));
 
-        injectRoleSession(UserRole.OWNER_1, ownerStorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, ownerStorageId);
         PlanExecutionPage planPage = new PlanExecutionPage(page).open();
 
         assertThat(planPage.getManageFavouritesButtonText())
@@ -747,7 +746,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     }
 
     // -------------------------------------------------------------------
-    // Admin persona — viewing OWNER_2's storage
+    // Administrator viewing the second test location
     // -------------------------------------------------------------------
 
     @Test(priority = 50)
@@ -756,7 +755,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Той самий сценарій, що й TC-UI-PLANEXEC-001, але під логіном ADMIN на свіжому
-            дочірньому складі OWNER_2 (не shared warehouse).
+            дочірньому складі SECONDARY_LOCATION_OWNER (не shared warehouse).
             Assert: summary показує нульове виконання, показано порожній стан.""")
     public void testAdminNoPlanNoProduction() {
         StorageResponse isolated = storageFixture.createProductionStorage(
@@ -782,7 +781,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Story("No plan but has production => product is grouped under out-of-plan (Admin)")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Той самий сценарій, що й TC-UI-PLANEXEC-002, але під логіном ADMIN на сховищі OWNER_2.
+            Той самий сценарій, що й TC-UI-PLANEXEC-002, але від імені адміністратора у другій створеній локації.
             Assert: summary відображається; продукт винесений в окремий блок «Поза планом».""")
     public void testAdminNoPlanHasProduction() {
         currentStorageId = adminViewStorageId;
@@ -807,7 +806,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Story("Plan and production both present => execution summary visible (Admin)")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Той самий сценарій, що й TC-UI-PLANEXEC-003, але під логіном ADMIN на сховищі OWNER_2.
+            Той самий сценарій, що й TC-UI-PLANEXEC-003, але від імені адміністратора у другій створеній локації.
             Assert: картка відображається; рядок продукту показує і ціль, і вироблену кількість.""")
     public void testAdminPlanAndProduction() {
         currentStorageId = adminViewStorageId;
@@ -834,7 +833,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Story("Plan present but no production => execution summary visible (Admin)")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Той самий сценарій, що й TC-UI-PLANEXEC-004, але під логіном ADMIN на сховищі OWNER_2.
+            Той самий сценарій, що й TC-UI-PLANEXEC-004, але від імені адміністратора у другій створеній локації.
             Assert: картка відображається; ціль 15, вироблено 0.""")
     public void testAdminPlanNoProduction() {
         currentStorageId = adminViewStorageId;
@@ -860,19 +859,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     // -------------------------------------------------------------------
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        String username = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.username() : role.getUsername();
-        String password = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.password() : role.getPassword();
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(username, password);
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');"
-                        + "localStorage.setItem('selectedStorageId:" + username
-                        + "', '" + selectedStorageId + "');");
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectWorkspaceView(role, selectedStorageId);
     }
 }

@@ -36,4 +36,3 @@ CREATE INDEX IF NOT EXISTS idx_faita_vw_ammo_usage_unmapped_ammo
 CREATE INDEX IF NOT EXISTS idx_faita_vw_ammo_usage_unmapped_initiator
     ON faita.vw_ammo_usage (initiator_id, event_date_time DESC NULLS LAST)
     WHERE initiator_resource_id IS NULL;
-

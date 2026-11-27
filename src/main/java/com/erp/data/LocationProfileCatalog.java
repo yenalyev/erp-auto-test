@@ -1,6 +1,7 @@
 package com.erp.data;
 
 import com.erp.enums.LocationProfile;
+import com.erp.utils.config.RuntimeTestData;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.StorageAccessMode;
 import com.erp.enums.StorageKind;
@@ -114,16 +115,16 @@ public final class LocationProfileCatalog {
 
     private static ParentPool validatePool(String name, ParentPool pool) {
         if (name == null || name.isBlank() || pool == null
-                || pool.candidates() == null || pool.candidates().isEmpty()) {
+                || pool.locations() == null || pool.locations().isEmpty()) {
             throw new IllegalStateException("Parent pool must have a name and candidates: " + name);
         }
-        if (pool.candidates().stream().distinct().count() != pool.candidates().size()) {
+        if (pool.locations().stream().distinct().count() != pool.locations().size()) {
             throw new IllegalStateException("Parent pool contains duplicate candidates: " + name);
         }
-        if (pool.candidates().stream().anyMatch(id -> id == null || id <= 0)) {
-            throw new IllegalStateException("Parent pool contains invalid location IDs: " + name);
+        if (pool.locations().stream().anyMatch(java.util.Objects::isNull)) {
+            throw new IllegalStateException("Parent pool contains invalid runtime location slots: " + name);
         }
-        return new ParentPool(List.copyOf(pool.candidates()));
+        return new ParentPool(List.copyOf(pool.locations()));
     }
 
     private record CatalogFile(
@@ -147,6 +148,10 @@ public final class LocationProfileCatalog {
             String namePrefix) {
     }
 
-    public record ParentPool(List<Long> candidates) {
+    public record ParentPool(List<RuntimeTestData.Location> locations) {
+        /** Resolve IDs only at fixture execution time, never while loading the catalog. */
+        public List<Long> candidates() {
+            return locations.stream().map(RuntimeTestData::location).toList();
+        }
     }
 }

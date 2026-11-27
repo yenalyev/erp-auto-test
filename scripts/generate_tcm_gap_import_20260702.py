@@ -50,20 +50,20 @@ ROLE_CM = "Crew-Manager"
 ROLE_RVW = "ResourceViewer"
 
 PRE_ADMIN = "@Admin залогінений. Середовище dev/staging."
-PRE_OWNER1 = (
-    "@Owner 1 (alkatras) залогінений. У шапці SPA обрана конкретна локація Owner 1 "
+PRE_TEST_OWNER = (
+    "ADMIN створює тестову локацію й тимчасового керівника з грантом на неї. Керівник входить і обирає цю локацію "
     "(не «Всі локації»)."
 )
-PRE_OWNER2 = (
-    "@Owner 2 (bar) залогінений. Підрозділ accessMode=REGIONS. "
-    "У шапці обрана локація Owner 2."
+PRE_REGIONAL_OWNER = (
+    "ADMIN створює тестовий підрозділ REGIONS і тимчасового керівника з грантом на цей підрозділ. "
+    "Увійти цим керівником і обрати створений підрозділ."
 )
-PRE_ACC = "@Accounter (accountant) залогінений."
+PRE_ACC = "ADMIN створює тимчасового бухгалтера з грантом на локацію сценарію. Увійти цим бухгалтером."
 PRE_CREW = (
-    f"{PRE_ADMIN} Підготовлена область accessMode=CREWS: UNIT-отримувач, CREW-елемент, "
-    "member-підрозділ з hasCrews=true. На member-складі stock ресурсу ≥ 50 од."
+    f"{PRE_ADMIN} Фікстура створює тестові локації та область CREWS. У неї входять UNIT-отримувач, CREW і "
+    "склад-учасник з hasCrews=true. Підготувати запас ресурсу ≥ 50 од. і тимчасового керівника з грантом на склад-учасник."
 )
-PRE_CM = f"{PRE_CREW} Сесія Crew-Manager (argument) з правом inventory-list::{{crew}}::read."
+PRE_CM = f"{PRE_CREW} ADMIN створює тимчасового оператора інвентаризації з правом inventory-list::{{crew}}::read на створеному екіпажі."
 
 
 def mk(
@@ -133,12 +133,12 @@ def accountant_cases() -> list[Case]:
             "внутрішні рухи UNIT→CREW та UNIT→UNIT приховані.",
             priority="CRITICAL",
             preconditions=f"{PRE_ADMIN} Створено 3 переміщення: UNIT→CREW, UNIT→UNIT, STORAGE→UNIT (по 5 од. ресурсу).",
-            test_data="OWNER_1 sender; crew + другий UNIT + owner2 storage як recipients; resource acc-rel-*.",
+            test_data="Створити тестового відправника й тимчасового керівника цього складу. Отримувачі: створені CREW, другий UNIT і контрольний склад. Ресурс з унікальним префіксом acc-rel-.",
             tags="accountant,relocations,api", role_name=ROLE_ACC,
             steps=[
-                ("Під OWNER_1 створити видачу UNIT → CREW (AUTO_FINISHED)", "relocationId #1"),
-                ("Під OWNER_1 створити видачу UNIT → UNIT", "relocationId #2"),
-                ("Під OWNER_1 створити видачу STORAGE → UNIT (owner1 → owner2)", "relocationId #3"),
+                ("Тимчасовим керівником відправника створити видачу UNIT → CREW (AUTO_FINISHED)", "relocationId #1"),
+                ("Тимчасовим керівником відправника створити видачу UNIT → UNIT", "relocationId #2"),
+                ("Тимчасовим керівником відправника створити видачу STORAGE → UNIT на контрольну локацію", "relocationId #3"),
                 ("GET /api/v1/relocations (sent history) як ACCOUNTANT", "HTTP 200"),
                 ("Перевірити id у content", "Є #3; немає #1 і #2"),
             ],
@@ -190,10 +190,10 @@ def accountant_cases() -> list[Case]:
             "На вкладці «Видано» розділу Логістика не відображаються видачі на екіпажі.",
             priority="HIGH",
             preconditions=f"{PRE_ADMIN} API: створено UNIT→CREW видачу (crew acc-ui-crew-*).",
-            test_data="Після fixture — логін accountant, обрана локація owner1 storage.",
+            test_data="Після підготовки увійти тимчасовим бухгалтером і обрати створений для сценарію склад.",
             tags="accountant,ui,relocations", role_name=ROLE_ACC, layer="UI",
             steps=[
-                ("Увійти як accountant, обрати локацію owner1", "Сесія + workspace"),
+                ("Увійти тимчасовим бухгалтером та обрати локацію, охоплену його грантом", "Сесія + workspace"),
                 ("Відкрити /relocations → Логістика → вкладка «Видано»", "Журнал завантажено"),
                 ("Знайти рядок з іменем crew з fixture", "Рядок відсутній у таблиці"),
             ],
@@ -367,7 +367,7 @@ def storage_relation_inventory_cases() -> list[Case]:
            ]),
         mk("TC-REL-REL-001", FEAT_EDIT_REL, "AC-02", "Видача на EXTERNAL — AUTO_FINISHED, stock −",
            "Видача на зовнішній контур списує з відправника, але не зараховує на EXTERNAL recipient.",
-           preconditions=PRE_OWNER1, tags="relocations,relation,stock", role_name=ROLE_OWNER,
+           preconditions=PRE_TEST_OWNER, tags="relocations,relation,stock", role_name=ROLE_OWNER,
            test_data="sender INTERNAL; EXTERNAL child recipient; amount=4.",
            steps=[
                ("Зафіксувати stock sender і EXTERNAL recipient", "snapshots"),
@@ -376,7 +376,7 @@ def storage_relation_inventory_cases() -> list[Case]:
            ]),
         mk("TC-REL-REL-002", FEAT_EDIT_REL, "AC-02", "INTERNAL→INTERNAL resolve — stock + на recipient",
            "Класичне внутрішнє переміщення: після підтвердження отримувачем залишок збільшується.",
-           preconditions=PRE_OWNER1, tags="relocations,relation,stock", role_name=ROLE_OWNER,
+           preconditions=PRE_TEST_OWNER, tags="relocations,relation,stock", role_name=ROLE_OWNER,
            steps=[
                ("POST send INTERNAL→INTERNAL", "CREATED"),
                ("POST resolve FINISHED", "FINISHED"),
@@ -489,11 +489,11 @@ def crew_relocation_cases() -> list[Case]:
                ("POST send з 2 рядками", "CREATED"),
                ("PUT resolve FINISHED відправником", "crew +N для кожного"),
            ]),
-        mk("TC-CREW-REL-005", FEAT_CREW_ISSUE, "AC-05", "OWNER_2 не може send на crew поза CREWS region",
+        mk("TC-CREW-REL-005", FEAT_CREW_ISSUE, "AC-05", "Видача на екіпаж поза областю доступу заборонена сторонньому керівнику",
            "RBAC області CREWS: чужий підрозділ не бачить чужі екіпажі.",
-           preconditions=PRE_OWNER2, tags="crew,relocations,rbac", role_name=ROLE_OWNER,
+           preconditions=PRE_REGIONAL_OWNER, tags="crew,relocations,rbac", role_name=ROLE_OWNER,
            steps=[
-               ("Спроба send на crew з OWNER_1 сценарію під OWNER_2", "HTTP 403 або 404"),
+               ("Стороннім керівником спробувати видати ресурс на екіпаж іншої тестової області", "HTTP 403 або 404"),
                ("Перевірити stock", "без змін"),
            ]),
         mk("TC-CREW-REL-006", FEAT_CREW_ISSUE, "AC-06", "Видача з PRODUCTION sender",
@@ -520,7 +520,7 @@ def crew_relocation_cases() -> list[Case]:
            preconditions=PRE_CREW, tags="crew,relocations,accountant",
            role_name=ROLE_ACC,
            steps=[
-               ("OWNER_1: send+finish UNIT→CREW", "relocationId"),
+               ("Керівник тестового складу створює та завершує видачу UNIT → CREW", "relocationId"),
                ("GET /relocations як ACCOUNTANT", "relocationId відсутній"),
            ]),
         mk("TC-CREW-REL-010", FEAT_CREW_ISSUE, "AC-23", "Отримувач CREW не може FINISHED",
@@ -597,7 +597,7 @@ def crew_inventory_cases() -> list[Case]:
            test_data="Після send amount=20; crew+resource у звіті.",
            role_name=ROLE_OWNER,
            steps=[
-               ("OWNER_1: send+finish UNIT→CREW amount=20", "FINISHED; crew +20"),
+               ("Керівник тестового складу створює та завершує видачу 20 одиниць UNIT → CREW", "FINISHED; crew +20"),
                ("GET /inventory/crews requestType=STOCK", "HTTP 200"),
                ("Знайти рядок crew+resource", "amount≈20"),
            ]),
@@ -617,27 +617,27 @@ def crew_inventory_cases() -> list[Case]:
                ("GET /storages/{crewId}/inventory як CREW_MANAGER", "amount_direct"),
                ("Порівняти", "різниця < 0.01"),
            ]),
-        mk("TC-CREW-INV-007", FEAT_CREW_INV, "AC-04", "OWNER_1 — direct crew inventory заборонено (403)",
+        mk("TC-CREW-INV-007", FEAT_CREW_INV, "AC-04", "Пряме читання інвентаризації екіпажу без гранту заборонено (403)",
            "Business Unit Owner без ролі Crew-Manager не читає inventory-list екіпажу напряму.",
            preconditions=PRE_CREW, tags="crew,inventory,rbac", role_name=ROLE_OWNER,
-           steps=[("GET /storages/{crewId}/inventory як OWNER_1", "HTTP 403")]),
+           steps=[("GET /storages/{crewId}/inventory від керівника тестового складу без права читати екіпаж", "HTTP 403")]),
         mk("TC-CREW-INV-007b", FEAT_CREW_INV, "AC-05", "Crew-Manager читає direct crew inventory",
-           "Користувач argument (Crew-Manager) має inventory-list::{crew}::read.",
+           "Створений для сценарію оператор інвентаризації має inventory-list::{crew}::read на тестовому екіпажі.",
            priority="CRITICAL", preconditions=PRE_CM, tags="crew,inventory,api", role_name=ROLE_OWNER,
            steps=[
                ("GET /storages/{crewId}/inventory", "HTTP 200"),
                ("Перевірити stock resource", "≈ ISSUE_AMOUNT"),
            ]),
-        mk("TC-CREW-INV-008", FEAT_CREW_INV, "AC-06", "OWNER_2 поза CREWS region — 403/404",
+        mk("TC-CREW-INV-008", FEAT_CREW_INV, "AC-06", "Керівник поза областю CREWS отримує 403/404",
            "Чужий підрозділ не бачить inventory екіпажу з чужої області.",
-           preconditions=PRE_OWNER2, tags="crew,inventory,rbac", role_name=ROLE_OWNER,
-           steps=[("GET /storages/{crewId}/inventory як OWNER_2", "HTTP 403 або 404")]),
-        mk("TC-CREW-INV-009", FEAT_CREW_INV, "AC-07", "Відкриття inventory session: ADMIN ✓, OWNER_2 ✗",
+           preconditions=PRE_REGIONAL_OWNER, tags="crew,inventory,rbac", role_name=ROLE_OWNER,
+           steps=[("GET /storages/{crewId}/inventory від тимчасового стороннього керівника", "HTTP 403 або 404")]),
+        mk("TC-CREW-INV-009", FEAT_CREW_INV, "AC-07", "ADMIN відкриває сесію інвентаризації. Сторонній керівник отримує відмову",
            "Лише адмін або уповноважений Crew-Manager керує сесією інвентаризації екіпажу.",
            preconditions=PRE_CREW, tags="crew,inventory,rbac",
            steps=[
                ("PUT /inventory/status open як ADMIN", "HTTP 200; open=true"),
-               ("Те саме як OWNER_2", "HTTP 403"),
+               ("Повторити запит тимчасовим керівником поза областю", "HTTP 403"),
            ]),
         mk("TC-CREW-INV-010", FEAT_CREW_INV, "AC-08", "PUT inventory змінює amount на crew storage",
            "Проведена інвентаризація оновлює залишок на балансі екіпажу.",
@@ -656,21 +656,21 @@ def crew_inventory_cases() -> list[Case]:
            preconditions="Fight integration + seed на dev.", tags="crew,fight,manual-only", layer=None,
            steps=[("Complete reconciliation", "crew stock зменшився")]),
         mk("TC-CREW-WO-PROBE", FEAT_CREW_INV, "AC-10", "GET /write-off/short-stats — contract probe",
-           "Перевірка доступності API списань для OWNER_1 (200 або 403 за RBAC).",
-           severity="MINOR", preconditions=PRE_OWNER1, tags="crew,write-off,api",
+           "Перевірка доступності API списань для тимчасового керівника тестового складу (200 або 403 за RBAC).",
+           severity="MINOR", preconditions=PRE_TEST_OWNER, tags="crew,write-off,api",
            role_name=ROLE_OWNER,
-           steps=[("GET /write-off/short-stats як OWNER_1", "HTTP 200 або 403")]),
+           steps=[("GET /write-off/short-stats від тимчасового керівника тестового складу", "HTTP 200 або 403")]),
     ]
 
 
 def crew_ui_cases() -> list[Case]:
-    pre = f"{PRE_OWNER1} Область CREWS налаштована; на member stock ресурсу ≥ 100 од."
+    pre = f"{PRE_TEST_OWNER} Область CREWS налаштована; на member stock ресурсу ≥ 100 од."
     return [
         mk("TC-UI-CREW-001", FEAT_CREW_ISSUE, "AC-11", "UI — кнопка «Видати на екіпаж» видима",
            "На /relocations для member storage з CREWS region відображається кнопка видачі на екіпаж.",
            priority="CRITICAL", preconditions=pre, tags="crew,ui", role_name=ROLE_OWNER, layer="UI",
            steps=[
-               ("Відкрити /relocations під OWNER_1 на member storage", "Сторінка завантажена"),
+               ("Відкрити /relocations від тимчасового керівника складу-учасника", "Сторінка завантажена"),
                ("Знайти кнопку «Видати на екіпаж»", "Кнопка видима"),
            ]),
         mk("TC-UI-CREW-002", FEAT_CREW_ISSUE, "AC-12", "UI — happy path: «В дорозі» → finish → «Видано»",
@@ -709,12 +709,12 @@ def crew_ui_cases() -> list[Case]:
                ("Обрати батьківський UNIT-A", "UNIT обрано"),
                ("Відкрити combobox екіпажів", "Список не порожній; є crew з дочірнього UNIT"),
            ]),
-        mk("TC-UI-CREW-006", FEAT_CREW_ISSUE, "AC-15", "UI — OWNER_2 без membership не бачить екіпажі OWNER_1",
+        mk("TC-UI-CREW-006", FEAT_CREW_ISSUE, "AC-15", "UI — сторонньому керівнику недоступні екіпажі іншої області CREWS",
            "Кнопка/форма недоступні для підрозділу поза областю CREWS.",
-           preconditions=PRE_OWNER2, tags="crew,ui,rbac", role_name=ROLE_OWNER, layer="UI",
+           preconditions=PRE_REGIONAL_OWNER, tags="crew,ui,rbac", role_name=ROLE_OWNER, layer="UI",
            steps=[
-               ("Відкрити /relocations під OWNER_2", "Сторінка"),
-               ("Перевірити кнопку «Видати на екіпаж»", "Прихована або форма без екіпажів OWNER_1"),
+               ("Відкрити /relocations сесією тимчасового стороннього керівника", "Сторінка"),
+               ("Перевірити кнопку «Видати на екіпаж»", "Кнопку приховано або у формі відсутні екіпажі чужої тестової області"),
            ]),
         mk("TC-UI-CREW-007", FEAT_CREW_ISSUE, "AC-16", "UI — валідація кількості > stock",
            "Кнопка підтвердження неактивна при перевищенні залишку; активна при валідній qty.",
@@ -748,7 +748,7 @@ def crew_ui_cases() -> list[Case]:
 
 
 def relocation_journal_cases() -> list[Case]:
-    pre = f"{PRE_OWNER1} У журналі є записи з різними відправниками/отримувачами; stock ресурсу seed."
+    pre = f"{PRE_TEST_OWNER} У журналі є записи з різними відправниками/отримувачами; stock ресурсу seed."
     return [
         mk("TC-REL-007", FEAT_WMS_JOURNAL, "AC-11", "Журнал «Отримано» — фільтр категорії + сорт «До» ASC",
            "Комбінація фільтра categoryId і сортування за іменем отримувача (recipient.name ASC).",
@@ -786,27 +786,27 @@ def relocation_journal_cases() -> list[Case]:
 
 def relocation_invoice_ui_cases() -> list[Case]:
     pre_api = (
-        f"{PRE_ADMIN} OWNER_2 accessMode=REGIONS. FULL_ACCESS region з ephemeral STORAGE child. "
+        f"{PRE_ADMIN} Створено підрозділ REGIONS з тимчасовим керівником і область FULL_ACCESS із дочірнім тестовим складом. "
         "Stock на sender; generateInvoice=true."
     )
     return [
         mk("TC-UI-REL-011", FEAT_WMS_INVOICE, "AC-01", "API+UI — накладна від STORAGE sender",
            "Відправник type=STORAGE: generateInvoice=true → № у журналі; download PDF/DOCX >100 bytes.",
            priority="CRITICAL", preconditions=pre_api, tags="relocations,invoice,api",
-           test_data="ADMIN створює send; OWNER_2 перевіряє journal + GET /invoice.",
+           test_data="ADMIN створює видачу. Тимчасовий керівник отримувача перевіряє журнал і GET /invoice.",
            steps=[
                ("ADMIN: POST /send?generateInvoice=true (STORAGE sender)", "canGenerateInvoice=true"),
                ("GET journal «В дорозі»/«Видано»", "invoiceNumber присутній"),
                ("GET /relocations/{id}/invoice", "Файл >100 bytes"),
            ]),
         mk("TC-UI-REL-012", FEAT_WMS_INVOICE, "AC-02", "UI — отримувач завантажує накладну з «Отримано»",
-           "Отримувач (OWNER_2) бачить № накладної і завантажує файл з вкладки «Отримано».",
+           "Тимчасовий керівник отримувача бачить номер накладної та завантажує файл із вкладки «Отримано».",
            priority="CRITICAL",
-           preconditions=f"{pre_api} API: send FINISHED; UI під OWNER_2 workspace=recipient.",
+           preconditions=f"{pre_api} Видачу завершено через API. У UI тимчасовий керівник обирає локацію отримувача.",
            tags="relocations,invoice,ui", role_name=ROLE_OWNER, layer="UI",
            steps=[
                ("API setup: send + resolve FINISHED", "invoiceNumber у received history"),
-               ("UI OWNER_2: /relocations → «Отримано»", "Рядок з № накладної"),
+               ("Тимчасовий керівник отримувача відкриває /relocations → «Отримано»", "Рядок з № накладної"),
                ("Клік завантажити накладну", "Download PDF/DOCX успішний"),
            ]),
         mk("TC-UI-REL-013", FEAT_WMS_INVOICE, "AC-01", "API — накладна від PRODUCTION sender",
@@ -817,13 +817,13 @@ def relocation_invoice_ui_cases() -> list[Case]:
                ("ADMIN: send PRODUCTION→recipient generateInvoice=true", "invoiceNumber"),
                ("GET /invoice на «В дорозі» та «Видано»", "Download OK"),
            ]),
-        mk("TC-UI-REL-014", FEAT_WMS_INVOICE, "AC-03", "UI — UNIT (ПМ БАР) завантажує накладну",
+        mk("TC-UI-REL-014", FEAT_WMS_INVOICE, "AC-03", "UI — керівник створеного підрозділу завантажує накладну",
            "Відправник-підрозділ завантажує накладну з журналу «В дорозі» та «Видано» на UI.",
            priority="CRITICAL",
-           preconditions=f"{PRE_OWNER2} FULL_ACCESS region; видача з ПМ БАР → recipient у locations.",
+           preconditions=f"{PRE_REGIONAL_OWNER} Створено область FULL_ACCESS. Видача йде зі створеного підрозділу до отримувача зі списку локацій області.",
            tags="relocations,invoice,ui", role_name=ROLE_OWNER, layer="UI",
            steps=[
-               ("OWNER_2: POST send generateInvoice=true (sender=owner2 unit)", "invoiceNumber"),
+               ("Тимчасовий керівник створює POST send з generateInvoice=true та ID свого створеного підрозділу як відправником", "invoiceNumber"),
                ("UI: журнал «В дорозі» — клік № накладної", "Playwright download >100 bytes"),
                ("Повторити на вкладці «Видано»", "Download OK"),
            ]),
@@ -835,11 +835,11 @@ def visibility_region_case() -> list[Case]:
         mk("TC-STR-REG-032", FEAT_REGION_LOC, "AC-19", "Union видимості — member у двох областях",
            "Підрозділ-member у двох FULL_ACCESS областях бачить об'єднання loc1 ∪ loc2 у GET /names.",
            preconditions=PRE_ADMIN, tags="visibility-regions,api",
-           test_data="region1→loc1, region2→loc2; OWNER_2 member в обох.",
+           test_data="Створити області region1→loc1 і region2→loc2. Один тестовий підрозділ є учасником обох.",
            steps=[
                ("Створити 2 області з різними locations", "region1, region2"),
-               ("Додати OWNER_2 member до обох", "setup OK"),
-               ("GET /storages/names як OWNER_2", "Містить loc1.id і loc2.id"),
+               ("Додати тестовий підрозділ як учасника обох областей", "setup OK"),
+               ("GET /storages/names від керівника створеного підрозділу", "Містить loc1.id і loc2.id"),
            ]),
     ]
 
@@ -891,7 +891,7 @@ def resource_viewer_cases() -> list[Case]:
 
 
 def tech_map_plan_guard_cases() -> list[Case]:
-    pre = f"{PRE_ADMIN} OWNER_1 storage: mode=EDIT_ALLOWED; ізольована PRODUCTION техкарта."
+    pre = f"{PRE_ADMIN} Створено тестовий склад у режимі EDIT_ALLOWED та ізольовану техкарту PRODUCTION."
     return [
         mk("TC-MFG-026", FEAT_MFG_TM_ARCH, "AC-01", "Заборона деактивації єдиної техкарти в активному плані",
            "Не можна заархівувати єдину техкарту продукту, якщо продукт у плані поточного/майбутнього місяця.",
@@ -924,11 +924,11 @@ def tech_map_plan_guard_cases() -> list[Case]:
                ("DELETE deactivate", "HTTP 200; active=false"),
            ]),
         mk("TC-MFG-030", FEAT_MFG_TM_ARCH, "AC-01", "Owner і Admin — однакова заборона при plan guard",
-           "RBAC: і OWNER_1 і ADMIN отримують 400 при спробі деактивувати sole map у плані.",
+           "Тимчасовий керівник тестової локації й ADMIN отримують 400 при спробі деактивувати єдину карту в плані.",
            preconditions=pre, tags="tech-maps,plans,rbac",
            steps=[
                ("Plan + sole tech map", "setup"),
-               ("DELETE як OWNER_1", "HTTP 400"),
+               ("DELETE від тимчасового керівника тестової локації", "HTTP 400"),
                ("DELETE як ADMIN", "HTTP 400"),
            ]),
     ]
@@ -1006,8 +1006,8 @@ def equipment_cases() -> list[Case]:
            "Позитивний шлях: sender=SUPPLIER (EXTERNAL), recipient=owner storage.",
            priority="CRITICAL", preconditions=PRE_ADMIN, tags="equipment,api",
            steps=[
-               ("POST /equipment senderStorageId=supplier, storage=owner1", "HTTP 200/201"),
-               ("GET equipment", "storage.id = owner1"),
+               ("POST /equipment senderStorageId=ID тестового постачальника, storage=ID створеного складу", "HTTP 200/201"),
+               ("GET equipment", "storage.id дорівнює ID створеного складу"),
            ]),
         mk("TC-EQ-SEL-003", FEAT_EQU, "AC-01", "Негатив: INTERNAL STORAGE як sender",
            "Валідація забороняє INTERNAL STORAGE як джерело обладнання.",

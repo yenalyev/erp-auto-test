@@ -53,7 +53,7 @@ public class BattalionRelocationEditUiTest extends BaseUITest {
     private static final UserRole KEEPER_A = UserRole.CREW_MANAGER;
     private static final UserRole KEEPER_A_PEER = UserRole.CREW_READ;
     private static final UserRole KEEPER_B = UserRole.CREW_WRITE;
-    private static final UserRole PRODUCTION_OWNER = UserRole.OWNER_3;
+    private static final UserRole PRODUCTION_OWNER = UserRole.ISOLATED_LOCATION_OWNER;
 
     private LocationProfileFixture locationProfiles;
     private StorageFixture storages;
@@ -171,7 +171,7 @@ public class BattalionRelocationEditUiTest extends BaseUITest {
     @AfterClass(alwaysRun = true)
     public void cleanupScenario() {
         for (UserRole slot : List.of(KEEPER_A, KEEPER_A_PEER, KEEPER_B, PRODUCTION_OWNER)) {
-            apiExecutor.evictSessionForRole(slot);
+            apiExecutor.restoreDefaultSessionForRole(slot);
         }
         if (users != null) users.deactivateTrackedUsers();
         if (regions != null && storages != null) TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages);
@@ -650,7 +650,7 @@ public class BattalionRelocationEditUiTest extends BaseUITest {
                 : authService.getSessionForUser(actor.username(), actor.password());
         injectSessionCookies(cookies, sessionCookieDomain());
         page.navigate(ConfigProvider.getBaseUrl());
-        String username = actor == null ? role.getUsername() : actor.username();
+        String username = actor == null ? apiExecutor.usernameForRole(role) : actor.username();
         page.evaluate("args => localStorage.setItem('selectedStorageId:' + args.username, args.id)",
                 Map.of("username", username, "id", String.valueOf(workspaceId)));
         page.reload();

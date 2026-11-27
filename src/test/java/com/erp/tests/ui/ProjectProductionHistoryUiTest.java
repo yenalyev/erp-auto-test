@@ -62,7 +62,7 @@ public class ProjectProductionHistoryUiTest extends BaseUITest {
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         resourceFixture.fetchSharedUnit(5);
         resourceFixture.fetchSharedResourceCategory();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
 
         userFixture = new UserFixture(testContext, apiExecutor);
         StorageFixture storageFixture = new StorageFixture(testContext, apiExecutor);
@@ -151,11 +151,12 @@ public class ProjectProductionHistoryUiTest extends BaseUITest {
         assertThat(history.tableHasResourceOperation(input.getName(), "Використано"))
                 .as("Таблиця містить рядок «Використано» для сировини")
                 .isTrue();
+        new com.erp.pages.OperationHistoryTabsPage(page).select(com.erp.pages.OperationHistoryTabsPage.EQUIPMENT);
         String equipmentInventoryNumber = finished.getEquipment().getInventoryNumber();
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(history.isEquipmentSummaryCardVisible(
                             OperationHistoryPage.EQUIPMENT_PRODUCED_CARD))
-                    .as("Картка «Обладнання (виготовлено)» має бути видима")
+                    .as("Картка «Виготовлено» на вкладці обладнання має бути видима")
                     .isTrue();
             softly.assertThat(equipmentHistoryPayload)
                     .as("GET /equipment/history містить створене проєктом обладнання")
@@ -169,7 +170,7 @@ public class ProjectProductionHistoryUiTest extends BaseUITest {
                     .isTrue();
         });
 
-        history.filterBySummaryCard("Використано", input.getName());
+        history.filterUsedOperations(input.getName());
         assertThat(history.tableHasResourceOperation(input.getName(), "Використано")).isTrue();
         history.attachScreenshot("TC-UI-PROJ-HIST-001 — картки та таблиця");
     }
@@ -212,7 +213,7 @@ public class ProjectProductionHistoryUiTest extends BaseUITest {
                 .as("Таблиця містить USED для ресурсу модифікації")
                 .isTrue();
 
-        history.filterBySummaryCard("Використано", input.getName());
+        history.filterUsedOperations(input.getName());
         assertThat(history.tableHasResourceOperation(input.getName(), "Використано")).isTrue();
         history.attachScreenshot("TC-UI-PROJ-HIST-002 — ресурс модифікації використано");
     }

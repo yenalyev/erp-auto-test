@@ -47,7 +47,7 @@ public class PlanDisassembleUiTest extends BaseUITest {
         disassembleFixture = new DisassembleFixture(testContext, apiExecutor);
         disassembleFixture.prepareContext();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         techMap = disassembleFixture.techMap();
         inputResourceId = disassembleFixture.inputResourceId();
         outputResourceId = disassembleFixture.outputResourceId();
@@ -74,13 +74,13 @@ public class PlanDisassembleUiTest extends BaseUITest {
         Allure.parameter("expectedOutput", expectedOutput);
 
         double baselineInput = Allure.step("Baseline розібраного input", () ->
-                disassembleFixture.getTodayDisassembledAmount(storageId, UserRole.OWNER_1, inputResourceId));
+                disassembleFixture.getTodayDisassembledAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, inputResourceId));
         double baselineOutput = Allure.step("Baseline отриманого output", () ->
-                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.OWNER_1, outputResourceId));
+                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId));
 
         Allure.step("Створити розбір через API", () ->
                 disassembleFixture.createAs(
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         storageId,
                         techMap,
                         disassembleAmount,
@@ -88,9 +88,9 @@ public class PlanDisassembleUiTest extends BaseUITest {
                         batchNumber));
 
         double afterInput = Allure.step("API: розібрано після створення", () ->
-                disassembleFixture.getTodayDisassembledAmount(storageId, UserRole.OWNER_1, inputResourceId));
+                disassembleFixture.getTodayDisassembledAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, inputResourceId));
         double afterOutput = Allure.step("API: отримано після створення", () ->
-                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.OWNER_1, outputResourceId));
+                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId));
 
         assertThat(afterInput - baselineInput)
                 .as("Розібрано (input) має зрости на %s", disassembleAmount)
@@ -100,7 +100,7 @@ public class PlanDisassembleUiTest extends BaseUITest {
                 .isCloseTo(expectedOutput, within(0.001));
 
         Allure.step("UI: перевірити блок «Розбір» на /plan-execution", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             PlanExecutionPage planPage = new PlanExecutionPage(page).open().waitForDisassembleSection();
 
             assertThat(planPage.isDisassembleSectionVisible()).isTrue();
@@ -138,11 +138,11 @@ public class PlanDisassembleUiTest extends BaseUITest {
                 .isNotEqualTo(techMapExpected);
 
         double baselineOutput = Allure.step("Baseline отриманого output", () ->
-                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.OWNER_1, outputResourceId));
+                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId));
 
         Allure.step("Створити розбір з фактичним «Усього»", () ->
                 disassembleFixture.createAs(
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         storageId,
                         techMap,
                         disassembleAmount,
@@ -150,7 +150,7 @@ public class PlanDisassembleUiTest extends BaseUITest {
                         batchNumber));
 
         double afterOutput = Allure.step("API: отримано після створення", () ->
-                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.OWNER_1, outputResourceId));
+                disassembleFixture.getTodayDisassembleOutputAmount(storageId, UserRole.PRIMARY_LOCATION_OWNER, outputResourceId));
 
         assertThat(afterOutput - baselineOutput)
                 .as("Отримано має зрости на фактичне «Усього» (%s), не на норму (%s)",
@@ -158,7 +158,7 @@ public class PlanDisassembleUiTest extends BaseUITest {
                 .isCloseTo(actualTotalProduced, within(0.001));
 
         Allure.step("UI: перевірити «Отримано» в блоці «Розбір»", () -> {
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             PlanExecutionPage planPage = new PlanExecutionPage(page).open().waitForDisassembleSection();
 
             assertThat(planPage.getDisassembleDayOutputAmount(outputResourceName))

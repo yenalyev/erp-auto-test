@@ -206,7 +206,7 @@ public class FlyPointDashboardLoadingUiTest extends BaseUITest {
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.flyPoint().getId(),
                 resource.getId(),

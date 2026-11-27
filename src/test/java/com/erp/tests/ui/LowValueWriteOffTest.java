@@ -91,7 +91,7 @@ public class LowValueWriteOffTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-MSHP-API-003")
-    @Description("Multi-resource fractional write-off persists actors/comment and exact stock deltas; cancellation restores both.")
+    @Description("Multi-resource fractional write-off persists required reason/comment and exact stock deltas; cancellation restores both. Current dev requires reason; removed form actors are not sent.")
     public void multiResourceWriteOffDebitsExactAmounts() {
         double beforeLow = fixture.stock(fixture.a.getId(), fixture.low.getId());
         double beforeSecond = fixture.stock(fixture.a.getId(), fixture.second.getId());
@@ -102,7 +102,7 @@ public class LowValueWriteOffTest extends BaseUITest {
             assertThat(saved.statusCode()).isEqualTo(200);
             assertThat(saved.jsonPath().getString("operationType")).isEqualTo("WRITE_OFF");
             assertThat(saved.jsonPath().getString("date")).isEqualTo(LowValueWriteOffFixture.today());
-            assertThat(saved.jsonPath().getMap("actors")).isEqualTo(body.get("actors"));
+            assertThat(saved.jsonPath().getString("reason")).isEqualTo(body.get("reason"));
             assertThat(saved.jsonPath().getString("comment")).isEqualTo(body.get("comment"));
             assertThat(saved.jsonPath().getString("createdBy")).isNotBlank();
             assertThat(saved.jsonPath().getList("assets.resource.id", Long.class)).containsExactlyInAnyOrder(fixture.low.getId(), fixture.second.getId());
@@ -317,6 +317,7 @@ public class LowValueWriteOffTest extends BaseUITest {
         page.getByTestId("inventory-low-value-write-off").click();
         assertThat(form.submit()).isDisabled();
         form.selectResource(fixture.second.getName());
+        form.reason().fill(fixture.marker + " зношення");
         // Wait for asynchronous batch lookup before editing quantities.
         assertThat(page.getByPlaceholder("Кількість").last()).isEnabled();
         for (String amount : List.of("0", "-1", "999999")) {
@@ -353,7 +354,8 @@ public class LowValueWriteOffTest extends BaseUITest {
         form.open(LowValueWriteOffPage.FORM);
         form.selectResource(fixture.second.getName());
         form.amount("1.5");
-        page.getByTestId("low-value-write-off-description").fill(fixture.marker + " UI");
+        form.reason().fill(fixture.marker + " зношення");
+        form.notes().fill(fixture.marker + " UI");
         long id = form.save(fixture.a.getId(), fixture);
         try {
             fixture.assertStock(fixture.a.getId(), fixture.second.getId(), 13.5);

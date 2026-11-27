@@ -81,7 +81,7 @@ public class OrderStockRegressionApiTest extends OrderApiTestBase {
         if (testContext.get(ContextKey.RELOCATION_SUPPLIER_ID) == null) {
             testContext.set(
                     ContextKey.RELOCATION_SUPPLIER_ID,
-                    RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, MANAGER));
+                    RelocationStockSeeder.resolveSupplierStorageId());
         }
     }
 

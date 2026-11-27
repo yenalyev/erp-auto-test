@@ -25,7 +25,7 @@ import static com.erp.pages.EquipmentKindHintSection.*;
 public class EquipmentKindHintUiTest extends BaseUITest {
     private EquipmentKindHintSection open(UserRole role) {
         injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
-        injectWorkspaceView(role, ConfigProvider.getOwner1StorageId());
+        injectWorkspaceView(role, ConfigProvider.getPrimaryTestLocationId());
         page.close();
         page = browserContext.newPage();
         page.setDefaultTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000);
@@ -65,7 +65,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-001")
     public void ownerSeesAdviceBeforeEnteringEquipment() {
-        expectCollapsed(open(UserRole.OWNER_1));
+        expectCollapsed(open(UserRole.PRIMARY_LOCATION_OWNER));
         attachScreenshot("TC-EQ-HINT-UI-001 — відповідальний, початковий стан");
     }
 
@@ -80,7 +80,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-003")
     public void ownerReadsApprovedClassificationText() {
-        var hint = open(UserRole.OWNER_1);
+        var hint = open(UserRole.PRIMARY_LOCATION_OWNER);
         hint.expand();
         expectExpanded(hint);
         Allure.addAttachment("Фактичний текст підказки", hint.expandedContainer().innerText());
@@ -93,7 +93,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-004")
     public void repeatedTogglingPreservesInputAndDoesNotSubmit() {
-        var hint = open(UserRole.OWNER_1);
+        var hint = open(UserRole.PRIMARY_LOCATION_OWNER);
         // The label is rendered separately from its autocomplete input.
         Locator name = hint.card().locator("label").filter(new Locator.FilterOptions().setHasText("Назва"))
                 .locator("xpath=following::input[1]").first();
@@ -118,7 +118,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-005")
     public void batchItemsHaveIndependentAdvice() {
-        var first = open(UserRole.OWNER_1);
+        var first = open(UserRole.PRIMARY_LOCATION_OWNER);
         first.expand();
         new EquipmentCreatePage(page).addAnotherItem();
         var second = new EquipmentKindHintSection(page, 1);
@@ -141,7 +141,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-006")
     public void keyboardActivatesBothAdviceControls() {
-        var hint = open(UserRole.OWNER_1);
+        var hint = open(UserRole.PRIMARY_LOCATION_OWNER);
         List<String> writes = recordWrites();
         hint.expandButton().focus();
         assertThat(hint.expandButton()).isFocused();
@@ -155,7 +155,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-007")
     public void expandedAdviceIsReadableAtDesktopAndNarrowViewport() {
-        var hint = open(UserRole.OWNER_1);
+        var hint = open(UserRole.PRIMARY_LOCATION_OWNER);
         for (int width : List.of(1280, 390)) {
             page.setViewportSize(width, 844);
             expectCollapsed(hint);
@@ -176,7 +176,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-EQ-HINT-UI-008")
     public void cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice() {
-        var hint = open(UserRole.OWNER_1);
+        var hint = open(UserRole.PRIMARY_LOCATION_OWNER);
         List<String> writes = recordWrites();
         hint.expand();
         expectExpanded(hint);

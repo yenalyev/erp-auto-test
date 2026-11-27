@@ -153,10 +153,10 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
 
     @AfterClass(alwaysRun = true)
     public void cleanupEndToEndActors() {
-        for (UserRole role : List.of(
-                ORDER_ADMIN, SOURCE_KEEPER, ISOLATED_GATHERER, PRODUCTION_WORKER)) {
-            apiExecutor.evictSessionForRole(role);
-        }
+        if (orderAdmin != null) apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
+        if (sourceKeeper != null) apiExecutor.restoreDefaultSessionForRole(SOURCE_KEEPER);
+        if (isolatedGatherer != null) apiExecutor.restoreDefaultSessionForRole(ISOLATED_GATHERER);
+        if (productionWorker != null) apiExecutor.restoreDefaultSessionForRole(PRODUCTION_WORKER);
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
         }
@@ -534,6 +534,8 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
         if (productionResource != null) {
             return;
         }
+        isolatedGatheringStorage = storageFixture.ensureProductionFeature(
+                UserRole.ADMIN, isolatedGatheringStorage.getId());
         productionWorker = createActor(
                 BusinessRole.BUSINESS_UNIT_OWNER, PRODUCTION_WORKER, isolatedGatheringStorage);
         productionResource = resourceFixture.createUniqueResource("ord-e2e-production-");
@@ -629,6 +631,7 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
                 .open()
                 .clickCreateOrder()
                 .ensureDeliveryStorageSelected(requesterStorageName)
+                .chooseTodayAsCreateNeedBy()
                 .fillCreateResourceLine(testedResourceName, formatAmount(quantity));
         long orderId = pageObject.submitCreateDialogAndGetOrderId();
         methodOrderIds.add(orderId);

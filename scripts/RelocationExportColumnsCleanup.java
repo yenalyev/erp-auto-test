@@ -7,6 +7,7 @@ import com.erp.test_context.GlobalTestContext;
 import com.erp.utils.auth.*;
 import com.erp.utils.config.ConfigProvider;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Path;
 import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -31,13 +32,18 @@ public class RelocationExportColumnsCleanup {
             var context=new GlobalTestContext();
             var inventory=new InventoryFixture(context,api);
             var storages=new StorageFixture(context,api);
-            for(var node:manifest.path("storages")) {
+            var ownedLocations = new ArrayList<JsonNode>();
+            manifest.path("storages").forEach(ownedLocations::add);
+            ownedLocations.sort(Comparator.comparingLong((JsonNode node) -> node.path("id").asLong()).reversed());
+            for(var node:ownedLocations) {
                 long id=node.path("id").asLong();
                 var storage=storages.getById(UserRole.ADMIN,id);
-                assertThat(storage.getName()).startsWith("rel-columns-").isEqualTo(node.path("name").asText());
+                assertThat(List.of("rel-columns-", "rel-recipient-", "rel-xls-").stream().anyMatch(storage.getName()::startsWith)).isTrue();
+                assertThat(storage.getName()).isEqualTo(node.path("name").asText());
                 var before=inventory.listItems(id,UserRole.ADMIN,Map.of("showZeroStock",true,"size",1000));
                 assertThat(before).allSatisfy(item -> assertThat(item.getResource().getId()).isIn(productIds));
-                for(long productId:productIds) inventory.removeResourceFromStorage(id,productId,UserRole.ADMIN);
+                for(long productId:before.stream().map(item -> item.getResource().getId()).distinct().toList())
+                    inventory.removeResourceFromStorage(id,productId,UserRole.ADMIN);
                 var after=inventory.listItems(id,UserRole.ADMIN,Map.of("showZeroStock",true,"size",1000));
                 assertThat(after).isEmpty();
                 if(Boolean.TRUE.equals(storage.getActive())) assertThat(storages.deactivate(UserRole.ADMIN,id).statusCode()).isBetween(200,299);
@@ -48,7 +54,8 @@ public class RelocationExportColumnsCleanup {
             for(var node:manifest.path("resources")) {
                 long id=node.path("id").asLong();
                 var resource=api.execute(ApiEndpointDefinition.RESOURCE_GET_BY_ID,UserRole.ADMIN,String.valueOf(id)).as(ResourceResponse.class);
-                assertThat(resource.getName()).startsWith("rel-columns-").isEqualTo(node.path("name").asText());
+                assertThat(List.of("rel-columns-", "TM-IN1-", "TM-IN2-", "TM-OUT-", "REL-XLS-OTHER-", "REL-XLS-UI-").stream().anyMatch(resource.getName()::startsWith)).isTrue();
+                assertThat(resource.getName()).isEqualTo(node.path("name").asText());
                 if(Boolean.TRUE.equals(resource.getActive())) assertThat(resources.deactivate(UserRole.ADMIN,id).statusCode()).isBetween(200,299);
                 assertThat(api.execute(ApiEndpointDefinition.RESOURCE_GET_BY_ID,UserRole.ADMIN,String.valueOf(id))
                         .as(ResourceResponse.class).getActive()).isFalse();

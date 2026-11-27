@@ -1,12 +1,18 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.data.factories.production.ProductionDataFactory;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.StorageTechnologicalMapMode;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.ProductionFixture;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.fixtures.ShiftFixture;
+import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.TechnologicalMapFixture;
+import com.erp.fixtures.UserFixture;
+import com.erp.models.response.ManufacturingItemResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.pages.ProductionCreateFormPage;
 import com.erp.pages.TechnologicalMapFormPage;
@@ -19,12 +25,17 @@ import io.qameta.allure.Issue;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import io.restassured.path.json.JsonPath;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.net.URI;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -43,6 +54,12 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
 
     private ProductionFixture productionFixture;
     private TechnologicalMapFixture techMapFixture;
+    private StorageFixture storageFixture;
+    private ResourceFixture resourceFixture;
+    private UserFixture userFixture;
+    private UserFixture.BusinessActor ownerActor;
+    private final Set<Long> resourceIdsToCleanup = new LinkedHashSet<>();
+    private Long productionId;
     private Long storageId;
     private TechnologicalMapResponse techMap;
     private Long fixedInputId;
@@ -61,13 +78,26 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
+        storageFixture = new StorageFixture(testContext, apiExecutor);
+        long rootId = storageFixture.createRootStorage("ui-prod-alt-root-").getId();
+        var storage = storageFixture.createProductionStorage(rootId, "ui-prod-alt-");
+        storageId = storage.getId();
+        userFixture = new UserFixture(testContext, apiExecutor);
+        ownerActor = userFixture.createBusinessActor(getPlaywrightSessionProvider(),
+                BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, ownerActor.username(), ownerActor.password());
+        var shifts = new ShiftFixture(testContext, apiExecutor);
+        shifts.create(UserRole.ADMIN, storageId, shifts.uniqueRequest("ui-prod-alt-"));
+
+        resourceFixture = new ResourceFixture(testContext, apiExecutor);
+        resourceFixture.fetchSharedUnit(1);
+        resourceFixture.fetchSharedResourceCategory();
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         techMapFixture = productionFixture.getTechMapFixture();
-        techMapFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
 
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
         techMap = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
+        trackResources(techMap);
 
         fixedInputId = techMap.getInput().getFirst().getResource().getId();
         fixedInputAmount = techMap.getInput().getFirst().getAmount();
@@ -94,16 +124,52 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
 
     @AfterClass(alwaysRun = true)
     public void cleanup() {
-        if (techMap != null && techMapFixture != null && storageId != null) {
-            techMapFixture.deactivateTechMap(UserRole.OWNER_1, techMap.getId(), storageId);
-            techMapFixture.setMode(storageId, StorageTechnologicalMapMode.READ_ONLY);
+        try {
+            if (techMap != null) {
+                techMapFixture.deactivateTechMap(UserRole.ADMIN, techMap.getId(), storageId);
+            }
+        } finally {
+            var inventory = new InventoryFixture(testContext, apiExecutor);
+            for (Long resourceId : resourceIdsToCleanup) {
+                try {
+                    inventory.removeResourceFromStorage(storageId, resourceId, UserRole.ADMIN);
+                    var response = resourceFixture.deactivate(UserRole.ADMIN, resourceId);
+                    if (response.statusCode() >= 300) {
+                        log.warn("Could not archive alternative input resource {}: HTTP {}", resourceId, response.statusCode());
+                    }
+                } catch (RuntimeException error) {
+                    log.warn("Could not clean up alternative input resource {}", resourceId, error);
+                }
+            }
+            if (storageFixture != null) {
+                storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
+            }
+            if (userFixture != null) {
+                apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
+                userFixture.deactivateTrackedUsers();
+            }
         }
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void cleanupProduction() {
+        if (productionId != null) {
+            productionFixture.deleteAs(UserRole.ADMIN, productionId, storageId);
+            productionId = null;
+        }
+    }
+
+    private void trackResources(TechnologicalMapResponse map) {
+        map.getInput().forEach(row -> resourceIdsToCleanup.add(row.getResource().getId()));
+        map.getOutput().forEach(row -> resourceIdsToCleanup.add(row.getResource().getId()));
+        map.getGroups().forEach(group -> group.getAlternativeResources()
+                .forEach(row -> resourceIdsToCleanup.add(row.getResource().getId())));
     }
 
     @BeforeMethod(alwaysRun = true)
     public void prepareUiSession() {
         productionFixture.ensureStockForTechMapInputs(storageId, techMap, MIN_STOCK);
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectOwnerSession();
     }
 
     @Test(priority = 10)
@@ -132,20 +198,26 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
     public void testSwitchNonDefaultAlternativeAndSubmit() {
         Set<Long> resourceIds = Set.of(fixedInputId, defaultAltId, otherAltId, outputId);
         ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "before UI non-default production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "before UI non-default production");
 
         ProductionCreateFormPage form = new ProductionCreateFormPage(page).open()
                 .ensureShiftSelected()
                 .selectProduct(productName)
                 .selectTechMap(techMapName)
                 .fillAmount(String.valueOf((int) PRODUCE_AMOUNT))
-                .selectAlternativeResource("Клей", otherAltName);
+                .selectAlternativeResource("Клей", otherAltName)
+                .fillBatchNumber(ProductionDataFactory.uniqueBatchNumber())
+                .waitUntilSubmitEnabled();
 
         assertThat(form.isSubmitEnabled()).isTrue();
-        form.submit();
+        var response = page.waitForResponse(r -> "POST".equals(r.request().method())
+                && URI.create(r.url()).getPath().endsWith("/api/v1/productions/" + storageId), form::submit);
+        assertThat(response.status()).isEqualTo(200);
+        productionId = JsonPath.from(response.text()).getList("", ManufacturingItemResponse.class)
+                .getFirst().getId();
 
         ProductionStockAssertions.StockSnapshot after = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "after UI non-default production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "after UI non-default production");
 
         Map<Long, Double> expectedDelta = Map.of(
                 fixedInputId, -(PRODUCE_AMOUNT * fixedInputAmount),
@@ -183,6 +255,7 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
             """)
     public void testGroupsOnlySwitchNonDefaultEnablesSubmitWhenDefaultStockZero() {
         TechnologicalMapResponse groupsOnly = techMapFixture.createTechMapGroupsOnly(UserRole.ADMIN, storageId);
+        trackResources(groupsOnly);
         InventoryFixture inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         try {
             var group = groupsOnly.getGroups().getFirst();
@@ -208,7 +281,7 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
             inventoryFixture.resetResourceStock(storageId, defId, 0.0, UserRole.ADMIN);
             inventoryFixture.resetResourceStock(storageId, othId, MIN_STOCK, UserRole.ADMIN);
 
-            injectRoleSession(UserRole.OWNER_1, storageId);
+            injectOwnerSession();
 
             ProductionCreateFormPage form = new ProductionCreateFormPage(page).open()
                     .ensureShiftSelected()
@@ -232,7 +305,7 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
                     .isTrue();
             form.attachScreenshot("TC-UI-PROD-ALT-004 — switch non-default");
         } finally {
-            techMapFixture.deactivateTechMap(UserRole.OWNER_1, groupsOnly.getId(), storageId);
+            techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, groupsOnly.getId(), storageId);
         }
     }
 
@@ -250,15 +323,15 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
             сценарій закритий валідацією техкарти (див. також TC-UI-TM-ALT-007).
             """)
     public void testOverlapSwitchNonDefaultClearsPrimaryStockError() {
-        ResourceFixture resourceFixture = new ResourceFixture(testContext, apiExecutor);
         String suffix = String.valueOf(System.currentTimeMillis());
         var overlap = resourceFixture.createUniqueResource("ui-prod-ov-" + suffix);
         var otherAlt = resourceFixture.createUniqueResource("ui-prod-alt-" + suffix);
         var output = resourceFixture.createUniqueResource("ui-prod-out-" + suffix);
+        resourceIdsToCleanup.addAll(Set.of(overlap.getId(), otherAlt.getId(), output.getId()));
         String mapName = "ui-prod-overlap-" + suffix;
         String overlapName = overlap.getName().trim();
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectOwnerSession();
 
         TechnologicalMapFormPage form = new TechnologicalMapFormPage(page).openCreate();
         form.selectType(TechnologicalMapFormPage.TYPE_PRODUCTION)
@@ -283,17 +356,17 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
         assertThat(form.isOnCreatePage()).as("Форма лишається на create після відмови").isTrue();
         form.attachScreenshot("TC-UI-PROD-ALT-005 — input∩group rejected");
 
-        long count = techMapFixture.countTechMapsByName(storageId, UserRole.OWNER_1, mapName);
+        long count = techMapFixture.countTechMapsByName(storageId, UserRole.PRIMARY_LOCATION_OWNER, mapName);
         assertThat(count).as("Техкарта %s не повинна бути створена", mapName).isZero();
     }
 
-    private void injectRoleSession(UserRole role, long selectedStorageId) {
+    private void injectOwnerSession() {
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(role.getUsername(), role.getPassword());
+                .getSession(ownerActor.username(), ownerActor.password());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
                 .split("/")[0];
         injectSessionCookies(cookies, domain);
-        injectWorkspaceView(role, selectedStorageId);
+        injectWorkspaceView(ownerActor.username(), storageId);
     }
 }

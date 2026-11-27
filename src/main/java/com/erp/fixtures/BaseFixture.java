@@ -240,7 +240,7 @@ public abstract class BaseFixture {
         }
 
         List<ResourceResponse> sharedResources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
-        Long storageId = com.erp.utils.config.ConfigProvider.getOwner1StorageId();
+        Long storageId = com.erp.utils.config.ConfigProvider.getPrimaryTestLocationId();
         TechnologicalMapRequest createRequest = TechnologicalMapDataFactory
                 .createProductionTechMap(sharedResources, storageId).build();
         TechnologicalMapFixture techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
@@ -286,7 +286,7 @@ public abstract class BaseFixture {
     public void setupDynamicPlan(@NonNegative int length) {
         ApiEndpointDefinition getEndpoint = ApiEndpointDefinition.PLAN_GET_ALL;
 
-        Object storageIdObj = testContext.get(ContextKey.OWNER_1_STORAGE_ID);
+        Object storageIdObj = testContext.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
         String storageId = (storageIdObj != null) ? storageIdObj.toString() : "1";
 
         log.info("Fetching plans for storageId: {}", storageId);

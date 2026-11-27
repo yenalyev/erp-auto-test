@@ -58,7 +58,7 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-NSP-RF-UI-002")
     @Description("Без збігів — Записів не знайдено й 0. Очищення матеріалу зберігає назву виробу; "
-            + "загальна Очистити скидає обидва поля та статус і повертає всі записи.")
+            + "загальна Очистити скидає обидва поля та повертає всі записи.")
     public void handlesNoMatchesAndClearsFilters() {
         var journal = openWithAllDates();
         journal.filterByResource(fixture.materialTerm + "-missing").expectProducts(List.of())
@@ -74,7 +74,6 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(2));
         assertThat(page.getByPlaceholder("Назва продукту...")).hasValue(fixture.alpha.getProduct());
         journal.filterByResource(fixture.materialTerm);
-        journal.awaitResourceFilter(fixture.materialTerm, () -> journal.filterByStatus("В роботі"));
         journal.clearAllFilters(fixture.materialTerm).expectProducts(fixture.allProducts())
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(28));
         assertThat(journal.resourceSearchInput()).hasValue("");
@@ -84,15 +83,14 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-NSP-RF-UI-003")
-    @Description("Матеріал AND назва виробу AND статус обмежують рядки й об'єм; Excel містить той самий виріб "
+    @Description("Матеріал AND назва виробу обмежують рядки й об'єм; Excel містить той самий виріб "
             + "та всю його сировину. Перевіряється фактичний файл, завантажений UI.")
     public void combinesFiltersAndExportsMatchingRows() throws Exception {
         var journal = openWithAllDates().filterByResource(fixture.materialTerm);
-        journal.awaitResourceFilter(fixture.materialTerm, () -> journal.filterByStatus("Завершено"))
-                .expectProducts(List.of(fixture.both.getProduct())).waitForDisplayedTotalVolume(BigDecimal.valueOf(3));
+        journal.expectProducts(fixture.matchingProducts()).waitForDisplayedTotalVolume(BigDecimal.valueOf(16));
         journal.awaitResourceFilter(fixture.materialTerm,
                 () -> page.getByPlaceholder("Назва продукту...").fill(fixture.both.getProduct()))
-                .expectProducts(List.of(fixture.both.getProduct()));
+                .expectProducts(List.of(fixture.both.getProduct())).waitForDisplayedTotalVolume(BigDecimal.valueOf(3));
         journal.attachScreenshot("TC-NSP-RF-UI-003 — поєднані фільтри перед експортом");
         var rows = XlsxWorkbookReader.firstSheet(journal.exportFiltered(fixture.materialTerm));
         int product = XlsxWorkbookReader.columnIndex(rows.getFirst(), "Продукт");

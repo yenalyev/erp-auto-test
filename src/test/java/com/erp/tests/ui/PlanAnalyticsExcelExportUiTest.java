@@ -39,7 +39,7 @@ public class PlanAnalyticsExcelExportUiTest extends BaseUITest {
         super.baseTestClassSetup();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         browserContext.addInitScript("localStorage.setItem('selectedStorageId', '"
-                + ConfigProvider.getOwner1StorageId() + "');");
+                + ConfigProvider.getPrimaryTestLocationId() + "');");
     }
 
     @Test
@@ -50,7 +50,8 @@ public class PlanAnalyticsExcelExportUiTest extends BaseUITest {
         page.waitForCondition(analytics::isEmptyStateVisible);
         analytics.attachScreenshot("TC-PLAN-ANL-XLSX-UI-001 — empty selection");
         assertThat(analytics.isEmptyStateVisible()).isTrue();
-        assertThat(analytics.isExportVisible()).isFalse();
+        assertThat(analytics.isExportVisible()).as("Експорт залишається на панелі фільтрів").isTrue();
+        assertThat(analytics.isExportEnabled()).as("Без категорій і ресурсів експорт вимкнений").isFalse();
     }
 
     @Test
@@ -137,18 +138,18 @@ public class PlanAnalyticsExcelExportUiTest extends BaseUITest {
         for (int row = 0; row < shown.size(); row++) {
             var expectedRow = body.path("content").get(row);
             var cells = shown.get(row);
-            assertThat(cells).hasSize(9);
+            assertThat(cells).hasSize(11);
             assertThat(visibleText(cells.get(1))).isEqualTo(visibleText(expectedRow.path("resourceName").asText()));
             assertThat(visibleText(cells.get(2))).isEqualTo(visibleText(expectedRow.path("resourceCategoryName").asText()));
             assertThat(cells.get(3)).isEqualTo(expectedRow.path("unit").asText("—"));
-            for (int metric = 0; metric < 5; metric++) {
+            for (int metric = 0; metric < PlanAnalyticsExportAssertions.KEYS.size(); metric++) {
                 var value = expectedRow.path(PlanAnalyticsExportAssertions.KEYS.get(metric)).decimalValue();
                 String displayed = cells.get(metric + 4).replaceAll("[\\p{Z}\\s]", "").replace(',', '.');
                 if (value.signum() == 0) assertThat(displayed).isEqualTo("—");
                 else assertThat(new BigDecimal(displayed)).isEqualByComparingTo(value.setScale(5, RoundingMode.HALF_UP));
             }
         }
-        for (int metric = 0; metric < 5; metric++) {
+        for (int metric = 0; metric < PlanAnalyticsExportAssertions.KEYS.size(); metric++) {
             String key = PlanAnalyticsExportAssertions.KEYS.get(metric);
             String card = analytics.totalCardText(PlanAnalyticsExportAssertions.LABELS.get(metric))
                     .replaceAll("[\\p{Z}\\s]", "").replace(',', '.');

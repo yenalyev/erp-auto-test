@@ -70,7 +70,7 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
         techMapFixture.prepareContext();
 
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
 
         SchemaRegistry.logSchemaCoverage();
 
@@ -118,11 +118,11 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
         });
 
-        TechnologicalMapRequest request = techMapFixture.buildOwner1CreateRequest();
+        TechnologicalMapRequest request = techMapFixture.buildPrimaryLocationCreateRequest();
 
-        Response response = Allure.step("OWNER_1: POST create technological map", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: POST create technological map", () ->
 
-                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.OWNER_1, request));
+                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.PRIMARY_LOCATION_OWNER, request));
 
 
         Allure.step("Validate status and schema", () -> {
@@ -169,7 +169,7 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
         Allure.step("Verify tech map appears in storage-scoped list", () -> {
 
-            assertThat(techMapFixture.getTechMapsByName(storageId, UserRole.OWNER_1, created.getName()))
+            assertThat(techMapFixture.getTechMapsByName(storageId, UserRole.PRIMARY_LOCATION_OWNER, created.getName()))
 
                     .anyMatch(m -> created.getId().equals(m.getId()));
 
@@ -206,7 +206,7 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
 
 
-        TechnologicalMapRequest request = techMapFixture.buildOwner1CreateRequest();
+        TechnologicalMapRequest request = techMapFixture.buildPrimaryLocationCreateRequest();
 
         String uniqueName = request.getName();
 
@@ -216,9 +216,9 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
 
 
-        Response response = Allure.step("OWNER_1: POST create technological map (expected failure)", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: POST create technological map (expected failure)", () ->
 
-                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.OWNER_1, request));
+                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.PRIMARY_LOCATION_OWNER, request));
 
 
 
@@ -250,12 +250,12 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
         });
 
         TechnologicalMapResponse source = Allure.step("Створити вихідну техкарту", () ->
-                techMapFixture.createTechMapAs(UserRole.OWNER_1, storageId));
+                techMapFixture.createTechMapAs(UserRole.PRIMARY_LOCATION_OWNER, storageId));
 
         TechnologicalMapRequest cloneRequest = TechnologicalMapDataFactory.cloneFrom(source);
 
-        Response response = Allure.step("OWNER_1: POST clone technological map", () ->
-                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.OWNER_1, cloneRequest));
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: POST clone technological map", () ->
+                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.PRIMARY_LOCATION_OWNER, cloneRequest));
 
         Allure.step("Validate status and schema", () -> {
             assertThat(response.statusCode()).isEqualTo(200);
@@ -272,7 +272,7 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
         });
 
         Allure.step("Verify clone appears in storage-scoped list", () -> {
-            assertThat(techMapFixture.getTechMapsByName(storageId, UserRole.OWNER_1, cloned.getName()))
+            assertThat(techMapFixture.getTechMapsByName(storageId, UserRole.PRIMARY_LOCATION_OWNER, cloned.getName()))
                     .anyMatch(m -> cloned.getId().equals(m.getId()));
         });
     }
@@ -288,14 +288,14 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
             techMapFixture.assertMode(storageId, UserRole.ADMIN, StorageTechnologicalMapMode.EDIT_ALLOWED);
         });
 
-        TechnologicalMapResponse source = techMapFixture.createTechMapAs(UserRole.OWNER_1, storageId);
+        TechnologicalMapResponse source = techMapFixture.createTechMapAs(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         String newName = "Updated-TM-" + System.currentTimeMillis();
         TechnologicalMapRequest updateRequest = TechnologicalMapDataFactory.withRenamed(source, newName);
 
-        Response response = Allure.step("OWNER_1: PUT update technological map name", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: PUT update technological map name", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.TECH_MAP_UPDATE_NAME,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         updateRequest,
                         String.valueOf(source.getId())));
 
@@ -324,14 +324,14 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
             techMapFixture.assertMode(storageId, UserRole.ADMIN, StorageTechnologicalMapMode.EDIT_ALLOWED);
         });
 
-        TechnologicalMapResponse source = techMapFixture.createTechMapAs(UserRole.OWNER_1, storageId);
+        TechnologicalMapResponse source = techMapFixture.createTechMapAs(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         long activeCountBefore = techMapFixture.countActiveTechMapsByName(
                 storageId, UserRole.ADMIN, source.getName());
 
-        Response response = Allure.step("OWNER_1: DELETE deactivate technological map", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: DELETE deactivate technological map", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.TECH_MAP_DEACTIVATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         null,
                         String.valueOf(source.getId()),
                         String.valueOf(storageId)));
@@ -388,8 +388,8 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
         String cloneName = cloneRequest.getName();
         long countBefore = techMapFixture.countTechMapsByName(storageId, UserRole.ADMIN, cloneName);
 
-        Response response = Allure.step("OWNER_1: POST clone technological map (expected failure)", () ->
-                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.OWNER_1, cloneRequest));
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: POST clone technological map (expected failure)", () ->
+                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.PRIMARY_LOCATION_OWNER, cloneRequest));
 
         Allure.step("Validate rejection", () -> techMapFixture.assertEditForbidden(response, storageId));
 
@@ -414,10 +414,10 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
         TechnologicalMapRequest updateRequest = TechnologicalMapDataFactory.withRenamed(
                 source, "Forbidden-Update-" + System.currentTimeMillis());
 
-        Response response = Allure.step("OWNER_1: PUT update technological map (expected failure)", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: PUT update technological map (expected failure)", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.TECH_MAP_UPDATE_NAME,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         updateRequest,
                         String.valueOf(source.getId())));
 
@@ -443,10 +443,10 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
         long activeCountBefore = techMapFixture.countActiveTechMapsByName(
                 storageId, UserRole.ADMIN, source.getName());
 
-        Response response = Allure.step("OWNER_1: DELETE deactivate technological map (expected failure)", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: DELETE deactivate technological map (expected failure)", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.TECH_MAP_DEACTIVATE,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         null,
                         String.valueOf(source.getId()),
                         String.valueOf(storageId)));

@@ -25,6 +25,18 @@ public class BatchInspectorPage extends BasePage {
         return this;
     }
 
+    /** A single permitted production page opens directly; otherwise select its PageTabs tab. */
+    public BatchInspectorPage openFromNavigation() {
+        AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
+        String landingPath = page.getByRole(AriaRole.LINK,
+                new Page.GetByRoleOptions().setName("Виробництво").setExact(true)).getAttribute("href");
+        sidebar.openGroup("Виробництво");
+        page.waitForURL(url -> java.net.URI.create(url).getPath().equals(landingPath));
+        if (!PATH.equals(landingPath)) sidebar.openPageTab(NAV_LABEL);
+        batchNameInput().waitFor();
+        return this;
+    }
+
     public BatchInspectorPage search(String batchName) {
         batchNameInput().fill(batchName);
         waitForResponseTolerant(

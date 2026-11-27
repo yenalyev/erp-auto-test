@@ -18,6 +18,8 @@
     <test name="FAITA mapping UI">
         <classes>
             <class name="com.erp.tests.ui.FaitaExpenseMappingUiTest"/>
+            <class name="com.erp.tests.ui.FaitaMappingCategoryUiTest"/>
+            <class name="com.erp.tests.ui.FaitaMappingQuickOptionsUiTest"/>
         </classes>
     </test>
     <test name="FAITA mapping API">

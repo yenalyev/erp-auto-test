@@ -83,7 +83,7 @@ public class GlobalPlanPivotUiTest extends BaseUITest {
         categoryB = uniquelyNamedCategories.get(1);
 
         Long unitId = testContext.get(ContextKey.SHARED_UNIT_ID);
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         String suffix = String.valueOf(System.currentTimeMillis());
         productA = techMaps.createIsolatedProductionTechMap(
                 UserRole.ADMIN, storageId, "GP-PIVOT-A-" + suffix, unitId, categoryA.getId());
@@ -138,7 +138,7 @@ public class GlobalPlanPivotUiTest extends BaseUITest {
             }
         }
 
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         if (techMaps != null) {
             for (TechnologicalMapFixture.IsolatedTechMapContext context : mapsToCleanup.reversed()) {
                 try {
@@ -241,19 +241,19 @@ public class GlobalPlanPivotUiTest extends BaseUITest {
         Long resourceAId = productA.getProduct().getId();
         Long resourceBId = productB.getProduct().getId();
 
-        plansPage.togglePivotCategory(categoryA.getName())
+        plansPage.togglePivotCategory(categoryA.getId(), categoryA.getName())
                 .waitForPivotResourceVisibility(resourceAId, true)
                 .waitForPivotResourceVisibility(resourceBId, false);
 
-        plansPage.togglePivotCategory(categoryB.getName())
+        plansPage.togglePivotCategory(categoryB.getId(), categoryB.getName())
                 .waitForPivotResourceVisibility(resourceAId, true)
                 .waitForPivotResourceVisibility(resourceBId, true);
 
-        plansPage.togglePivotCategory(categoryA.getName())
+        plansPage.togglePivotCategory(categoryA.getId(), categoryA.getName())
                 .waitForPivotResourceVisibility(resourceAId, false)
                 .waitForPivotResourceVisibility(resourceBId, true);
 
-        plansPage.togglePivotCategory(categoryB.getName())
+        plansPage.togglePivotCategory(categoryB.getId(), categoryB.getName())
                 .waitForPivotResourceVisibility(resourceAId, true)
                 .waitForPivotResourceVisibility(resourceBId, true);
     }
@@ -290,9 +290,12 @@ public class GlobalPlanPivotUiTest extends BaseUITest {
                 .filter(category -> category != null && category.getName() != null && !category.getName().isBlank())
                 .map(ResourceCategoryResponse::getName)
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+        Set<Long> parentIds = categories.stream().filter(category -> category != null && category.getParent() != null)
+                .map(category -> category.getParent().getId()).collect(Collectors.toSet());
         return categories.stream()
                 .filter(category -> category != null && category.getId() != null)
                 .filter(category -> category.getName() != null && !category.getName().isBlank())
+                .filter(category -> category.getParent() != null && !parentIds.contains(category.getId()))
                 .filter(category -> nameCounts.getOrDefault(category.getName(), 0L) == 1L)
                 .toList();
     }

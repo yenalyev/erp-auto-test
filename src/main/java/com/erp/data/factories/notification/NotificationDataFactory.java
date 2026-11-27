@@ -45,14 +45,15 @@ public final class NotificationDataFactory {
     private NotificationDataFactory() {
     }
 
-    public static NotificationRecipientRequest newActiveRecipient() {
-        return recipient(uniqueCaption(), randomPhone(), STATE_ACTIVE);
+    public static NotificationRecipientRequest newActiveRecipient(String userId) {
+        return recipient(userId, uniqueCaption(), randomPhone(), STATE_ACTIVE);
     }
 
     public static NotificationRecipientRequest recipient(
-            String caption, String addressInfo, String state) {
+            String userId, String caption, String addressInfo, String state) {
         return NotificationRecipientRequest.builder()
                 .type(TYPE_WHATSAPP)
+                .userId(userId)
                 .caption(caption)
                 .addressInfo(addressInfo)
                 .state(state)

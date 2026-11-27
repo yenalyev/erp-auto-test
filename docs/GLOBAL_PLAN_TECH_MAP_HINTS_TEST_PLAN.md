@@ -6,7 +6,7 @@
 
 ## Підготовка і критерій завершення
 
-Використати ADMIN з global-plan::update та OWNER_1 без нього, який може редагувати техкарти власної локації. Реальні права перевіряти через API. Для позитивних сценаріїв створити ізольовані техкарти й generated GP зі snapshot, виконати структурну зміну та знову відкрити UI. Для негативних — незмінена карта, name-only PUT та карта без GP.
+Використати ADMIN з `global-plan::update` і створити тимчасового редактора техкарт із грантом на його тестову локацію. Право `global-plan::update` редакторові не надавати. Фактичні права перевірити через `/users/me`. Для позитивних сценаріїв створити ізольовані техкарти й generated GP зі snapshot, виконати структурну зміну та знову відкрити UI. Для негативних — незмінена карта, name-only PUT та карта без GP.
 
 Усі десять сценаріїв повинні виконатися без FAIL, SKIP і configuration failures. Підтвердження — TestNG XML та Allure screenshots; TCM-результати публікуються після дозволеного створення записів. Звіт відокремлює дефект продукту від помилки підготовки чи автотесту. Передумова має підтверджуватися до негативного assert; прихований/незавантажений екран не є доказом відсутності підказки.
 
@@ -26,7 +26,7 @@
 
 Критерій: AC-01. Пріоритет: HIGH. Автотест: `GlobalPlanTechMapHintsUiTest#nonUpdaterDoesNotSeeEditWarning`.
 
-Передумови: OWNER_1 має право редагувати M1, але не global-plan::update; M1 у live snapshot.
+Передумови: Тимчасовий редактор має право редагувати M1. Право `global-plan::update` йому не надано. M1 у live snapshot.
 
 Кроки: Відкрити прямий URL update M1; дочекатися даних форми та live references.
 
@@ -36,7 +36,7 @@
 
 Критерій: AC-01. Пріоритет: HIGH. Автотест: `GlobalPlanTechMapHintsUiTest#nonUpdaterSavesStructuralEditWithoutModal`.
 
-Передумови: OWNER_1 без global-plan::update; EDIT_ALLOWED; M1 у generated live GP.
+Передумови: Тимчасовий редактор без `global-plan::update`, стан `EDIT_ALLOWED`, M1 у згенерованому активному GP.
 
 Кроки: Змінити input amount у формі M1; натиснути Зберегти; прочитати active map і GP.
 
@@ -56,7 +56,7 @@
 
 Критерій: AC-02. Пріоритет: HIGH. Автотест: `GlobalPlanTechMapHintsUiTest#nonUpdaterDoesNotSeeExclamation`.
 
-Передумови: OWNER_1 без global-plan::update; розподіл GP недійсний після M1→M2.
+Передумови: Тимчасовий редактор без `global-plan::update`. Розподіл GP недійсний після M1→M2.
 
 Кроки: Відкрити M2; дочекатися sidebar; перевірити Виробничі плани.
 

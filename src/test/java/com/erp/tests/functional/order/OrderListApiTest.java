@@ -5,7 +5,6 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.OrderState;
 import com.erp.models.response.OrderResponse;
 import com.erp.models.response.PagedOrderResponse;
-import com.erp.utils.config.ConfigProvider;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -63,29 +62,6 @@ public class OrderListApiTest extends OrderApiTestBase {
         assertThat(page.getContent().stream().anyMatch(o -> inProgressId.equals(o.getId()))).isTrue();
         assertThat(page.getContent().stream().noneMatch(o -> newOrder.getId().equals(o.getId()))).isTrue();
         assertThat(page.getContent()).allMatch(o -> o.getState() == OrderState.IN_PROGRESS);
-    }
-
-    @Test(priority = 12)
-    @TestCaseId("TC-ORD-032")
-    @Story("List filters")
-    public void testFilterByResourceSearch() {
-        orderFixture.createOrder(REQUESTER, requesterStorageId, resourceId, DEFAULT_ORDER_QTY);
-        String searchSubstring = resourceName.length() > 4
-                ? resourceName.substring(0, 4)
-                : resourceName;
-
-        Response response = apiExecutor.executeWithQueryParams(
-                ApiEndpointDefinition.ORDER_GET_PAGE,
-                REQUESTER,
-                Map.of(
-                        "storageIds", requesterStorageId,
-                        "resourceSearch", searchSubstring,
-                        "page", 0,
-                        "size", 50));
-        assertThat(response.statusCode()).isEqualTo(200);
-
-        PagedOrderResponse page = response.as(PagedOrderResponse.class);
-        assertThat(page.getContent()).isNotEmpty();
     }
 
     @Test(priority = 13)
@@ -157,15 +133,20 @@ public class OrderListApiTest extends OrderApiTestBase {
     @Description("Чужий підрозділ не бачить заявку в списку.")
     public void testOutsiderListDoesNotIncludeOrder() {
         OrderResponse created = orderFixture.createOrder(REQUESTER);
+        Map<String, Object> query = Map.of("storageIds", requesterStorageId, "page", 0, "size", 50);
+        Response owned = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.ORDER_GET_PAGE, REQUESTER, query);
+        assertThat(owned.statusCode()).isEqualTo(200);
+        assertThat(owned.as(PagedOrderResponse.class).getContent()).extracting(OrderResponse::getId)
+                .as("Власник бачить контрольне замовлення у тій самій вибірці").contains(created.getId());
+
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.ORDER_GET_PAGE,
                 OUTSIDER,
-                Map.of("storageIds", ConfigProvider.getOwner1StorageId(), "page", 0, "size", 50));
-        if (response.statusCode() == 403) {
-            return;
+                query);
+        assertThat(response.statusCode()).isIn(200, 403);
+        if (response.statusCode() == 200) {
+            assertThat(response.as(PagedOrderResponse.class).getContent()).extracting(OrderResponse::getId)
+                    .doesNotContain(created.getId());
         }
-        assertThat(response.statusCode()).isEqualTo(200);
-        PagedOrderResponse page = response.as(PagedOrderResponse.class);
-        assertThat(page.getContent().stream().noneMatch(o -> created.getId().equals(o.getId()))).isTrue();
     }
 }

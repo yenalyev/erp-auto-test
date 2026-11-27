@@ -24,7 +24,8 @@ public class RelocationFiltersPage extends BasePage {
     public RelocationFiltersPage open(String tab) {
         page.navigate(ConfigProvider.getBaseUrl() + "/relocations");
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("В дорозі")).waitFor();
-        // Wait for authentication/workspace bootstrap before selecting the history tab.
+        // Initial authentication/workspace requests can remount the journal and
+        // discard an early tab click. Finish that bootstrap before choosing it.
         page.waitForLoadState(com.microsoft.playwright.options.LoadState.NETWORKIDLE);
         String label = switch (tab) {
             case "active" -> "В дорозі";
@@ -82,7 +83,12 @@ public class RelocationFiltersPage extends BasePage {
     }
 
     public void location(String label, String name, Long id) {
-        field(label).locator("button").first().click();
+        Locator trigger = field(label).getByRole(AriaRole.COMBOBOX);
+        expected.put(label.equals("Від кого") ? "fromIds" : "toIds", id.toString());
+        if (name.equals(trigger.innerText().trim())) {
+            return;
+        }
+        trigger.click();
         Locator popover = popover();
         popover.locator("input").fill(name);
         Locator option = popover.getByRole(AriaRole.BUTTON,
@@ -95,27 +101,52 @@ public class RelocationFiltersPage extends BasePage {
             disclosure.waitFor();
             disclosure.click();
         }
-        expected.put(label.equals("Від кого") ? "fromIds" : "toIds", id.toString());
-        listAction(option::click);
+        // A previously loaded filter query can be served from the client cache.
+        option.click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).containsText(name);
         page.keyboard().press("Escape");
     }
 
     public void category(String name, Long id) {
-        field("Категорія").locator("button").first().click();
+        if (id.toString().equals(expected.get("category"))) {
+            return;
+        }
+        clearCategory();
+        Locator input = page.getByTestId("relocation-list-category-filter-input");
+        input.click();
+        input.fill(name);
         expected.put("category", id.toString());
-        listAction(() -> popover().getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName(name).setExact(true)).click());
+        listAction(() -> page.getByTestId("relocation-list-category-filter-item-" + id).click());
+        input.press("Escape");
     }
 
     public void clearCategory() {
-        field("Категорія").locator("button").first().click();
         expected.remove("category");
-        listAction(() -> popover().getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName("Усі категорії").setExact(true)).click());
+        Locator remove = page.getByTestId("relocation-list-category-filter")
+                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Прибрати").setExact(true));
+        if (remove.count() > 0) {
+            listAction(() -> {
+                while (remove.count() > 0) {
+                    remove.first().click();
+                }
+            });
+        }
     }
 
     public void product(String name, Long id) { autocomplete("Виріб", name, id, "productIds"); }
     public void equipment(String name, Long id) { autocomplete("Обладнання", name, id, "equipmentModelIds"); }
+
+    public void historyStatus(String label) {
+        expectedStates = switch (label) {
+            case "Завершено" -> List.of("FINISHED", "AUTO_FINISHED");
+            case "Повернено" -> List.of("RETURNED");
+            case "Усі" -> List.of("FINISHED", "AUTO_FINISHED", "RETURNED");
+            default -> throw new IllegalArgumentException(label);
+        };
+        field("Статус").getByRole(AriaRole.COMBOBOX).click();
+        listAction(() -> page.getByRole(AriaRole.OPTION,
+                new Page.GetByRoleOptions().setName(label).setExact(true)).click());
+    }
 
     private void autocomplete(String label, String name, Long id, String parameter) {
         field(label).locator("button").first().click();
@@ -148,6 +179,8 @@ public class RelocationFiltersPage extends BasePage {
             // selects and applies both bounds, including a same-day range.
             if (from.equals(to) && from.equals(picker.browserToday())) {
                 picker.selectPreset(DateRangePickerComponent.PRESET_1_DAY);
+            } else if (to.equals(picker.browserToday()) && from.equals(to.minusDays(7))) {
+                picker.selectPreset(DateRangePickerComponent.PRESET_7_DAYS);
             } else picker.setRange(from, to);
         });
     }
@@ -211,6 +244,7 @@ public class RelocationFiltersPage extends BasePage {
             if (!URI.create(result.url()).getPath().endsWith("/api/v1/relocations")) return false;
             Map<String, List<String>> query = parameters(result.url());
             return query.getOrDefault("states", List.of()).containsAll(expectedStates)
+                    && (expected.containsKey("category") || !query.containsKey("category"))
                     && expected.entrySet().stream().allMatch(e ->
                     query.getOrDefault(e.getKey(), List.of()).contains(e.getValue()));
         }, action);

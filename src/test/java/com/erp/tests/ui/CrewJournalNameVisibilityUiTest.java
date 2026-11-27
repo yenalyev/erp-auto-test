@@ -55,8 +55,8 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
     private ResourceFixture resourceFixture;
     private IsolatedRestrictedOwnerScope isolatedOwnerScope;
 
-    private Long owner2StorageId;
-    private String owner2StorageName;
+    private Long secondaryTestLocationId;
+    private String secondaryTestLocationName;
     private Long resourceId;
 
     private CrewRegionScenario crewScenario;
@@ -83,9 +83,9 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
                 new UserFixture(testContext, apiExecutor),
                 apiExecutor,
                 getPlaywrightSessionProvider());
-        owner2StorageId = isolatedOwnerScope.acquire();
-        owner2StorageName = storageFixture.getById(UserRole.ADMIN, owner2StorageId).getName();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        secondaryTestLocationId = isolatedOwnerScope.acquire();
+        secondaryTestLocationName = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId).getName();
+        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
     }
 
     @AfterClass(alwaysRun = true)
@@ -111,12 +111,12 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         String crewName = crewScenario.crew().getName();
         String marker = "TC-UI-CREW-012-" + System.currentTimeMillis();
 
-        Allure.step("API: stock на OWNER_2 і send → crew → finish відправником (поза REGIONS scope)", () -> {
+        Allure.step("API: підготувати залишок на створеній локації поза областю та підтвердити видачу екіпажу відправником", () -> {
             RelocationStockSeeder.receiveFromSupplier(
-                    apiExecutor, UserRole.OWNER_2, owner2StorageId, Map.of(resourceId, 50.0));
+                    apiExecutor, UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, Map.of(resourceId, 50.0));
             RelocationResponse sent = relocationFixture.createSendWithDescription(
                     UserRole.ADMIN,
-                    owner2StorageId,
+                    secondaryTestLocationId,
                     crewScenario.crew().getId(),
                     resourceId,
                     SEND_AMOUNT,
@@ -125,7 +125,7 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
             assertThat(sent.getRecipient().getId()).isEqualTo(crewScenario.crew().getId());
             assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
             RelocationResponse finished = relocationFixture.resolve(
-                    UserRole.ADMIN, sent.getId(), owner2StorageId, RelocationState.FINISHED);
+                    UserRole.ADMIN, sent.getId(), secondaryTestLocationId, RelocationState.FINISHED);
             assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
         });
 
@@ -157,7 +157,7 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         String crewName = crewScenario.crew().getName();
         String marker = "TC-UI-CREW-013-" + System.currentTimeMillis();
 
-        Allure.step("API: stock на crew (send+finish) → send crew → OWNER_2 → resolve FINISHED", () -> {
+        Allure.step("API: підготувати залишок на екіпажі та підтвердити переміщення до створеної локації", () -> {
             relocationFixture.ensureStock(crewScenario.memberStorageId(), resourceId, 100.0);
             relocationFixture.createSendAndFinishBySender(
                     UserRole.ADMIN,
@@ -169,12 +169,12 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
             RelocationResponse inTransit = relocationFixture.createSendWithDescription(
                     UserRole.ADMIN,
                     crewScenario.crew().getId(),
-                    owner2StorageId,
+                    secondaryTestLocationId,
                     resourceId,
                     SEND_AMOUNT,
                     marker);
             relocationFixture.resolve(
-                    UserRole.OWNER_2, inTransit.getId(), owner2StorageId, RelocationState.FINISHED, marker);
+                    UserRole.SECONDARY_LOCATION_OWNER, inTransit.getId(), secondaryTestLocationId, RelocationState.FINISHED, marker);
         });
 
         RelocationPage journal = Allure.step(
@@ -206,27 +206,27 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         StorageResponse outsider = storageFixture.createUniqueStorage(SCENARIO_PREFIX + "out-");
         String marker = "TC-UI-CREW-014-" + System.currentTimeMillis();
 
-        Allure.step("API: send outsider (non-CREW) → OWNER_2 → resolve FINISHED", () -> {
+        Allure.step("API: підтвердити переміщення зі сторонньої локації до створеного отримувача", () -> {
             RelocationStockSeeder.receiveFromSupplier(
                     apiExecutor, UserRole.ADMIN, outsider.getId(), Map.of(resourceId, 50.0));
             RelocationResponse inTransit = relocationFixture.createSendWithDescription(
                     UserRole.ADMIN,
                     outsider.getId(),
-                    owner2StorageId,
+                    secondaryTestLocationId,
                     resourceId,
                     SEND_AMOUNT,
                     marker);
             relocationFixture.resolve(
-                    UserRole.OWNER_2, inTransit.getId(), owner2StorageId, RelocationState.FINISHED, marker);
+                    UserRole.SECONDARY_LOCATION_OWNER, inTransit.getId(), secondaryTestLocationId, RelocationState.FINISHED, marker);
         });
 
-        String apiSenderName = Allure.step("API: sender.name у журналі isolated OWNER_2", () -> {
+        String apiSenderName = Allure.step("API: перевірити sender.name у журналі ізольованого отримувача", () -> {
             List<RelocationResponse> apiRows = relocationFixture.getJournalPage(
-                    RelocationJournalQuery.receivedHistoryUi(owner2StorageId)
+                    RelocationJournalQuery.receivedHistoryUi(secondaryTestLocationId)
                             .toBuilder()
                             .pageSize(50)
                             .build(),
-                    UserRole.OWNER_2);
+                    UserRole.SECONDARY_LOCATION_OWNER);
             return apiRows.stream()
                     .filter(row -> row.getDescription() != null && row.getDescription().contains(marker))
                     .findFirst()
@@ -275,17 +275,17 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
     }
 
     private RelocationPage openJournalAsOwner2() {
-        injectOwner2Session(owner2StorageId);
+        injectOwner2Session(secondaryTestLocationId);
         RelocationPage journal = new RelocationPage(page).open();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         if (sidebar.isWorkspaceSelectorVisible()) {
-            sidebar.selectWorkspaceByName(owner2StorageName);
+            sidebar.selectWorkspaceByName(secondaryTestLocationName);
         }
         return journal;
     }
 
     private void injectOwner2Session(long selectedStorageId) {
-        UserFixture.RestrictedOwnerUser owner = isolatedOwnerScope.boundOwner(UserRole.OWNER_2);
+        UserFixture.RestrictedOwnerUser owner = isolatedOwnerScope.boundOwner(UserRole.SECONDARY_LOCATION_OWNER);
         Map<String, String> cookies = getPlaywrightSessionProvider()
                 .getSession(owner.username(), owner.password());
         String domain = ConfigProvider.getBaseUrl()

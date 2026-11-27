@@ -62,7 +62,7 @@ public class ResourceWithTechnologicalMapApiTest extends BaseFunctionalTest {
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
 
         activeContext = techMapFixture.createIsolatedProductionTechMap(UserRole.ADMIN, storageId);
         techMapsToCleanup.add(activeContext.getTechMap());
@@ -100,7 +100,7 @@ public class ResourceWithTechnologicalMapApiTest extends BaseFunctionalTest {
             Вимога (модалка «Керувати обраними»): перелік виробів = output-ресурси PRODUCTION
             техкарт обраного стору; селектор «Активні» → isActive=true.
 
-            Arrange: на OWNER_1 storage створити дві ізольовані PRODUCTION техкарти; output
+            Arrange: на PRIMARY_LOCATION_OWNER storage створити дві ізольовані PRODUCTION техкарти; output
             другої архівувати (DELETE /resources/{id}) після деактивації першої техкарти,
             потім прив'язати архівний output до нової активної PRODUCTION техкарти стору.
             Act: GET /resources/with-technological-map?storageId=&isActive=true&name=<output>.
@@ -111,7 +111,7 @@ public class ResourceWithTechnologicalMapApiTest extends BaseFunctionalTest {
         Long inputId = activeContext.getTechMap().getInput().getFirst().getResource().getId();
 
         List<ResourceResponse> activeCatalog = resourceFixture.getWithTechnologicalMap(
-                UserRole.OWNER_1, storageId, true, activeName);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, true, activeName);
 
         assertThat(activeCatalog)
                 .as("Активний output техкарти виробництва має бути в каталозі (селектор «Активні»)")
@@ -119,14 +119,14 @@ public class ResourceWithTechnologicalMapApiTest extends BaseFunctionalTest {
                 .contains(activeContext.getProduct().getId());
 
         List<ResourceResponse> archivedInActiveFilter = resourceFixture.getWithTechnologicalMap(
-                UserRole.OWNER_1, storageId, true, archivedName);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, true, archivedName);
         assertThat(archivedInActiveFilter)
                 .as("Архівний output не має з'являтись при isActive=true")
                 .extracting(ResourceResponse::getId)
                 .doesNotContain(archivedContext.getProduct().getId());
 
         List<ResourceResponse> inputLookup = resourceFixture.getWithTechnologicalMap(
-                UserRole.OWNER_1, storageId, true,
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, true,
                 activeContext.getTechMap().getInput().getFirst().getResource().getName());
         assertThat(inputLookup)
                 .as("Input техкарти не є виробом (output) — не має бути в каталозі")
@@ -151,7 +151,7 @@ public class ResourceWithTechnologicalMapApiTest extends BaseFunctionalTest {
         String archivedName = archivedContext.getProduct().getName();
 
         List<ResourceResponse> archivedCatalog = resourceFixture.getWithTechnologicalMap(
-                UserRole.OWNER_1, storageId, false, archivedName);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, false, archivedName);
 
         assertThat(archivedCatalog)
                 .as("Архівний output техкарти має бути в каталозі (селектор «Архівні»)")
@@ -159,7 +159,7 @@ public class ResourceWithTechnologicalMapApiTest extends BaseFunctionalTest {
                 .contains(archivedContext.getProduct().getId());
 
         List<ResourceResponse> activeInArchivedFilter = resourceFixture.getWithTechnologicalMap(
-                UserRole.OWNER_1, storageId, false, activeName);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, false, activeName);
         assertThat(activeInArchivedFilter)
                 .as("Активний output не має з'являтись при isActive=false")
                 .extracting(ResourceResponse::getId)

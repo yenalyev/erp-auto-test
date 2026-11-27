@@ -142,7 +142,7 @@ public class FaitaExpenseMappingPage extends BasePage {
     public void expectEditTarget(Row expected, Kind kind) {
         Locator dialog = page.getByRole(AriaRole.DIALOG);
         assertThat(dialog.getByText(expected.name(), new Locator.GetByTextOptions().setExact(true))).isVisible();
-        assertThat(dialog.getByRole(AriaRole.COMBOBOX)).containsText(expected.resourceName());
+        assertThat(dialog.locator("button[role='combobox']")).containsText(expected.resourceName());
         if (kind == Kind.AMMO) assertThat(dialog.locator("#faita-alias-multiplier"))
                 .hasValue(expected.multiplier().stripTrailingZeros().toPlainString());
         else assertThat(dialog.locator("#faita-alias-multiplier")).hasCount(0);

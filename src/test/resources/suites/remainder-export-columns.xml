@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Full affiliation matrix on dev: -Duse.database=true -Dssh.enabled=false (direct JDBC via VPN). -->
+<suite name="Remainder export columns" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Global remainders Excel API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.analytics.RemainderExportColumnsApiTest"/>
+            <class name="com.erp.tests.ui.RemainderExportColumnsUiTest"/>
+        </classes>
+    </test>
+</suite>

@@ -22,6 +22,8 @@
     "closedAt": { "type": ["string", "null"] },
     "resolutionComment": { "type": ["string", "null"] },
     "resolutionBy": { "type": ["string", "null"] },
+    "completedBy": { "type": ["string", "null"] },
+    "completedComment": { "type": ["string", "null"] },
     "diff": { "type": ["array", "null"] }
   },
   "additionalProperties": true

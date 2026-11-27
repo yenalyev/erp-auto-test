@@ -53,7 +53,7 @@ import static org.assertj.core.data.Offset.offset;
 public class RelocationOneDayLimitTest extends BaseFunctionalTest {
 
     private static final String TSUK_PARENT_POOL = "TSUK_PARENT_UNITS";
-    private static final UserRole TSUK_PRODUCTION_SLOT = UserRole.OWNER_3;
+    private static final UserRole TSUK_PRODUCTION_SLOT = UserRole.ISOLATED_LOCATION_OWNER;
     private static final UserRole TSUK_WAREHOUSE_SLOT = UserRole.RESOURCE_VIEWER;
     private static final UserRole OTHER_PARENT_SLOT = UserRole.CREW_READ;
     private static final UserRole ROOT_SLOT = UserRole.CREW_WRITE;
@@ -142,7 +142,7 @@ public class RelocationOneDayLimitTest extends BaseFunctionalTest {
     public void cleanupActors() {
         for (UserRole slot : List.of(TSUK_PRODUCTION_SLOT, TSUK_WAREHOUSE_SLOT,
                 OTHER_PARENT_SLOT, ROOT_SLOT)) {
-            apiExecutor.evictSessionForRole(slot);
+            apiExecutor.restoreDefaultSessionForRole(slot);
         }
         if (users != null) users.deactivateTrackedUsers();
         TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages);
@@ -357,7 +357,7 @@ public class RelocationOneDayLimitTest extends BaseFunctionalTest {
     @Description("Старе переміщення між локаціями TSUK-ієрархії можна прийняти.")
     public void tsukRecipientCanAlwaysAcceptOldRelocation() {
         LocalDate oldDate = LocalDate.now(java.time.ZoneId.of("Europe/Kyiv")).minusDays(30);
-        LocalDate receivedDate = oldDate.plusDays(5);
+        LocalDate receivedDate = LocalDate.now(java.time.ZoneId.of("Europe/Kyiv"));
         RelocationResponse sent = send(UserRole.ADMIN,
                 tsukProduction.senderId(), tsukWarehouse.senderId(),
                 oldDate, marker("tsuk-accept-old"));
@@ -365,7 +365,7 @@ public class RelocationOneDayLimitTest extends BaseFunctionalTest {
 
         RelocationResponse accepted = relocations.resolve(
                 tsukWarehouse.role(), sent.getId(), tsukWarehouse.senderId(), RelocationState.FINISHED,
-                "old relocation accepted with selected receipt date", receivedDate);
+                "old relocation accepted on current receipt date", receivedDate);
 
         assertThat(accepted.getId()).isEqualTo(sent.getId());
         assertThat(accepted.getDate()).isEqualTo(oldDate);

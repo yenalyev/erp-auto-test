@@ -19,15 +19,15 @@ import static com.erp.data.RequestBodyFactory.register;
 public class RelocationRequestBodyFactory {
     public static void registerStrategies() {
         register(ApiEndpointDefinition.RELOCATION_POST_SEND, context -> {
-            Long fromStoreId = context.get(ContextKey.OWNER_1_STORAGE_ID);
-            Long toStoreId = context.get(ContextKey.OWNER_2_STORAGE_ID);
+            Long fromStoreId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
+            Long toStoreId = context.get(ContextKey.SECONDARY_TEST_LOCATION_ID);
             ResourceResponse resource = context.get(ContextKey.SHARED_RESOURCE);
             return RelocationDataFactory.simpleRelocation(fromStoreId,
                     toStoreId, resource, BigDecimal.valueOf(5)).build();
         });
         register(ApiEndpointDefinition.RELOCATION_POST_CREATE_BY_STORE_ID, context -> {
-            Long fromStoreId = context.get(ContextKey.OWNER_1_STORAGE_ID);
-            Long toStoreId = context.get(ContextKey.OWNER_2_STORAGE_ID);
+            Long fromStoreId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
+            Long toStoreId = context.get(ContextKey.SECONDARY_TEST_LOCATION_ID);
             ResourceResponse resource = context.get(ContextKey.SHARED_RESOURCE);
             return RelocationDataFactory.simpleRelocation(fromStoreId,
                     toStoreId, resource, BigDecimal.valueOf(5)).build();
@@ -43,8 +43,8 @@ public class RelocationRequestBodyFactory {
         register(ApiEndpointDefinition.RELOCATION_PUT_UPDATE_RECEIVE, context ->
                 buildReceiveEdit(context, 4.0));
         register(ApiEndpointDefinition.EQUIPMENT_RELOCATION_POST_SEND, context -> {
-            Long from = context.get(ContextKey.OWNER_1_STORAGE_ID);
-            Long to = context.get(ContextKey.OWNER_2_STORAGE_ID);
+            Long from = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
+            Long to = context.get(ContextKey.SECONDARY_TEST_LOCATION_ID);
             Long equipmentId = context.get(ContextKey.EQUIPMENT_ID);
             return EquipmentRelocationSendRequest.builder()
                     .fromStorageId(from)

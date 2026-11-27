@@ -34,12 +34,12 @@ import java.util.Set;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Relocation")
-@Feature("Receive date picker")
+@Feature("Current receipt date without modal")
 public class RelocationReceivedDateUiTest extends BaseUITest {
 
     private static final ZoneId KYIV = ZoneId.of("Europe/Kyiv");
 
-    private RelocationFixture fixture;
+    private com.erp.fixtures.ReceivedDateFixture fixture;
     private ResourceFixture resources;
     private StorageFixture storages;
     private Long senderId;
@@ -53,36 +53,15 @@ public class RelocationReceivedDateUiTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        fixture = new RelocationFixture(testContext, apiExecutor);
-        resources = new ResourceFixture(testContext, apiExecutor);
+        fixture = new com.erp.fixtures.ReceivedDateFixture(testContext, apiExecutor);
+        fixture.prepareOwned();
         storages = new StorageFixture(testContext, apiExecutor);
-        fixture.fetchSharedUnit(3);
-        fixture.fetchSharedResourceCategory();
-        fixture.setupSharedResourceList(3);
-        senderId = storages.createStorage(StorageDataFactory.childStorage(
-                ConfigProvider.getOwner1StorageId(), "ui-received-date-sender-")
-                .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.EQUIPMENT))
-                .build()).getId();
-        var recipient = storages.createStorage(StorageDataFactory.childStorage(
-                ConfigProvider.getOwner2StorageId(), "ui-received-date-recipient-")
-                .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.EQUIPMENT))
-                .build());
-        recipientId = recipient.getId();
-        recipientName = recipient.getName();
-        supplierId = storages.createStorage(StorageDataFactory.externalStorage(
-                ConfigProvider.getOwner1StorageId(), "ui-received-date-external-")
-                .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.EQUIPMENT))
-                .build()).getId();
-        ResourceResponse resource = resources.createUniqueResource("ui-received-date-");
-        resourceId = resource.getId();
-        resourceName = resource.getName();
-
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.ADMIN.getUsername(), UserRole.ADMIN.getPassword());
-        String domain = ConfigProvider.getBaseUrl().replaceFirst("https?://", "").split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + recipientId + "');");
+        senderId = fixture.sender.getId(); recipientId = fixture.recipient.getId();
+        recipientName = fixture.recipient.getName(); supplierId = fixture.supplier.getId();
+        resourceId = fixture.product.getId(); resourceName = fixture.product.getName();
+        injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
+        injectWorkspaceView(UserRole.ADMIN, recipientId);
+        browserContext.setDefaultTimeout(20000);
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -97,9 +76,7 @@ public class RelocationReceivedDateUiTest extends BaseUITest {
 
     @AfterClass(alwaysRun = true)
     public void cleanupReceivedDateUiStorages() {
-        if (storages != null) {
-            storages.deactivateTrackedStorages(UserRole.ADMIN);
-        }
+        if (fixture != null) fixture.cleanupOwned();
     }
 
     @Test
@@ -111,6 +88,7 @@ public class RelocationReceivedDateUiTest extends BaseUITest {
         String supplierName = storages.getById(UserRole.ADMIN, supplierId).getName();
 
         RelocationCreateInputPage form = new RelocationPage(page).open().clickReceive();
+        form.attachScreenshot("Received date — external form");
         form.fillDate(selected.toString())
                 .selectSourceByName(supplierName)
                 .selectResourceByName(resourceName)
@@ -134,9 +112,10 @@ public class RelocationReceivedDateUiTest extends BaseUITest {
         String marker = "ui-send-external-selected-date-" + System.nanoTime();
         Long externalId = supplierId;
         String externalName = storages.getById(UserRole.ADMIN, externalId).getName();
-        fixture.ensureStock(recipientId, resourceId, 5.0);
+        fixture.seedBatchOnStorage(recipientId, resourceId, 5.0, fixture.marker + "-external-send");
 
         RelocationCreateOutputPage form = new RelocationPage(page).open().clickSend();
+        form.attachScreenshot("Received date — external form");
         form.fillDate(selected.toString())
                 .selectRecipientByLabel(externalName)
                 .selectOutputResourceByName(resourceName)
@@ -154,48 +133,32 @@ public class RelocationReceivedDateUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-UI-REL-RECEIVED-DATE-001")
-    @Description("«Прийняти»: date picker має межі від «Надіслано» до сьогодні; обрана дата потрапляє в «Отримано».")
-    public void recipientSelectsReceiptDateWithinSendAndToday() {
+    @Description("Один UI-клік «Прийняти» без модалки/вибору дати; FINISHED сьогодні, дата надсилання збережена. Відомий дефект dev 29.10.2026: відкривається модалка з коментарем і підтвердженням, хоча поля вибору дати вже немає.")
+    public void recipientAcceptsImmediatelyWithCurrentDate() {
         LocalDate today = LocalDate.now(KYIV);
-        LocalDate sentDate = today.minusDays(2);
-        LocalDate selected = today.minusDays(1);
-        String marker = "ui-accept-date-" + System.nanoTime();
-        fixture.ensureStock(senderId, resourceId, 5.0);
-        RelocationOutputRequest send = RelocationDataFactory.buildSendRequest(
-                        senderId, recipientId, resourceId, 1.0, marker)
-                .toBuilder().date(sentDate).build();
-        Response sentResponse = fixture.sendRaw(UserRole.ADMIN, send);
-        assertThat(sentResponse.statusCode()).as(sentResponse.asString()).isEqualTo(200);
-
+        var sent = fixture.sendOwned(today.minusDays(2));
+        var sibling = fixture.sendOwned(today.minusDays(1));
+        double before = fixture.stock(fixture.recipient, fixture.product);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.selectPageSize(500);
-        assertThat(journal.isRowWithTextVisible(marker)).as("Нове переміщення у «В дорозі»").isTrue();
-        journal.openAcceptDialog(marker);
-
-        assertThat(journal.acceptDateInputType()).as("Дейтпікер як у формі «Отримано»").isEqualTo("date");
-        assertThat(journal.acceptDateMin()).as("Нижня межа — «Надіслано»").isEqualTo(sentDate.toString());
-        assertThat(journal.acceptDateMax()).as("Верхня межа — сьогодні").isEqualTo(today.toString());
-        assertThat(journal.acceptDateValue()).as("Дата за замовчуванням").isEqualTo(today.toString());
-
-        journal.fillAcceptDate(sentDate.minusDays(1).toString());
-        assertThat(journal.isAcceptConfirmationEnabled()).as("Раніше «Надіслано»").isFalse();
-        journal.fillAcceptDate(today.plusDays(1).toString());
-        assertThat(journal.isAcceptConfirmationEnabled()).as("Пізніше сьогодні").isFalse();
-        journal.fillAcceptDate(sentDate.toString());
-        assertThat(journal.isAcceptConfirmationEnabled()).as("Сама дата відправлення дозволена").isTrue();
-        journal.fillAcceptDate(today.toString());
-        assertThat(journal.isAcceptConfirmationEnabled()).as("Сьогодні дозволено").isTrue();
-
-        journal.fillAcceptDate(selected.toString()).confirmAcceptDialog();
-        journal.open().openInTransitTab();
-        assertThat(journal.isRowWithTextVisible(marker)).as("Прийнятий запис зник з «В дорозі»").isFalse();
-        RelocationResponse received = ReceivedDateJournalLookup.byDescription(
-                fixture, UserRole.ADMIN, recipientId, resourceId, marker);
-        assertThat(received).as("Прийнятий запис у «Отримано»").isNotNull();
-        assertThat(received.getDate()).as("«Надіслано» не змінюється").isEqualTo(sentDate);
+        journal.attachScreenshot("TC-UI-REL-RECEIVED-DATE-001 — before acceptance");
+        journal.clickAcceptWithoutDateDialog(sent.getDescription());
+        journal.attachScreenshot("TC-UI-REL-RECEIVED-DATE-001 — after one click");
+        assertThat(journal.hasAcceptDateDialog()).as("Модалка прийому має бути відсутня").isFalse();
+        page.waitForCondition(() -> fixture.saved(sent.getId()).getState() == com.erp.enums.RelocationState.FINISHED,
+                new com.microsoft.playwright.Page.WaitForConditionOptions().setTimeout(15000));
+        var received = fixture.saved(sent.getId());
+        assertThat(received.getState()).isEqualTo(com.erp.enums.RelocationState.FINISHED);
+        assertThat(received.getDate()).isEqualTo(sent.getDate());
         assertThat(received.getReceivedAt()).isNotNull();
-        assertThat(received.getReceivedAt().atZone(KYIV).toLocalDate())
-                .as("«Отримано» дорівнює обраній даті")
-                .isEqualTo(selected);
+        assertThat(received.getReceivedAt().atZone(KYIV).toLocalDate()).isEqualTo(today);
+        assertThat(fixture.stock(fixture.recipient, fixture.product)).isEqualTo(before + 1);
+        assertThat(fixture.saved(sibling.getId()).getState()).isEqualTo(com.erp.enums.RelocationState.CREATED);
+        assertThat(fixture.stock(fixture.control, fixture.product)).isEqualTo(7);
+        journal.open().openInTransitTab();
+        assertThat(journal.isRowWithTextVisible(sent.getDescription())).isFalse();
+        journal.openReceivedHistoryTab();
+        assertThat(journal.isRowWithTextVisible(sent.getDescription())).isTrue();
+        journal.attachScreenshot("TC-UI-REL-RECEIVED-DATE-001 — received after reload");
     }
 }

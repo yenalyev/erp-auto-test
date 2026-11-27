@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
 
 @Data
 @NoArgsConstructor
@@ -16,6 +17,8 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class OrderRequest {
     private Long storageId;
+    private Long destinationFlyPointId;
+    private LocalDate needBy;
     @Builder.Default
     private List<OrderLineRequest> lines = new ArrayList<>();
 }

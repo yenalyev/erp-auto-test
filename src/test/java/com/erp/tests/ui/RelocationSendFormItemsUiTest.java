@@ -2,9 +2,15 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.relocation.RelocationDataFactory;
+import com.erp.data.factories.relocation.RelocationStockSeeder;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.fixtures.StorageFixture;
+import com.erp.fixtures.TestArtifactCleanup;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.response.ResourceResponse;
 import com.erp.pages.RelocationCreateOutputPage;
 import com.erp.test_context.ContextKey;
@@ -17,20 +23,19 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
-import lombok.extern.slf4j.Slf4j;
+import org.assertj.core.api.SoftAssertions;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * UI: форма «Видача» — нумерація рядків «Список продукції» та згортання «Доступні партії».
  */
-@Slf4j
 @Epic("Relocation")
 @Feature("Relocation UI")
 @Story("Send form product list UX")
@@ -40,10 +45,16 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
 
     private RelocationFixture relocationFixture;
     private ResourceFixture resourceFixture;
+    private InventoryFixture inventory;
+    private StorageFixture storages;
+    private UserFixture users;
+    private final List<Long> ownedResourceIds = new ArrayList<>();
     private long storageId;
+    private String recipientName;
     private Long resourceId;
     private String resourceName;
     private String resourceUnit;
+    private Long producedReceiptId;
 
     @BeforeClass(alwaysRun = true)
     @Override
@@ -51,23 +62,48 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
         super.baseTestClassSetup();
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
-        relocationFixture.prepareContext();
+        inventory = new InventoryFixture(testContext, apiExecutor);
+        storages = new StorageFixture(testContext, apiExecutor);
+        users = new UserFixture(testContext, apiExecutor);
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
 
-        storageId = ConfigProvider.getOwner1StorageId();
-        ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
+        long parent = ConfigProvider.getPrimaryTestLocationId();
+        var sender = storages.createChildStorage(parent, RESOURCE_PREFIX + "sender-");
+        var recipient = storages.createChildStorage(parent, RESOURCE_PREFIX + "recipient-");
+        storageId = sender.getId();
+        recipientName = recipient.getName();
+        ResourceResponse resource = createStockResource(RESOURCE_PREFIX, 50.0);
         resourceId = resource.getId();
         resourceName = resource.getName();
         resourceUnit = resource.getUnit().getShortName();
-        testContext.set(ContextKey.RELOCATION_RESOURCE_ID, resourceId);
 
-        injectOwner1Session();
+        var owner = users.createBusinessActor(getPlaywrightSessionProvider(),
+                BusinessRole.BUSINESS_UNIT_OWNER, List.of(sender, recipient));
+        injectSessionCookies(authService.getSessionForUser(owner.username(), owner.password()), sessionCookieDomain());
+        injectWorkspaceView(owner.username(), storageId);
     }
 
-    @BeforeMethod(alwaysRun = true)
-    public void ensureStock() {
-        relocationFixture.ensureStock(storageId, resourceId, 50.0);
+    @AfterClass(alwaysRun = true)
+    public void cleanupSendFormArtifacts() {
+        if (TestArtifactCleanup.shouldSkipApiCleanup()) {
+            return;
+        }
+        SoftAssertions.assertSoftly(cleanup -> {
+            if (producedReceiptId != null) {
+                cleanup.check(() -> relocationFixture.deleteRelocation(UserRole.ADMIN, producedReceiptId, storageId));
+            }
+            if (storages != null) {
+                cleanup.check(() -> storages.deactivateTrackedStorages(UserRole.ADMIN));
+            }
+            for (long id : ownedResourceIds) {
+                cleanup.check(() -> assertThat(resourceFixture.deactivate(UserRole.ADMIN, id).statusCode())
+                        .as("Deactivate send-form resource %s", id).isBetween(200, 299));
+            }
+            if (users != null) {
+                cleanup.check(users::deactivateTrackedUsers);
+            }
+        });
     }
 
     @Test(priority = 5)
@@ -75,7 +111,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             REQ-WMS-001-01-03 AC-01: у формі «Видача» поле «Список продукції» показує
-            запаси поточного бізнес-юніта (ресурс із залишками на локації Owner1).
+            запаси поточного бізнес-юніта (ресурс із залишками на створеній локації відправника).
             """)
     public void productListShowsBusinessUnitStock() {
         RelocationCreateOutputPage form = openSendForm();
@@ -156,9 +192,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
     @Description("Видачу без жодного рядка продукції неможливо підтвердити.")
     public void issueWithoutProductRowsIsRejected() {
         RelocationCreateOutputPage form = openSendForm();
-        List<String> recipients = form.openRecipientDropdown().collectRecipientOptionLabels();
-        assertThat(recipients).as("Доступний одержувач для форми видачі").isNotEmpty();
-        form.selectRecipientByLabel(recipients.getFirst());
+        form.selectRecipientByLabel(recipientName);
 
         page.locator("button:has(i.fa-trash-alt)").first().click();
         assertThat(form.productRowCount()).isZero();
@@ -174,8 +208,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Видалення одного рядка залишає інший ресурс доступним для оформлення видачі.")
     public void removingOneProductRowPreservesTheOther() {
-        ResourceResponse second = resourceFixture.createUniqueResource("ui-rel-items-second-");
-        relocationFixture.ensureStock(storageId, second.getId(), 10.0);
+        ResourceResponse second = createStockResource("ui-rel-items-second-", 10.0);
 
         RelocationCreateOutputPage form = openSendForm();
         form.selectOutputResourceByName(resourceName);
@@ -196,9 +229,7 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
     @Description("Видачу понад доступний залишок неможливо підтвердити.")
     public void quantityAboveAvailableStockBlocksIssue() {
         RelocationCreateOutputPage form = openSendForm();
-        List<String> recipients = form.openRecipientDropdown().collectRecipientOptionLabels();
-        assertThat(recipients).as("Доступний одержувач для форми видачі").isNotEmpty();
-        form.selectRecipientByLabel(recipients.getFirst());
+        form.selectRecipientByLabel(recipientName);
         form.selectOutputResourceByName(resourceName);
         form.fillOutputQuantity("1");
 
@@ -250,8 +281,9 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
     public void availableBatchesCollapseExpand() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         // Форма «Видача» вантажить партії з isProduced=true (див. useRelocationCreateOutput.loadBatches).
-        relocationFixture.createExternalReceive(
-                UserRole.ADMIN, storageId, resourceId, 15.0, batchNumber, true);
+        testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, RelocationStockSeeder.resolveSupplierStorageId());
+        producedReceiptId = relocationFixture.createExternalReceive(
+                UserRole.ADMIN, storageId, resourceId, 15.0, batchNumber, true).getId();
 
         RelocationCreateOutputPage form = openSendForm();
         form.selectOutputResourceByName(resourceName);
@@ -292,14 +324,10 @@ public class RelocationSendFormItemsUiTest extends BaseUITest {
         return form.waitForLoaded();
     }
 
-    private void injectOwner1Session() {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');");
+    private ResourceResponse createStockResource(String prefix, double amount) {
+        ResourceResponse resource = resourceFixture.createUniqueResource(prefix);
+        ownedResourceIds.add(resource.getId());
+        inventory.resetResourceStock(storageId, resource.getId(), amount, UserRole.ADMIN);
+        return resource;
     }
 }

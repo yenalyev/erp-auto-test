@@ -65,8 +65,8 @@ public class ProjectProductionModificationTest extends BaseFunctionalTest {
         productionFixture.prepareContext();
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         employeeFixture = new EmployeeFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
-        targetStorageId = ConfigProvider.getOwner2StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        targetStorageId = ConfigProvider.getSecondaryTestLocationId();
         categoryId = testContext.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
     }
 

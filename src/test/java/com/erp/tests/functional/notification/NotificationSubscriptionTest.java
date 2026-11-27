@@ -39,10 +39,10 @@ public class NotificationSubscriptionTest extends BaseFunctionalTest {
     public void setup() {
         fixture = new NotificationFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storage1 = ConfigProvider.getOwner1StorageId();
-        storage2 = ConfigProvider.getOwner2StorageId();
-        testContext.set(ContextKey.OWNER_1_STORAGE_ID, storage1);
-        testContext.set(ContextKey.OWNER_2_STORAGE_ID, storage2);
+        storage1 = ConfigProvider.getPrimaryTestLocationId();
+        storage2 = ConfigProvider.getSecondaryTestLocationId();
+        testContext.set(ContextKey.PRIMARY_TEST_LOCATION_ID, storage1);
+        testContext.set(ContextKey.SECONDARY_TEST_LOCATION_ID, storage2);
         recipient = fixture.createActiveRecipient(UserRole.ADMIN);
         SchemaRegistry.logSchemaCoverage();
     }

@@ -10,11 +10,14 @@ import java.sql.*;
 @Slf4j
 public class DatabaseHelper {
 
+    private static final int VALIDATION_TIMEOUT_SECONDS = 3;
+
     private Connection connection;
     private final String jdbcUrl;
     private final String username;
     private final String password;
     private SshTunnelManager sshTunnelManager;
+    private boolean closed;
 
     public DatabaseHelper() {
         String profile = System.getProperty("env", "local");
@@ -30,25 +33,29 @@ public class DatabaseHelper {
         } else {
             this.username = ConfigProvider.getDbUsername();
             this.password = ConfigProvider.getDbPassword();
+            this.jdbcUrl = ConfigProvider.getDbUrl();
 
             if (ConfigProvider.isSshEnabled()) {
                 sshTunnelManager = new SshTunnelManager();
-                this.jdbcUrl = sshTunnelManager.open(ConfigProvider.getDbUrl());
-            } else {
-                this.jdbcUrl = ConfigProvider.getDbUrl();
             }
         }
 
         log.info("DatabaseHelper initialized");
         log.debug("   JDBC URL: {}", maskPassword(jdbcUrl));
 
-        connect();
+        try {
+            connect();
+        } catch (RuntimeException e) {
+            closeConnection();
+            throw e;
+        }
     }
 
     private void connect() {
         try {
             Class.forName("org.postgresql.Driver");
-            connection = DriverManager.getConnection(jdbcUrl, username, password);
+            String connectionUrl = sshTunnelManager == null ? jdbcUrl : sshTunnelManager.open(jdbcUrl);
+            connection = DriverManager.getConnection(connectionUrl, username, password);
             log.info("✅ Database connection established");
         } catch (ClassNotFoundException e) {
             log.error("❌ PostgreSQL Driver not found", e);
@@ -86,7 +93,19 @@ public class DatabaseHelper {
         return statement.executeUpdate(sql);
     }
 
-    public void closeConnection() {
+    public synchronized void closeConnection() {
+        closed = true;
+        try {
+            closeJdbcConnection();
+        } finally {
+            if (sshTunnelManager != null) {
+                sshTunnelManager.close();
+                sshTunnelManager = null;
+            }
+        }
+    }
+
+    private void closeJdbcConnection() {
         try {
             if (connection != null && !connection.isClosed()) {
                 connection.close();
@@ -94,12 +113,29 @@ public class DatabaseHelper {
             }
         } catch (SQLException e) {
             log.error("Failed to close connection: {}", e.getMessage());
-        } finally {
-            if (sshTunnelManager != null) {
-                sshTunnelManager.close();
-                sshTunnelManager = null;
+        }
+    }
+
+    /**
+     * Validates or replaces the connection before an independent read or setup. Callers own any
+     * subsequent transaction on the returned connection. This method never replays statements.
+     */
+    public synchronized Connection getValidatedConnection() throws SQLException {
+        if (closed) {
+            throw new SQLException("Database helper has been closed", "08003");
+        }
+        if (connection != null && !connection.isClosed()) {
+            if (!connection.getAutoCommit()) {
+                throw new SQLException("Use the current connection while an explicit transaction is open", "25001");
+            }
+            if (connection.isValid(VALIDATION_TIMEOUT_SECONDS)) {
+                return connection;
             }
         }
+        log.info("Reopening JDBC connection before an independent database operation");
+        closeJdbcConnection();
+        connect();
+        return connection;
     }
 
     public Connection getConnection() {

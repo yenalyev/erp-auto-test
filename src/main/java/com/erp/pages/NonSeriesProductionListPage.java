@@ -116,10 +116,18 @@ public class NonSeriesProductionListPage extends BasePage {
         if (products.isEmpty()) {
             com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
                     page.getByText("Записів не знайдено", new Page.GetByTextOptions().setExact(true))).isVisible();
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.locator("tbody tr")).hasCount(0);
+            return this; // Empty state intentionally has no table or column headers.
         }
         page.waitForCondition(() -> {
-            List<String> actual = page.locator("tbody tr td:nth-child(2)").allTextContents()
-                    .stream().map(String::trim).sorted().toList();
+            int productIndex = page.locator("thead th").allTextContents().stream()
+                    .map(String::trim).toList().indexOf("Продукт");
+            if (productIndex < 0) return false;
+            // Product text is a direct text node; its child div contains the batch label.
+            var names = (List<?>) page.locator("tbody tr td:nth-child(" + (productIndex + 1) + ")")
+                    .evaluateAll("cells => cells.map(cell => Array.from(cell.childNodes)"
+                            + ".filter(node => node.nodeType === 3).map(node => node.textContent).join('').trim())");
+            List<String> actual = names.stream().map(Object::toString).sorted().toList();
             return actual.equals(products.stream().sorted().toList());
         }, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;

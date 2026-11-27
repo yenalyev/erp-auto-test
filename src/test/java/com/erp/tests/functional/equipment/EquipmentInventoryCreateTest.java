@@ -41,9 +41,9 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
         EquipmentFixture equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         equipmentFixture.prepareCategoryContext();
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
-        assertThat(storageId).as("owner1 storage id").isNotNull();
+        assertThat(storageId).as("generated inventory location id").isNotNull();
         assertThat(categoryId).as("equipment category id").isNotNull();
     }
 
@@ -95,7 +95,7 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
 
         Response response = Allure.step(
                 "Owner POST обладнання без постачальника при відкритій сесії", () ->
-                        apiExecutor.executeEquipmentCreate(request, UserRole.OWNER_1));
+                        apiExecutor.executeEquipmentCreate(request, UserRole.PRIMARY_LOCATION_OWNER));
 
         assertThat(response.statusCode())
                 .as("create without supplier allowed when equipment inventory open; body=%s",
@@ -133,7 +133,7 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
 
         Response response = Allure.step(
                 "Owner POST обладнання без постачальника при закритій сесії", () ->
-                        apiExecutor.executeEquipmentCreate(request, UserRole.OWNER_1));
+                        apiExecutor.executeEquipmentCreate(request, UserRole.PRIMARY_LOCATION_OWNER));
 
         assertThat(response.statusCode())
                 .as("create without supplier rejected when equipment inventory closed; body=%s",
@@ -150,12 +150,12 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
     @Description("Owner/Audit без admin: PUT .../equipment-inventory/status → 403.")
     @Severity(SeverityLevel.CRITICAL)
     public void ownerCannotOpenOrCloseEquipmentInventorySession() {
-        Response openDenied = inventoryFixture.putEquipmentStatus(storageId, UserRole.OWNER_1, true);
+        Response openDenied = inventoryFixture.putEquipmentStatus(storageId, UserRole.PRIMARY_LOCATION_OWNER, true);
         assertThat(openDenied.statusCode())
                 .as("Owner open equipment inventory; body=%s", openDenied.asString())
                 .isEqualTo(403);
 
-        Response closeDenied = inventoryFixture.putEquipmentStatus(storageId, UserRole.OWNER_1, false);
+        Response closeDenied = inventoryFixture.putEquipmentStatus(storageId, UserRole.PRIMARY_LOCATION_OWNER, false);
         assertThat(closeDenied.statusCode())
                 .as("Owner close equipment inventory; body=%s", closeDenied.asString())
                 .isEqualTo(403);

@@ -75,7 +75,7 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     @BeforeMethod(alwaysRun = true)
     public void setUpFlyPoint() {
         scenario = crewFixture.prepareAttachedCrewScenario("faita-init-");
-        refreshRoleSessions(UserRole.ADMIN, UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.ADMIN, UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @AfterClass(alwaysRun = true)
@@ -108,8 +108,8 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     @Test
     public void externalSupplierDoesNotDebitExistingStock() {
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(owner1StorageId, externalResource.getId(), 20.0);
-        relocationFixture.createSendAndFinishBySender(UserRole.OWNER_1,
+        relocationFixture.ensureStock(primaryTestLocationId, externalResource.getId(), 20.0);
+        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
                 scenario.memberStorageId(), scenario.crew().getId(), externalResource.getId(), 10.0);
         ProductionStockAssertions.StockSnapshot before = stock(flyPointId, externalResource.getId());
         assertThat(before.amountOf(externalResource.getId())).isGreaterThanOrEqualTo(AMOUNT);
@@ -128,8 +128,8 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     @Test
     public void inHouseSupplierDebitsFlyPoint() {
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(owner1StorageId, inHouseResource.getId(), 20.0);
-        relocationFixture.createSendAndFinishBySender(UserRole.OWNER_1,
+        relocationFixture.ensureStock(primaryTestLocationId, inHouseResource.getId(), 20.0);
+        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
                 scenario.memberStorageId(), scenario.crew().getId(), inHouseResource.getId(), 10.0);
         ProductionStockAssertions.StockSnapshot before = stock(flyPointId, inHouseResource.getId());
         assertThat(before.amountOf(inHouseResource.getId())).isGreaterThanOrEqualTo(AMOUNT);
@@ -150,7 +150,7 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     public void unspecifiedSupplierDebitsFlyPoint() {
         ResourceResponse resource = resourceFixture.createUniqueResourceWithSupplier("init-unspecified-", "");
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(owner1StorageId, resource.getId(), 20.0);
+        relocationFixture.ensureStock(primaryTestLocationId, resource.getId(), 20.0);
         relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
                 scenario.memberStorageId(), scenario.crew().getId(), resource.getId(), 10.0);
         ProductionStockAssertions.StockSnapshot before = stock(flyPointId, resource.getId());
@@ -170,7 +170,7 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     @Test
     public void mixedSuppliersDebitFlyPoint() {
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(owner1StorageId, inHouseResource.getId(), 20.0);
+        relocationFixture.ensureStock(primaryTestLocationId, inHouseResource.getId(), 20.0);
         relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
                 scenario.memberStorageId(), scenario.crew().getId(), inHouseResource.getId(), 10.0);
         ProductionStockAssertions.StockSnapshot before = stock(flyPointId, inHouseResource.getId());

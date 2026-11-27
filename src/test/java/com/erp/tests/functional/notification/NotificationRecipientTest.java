@@ -35,11 +35,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
         fixture = new NotificationFixture(testContext, apiExecutor);
         fixture.prepareContext();
         sharedPhone = NotificationDataFactory.randomPhone();
-        sharedRecipient = fixture.createRecipient(UserRole.ADMIN,
-                NotificationDataFactory.recipient(
-                        NotificationDataFactory.uniqueCaption(),
-                        sharedPhone,
-                        NotificationDataFactory.STATE_ACTIVE));
+        sharedRecipient = fixture.createRecipient(UserRole.ADMIN, fixture.newActiveRecipientRequest(sharedPhone));
         SchemaRegistry.logSchemaCoverage();
     }
 
@@ -58,8 +54,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void createRecipientMasksAddressInfo() {
         String phone = NotificationDataFactory.randomPhone();
-        NotificationRecipientRequest request = NotificationDataFactory.recipient(
-                NotificationDataFactory.uniqueCaption(), phone, NotificationDataFactory.STATE_ACTIVE);
+        NotificationRecipientRequest request = fixture.newActiveRecipientRequest(phone);
 
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.NOTIFICATION_RECIPIENT_CREATE, UserRole.ADMIN, request);
@@ -70,6 +65,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
         fixture.trackRecipient(created.getId());
 
         assertThat(created.getId()).isNotNull();
+        assertThat(created.getUserId()).isEqualTo(request.getUserId());
         assertThat(created.getCaption()).isEqualTo(request.getCaption());
         assertThat(created.getState()).isEqualTo(NotificationDataFactory.STATE_ACTIVE);
         assertMaskedPhone(created.getAddressInfo(), phone);
@@ -82,6 +78,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
     public void getRecipientByIdAndList() {
         NotificationRecipientResponse byId = fixture.getRecipientById(UserRole.ADMIN, sharedRecipient.getId());
         assertThat(byId.getId()).isEqualTo(sharedRecipient.getId());
+        assertThat(byId.getUserId()).isEqualTo(sharedRecipient.getUserId());
         assertThat(byId.getCaption()).isEqualTo(sharedRecipient.getCaption());
         assertMaskedPhone(byId.getAddressInfo(), sharedPhone);
 
@@ -106,6 +103,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
                 sharedRecipient.getId(),
                 NotificationRecipientRequest.builder()
                         .id(sharedRecipient.getId())
+                        .userId(before.getUserId())
                         .type(before.getType() != null
                                 ? before.getType()
                                 : NotificationDataFactory.TYPE_WHATSAPP)
@@ -115,6 +113,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
                         .build());
 
         assertThat(after.getAddressInfo()).isEqualTo(masked);
+        assertThat(after.getUserId()).isEqualTo(before.getUserId());
         assertMaskedPhone(after.getAddressInfo(), sharedPhone);
     }
 
@@ -131,6 +130,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
                 sharedRecipient.getId(),
                 NotificationRecipientRequest.builder()
                         .id(sharedRecipient.getId())
+                        .userId(before.getUserId())
                         .type(before.getType() != null
                                 ? before.getType()
                                 : NotificationDataFactory.TYPE_WHATSAPP)
@@ -140,6 +140,7 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
                         .build());
 
         assertMaskedPhone(after.getAddressInfo(), newPhone);
+        assertThat(after.getUserId()).isEqualTo(before.getUserId());
         assertThat(after.getAddressInfo()).isNotEqualTo(before.getAddressInfo());
         sharedPhone = newPhone;
         sharedRecipient = after;
@@ -172,6 +173,8 @@ public class NotificationRecipientTest extends BaseFunctionalTest {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.NOTIFICATION_RECIPIENT_CREATE, UserRole.ADMIN, blank);
         assertThat(response.statusCode()).isEqualTo(400);
+        assertThat(response.jsonPath().getList("errors.field", String.class))
+                .contains("caption", "addressInfo", "userId");
     }
 
     private static void assertMaskedPhone(String masked, String original) {

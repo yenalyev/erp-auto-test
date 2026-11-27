@@ -48,7 +48,7 @@ public class ProjectProductionOperationHistoryTest extends BaseFunctionalTest {
         productionFixture.prepareContext();
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         resourceId = testContext.get(ContextKey.PROJECT_RESOURCE_ID);
         categoryId = testContext.get(ContextKey.PROJECT_EQUIPMENT_CATEGORY_ID);
         modelId = testContext.get(ContextKey.PROJECT_EQUIPMENT_MODEL_ID);

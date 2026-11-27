@@ -186,7 +186,7 @@ public class ResourceCalculatorFixture extends BaseFixture {
             params.put("tmIds", tmId);
         }
         if (amount != null) {
-            params.put("amount", amount);
+            params.put("amountOfTechMapRuns", amount);
         }
         if (chosenTmIds != null && !chosenTmIds.isEmpty()) {
             params.put("chosenTmIds", chosenTmIds);

@@ -11,10 +11,11 @@ import com.erp.models.response.PlanNeededResourcesResponse;
 import com.erp.models.response.PlanResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
-import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -27,37 +28,24 @@ import java.util.stream.Collectors;
 @Slf4j
 public class FabergeNeededResourcesDevProbeTest extends BaseFunctionalTest {
 
-    private static final String PRODUCT_QUERY = "Фаберже 1.5";
-    private static final String PRODUCT_FALLBACK = "корпус";
-
     private PlanNeededResourcesFixture fixture;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setup() {
         fixture = new PlanNeededResourcesFixture(testContext, apiExecutor);
-        fixture.prepareContext();
     }
 
     @Test
+    @Description("Read-only diagnostic for a resource selected by -Dprobe.resource.name. Discover location IDs from existing API plans for that resource.")
     public void probeFabergeCorpusOnDev() {
-        List<ResourceResponse> matches = findResources(PRODUCT_QUERY);
-        if (matches.isEmpty()) {
-            matches = findResources(PRODUCT_FALLBACK).stream()
-                    .filter(r -> r.getName() != null && r.getName().toLowerCase().contains("фаберже"))
-                    .toList();
+        String resourceName = System.getProperty("probe.resource.name");
+        if (resourceName == null || resourceName.isBlank()) {
+            throw new SkipException("Supply -Dprobe.resource.name for this read-only diagnostic");
         }
-        log.info("Resource matches for '{}': {}", PRODUCT_QUERY,
-                matches.stream().map(r -> r.getId() + " :: " + r.getName()).toList());
-
-        ResourceResponse product = matches.stream()
-                .filter(r -> r.getName() != null && r.getName().contains("1.5") && r.getName().contains("корпус"))
+        ResourceResponse product = findResources(resourceName).stream()
+                .filter(r -> resourceName.equalsIgnoreCase(r.getName()))
                 .findFirst()
-                .orElse(matches.stream().findFirst().orElse(null));
-
-        if (product == null) {
-            log.warn("Product not found on dev");
-            return;
-        }
+                .orElseThrow(() -> new SkipException("Requested resource " + resourceName + " not found"));
 
         ExecutionFilterRequest filter = ExecutionFilterRequest.builder()
                 .month(YearMonth.now().getMonthValue())
@@ -69,9 +57,7 @@ public class FabergeNeededResourcesDevProbeTest extends BaseFunctionalTest {
 
         List<PlanResponse> allPlans = findAllPlansWithProduct(product.getId(), filter.getMonth(), filter.getYear());
         if (allPlans.isEmpty()) {
-            log.warn("No location plans for product id={} in {}/{}", product.getId(), filter.getMonth(), filter.getYear());
-            scanKnownStorages(product, filter);
-            return;
+            throw new SkipException("No existing location plans for resource " + resourceName);
         }
 
         for (PlanResponse plan : allPlans) {
@@ -85,22 +71,9 @@ public class FabergeNeededResourcesDevProbeTest extends BaseFunctionalTest {
                     .year(plan.getYear())
                     .build();
             log.info("Probing plan period {}/{} on storageId={}", planFilter.getYear(), planFilter.getMonth(), storageId);
-            probeStorage(storageId, product, planFilter, plan);
+            probeStorage(storageId, planFilter, plan);
         }
 
-        // Also try current month on storages that had Faberge in any plan
-        probeStorage(33L, product, filter, null);
-    }
-
-    private void scanKnownStorages(ResourceResponse product, ExecutionFilterRequest filter) {
-        long[] storageIds = {
-                ConfigProvider.getOwner1StorageId(),
-                ConfigProvider.getOwner2StorageId(),
-                ConfigProvider.getUnitStorageId()
-        };
-        for (long storageId : storageIds) {
-            probeStorage(storageId, product, filter, null);
-        }
     }
 
     private List<PlanResponse> findAllPlansWithProduct(Long productId, int month, int year) {
@@ -132,48 +105,16 @@ public class FabergeNeededResourcesDevProbeTest extends BaseFunctionalTest {
                                 + (p.getStorage() != null ? p.getStorage().getId() : "?"))
                         .toList());
 
-        List<PlanResponse> nameMatch = plans.stream()
-                .filter(p -> p.getMonth() == month && p.getYear() == year)
-                .filter(p -> p.getOutput() != null && p.getOutput().stream()
-                        .anyMatch(o -> o.getResource() != null
-                                && o.getResource().getName() != null
-                                && o.getResource().getName().toLowerCase().contains("фаберже")
-                                && o.getResource().getName().contains("корпус")))
-                .toList();
-        log.info("Plans with Faberge corpus name in {}/{}: {}", month, year,
-                nameMatch.stream()
-                        .map(p -> "storage=" + (p.getStorage() != null ? p.getStorage().getId() : "?")
-                                + " outputs=" + p.getOutput().stream()
-                                .map(o -> o.getResource().getName() + "=" + o.getAmount()).toList())
-                        .toList());
-        return nameMatch.isEmpty() ? anyMonth : nameMatch;
+        return anyMonth;
     }
 
-    private void probeStorage(long storageId, ResourceResponse product, ExecutionFilterRequest filter, PlanResponse plan) {
-        if (plan == null) {
-            List<PlanResponse> plans = fixture.techMaps().getLocationPlans(storageId);
-            plan = plans.stream()
-                    .filter(p -> p.getMonth() == filter.getMonth() && p.getYear() == filter.getYear())
-                    .findFirst()
-                    .orElse(null);
-            if (plan == null) {
-                log.info("storageId={} — no plan for {}/{}", storageId, filter.getMonth(), filter.getYear());
-                return;
-            }
-        }
-
-        boolean productInPlan = plan.getOutput().stream()
-                .anyMatch(o -> o.getResource() != null && product.getId().equals(o.getResource().getId()));
+    private void probeStorage(long storageId, ExecutionFilterRequest filter, PlanResponse plan) {
         log.info("storageId={} planId={} outputs={}",
                 storageId,
                 plan.getId(),
                 plan.getOutput().stream()
                         .map(o -> (o.getResource() != null ? o.getResource().getName() : "?") + "=" + o.getAmount())
                         .toList());
-        if (!productInPlan) {
-            log.info("storageId={} — '{}' not in plan output", storageId, product.getName());
-        }
-
         PlanNeededResourcesResponse body;
         try {
             body = fixture.requestNeeded(UserRole.ADMIN, storageId, filter);
@@ -192,14 +133,6 @@ public class FabergeNeededResourcesDevProbeTest extends BaseFunctionalTest {
                 });
 
         body.getNeededResources().forEach(this::logRow);
-    }
-
-    private boolean touchesProduct(NeededResourceResponse row, String productName) {
-        if (row.getSources() == null) {
-            return false;
-        }
-        return row.getSources().stream()
-                .anyMatch(s -> pathNames(s).stream().anyMatch(n -> n.toLowerCase().contains("фаберже") || n.equals(productName)));
     }
 
     private List<ResourceResponse> findResources(String search) {

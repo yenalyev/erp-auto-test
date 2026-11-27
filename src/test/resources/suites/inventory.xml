@@ -18,13 +18,19 @@
     <test name="Inventory API">
         <classes>
             <class name="com.erp.tests.ui.LowValueWriteOffTest"/>
+            <class name="com.erp.tests.ui.ProductWeightUiTest"/>
             <class name="com.erp.tests.ui.LowValueWriteOffEditTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryNameFilterApiTest"/>
+            <class name="com.erp.tests.functional.resource.ProductWeightApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryProcessExportApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryCommentMigrationTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryRevertApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventorySessionApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConductApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConcurrentIssueApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryCommentApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryStockApiTest"/>
+            <class name="com.erp.tests.functional.analytics.RemainderExportColumnsApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryBatchTechMapApiTest"/>
             <class name="com.erp.tests.functional.inventory.BatchInspectorApiTest"/>
             <class name="com.erp.tests.functional.inventory.StorageRelationInventoryTest"/>
@@ -34,6 +40,7 @@
             <class name="com.erp.tests.functional.storage.CrewAnalyticsStocksTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryHierarchyApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryMultiLocationExportApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryExcelExportApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertStockHighlightApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertStorageTypeApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertOwnerSaveApiTest"/>
@@ -42,13 +49,23 @@
 
     <test name="Inventory UI">
         <classes>
+            <class name="com.erp.tests.ui.InventoryRevertUiTest"/>
             <class name="com.erp.tests.ui.InventoryNameFilterUiTest"/>
+            <class name="com.erp.tests.ui.InventoryAdminUiTest"/>
+            <class name="com.erp.tests.ui.BattalionInventoryVisibilityUiTest"/>
+            <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
+            <class name="com.erp.tests.ui.InventoryRequestHelpUiTest"/>
+            <class name="com.erp.tests.ui.InventoryProcessExportUiTest"/>
             <class name="com.erp.tests.ui.InventoryUiTest"/>
+            <class name="com.erp.tests.ui.RemainderExportColumnsUiTest"/>
             <class name="com.erp.tests.ui.InventoryConcurrentIssueUiTest"/>
             <class name="com.erp.tests.ui.InventoryBatchTechMapUiTest"/>
             <class name="com.erp.tests.ui.BatchInspectorUiTest"/>
+            <class name="com.erp.tests.ui.BatchInspectorAccessTest"/>
             <class name="com.erp.tests.ui.InventoryMultiLocationExportUiTest"/>
+            <class name="com.erp.tests.ui.InventoryExcelExportUiTest"/>
             <class name="com.erp.tests.ui.InventoryCommentUiTest"/>
+            <class name="com.erp.tests.ui.InventoryLeafStockUiTest"/>
             <class name="com.erp.tests.ui.InventoryHierarchyUiTest"/>
             <class name="com.erp.tests.ui.AlertStockHighlightUiTest"/>
             <class name="com.erp.tests.ui.AlertStorageTypeUiTest"/>

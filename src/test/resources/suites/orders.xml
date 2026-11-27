@@ -29,6 +29,8 @@
     <test name="Order UI">
         <classes>
             <class name="com.erp.tests.ui.OrderListUiTest"/>
+            <class name="com.erp.tests.ui.OrderFiltersTest"/>
+            <class name="com.erp.tests.ui.OrderMergeTest"/>
             <class name="com.erp.tests.ui.OrderCreateEditUiTest"/>
             <class name="com.erp.tests.ui.OrderDetailUiTest"/>
             <class name="com.erp.tests.ui.OrderBookingUiTest"/>

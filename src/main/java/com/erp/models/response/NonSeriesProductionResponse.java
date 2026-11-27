@@ -18,11 +18,18 @@ import java.util.List;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class NonSeriesProductionResponse {
+    private com.erp.enums.NonSeriesProductKind productKind;
+    @Builder.Default
+    private List<EquipmentSimpleResponse> equipment = new ArrayList<>();
     private Long id;
     private LocalDate start;
     private LocalDate end;
     private Integer workerQty;
     private String product;
+    private SimpleEntityResponse productResource;
+    private MeasurementUnitResponse productUnit;
+    private java.util.UUID productBatchUuid;
+    private String productBatchName;
     private BigDecimal amount;
     private String description;
     private NonSeriesProductionStatus status;

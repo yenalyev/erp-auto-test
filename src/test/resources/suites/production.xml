@@ -16,9 +16,13 @@
             <class name="com.erp.tests.functional.production.ProductionHashtagApiTest"/>
             <class name="com.erp.tests.functional.production.ProductionAlternativeInputsTest"/>
             <class name="com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest"/>
+            <class name="com.erp.tests.functional.production.ProductionAlternativeBatchApiTest"/>
+            <class name="com.erp.tests.functional.production.ProductionRawBatchValidationApiTest"/>
+            <class name="com.erp.tests.functional.production.ProductionEmptyInputsApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionOrderApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionGroupApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest"/>
+            <class name="com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest"/>
             <class name="com.erp.tests.functional.shift.ShiftCrudApiTest"/>
             <class name="com.erp.tests.functional.analytics.AnalyticsAuditApiTest"/>
             <class name="com.erp.tests.functional.analytics.PlanAnalyticApiTest"/>
@@ -28,9 +32,14 @@
     <test name="Production UI">
         <classes>
             <class name="com.erp.tests.ui.ProductionUITest"/>
+            <class name="com.erp.tests.ui.ProductionLocationColumnUiTest"/>
             <class name="com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest"/>
+            <class name="com.erp.tests.ui.ProductionAlternativeBatchUiTest"/>
+            <class name="com.erp.tests.ui.ProductionRawBatchValidationUiTest"/>
+            <class name="com.erp.tests.ui.ProductionEmptyInputsUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleJournalUiTest"/>
+            <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ProductionGroupsUiTest"/>
             <class name="com.erp.tests.ui.ProductionJournalFilterUITest"/>
             <class name="com.erp.tests.ui.ProductionJournalDatePickerUiTest"/>

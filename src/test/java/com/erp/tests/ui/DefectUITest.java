@@ -93,9 +93,9 @@ public class DefectUITest extends BaseUITest {
 
     @BeforeMethod(alwaysRun = true)
     public void prepareUiSession() {
-        // ADMIN is used for the browser session: on this environment OWNER_1 lacks the
+        // ADMIN is used for the browser session: the generated location owner lacks the
         // frontend `dispose` permission (no «Списати» button rendered at all), even though
-        // the backend accepts write-off calls made by OWNER_1 directly (see DefectTest.java) —
+        // the backend accepts write-off calls made directly by the generated location owner (see DefectTest.java) —
         // a UI/API permission mismatch worth flagging separately from this suite's scope.
         injectRoleSession(UserRole.ADMIN, storageId);
     }
@@ -208,14 +208,14 @@ public class DefectUITest extends BaseUITest {
             запит DELETE до API з клієнта не надсилається.""")
     public void testUiBlocksDeleteOfDefectWithWriteOff() {
         String resourceName = createStorageDefectViaApi(6.0);
-        DefectResponse created = fixture.getById(UserRole.OWNER_1,
+        DefectResponse created = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER,
                 fixture.listDefects(com.erp.models.query.DefectQuery.builder()
                                 .storageId(storageId).resourceSearch(resourceName).pageSize(1).build())
                         .getFirst().getId());
 
         DefectWriteOffRequest writeOff = DefectDataFactory.buildWriteOffForDefect(
                 created, storageId, 3.0, "TC-UI-DEF-005 partial write-off setup");
-        fixture.writeOffAs(UserRole.OWNER_1, writeOff);
+        fixture.writeOffAs(UserRole.PRIMARY_LOCATION_OWNER, writeOff);
 
         DefectsPage defectsPage = new DefectsPage(page).open();
 
@@ -244,7 +244,7 @@ public class DefectUITest extends BaseUITest {
     public void testInTransitRelocationNeverOfferedInPicker() {
         StorageResponse sender = storageFixture.getById(UserRole.ADMIN, storageId);
         StorageResponse receiver = fixture.getIsolatedStorageFixture().createStorage(
-                StorageDataFactory.childStorage(ConfigProvider.getOwner1StorageId(), "defect-recv-")
+                StorageDataFactory.childStorage(ConfigProvider.getPrimaryTestLocationId(), "defect-recv-")
                         .accessMode(StorageAccessMode.REGIONS)
                         .build());
         UserFixture.BusinessActor receiverActor = fixture.getIsolatedUserFixture().createBusinessActor(
@@ -255,7 +255,7 @@ public class DefectUITest extends BaseUITest {
         String resourceName = resource.getName().trim();
         fixture.createExternalReceipt(resourceId, 10.0, "ui-transit-" + System.currentTimeMillis());
         RelocationResponse inTransit = fixture.getRelocationFixture().createSend(
-                UserRole.OWNER_1, storageId, receiver.getId(), resourceId, 5.0);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, receiver.getId(), resourceId, 5.0);
         assertThat(inTransit.getState()).isEqualTo(RelocationState.CREATED);
 
         String senderName = sender.getName().trim();
@@ -318,7 +318,7 @@ public class DefectUITest extends BaseUITest {
 
         NonSeriesProductionFixture nspFixture = new NonSeriesProductionFixture(testContext, apiExecutor);
         nspFixture.createAs(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 storageId,
                 NonSeriesProductionStatus.IN_PROGRESS,
                 NonSeriesProductionDataFactory.uniqueProductName(),
@@ -476,7 +476,7 @@ public class DefectUITest extends BaseUITest {
         ResourceResponse resource = resourceFixture.createUniqueResource("ui-def-wo-");
         Long resourceId = resource.getId();
         fixture.createExternalReceipt(resourceId, defectAmount + 5.0, "ui-wo-" + System.currentTimeMillis());
-        fixture.createAs(UserRole.OWNER_1,
+        fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, resourceId, defectAmount));
         return resource.getName().trim();
     }
@@ -486,9 +486,9 @@ public class DefectUITest extends BaseUITest {
         ResourceResponse resource = resourceFixture.createUniqueResource("ui-def-done-");
         Long resourceId = resource.getId();
         fixture.createExternalReceipt(resourceId, defectAmount + 5.0, "ui-done-" + System.currentTimeMillis());
-        DefectResponse created = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse created = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildStorageFifoDefect(storageId, resourceId, defectAmount));
-        fixture.writeOffAs(UserRole.OWNER_1,
+        fixture.writeOffAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildWriteOffForDefect(
                         created, storageId, defectAmount, "TC-UI-DEF-007 full write-off"));
         return resource.getName().trim();

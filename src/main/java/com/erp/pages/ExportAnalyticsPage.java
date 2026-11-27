@@ -53,13 +53,34 @@ public class ExportAnalyticsPage extends BasePage {
     }
 
     public ExportAnalyticsPage selectRemaindersExport() {
-        Locator trigger = page.locator("button[role='combobox']").first();
-        if (trigger.count() == 0) {
-            trigger = page.getByRole(AriaRole.COMBOBOX).first();
-        }
-        trigger.click();
-        page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Залишки")).click();
+        // The sidebar workspace selector is also a combobox; scope to the export form.
+        page.getByRole(AriaRole.MAIN).getByRole(AriaRole.COMBOBOX).click();
+        page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Залишки").setExact(true)).click();
         return this;
+    }
+
+    public ExportAnalyticsPage selectResourcesExport() {
+        page.getByRole(AriaRole.MAIN).getByRole(AriaRole.COMBOBOX).click();
+        page.getByRole(AriaRole.OPTION,
+                new Page.GetByRoleOptions().setName("Ресурси (Довідник)").setExact(true)).click();
+        return this;
+    }
+
+    public byte[] downloadResourcesWorkbook() throws java.io.IOException {
+        var downloaded = new java.util.concurrent.atomic.AtomicReference<Download>();
+        String path = com.erp.api.endpoints.ApiEndpointDefinition.EXPORT_RESOURCES_GET.getPath();
+        var response = page.waitForResponse(r -> java.net.URI.create(r.url()).getPath().endsWith(path),
+                () -> downloaded.set(page.waitForDownload(() -> exportButton().click())));
+        org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
+        org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
+        org.assertj.core.api.Assertions.assertThat(java.net.URI.create(response.url()).getQuery()).isNull();
+        var download = downloaded.get();
+        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
+        io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                new java.io.ByteArrayInputStream(bytes), "xlsx");
+        return bytes;
     }
 
     public ExportAnalyticsPage selectRelocationsExport() {
@@ -69,6 +90,15 @@ public class ExportAnalyticsPage extends BasePage {
     }
 
     public byte[] downloadRelocationsWorkbook(java.time.LocalDate start, java.time.LocalDate end) throws java.io.IOException {
+        return downloadRelocationsWorkbook(start, end, false);
+    }
+
+    public Locator relocationBatchesCheckbox() {
+        return page.getByRole(AriaRole.CHECKBOX,
+                new Page.GetByRoleOptions().setName("Включити партії та техкарти").setExact(true));
+    }
+
+    public byte[] downloadRelocationsWorkbook(java.time.LocalDate start, java.time.LocalDate end, boolean batches) throws java.io.IOException {
         var downloaded = new java.util.concurrent.atomic.AtomicReference<Download>();
         var response = page.waitForResponse(r -> java.net.URI.create(r.url()).getPath()
                         .endsWith("/api/v1/export-analytics/export-relocation"),
@@ -77,7 +107,7 @@ public class ExportAnalyticsPage extends BasePage {
         org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
         var query = java.net.URI.create(response.url()).getQuery();
         org.assertj.core.api.Assertions.assertThat(query.split("&")).containsExactlyInAnyOrder(
-                "start=" + start, "end=" + end, "include_batches=false");
+                "start=" + start, "end=" + end, "include_batches=" + batches);
         var download = downloaded.get();
         org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
         byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
@@ -85,6 +115,31 @@ public class ExportAnalyticsPage extends BasePage {
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 new java.io.ByteArrayInputStream(bytes), "xlsx");
         return bytes;
+    }
+
+    /** Single date for the global remainder export; independent from the other exports' period. */
+    public Locator remainderDateControl() {
+        return page.getByTestId("export-analytics-at-date");
+    }
+
+    public String displayedRemainderDate() {
+        return remainderDateControl().innerText().trim();
+    }
+
+    public ExportAnalyticsPage openRemainderCalendar() {
+        remainderDateControl().click();
+        page.locator("[data-slot='calendar']:visible").first().waitFor();
+        return this;
+    }
+
+    public ExportAnalyticsPage selectRemainderDate(java.time.LocalDate date) {
+        openRemainderCalendar();
+        Locator calendar = page.locator("[data-slot='calendar']:visible");
+        calendar.locator("select").nth(0).selectOption(String.valueOf(date.getMonthValue() - 1));
+        calendar.locator("select").nth(1).selectOption(String.valueOf(date.getYear()));
+        calendar.locator("button[data-day='" + date.format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+                + "']").click();
+        return this;
     }
 
     public ExportAnalyticsPage clickExport() {
@@ -98,6 +153,34 @@ public class ExportAnalyticsPage extends BasePage {
         long sizeBytes = download.path() != null ? download.path().toFile().length() : 0L;
         log.info("Export download: {} ({} bytes)", suggestedFilename, sizeBytes);
         return new ExportDownloadResult(suggestedFilename, sizeBytes);
+    }
+
+    /** Download from the real UI and verify that this is the unfiltered remainders request. */
+    public byte[] downloadRemaindersWorkbook() throws java.io.IOException {
+        return downloadRemaindersWorkbook(null);
+    }
+
+    /** Assert the exact date query so a successful download cannot hide an ignored UI selection. */
+    public byte[] downloadRemaindersWorkbook(java.time.LocalDate atDate) throws java.io.IOException {
+        java.util.concurrent.atomic.AtomicReference<Download> downloaded = new java.util.concurrent.atomic.AtomicReference<>();
+        var response = page.waitForResponse(r -> r.url().contains("/api/v1/export-analytics/export-remainder"),
+                () -> downloaded.set(page.waitForDownload(() -> exportButton().click())));
+        org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
+        org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
+        var uri = java.net.URI.create(response.url());
+        org.assertj.core.api.Assertions.assertThat(uri.getPath()).endsWith("/api/v1/export-analytics/export-remainder");
+        if (atDate == null) {
+            org.assertj.core.api.Assertions.assertThat(uri.getQuery()).isNull();
+        } else {
+            org.assertj.core.api.Assertions.assertThat(uri.getQuery()).isEqualTo("atDate=" + atDate);
+        }
+        Download download = downloaded.get();
+        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
+        io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                new java.io.ByteArrayInputStream(bytes), "xlsx");
+        return bytes;
     }
 
     public boolean isExportSuccessToastVisible() {

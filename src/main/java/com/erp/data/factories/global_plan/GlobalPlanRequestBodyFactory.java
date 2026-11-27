@@ -50,6 +50,12 @@ public class GlobalPlanRequestBodyFactory {
             return GlobalPlanDataFactory.completeDecomposition(chain);
         });
 
+        register(ApiEndpointDefinition.GLOBAL_PLAN_GENERATE_PREVIEW, context -> {
+            GlobalPlanResponse plan = context.get(ContextKey.GLOBAL_PLAN);
+            if (plan != null && plan.getDecomposition() != null) return plan.getDecomposition();
+            return GlobalPlanDataFactory.completeDecomposition(requireChain(context));
+        });
+
         register(ApiEndpointDefinition.GLOBAL_PLAN_REQUIREMENTS_EXPORT, context ->
                 RequirementsExportRequest.builder()
                         .periodLabel("RBAC export")

@@ -37,7 +37,7 @@ FEAT_AUTH = "REQ-RES-001"
 
 ROLE_RVW = "ResourceViewer"
 PRE_ADMIN = "@Admin залогінений. Середовище dev/staging."
-PRE_OWNER = "@Owner 1 залогінений. У шапці SPA обрана конкретна локація Owner 1 (не «Всі локації»)."
+PRE_OWNER = "ADMIN створює тестову локацію й тимчасового керівника з грантом на неї. Увійти ним і обрати тестову локацію в SPA."
 PRE_GP = f"{PRE_ADMIN} Підготовлені техкарти M1/M2/M3 та ресурси A/B/C (див. docs/REQ-GLOBAL-PLAN-MAN.md)."
 PRE_NSP = f"{PRE_OWNER} На складі є тестова сировина з відомим залишком."
 PRE_BOT = "Середовище dev/staging. Налаштовані OAuth2 client_credentials для whatsapp-bot і delivery-bot."
@@ -352,19 +352,19 @@ def misc_cases() -> list[Case]:
           "Admin входить через Keycloak і потрапляє на /production.",
           priority="CRITICAL", tags="auth,ui,smoke", layer="UI",
           steps=[("Відкрити SPA, увійти credentials Admin", "Редірект на /production; журнал завантажено")]),
-        c("TC-UI-004", FEAT_AUTH, "AC-01", "UI — логін Owner 1",
-          "Owner 1 входить і бачить журнал виробництва.",
+        c("TC-UI-004", FEAT_AUTH, "AC-01", "UI — вхід тимчасового керівника",
+          "Тимчасовий керівник входить і бачить журнал виробництва своєї тестової локації.",
           priority="CRITICAL", tags="auth,ui,smoke", role_name=ROLE_OWNER, layer="UI",
-          steps=[("Увійти credentials Owner 1", "Редірект на /production")]),
+          steps=[("Увійти з обліковими даними створеного керівника", "Редірект на /production")]),
         c("TC-UI-005", FEAT_AUTH, "AC-01", "UI — вихід Admin",
           "Після «Вийти» повернення на форму логіну Keycloak.",
           priority="CRITICAL", tags="auth,ui,smoke", layer="UI",
           steps=[("Увійти Admin", "Сесія активна"),
                  ("Sidebar → «Вийти»", "URL Keycloak/login; форма логіну")]),
-        c("TC-UI-006", FEAT_AUTH, "AC-01", "UI — вихід Owner 1",
-          "Logout Owner 1 повертає на login.",
+        c("TC-UI-006", FEAT_AUTH, "AC-01", "UI — вихід тимчасового керівника",
+          "Вихід із сесії створеного керівника повертає на сторінку входу.",
           priority="CRITICAL", tags="auth,ui,smoke", role_name=ROLE_OWNER, layer="UI",
-          steps=[("Увійти Owner 1", "Сесія активна"),
+          steps=[("Увійти створеним керівником", "Сесія активна"),
                  ("«Вийти»", "Форма логіну Keycloak")]),
         c("TC-UI-RES-AC-001", FEAT_RES_UI, "AC-01", "UI — autocomplete фільтр категорій на «Відстеження ресурсів»",
           "RESOURCE_VIEWER: фільтр категорії обмежує autocomplete ресурсів.",
@@ -386,12 +386,12 @@ def misc_cases() -> list[Case]:
           "/export-analytics: sidebar і експорт доступні Admin; Owner отримує помилку.",
           preconditions=PRE_ADMIN, tags="stock,ui,rbac", layer="UI",
           steps=[("Admin: sidebar «Експорт даних», відкрити /export-analytics", "Сторінка доступна"),
-                 ("Owner 1: пункт прихований; прямий URL + експорт", "Toast помилки / 403")]),
+                 ("Перевірити відсутність пункту для тимчасового керівника. Відкрити прямий URL і спробувати експортувати", "Toast помилки / 403")]),
         c("TC-REL-060b", FEAT_RELOC, "AC-06", "RBAC — Owner не може DELETE переміщення",
-          "DELETE /relocations/{id} під Owner 1 для external receive → 401/403.",
+          "DELETE /relocations/{id} від тимчасового керівника для зовнішнього отримання → 401/403.",
           preconditions=PRE_OWNER, tags="relocations,rbac,negative", role_name=ROLE_OWNER,
           steps=[("Створити зовнішнє отримання (Owner)", "Запис створено"),
-                 ("Спроба DELETE під Owner 1", "HTTP 401 або 403")]),
+                 ("Спроба DELETE від тимчасового керівника", "HTTP 401 або 403")]),
     ]
 
 

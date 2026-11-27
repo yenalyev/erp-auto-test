@@ -1,6 +1,7 @@
 package com.erp.data.factories.non_series_production;
 
 import com.erp.data.FakerProvider;
+import com.erp.enums.NonSeriesProductKind;
 import com.erp.enums.NonSeriesProductionStatus;
 import com.erp.models.request.NonSeriesProductionRequest;
 import com.erp.models.request.NonSeriesProductionResourceUsageRequest;
@@ -22,6 +23,7 @@ public class NonSeriesProductionDataFactory {
                                                               List<NonSeriesProductionResourceUsageRequest> resourceUsage) {
     LocalDate today = LocalDate.now();
     return NonSeriesProductionRequest.builder()
+        .productKind(NonSeriesProductKind.NONE)
         .storageId(storageId)
         .start(today)
         .end(today.plusDays(1))

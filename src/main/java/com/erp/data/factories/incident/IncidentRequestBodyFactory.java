@@ -13,7 +13,7 @@ public final class IncidentRequestBodyFactory {
     public static void registerStrategies() {
         register(ApiEndpointDefinition.INCIDENT_POST_CREATE, context -> {
             Long relocationId = context.get(ContextKey.RELOCATION_FOR_INCIDENT_ID);
-            Long senderId = context.get(ContextKey.OWNER_1_STORAGE_ID);
+            Long senderId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
             Long resourceId = context.get(ContextKey.RELOCATION_RESOURCE_ID);
             if (relocationId == null) {
                 relocationId = context.get(ContextKey.RELOCATION_CREATED_ID);

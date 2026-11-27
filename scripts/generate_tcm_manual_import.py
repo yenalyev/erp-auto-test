@@ -48,7 +48,7 @@ class Case:
 
 
 def prd_cases() -> list[Case]:
-    base_pre = "@Owner залогінений. Обрана локація Owner 1. На складі достатньо сировини для техкарти тесту."
+    base_pre = "Створити тестовий склад, підготувати сировину для техкарти й надати грант тимчасовому керівнику. Увійти ним і обрати тестовий склад."
     cases = [
         Case(
             "TC-PRD-001", "REQ-MFG-002", "AC-01",
@@ -161,7 +161,7 @@ def prd_cases() -> list[Case]:
 
 
 def ui_production_cases() -> list[Case]:
-    pre = "@Owner залогінений. Обрана локація Owner 1 (не «Всі локації»)."
+    pre = "Створити тестову локацію й тимчасового керівника з грантом на неї. Увійти ним і обрати конкретну тестову локацію."
     cases = [
         Case(
             "TC-UI-PROD-001", "REQ-MFG-002", "AC-01",
@@ -202,7 +202,7 @@ def ui_production_cases() -> list[Case]:
 
 
 def relocation_ui_cases() -> list[Case]:
-    pre = "@Owner 1 залогінений. Обрана конкретна локація (не «Всі локації»). Є ресурс із залишком ≥ 50."
+    pre = "Створити тестову локацію з ресурсом і залишком ≥ 50. Увійти тимчасовим керівником із доступом до цієї локації та обрати її."
     mapping = [
         ("TC-UI-REL-001", "AC-03", "Зовнішнє отримання (постачальник → склад)", "relocations,ui"),
         ("TC-UI-REL-002", "AC-01", "Видача storage → storage та підтвердження", "relocations,ui"),
@@ -246,7 +246,7 @@ def relocation_ui_cases() -> list[Case]:
 
 def relocation_api_spot_cases() -> list[Case]:
     """Key API flows for manual spot-check (automation exists; TCM missing)."""
-    pre = "@Owner 1. Достатній залишок на складі."
+    pre = "Створити тестовий склад із достатнім залишком і тимчасового керівника з грантом на цей склад."
     specs = [
         ("TC-REL-010", "AC-01", "Видача storage → storage (CREATED)"),
         ("TC-REL-020", "AC-03", "Отримання SUPPLIER → storage"),

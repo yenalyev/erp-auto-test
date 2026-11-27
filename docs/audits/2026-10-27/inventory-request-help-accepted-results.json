@@ -1,0 +1,194 @@
+{
+  "environment": "dev",
+  "frontend": "https://dev.cukerochka.sbs",
+  "backend": "https://dev.cukerochka.sbs/server",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "configurationFailures": [],
+  "counts": {
+    "PASS": 6
+  },
+  "screenshots": [
+    {
+      "testId": "TC-INV-HELP-UI-001",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-001-0.png",
+      "name": "TC-INV-HELP-UI-001 — request dialog"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-001",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-001-1.png",
+      "name": "TC-INV-HELP-UI-001 - final state"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-002-0.png",
+      "name": "TC-INV-HELP-UI-002 — request dialog"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-002-1.png",
+      "name": "TC-INV-HELP-UI-002 — Плановий перерахунок"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-002-2.png",
+      "name": "TC-INV-HELP-UI-002 — Необліковані ресурси"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-002-3.png",
+      "name": "TC-INV-HELP-UI-002 — Неточність в техкарті"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-002-4.png",
+      "name": "TC-INV-HELP-UI-002 — Пересорт"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-002-5.png",
+      "name": "TC-INV-HELP-UI-002 - final state"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-003-0.png",
+      "name": "TC-INV-HELP-UI-003 — Частковий переоблік"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-003-1.png",
+      "name": "TC-INV-HELP-UI-003 — Первинна інвентаризація"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-003-2.png",
+      "name": "TC-INV-HELP-UI-003 — Виправлення помилки"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-003-3.png",
+      "name": "TC-INV-HELP-UI-003 - final state"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-004",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-004-0.png",
+      "name": "TC-INV-HELP-UI-004 — typed reason recognized"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-004",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-004-1.png",
+      "name": "TC-INV-HELP-UI-004 - final state"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-005",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-005-0.png",
+      "name": "TC-INV-HELP-UI-005 — request dialog"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-005",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-005-1.png",
+      "name": "TC-INV-HELP-UI-005 - final state"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-006",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-006-0.png",
+      "name": "TC-INV-HELP-UI-006 — valid request"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-006",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-accepted-evidence\\TC-INV-HELP-UI-006-1.png",
+      "name": "TC-INV-HELP-UI-006 - final state"
+    }
+  ],
+  "testngCounts": {
+    "ignored": "0",
+    "total": "6",
+    "passed": "6",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "inventory-request-help-dev-20261027-accepted",
+    "environment": "dev",
+    "suite": "inventory-request-help",
+    "runName": "Довідка для інвентаризації / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-HELP-UI-001",
+        "status": "PASS",
+        "durationMs": 7905,
+        "executedAt": "2026-10-27T15:45:33.376000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-002",
+        "status": "PASS",
+        "durationMs": 9180,
+        "executedAt": "2026-10-27T15:45:44.546000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-003",
+        "status": "PASS",
+        "durationMs": 6194,
+        "executedAt": "2026-10-27T15:45:57.012000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-004",
+        "status": "PASS",
+        "durationMs": 5938,
+        "executedAt": "2026-10-27T15:46:06.811000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-005",
+        "status": "PASS",
+        "durationMs": 6419,
+        "executedAt": "2026-10-27T15:46:16.028000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-006",
+        "status": "PASS",
+        "durationMs": 9096,
+        "executedAt": "2026-10-27T15:46:24.959000",
+        "errorMessage": null
+      }
+    ]
+  },
+  "cleanup": [
+    {
+      "name": "verifyIsolation",
+      "status": "PASS"
+    },
+    {
+      "name": "verifyIsolation",
+      "status": "PASS"
+    },
+    {
+      "name": "verifyIsolation",
+      "status": "PASS"
+    },
+    {
+      "name": "verifyIsolation",
+      "status": "PASS"
+    },
+    {
+      "name": "verifyIsolation",
+      "status": "PASS"
+    },
+    {
+      "name": "verifyIsolation",
+      "status": "PASS"
+    },
+    {
+      "name": "cleanupOwnedLocations",
+      "status": "PASS"
+    }
+  ],
+  "ownedLocations": [
+    "[5462 inv-help-root-loc_1793108720590_T1, 5463 inv-help-subject-loc_1793108731468_T1, 5464 inv-help-control-loc_1793108732087_T1]"
+  ]
+}

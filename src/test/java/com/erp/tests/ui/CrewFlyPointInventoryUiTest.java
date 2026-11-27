@@ -106,7 +106,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
                 resource.getId(),
@@ -116,7 +116,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         inventoryFixture.openSession(crewId);
         sessionStorageId = crewId;
 
-        // parentId для /crews/stocks = UNIT сценарію (не OWNER_1 sibling)
+        // Запит /crews/stocks використовує ID підрозділу, створеного для сценарію.
         injectRoleSession(UserRole.ADMIN, scenario.unit().getId());
 
         CrewAnalyticsPage analytics = Allure.step("UI: /crew-analytics",
@@ -157,7 +157,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
                 resource.getId(),
@@ -195,7 +195,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 flyPointId,
                 resource.getId(),
@@ -243,7 +243,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
                 resource.getId(),
@@ -287,13 +287,13 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resource.getId(),
                 ISSUE_AMOUNT);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 archivedCrew.getId(),
                 resource.getId(),
@@ -363,7 +363,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         inventoryFixture.openSession(flyPointId);
         sessionStorageId = flyPointId;
 
-        injectRoleSession(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        injectRoleSession(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
 
         InventoryEditPage edit = new InventoryEditPage(page).open(flyPointId);
         assertThat(edit.isAddResourceOptionVisible(visibleName)).isTrue();
@@ -422,7 +422,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
                 resource.getId(),
@@ -476,7 +476,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
     @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_021)
     @Severity(SeverityLevel.NORMAL)
     public void obsoleteCrewsModeUrlDoesNotCrash() {
-        injectRoleSession(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        injectRoleSession(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         page.navigate(ConfigProvider.getBaseUrl() + "/inventory?mode=crews");
         UnitManagementPage stock = new UnitManagementPage(page).waitForLoaded();
         assertThat(page.getByText("Управління запасами").count())
@@ -495,10 +495,10 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         long flyPointId = scenario.flyPoint().getId();
         inventoryFixture.ensureClosed(flyPointId);
 
-        injectRoleSession(UserRole.OWNER_2, ConfigProvider.getOwner2StorageId());
+        injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, ConfigProvider.getSecondaryTestLocationId());
         UnitManagementPage stock = new UnitManagementPage(page).openWithStorageIdQuery(flyPointId, false);
         assertThat(stock.isOpenInventoryButtonVisible())
-                .as("OWNER_2 без inventory-status — немає Open")
+                .as("Керівник іншої тестової локації без права inventory-status не бачить кнопку відкриття")
                 .isFalse();
         assertThat(stock.isCloseInventoryButtonVisible()).isFalse();
     }
@@ -513,7 +513,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         inventoryFixture.openSession(flyPointId);
         sessionStorageId = flyPointId;
 
-        injectRoleSession(UserRole.OWNER_2, ConfigProvider.getOwner2StorageId());
+        injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, ConfigProvider.getSecondaryTestLocationId());
         UnitManagementPage stock = new UnitManagementPage(page).openWithStorageIdQuery(flyPointId, false);
         // Conduct hidden or disabled without inventory update perm
         if (stock.isConductInventoryButtonVisible()) {
@@ -526,7 +526,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
     @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_024)
     @Severity(SeverityLevel.NORMAL)
     public void allLocationsBlocksInventorySessionToggle() {
-        injectRoleSession(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        injectRoleSession(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         UnitManagementPage stock = new UnitManagementPage(page).openForAllLocations();
         assertThat(stock.isInventorySessionToggleBlocked()).isTrue();
     }

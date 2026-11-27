@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained category-filter UI coverage; global catalog only, no JDBC or shared aliases writes. -->
+<suite name="FAITA mapping category filters" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+    </listeners>
+    <test name="Categories in create and edit dialogs">
+        <classes>
+            <class name="com.erp.tests.ui.FaitaExpenseMappingUiTest">
+                <methods><include name="sidebarAndBothTabs"/></methods>
+            </class>
+            <class name="com.erp.tests.ui.FaitaMappingCategoryUiTest"/>
+        </classes>
+    </test>
+</suite>

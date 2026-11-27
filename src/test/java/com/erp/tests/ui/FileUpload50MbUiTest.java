@@ -41,8 +41,8 @@ public class FileUpload50MbUiTest extends BaseUITest {
         super.baseTestClassSetup();
         fixture = new ProjectProductionFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
-        injectSessionCookies(cachedSessionCookies(UserRole.OWNER_1), sessionCookieDomain());
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        injectSessionCookies(cachedSessionCookies(UserRole.PRIMARY_LOCATION_OWNER), sessionCookieDomain());
         browserContext.addInitScript("localStorage.setItem('selectedStorageId', '" + storageId + "');");
         try {
             oversizedPdf = UploadLimitTestFiles.createPdf("ui-oversized", UploadLimitTestFiles.OVER_LIMIT_BYTES);

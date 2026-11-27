@@ -71,8 +71,8 @@ public class NotificationRelocationGoUiTest extends BaseUITest {
         notificationFixture.prepareContext();
         relocationFixture.prepareContext();
 
-        senderStorageId = ConfigProvider.getOwner1StorageId();
-        recipientStorageId = ConfigProvider.getOwner2StorageId();
+        senderStorageId = ConfigProvider.getPrimaryTestLocationId();
+        recipientStorageId = ConfigProvider.getSecondaryTestLocationId();
         senderName = storageFixture.getById(UserRole.ADMIN, senderStorageId).getName();
         recipientName = storageFixture.getById(UserRole.ADMIN, recipientStorageId).getName();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
@@ -210,7 +210,7 @@ public class NotificationRelocationGoUiTest extends BaseUITest {
     private RelocationResponse sendIncoming() {
         relocationFixture.ensureStock(senderStorageId, resourceId, SEND_AMOUNT + 5.0);
         return relocationFixture.createSend(
-                UserRole.OWNER_1, senderStorageId, recipientStorageId, resourceId, SEND_AMOUNT);
+                UserRole.PRIMARY_LOCATION_OWNER, senderStorageId, recipientStorageId, resourceId, SEND_AMOUNT);
     }
 
     private PushNotificationResponse awaitPush(UserRole role, RelocationResponse sent) {

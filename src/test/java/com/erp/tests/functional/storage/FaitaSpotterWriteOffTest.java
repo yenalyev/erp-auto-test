@@ -60,7 +60,7 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
         externalId = Integer.toString(100_000_000 + Math.floorMod(UUID.randomUUID().hashCode(), 800_000_000));
         faitaFixture = new FaitaResourceFixture(testContext, apiExecutor);
         reconciliationIds = faitaFixture.createFlightReconciliation(externalId, resource.getName(), resource.getId());
-        relocationFixture.ensureStock(owner1StorageId, resource.getId(), 30);
+        relocationFixture.ensureStock(primaryTestLocationId, resource.getId(), 30);
     }
 
     @AfterMethod(alwaysRun = true)
@@ -297,7 +297,7 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
 
     private CrewRegionScenario point(String prefix) {
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario(prefix);
-        refreshRoleSessions(UserRole.ADMIN, UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.ADMIN, UserRole.PRIMARY_LOCATION_OWNER);
         return scenario;
     }
 
@@ -306,7 +306,7 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     }
 
     private void issue(CrewRegionScenario scenario, double amount) {
-        relocationFixture.createSendAndFinishBySender(UserRole.OWNER_1,
+        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
                 scenario.memberStorageId(), scenario.crew().getId(), resource.getId(), amount);
     }
 

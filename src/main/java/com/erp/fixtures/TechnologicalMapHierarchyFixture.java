@@ -84,7 +84,7 @@ public class TechnologicalMapHierarchyFixture {
                 .productionParent(productionParent)
                 .storageX(storageX)
                 .mapX(mapX)
-                .owner(isolatedScope.boundOwner(UserRole.OWNER_2))
+                .owner(isolatedScope.boundOwner(UserRole.SECONDARY_LOCATION_OWNER))
                 .build();
         log.info("Tech-map hierarchy seeded: P-STORAGE={} P-PRODUCTION={} X={}",
                 storageParent.getParent().getId(),

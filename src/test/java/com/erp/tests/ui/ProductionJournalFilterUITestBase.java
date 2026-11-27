@@ -1,50 +1,92 @@
 package com.erp.tests.ui;
 
+import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.production.ProductionDataFactory;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.ProductionFixture;
+import com.erp.fixtures.TechMapMultiOutputFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.common.ProductionJournalFilterScenario;
 import com.erp.models.query.ProductionJournalQuery;
+import com.erp.models.request.ResourceUsageRequest;
+import com.erp.models.response.ManufacturingItemResponse;
+import com.erp.models.response.ResourceResponse;
 import com.erp.pages.ProductionPage;
-import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionJournalFilterCatalog;
 import com.erp.utils.helpers.ProductionJournalUiVerification;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
-import lombok.extern.slf4j.Slf4j;
 import org.testng.SkipException;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
-import java.util.Map;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@Slf4j
 abstract class ProductionJournalFilterUITestBase extends BaseUITest {
 
     protected ProductionFixture productionFixture;
     protected ProductionJournalFilterCatalog catalog;
     protected long storageId;
+    private TechMapMultiOutputFixture journalData;
+    private UserFixture journalUsers;
 
     @BeforeClass(alwaysRun = true)
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        productionFixture = new ProductionFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        journalData = new TechMapMultiOutputFixture(testContext, apiExecutor);
+        journalData.prepare();
+        ResourceResponse controlProduct = journalData.first;
+        journalData.useDailyReportStockCategory();
+        journalData.seedStock();
+        storageId = journalData.location.getId();
+        assertThat(journalData.first.getCategory().getId()).isNotEqualTo(controlProduct.getCategory().getId());
+        LocalDate today = LocalDate.now();
+        long controlId = seedProduction("journal-control", controlProduct, today.minusDays(2));
+        long targetId = seedProduction("journal", journalData.first, today);
+
+        journalUsers = new UserFixture(testContext, apiExecutor);
+        var owner = journalUsers.createBusinessActor(getPlaywrightSessionProvider(),
+                BusinessRole.BUSINESS_UNIT_OWNER, List.of(journalData.location));
+        apiExecutor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, owner.username(), owner.password());
+        productionFixture = new ProductionFixture(testContext, apiExecutor, UserRole.DYNAMIC_LOCATION_OWNER);
+        assertThat(productionFixture.getJournalPage(ProductionJournalQuery.uiDefaults(storageId)))
+                .extracting(ManufacturingItemResponse::getId).containsExactly(targetId, controlId);
         catalog = ProductionJournalFilterCatalog.load(productionFixture, storageId);
 
-        log.info("Injecting OWNER_1 session for production journal filter UI tests");
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
+        injectSessionCookies(getPlaywrightSessionProvider().getSession(owner.username(), owner.password()),
+                sessionCookieDomain());
+        injectWorkspaceView(owner.username(), storageId);
         browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');"
-                        + "localStorage.setItem('" + ProductionPage.pageSizeStorageKey() + "', '"
+                "localStorage.setItem('" + ProductionPage.pageSizeStorageKey() + "', '"
                         + ProductionJournalQuery.DEFAULT_UI_PAGE_SIZE + "');");
+    }
+
+    private long seedProduction(String suffix, ResourceResponse product, LocalDate date) {
+        var map = journalData.create(journalData.mapRequest(suffix, journalData.raw,
+                List.of(new ResourceUsageRequest(product.getId(), 1.0))));
+        var create = ProductionDataFactory.buildCreateRequest(map, 1, date, journalData.marker + "-" + suffix);
+        var saved = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_POST_CREATE, UserRole.ADMIN,
+                create, String.valueOf(storageId));
+        journalData.trackProductions(saved, storageId);
+        assertThat(saved.statusCode()).as(saved.asString()).isEqualTo(200);
+        return saved.jsonPath().getLong("[0].id");
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanOwnJournal() {
+        if (journalUsers != null) {
+            apiExecutor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
+            journalUsers.deactivateTrackedUsers();
+        }
+        if (journalData != null) {
+            journalData.cleanup();
+        }
     }
 
     /**

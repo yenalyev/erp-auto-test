@@ -2,6 +2,8 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.StorageFixture;
+import com.erp.models.response.StorageResponse;
 import com.erp.pages.LogisticsPage;
 import com.erp.pages.RelocationPage;
 import com.erp.utils.config.ConfigProvider;
@@ -15,6 +17,8 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -32,20 +36,12 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** UI behavior of /logistics with stable read-only responses; role access is tested separately. */
+/** UI behavior of /logistics with mocked journal rows referencing test-owned locations. */
 @Epic("Relocation")
 @Feature("Logistics journal — filters and export")
 public class LogisticsJournalUiTest extends BaseUITest {
 
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final long A = 910001;
-    private static final long B = 910002;
-    private static final long C = 910003;
-    private static final long D = 910004;
-    private static final String A_NAME = "Логістика тест A";
-    private static final String B_NAME = "Логістика тест B";
-    private static final String C_NAME = "Логістика тест C";
-    private static final String D_NAME = "Логістика тест D";
     private static final String PRODUCT = "Тестовий кабель логістики";
     private static final String OTHER_PRODUCT = "Тестовий акумулятор логістики";
     private static final String ACTIVE_AC = "logistics-active-A-C";
@@ -57,10 +53,33 @@ public class LogisticsJournalUiTest extends BaseUITest {
     private static final String RETURNED = "logistics-returned-B-C";
     private static final String LOST = "logistics-lost-A-C";
 
+    private StorageFixture storages;
+    private StorageResponse firstSender;
+    private StorageResponse secondSender;
+    private StorageResponse firstRecipient;
+    private StorageResponse secondRecipient;
+
+    @BeforeClass(alwaysRun = true)
+    @Override
+    public void baseTestClassSetup() {
+        super.baseTestClassSetup();
+        storages = new StorageFixture(testContext, apiExecutor);
+        StorageResponse parent = storages.createRootStorage("ui-logistics-root");
+        firstSender = storages.createChildStorage(parent.getId(), "ui-logistics-sender-a");
+        secondSender = storages.createChildStorage(parent.getId(), "ui-logistics-sender-b");
+        firstRecipient = storages.createChildStorage(parent.getId(), "ui-logistics-recipient-a");
+        secondRecipient = storages.createChildStorage(parent.getId(), "ui-logistics-recipient-b");
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanupJournalLocations() {
+        if (storages != null) storages.deactivateTrackedStorages(UserRole.ADMIN);
+    }
+
     @Test
     @TestCaseId("TC-LOG-UI-004")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("LOGIST sees CREATED/CANCELLED in transit and finished/returned records in history")
+    @Description("Створений логіст бачить CREATED/CANCELLED у дорозі та завершені й повернені переміщення в історії.")
     public void logistSeesBothGlobalTabs() {
         loginAndMock(UserRole.LOGIST);
         assertTabsAndStates(new LogisticsPage(page).open());
@@ -78,16 +97,16 @@ public class LogisticsJournalUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-LOG-UI-006")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("LOGIST combines sender and receiver with AND; clearing restores all rows")
+    @Description("Створений логіст комбінує відправника й отримувача з тестових локацій через AND. Очищення відновлює всі рядки.")
     public void logistFiltersByBothLocations() {
         loginAndMock(UserRole.LOGIST);
         LogisticsPage journal = new LogisticsPage(page).open();
-        Response sender = waitForJournal(() -> journal.selectLocation("Відправник", A_NAME));
-        assertThat(query(sender.url())).containsEntry("senderIds", List.of(String.valueOf(A)));
-        Response receiver = waitForJournal(() -> journal.selectLocation("Отримувач", C_NAME));
+        Response sender = waitForJournal(() -> journal.selectLocation("Відправник", firstSender.getName()));
+        assertThat(query(sender.url())).containsEntry("senderIds", List.of(firstSender.getId().toString()));
+        Response receiver = waitForJournal(() -> journal.selectLocation("Отримувач", firstRecipient.getName()));
         assertThat(query(receiver.url()))
-                .containsEntry("senderIds", List.of(String.valueOf(A)))
-                .containsEntry("receiverIds", List.of(String.valueOf(C)))
+                .containsEntry("senderIds", List.of(firstSender.getId().toString()))
+                .containsEntry("receiverIds", List.of(firstRecipient.getId().toString()))
                 .containsEntry("isOr", List.of("false"));
         waitForRow(journal, ACTIVE_AC);
         assertThat(journal.hasRowContaining(ACTIVE_AD)).isFalse();
@@ -122,7 +141,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-LOG-UI-008")
     @Severity(SeverityLevel.NORMAL)
-    @Description("LOGIST column choices are separate for the two table IDs")
+    @Description("Для створеного логіста вибір стовпців зберігається окремо у двох таблицях.")
     public void logistControlsColumns() {
         loginAndMock(UserRole.LOGIST);
         LogisticsPage journal = new LogisticsPage(page).open();
@@ -143,7 +162,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-LOG-UI-009")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("LOGIST export passes current tab states and location filters")
+    @Description("Експорт створеного логіста передає стани поточної вкладки й фільтри за створеними локаціями.")
     public void logistExportsBothTabs() {
         assertExports(UserRole.LOGIST);
     }
@@ -183,23 +202,23 @@ public class LogisticsJournalUiTest extends BaseUITest {
         assertTotal("кг", "6");
 
         LogisticsPage journal = new LogisticsPage(page);
-        Response filtered = waitForTotals(() -> journal.selectLocation("Від кого", A_NAME));
-        assertThat(query(filtered.url()).get("fromIds")).containsExactly(String.valueOf(A));
+        Response filtered = waitForTotals(() -> journal.selectLocation("Від кого", firstSender.getName()));
+        assertThat(query(filtered.url()).get("fromIds")).containsExactly(firstSender.getId().toString());
         assertTotal("шт", "1");
         assertTotal("кг", "6");
 
-        Response narrowed = waitForTotals(() -> journal.selectLocation("Кому", C_NAME));
+        Response narrowed = waitForTotals(() -> journal.selectLocation("Кому", firstRecipient.getName()));
         assertThat(query(narrowed.url()))
-                .containsEntry("fromIds", List.of(String.valueOf(A)))
-                .containsEntry("toIds", List.of(String.valueOf(C)));
+                .containsEntry("fromIds", List.of(firstSender.getId().toString()))
+                .containsEntry("toIds", List.of(firstRecipient.getId().toString()));
         assertTotal("шт", "1");
         assertTotal("кг", "4");
 
         Response history = waitForTotals(journal::openHistory);
         assertThat(query(history.url()).get("states"))
                 .containsExactly("RETURNED", "FINISHED", "AUTO_FINISHED");
-        assertThat(query(history.url()).get("fromIds")).containsExactly(String.valueOf(A));
-        assertThat(query(history.url()).get("toIds")).containsExactly(String.valueOf(C));
+        assertThat(query(history.url()).get("fromIds")).containsExactly(firstSender.getId().toString());
+        assertThat(query(history.url()).get("toIds")).containsExactly(firstRecipient.getId().toString());
         assertTotal("шт", "5");
         assertThat(page.locator("span[title='кг']").count()).isZero();
         journal.attachScreenshot("TC-LOG-UI-012 — filtered history totals");
@@ -258,16 +277,16 @@ public class LogisticsJournalUiTest extends BaseUITest {
             }
         });
         LogisticsPage journal = new LogisticsPage(page).open();
-        waitForJournal(() -> journal.selectLocation("Відправник", A_NAME));
-        waitForJournal(() -> journal.selectLocation("Отримувач", C_NAME));
+        waitForJournal(() -> journal.selectLocation("Відправник", firstSender.getName()));
+        waitForJournal(() -> journal.selectLocation("Отримувач", firstRecipient.getName()));
 
         LogisticsPage.ExportedFile active = journal.export();
         assertThat(active.filename()).endsWith(".xlsx");
         assertThat(active.sizeBytes()).isGreaterThan(0);
         assertThat(query(exportUrl.get()))
                 .containsEntry("states", List.of("CREATED", "CANCELLED"))
-                .containsEntry("senderIds", List.of(String.valueOf(A)))
-                .containsEntry("receiverIds", List.of(String.valueOf(C)))
+                .containsEntry("senderIds", List.of(firstSender.getId().toString()))
+                .containsEntry("receiverIds", List.of(firstRecipient.getId().toString()))
                 .containsEntry("isOr", List.of("false"));
 
         journal.openHistory();
@@ -293,14 +312,14 @@ public class LogisticsJournalUiTest extends BaseUITest {
                     sessionStorage.setItem('logistics-test-initialized', '1');
                 }
                 """);
+        String locations = json(List.of(storage(firstSender), storage(secondSender),
+                storage(firstRecipient), storage(secondRecipient)));
         page.route("**/api/v1/storages/names*", route -> route.fulfill(new Route.FulfillOptions()
                 .setContentType("application/json")
-                .setBody(json(List.of(storage(A, A_NAME), storage(B, B_NAME),
-                        storage(C, C_NAME), storage(D, D_NAME))))));
+                .setBody(locations)));
         page.route("**/api/v1/storages/hierarchy*", route -> route.fulfill(new Route.FulfillOptions()
                 .setContentType("application/json")
-                .setBody(json(List.of(storage(A, A_NAME), storage(B, B_NAME),
-                        storage(C, C_NAME), storage(D, D_NAME))))));
+                .setBody(locations)));
         page.route("**/api/v1/relocations?**", this::fulfillJournal);
         page.route("**/api/v1/relocations/totals?**", this::fulfillTotals);
         page.route("**/api/v1/relocations/export?**", route -> route.fulfill(
@@ -349,7 +368,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
                 .setBody(json(Map.of("units", totals, "equipmentCount", 0))));
     }
 
-    private static List<Map<String, Object>> matchingRows(Map<String, List<String>> params) {
+    private List<Map<String, Object>> matchingRows(Map<String, List<String>> params) {
         List<Map<String, Object>> matches = new ArrayList<>(sampleRows());
         List<String> states = params.get("states");
         if (states != null) matches.removeIf(row -> !states.contains(row.get("state")));
@@ -364,21 +383,21 @@ public class LogisticsJournalUiTest extends BaseUITest {
         return matches;
     }
 
-    private static List<Map<String, Object>> sampleRows() {
+    private List<Map<String, Object>> sampleRows() {
         String today = LocalDate.now(ZoneId.of("Europe/Kyiv")).toString();
         return List.of(
-                row(1, "CREATED", A, A_NAME, C, C_NAME, ACTIVE_AC, PRODUCT, today),
-                row(2, "CREATED", A, A_NAME, D, D_NAME, ACTIVE_AD, OTHER_PRODUCT, today),
-                row(3, "CREATED", B, B_NAME, C, C_NAME, ACTIVE_BC, PRODUCT, today),
-                row(4, "CANCELLED", A, A_NAME, C, C_NAME, CANCELLED, PRODUCT, today),
-                row(5, "FINISHED", A, A_NAME, C, C_NAME, FINISHED, PRODUCT, today),
-                row(6, "AUTO_FINISHED", B, B_NAME, D, D_NAME, AUTO_FINISHED, OTHER_PRODUCT, today),
-                row(7, "RETURNED", B, B_NAME, C, C_NAME, RETURNED, PRODUCT, today),
-                row(8, "LOST", A, A_NAME, C, C_NAME, LOST, PRODUCT, today));
+                row(1, "CREATED", firstSender, firstRecipient, ACTIVE_AC, PRODUCT, today),
+                row(2, "CREATED", firstSender, secondRecipient, ACTIVE_AD, OTHER_PRODUCT, today),
+                row(3, "CREATED", secondSender, firstRecipient, ACTIVE_BC, PRODUCT, today),
+                row(4, "CANCELLED", firstSender, firstRecipient, CANCELLED, PRODUCT, today),
+                row(5, "FINISHED", firstSender, firstRecipient, FINISHED, PRODUCT, today),
+                row(6, "AUTO_FINISHED", secondSender, secondRecipient, AUTO_FINISHED, OTHER_PRODUCT, today),
+                row(7, "RETURNED", secondSender, firstRecipient, RETURNED, PRODUCT, today),
+                row(8, "LOST", firstSender, firstRecipient, LOST, PRODUCT, today));
     }
 
-    private static Map<String, Object> row(long id, String state, long senderId, String senderName,
-                                            long recipientId, String recipientName, String marker,
+    private static Map<String, Object> row(long id, String state, StorageResponse sender,
+                                            StorageResponse recipient, String marker,
                                             String product, String date) {
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("id", id);
@@ -386,8 +405,8 @@ public class LogisticsJournalUiTest extends BaseUITest {
         row.put("type", "RESOURCE");
         row.put("description", marker);
         row.put("invoiceNumber", "LOG-" + id);
-        row.put("sender", storage(senderId, senderName));
-        row.put("recipient", storage(recipientId, recipientName));
+        row.put("sender", storage(sender));
+        row.put("recipient", storage(recipient));
         row.put("items", List.of(Map.of("resource", Map.of("id", id, "name", product,
                 "unit", Map.of("shortName", id % 2 == 0 ? "кг" : "шт")),
                 "amount", id, "batches", List.of())));
@@ -402,8 +421,8 @@ public class LogisticsJournalUiTest extends BaseUITest {
         return row;
     }
 
-    private static Map<String, Object> storage(long id, String name) {
-        return Map.of("id", id, "name", name, "kind", "STORAGE");
+    private static Map<String, Object> storage(StorageResponse location) {
+        return Map.of("id", location.getId(), "name", location.getName(), "kind", "STORAGE");
     }
 
     @SuppressWarnings("unchecked")

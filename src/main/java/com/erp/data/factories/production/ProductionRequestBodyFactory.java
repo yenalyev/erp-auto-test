@@ -8,7 +8,7 @@ import static com.erp.data.RequestBodyFactory.register;
 public class ProductionRequestBodyFactory {
     public static void registerStrategies() {
         register(ApiEndpointDefinition.PRODUCTION_POST_CREATE, context -> {
-            Long storeId = context.get(ContextKey.OWNER_1_STORAGE_ID);
+            Long storeId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
             TechnologicalMapResponse techMap = context.get(ContextKey.DYNAMIC_TECH_MAP);
             if (techMap == null) {
                 techMap = context.get(ContextKey.PRODUCTION_TECH_MAP);

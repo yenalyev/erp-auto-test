@@ -41,7 +41,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     private static final String RESOURCE_PREFIX = "crew-inc-";
     private static final double ISSUE_AMOUNT = 7.0;
     private static final UserRole STOCK_READER = UserRole.ADMIN;
-    /** Staging OWNER_1 may lack {@code incident::create}; ADMIN creates/deletes incidents. */
+    /** Staging PRIMARY_LOCATION_OWNER may lack {@code incident::create}; ADMIN creates/deletes incidents. */
     private static final UserRole INCIDENT_ACTOR = UserRole.ADMIN;
 
     private IncidentFixture incidentFixture;
@@ -60,13 +60,13 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
 
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void ensureSenderStock() {
-        relocationFixture.ensureStock(owner1StorageId, resourceId, 100.0);
-        refreshRoleSessions(UserRole.OWNER_1);
+        relocationFixture.ensureStock(primaryTestLocationId, resourceId, 100.0);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @Test(priority = 10)
@@ -75,18 +75,18 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testIncidentOnSendToCrewDoesNotCreditCrew() {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-inc-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         String marker = IncidentDataFactory.uniqueDescription();
         Long crewId = scenario.crew().getId();
         double senderIncidentBefore = incidentSummaryAmount(
-                scenario.memberStorageId(), resourceId, UserRole.OWNER_1);
+                scenario.memberStorageId(), resourceId, UserRole.PRIMARY_LOCATION_OWNER);
 
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before incident");
 
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,
@@ -97,7 +97,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
         incidentFixture.createIncident(INCIDENT_ACTOR, sent, marker);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, scenario.memberStorageId(), marker);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId(), marker);
         assertThat(lost).isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 
@@ -108,7 +108,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
                 "після надзвичайної події CREW без зарахування");
 
         Response senderHistory = inventoryFixture.getOperationHistoryToday(
-                scenario.memberStorageId(), UserRole.OWNER_1);
+                scenario.memberStorageId(), UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(senderHistory.statusCode()).isEqualTo(200);
         assertThat(senderHistory.getBody().asString()).contains("INCIDENT_WRITE_OFF");
         assertThat(incidentSummaryAmount(senderHistory, resourceId) - senderIncidentBefore)
@@ -121,7 +121,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testIncidentOnSendToFlyPointDoesNotCreditFlyPoint() {
         CrewRegionScenario scenario = crewFixture.prepareFlyPointScenario("fp-inc-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         String marker = IncidentDataFactory.uniqueDescription();
         Long flyPointId = scenario.flyPoint().getId();
@@ -130,7 +130,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
                 apiExecutor, flyPointId, STOCK_READER, Set.of(resourceId), "fp before incident");
 
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 flyPointId,
                 resourceId,
@@ -139,7 +139,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
         incidentFixture.createIncident(INCIDENT_ACTOR, sent, marker);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, scenario.memberStorageId(), marker);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId(), marker);
         assertThat(lost).isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 
@@ -156,11 +156,11 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testLostCrewRelocationCannotBeFinishedBySender() {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-inc-fin-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
@@ -169,7 +169,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
         incidentFixture.createIncident(INCIDENT_ACTOR, sent, marker);
 
         Response denied = relocationFixture.resolveRaw(
-                UserRole.OWNER_1, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
         assertThat(denied.statusCode())
                 .as("LOST не можна підтвердити (FINISHED)")
                 .isBetween(400, 499);
@@ -181,10 +181,10 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testFinishedCrewRelocationCannotCreateIncident() {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-inc-done-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         RelocationResponse finished = relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
@@ -205,7 +205,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     @Severity(SeverityLevel.NORMAL)
     public void testDeleteIncidentThenFinishCreditsCrew() {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-inc-rest-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         String marker = IncidentDataFactory.uniqueDescription();
         Long crewId = scenario.crew().getId();
@@ -214,7 +214,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
                 apiExecutor, crewId, STOCK_READER, Set.of(resourceId), "crew before restore");
 
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,
@@ -222,19 +222,19 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
                 marker);
         incidentFixture.createIncident(INCIDENT_ACTOR, sent, marker);
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, scenario.memberStorageId(), marker);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId(), marker);
         assertThat(lost).as("після інциденту видача «Втрачено»").isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 
         incidentFixture.deleteIncident(INCIDENT_ACTOR, sent.getId());
 
         RelocationResponse restored = relocationFixture.findInTransitByDescription(
-                UserRole.OWNER_1, scenario.memberStorageId(), marker);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId(), marker);
         assertThat(restored).isNotNull();
         assertThat(restored.getState()).isEqualTo(RelocationState.CREATED);
 
         RelocationResponse finished = relocationFixture.resolve(
-                UserRole.OWNER_1, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
 
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
@@ -250,7 +250,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
     @Severity(SeverityLevel.NORMAL)
     public void testIncidentOnAttachedCrewDoesNotAutoForwardToFlyPoint() {
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario("crew-inc-att-");
-        refreshRoleSessions(UserRole.OWNER_1);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
 
         String marker = IncidentDataFactory.uniqueDescription();
         Long flyPointId = scenario.flyPoint().getId();
@@ -259,7 +259,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
                 apiExecutor, flyPointId, STOCK_READER, Set.of(resourceId), "fp before incident");
 
         RelocationResponse sent = relocationFixture.createSendWithDescription(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
@@ -268,7 +268,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
         incidentFixture.createIncident(INCIDENT_ACTOR, sent, marker);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, scenario.memberStorageId(), marker);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId(), marker);
         assertThat(lost).as("видачу на прикріплений CREW закрито як «Втрачено»").isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 

@@ -38,7 +38,7 @@ public class EquipmentAssigneeFilterUITest extends BaseUITest {
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         employeeFixture = new EmployeeFixture(testContext, apiExecutor);
         equipmentFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
     }
 
@@ -46,7 +46,7 @@ public class EquipmentAssigneeFilterUITest extends BaseUITest {
     public Object[][] adminAndOwnerRoles() {
         return new Object[][]{
                 {UserRole.ADMIN},
-                {UserRole.OWNER_1}
+                {UserRole.PRIMARY_LOCATION_OWNER}
         };
     }
 

@@ -10,7 +10,7 @@ import com.erp.fixtures.UserFixture;
 import com.erp.models.access.GrantScopeKind;
 import com.erp.models.response.StorageResponse;
 import com.erp.pages.AppSidebarPage;
-import com.erp.pages.OperationHistoryPage;
+import com.erp.pages.OperationHistoryTabsPage;
 import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
@@ -40,7 +40,7 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
     private static final String CARD_ISSUED = "Видано";
     private static final String CARD_PRODUCED = "Вироблено";
     private static final String CARD_USED = "Використано";
-    private static final String CARD_EQUIPMENT_PRODUCED = OperationHistoryPage.EQUIPMENT_PRODUCED_CARD;
+    private static final String CARD_EQUIPMENT_PRODUCED = "Виготовлено";
     private static final String CARD_INV_ADDED = "Додано (Інвентаризація)";
     private static final String CARD_INV_REMOVED = "Видалено (Інвентаризація)";
     private static final String CARD_DEFECT_ADDED = "Виявлено брак";
@@ -51,17 +51,17 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
     @Story("Owner sees all permission-gated summary cards")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            OWNER_1 (alkatras) має sidebar «Виробництво», «Брак», «Видати/Отримати»,
+            динамічний PRIMARY_LOCATION_OWNER має sidebar «Виробництво», «Брак», «Видати/Отримати»,
             «Залишки». На «Історія операцій» (/history) видимі картки:
-            «Отримано», «Видано», «Вироблено», «Використано», «Обладнання (виготовлено)»,
+            «Отримано», «Видано», «Вироблено», «Використано»,
             «Додано (Інвентаризація)», «Видалено (Інвентаризація)»,
-            «Виявлено брак», «Списано брак».
+            «Виявлено брак», «Списано брак». На вкладці «Обладнання» є картка «Виготовлено».
             non-series-production поза scope — картки виробництва залежать лише від production::view.
             """)
     public void ownerSeesDefectAndProductionCards() {
         assertCardsVisibilityForRole(
-                UserRole.OWNER_1,
-                ConfigProvider.getOwner1StorageId(),
+                UserRole.PRIMARY_LOCATION_OWNER,
+                ConfigProvider.getPrimaryTestLocationId(),
                 true,
                 true,
                 true,
@@ -135,13 +135,7 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
         page.close();
         page = browserContext.newPage();
 
-        OperationHistoryPage history = Allure.step("Відкрити «Історія операцій»", () -> {
-            OperationHistoryPage pageObj = new OperationHistoryPage(page).open();
-            assertThat(pageObj.isLoaded())
-                    .as("Сторінка «Історія операцій» має завантажитись для %s", username)
-                    .isTrue();
-            return pageObj;
-        });
+        Allure.step("Відкрити «Історія операцій»", () -> new OperationHistoryTabsPage(page).open());
 
         AppSidebarPage sidebar = new AppSidebarPage(page);
 
@@ -152,25 +146,27 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
             assertDefectNav(sidebar, expectDefectAccess, username);
         });
 
-        OperationHistoryPage historyAfterNav = Allure.step("Повернутись на «Історія операцій» після перевірки навігації", () -> {
-            OperationHistoryPage pageObj = new OperationHistoryPage(page).open();
-            assertThat(pageObj.isLoaded()).isTrue();
-            return pageObj;
-        });
+        OperationHistoryTabsPage historyAfterNav = Allure.step(
+                "Повернутись на «Історія операцій» після перевірки навігації",
+                () -> new OperationHistoryTabsPage(page).open().select(OperationHistoryTabsPage.RESOURCES));
 
         Allure.step("Перевірити видимість summary-карток", () -> {
             assertCard(historyAfterNav, CARD_RECEIVED, expectRelocationAccess);
             assertCard(historyAfterNav, CARD_ISSUED, expectRelocationAccess);
             assertCard(historyAfterNav, CARD_PRODUCED, expectProductionCards);
             assertCard(historyAfterNav, CARD_USED, expectProductionCards);
-            assertEquipmentCard(historyAfterNav, CARD_EQUIPMENT_PRODUCED, expectProductionCards);
             assertCard(historyAfterNav, CARD_INV_ADDED, expectInventoryAccess);
             assertCard(historyAfterNav, CARD_INV_REMOVED, expectInventoryAccess);
             assertCard(historyAfterNav, CARD_DEFECT_ADDED, expectDefectAccess);
             assertCard(historyAfterNav, CARD_DEFECT_REMOVED, expectDefectAccess);
         });
+        historyAfterNav.attachScreenshot("Історія операцій — ресурсні картки");
 
-        historyAfterNav.attachScreenshot(username + " — history cards visibility");
+        Allure.step("Перевірити підсумок виготовленого обладнання на окремій вкладці", () -> {
+            historyAfterNav.select(OperationHistoryTabsPage.EQUIPMENT);
+            assertCard(historyAfterNav, CARD_EQUIPMENT_PRODUCED, true);
+            historyAfterNav.attachScreenshot("Історія операцій — картка виготовлення обладнання");
+        });
     }
 
     private static void assertNav(AppSidebarPage sidebar, String label, boolean expected, String username) {
@@ -186,16 +182,13 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
                 .isEqualTo(expected);
     }
 
-    private static void assertCard(OperationHistoryPage history, String cardTitle, boolean expected) {
-        assertThat(history.isSummaryCardVisible(cardTitle))
-                .as("Картка «%s»", cardTitle)
-                .isEqualTo(expected);
-    }
-
-    private static void assertEquipmentCard(OperationHistoryPage history, String cardTitle, boolean expected) {
-        assertThat(history.isEquipmentSummaryCardVisible(cardTitle))
-                .as("Equipment-картка «%s»", cardTitle)
-                .isEqualTo(expected);
+    private static void assertCard(OperationHistoryTabsPage history, String cardTitle, boolean expected) {
+        var card = com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(history.summaryCard(cardTitle));
+        if (expected) {
+            card.isVisible();
+        } else {
+            card.hasCount(0);
+        }
     }
 
     private void injectUserSession(String username, String password, long selectedStorageId) {

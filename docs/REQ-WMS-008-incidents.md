@@ -50,7 +50,7 @@ Access (`@tk.hasAccessToRelocation`): `business-unit-list::read` на **sender �
 
 - Потрібно: `incident::create` **і** доступ до relocation (BU read на sender **або** recipient).
 - **Обидві сторони** можуть створити інцидент (не лише відправник).
-- Приклад staging/dev: **alkatras** (`OWNER_1`) відправляє на **bar** (`OWNER_2`) — якщо в обох є permission, обидва можуть POST і перевести relocation у LOST.
+- Для рольової перевірки створити дві локації й тимчасових керівників із відповідним грантом на кожну. Відправник і отримувач можуть окремо створити інцидент і перевести своє контрольне переміщення у LOST.
 
 **Фактичний inventory:** при send залишок уже знятий з sender (`take`). Інцидент не робить `put` отримувачу. Історія: `INCIDENT_WRITE_OFF` на sender.
 
@@ -183,8 +183,8 @@ flowchart TD
 
 ### 4.4. Тестові нотатки
 
-- У `CrewFlyPointIncidentTest` актор create/delete часто **ADMIN** (на staging `OWNER_1` може не мати `incident::create`).
-- STORAGE suite (alkatras/bar) використовує `OWNER_1` / `OWNER_2` з permission.
+- `CrewFlyPointIncidentTest` використовує ADMIN для підготовки, створення та видалення інцидентів. Видачу виконує тимчасовий керівник складу.
+- Для STORAGE → STORAGE фікстура створює тестових керівників відправника й отримувача з доступом до переміщення та правом `incident::create`.
 - PD на CREW/FLY не покритий автотестами.
 
 ### 4.5. Пропонований AC-05 (для узгодження з продуктом)
@@ -200,9 +200,9 @@ flowchart TD
 | ID | Шар | Суть |
 |----|-----|------|
 | TC-INC-001…005 | API | Create LOST, recipient stock, no resolve, delete, only CREATED |
-| TC-INC-006 | API | Відправник (alkatras) create → LOST |
+| TC-INC-006 | API | Тимчасовий керівник відправника створює інцидент → LOST |
 | TC-INC-011 | API | WRITE_OFF > sent → 4xx |
-| TC-INC-012 | API | Одержувач (bar) create → LOST |
+| TC-INC-012 | API | Тимчасовий керівник отримувача створює інцидент → LOST |
 | TC-INC-PD-001…008 | API | PD happy / multi / sender delivery / delete |
 | TC-INC-PD-009…010 | API | delivered > sent / negative → 4xx |
 | TC-UI-INC-001…003 | UI | Full loss create/details/delete, history, Lost qty |

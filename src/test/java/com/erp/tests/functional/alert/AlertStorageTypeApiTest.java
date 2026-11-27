@@ -21,10 +21,12 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import io.qameta.allure.Allure;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -37,12 +39,26 @@ public class AlertStorageTypeApiTest extends CrewApiTestBase {
 
     private AlertFixture alertFixture;
     private Long parentId;
+    private final List<AlertFixture.TypedAlertSeed> createdSeeds = new ArrayList<>();
+
+    @AfterMethod(alwaysRun = true)
+    public void cleanupAlertSeeds() {
+        for (AlertFixture.TypedAlertSeed seed : createdSeeds) {
+            alertFixture.deleteAlertForStorage(seed.storage().getId(), UserRole.ADMIN);
+            for (var resource : List.of(seed.alerted(), seed.plain())) {
+                inventoryFixture.removeResourceFromStorage(seed.storage().getId(), resource.getId(), UserRole.ADMIN);
+                assertThat(resourceFixture.deactivate(UserRole.ADMIN, resource.getId()).statusCode())
+                        .as("cleanup resource %s", resource.getId()).isBetween(200, 299);
+            }
+        }
+        createdSeeds.clear();
+    }
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
     public void setupAlertTypeTests() {
         alertFixture = new AlertFixture(testContext, apiExecutor);
         resourceFixture.prepareContext();
-        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         parentId = member.getParent() != null ? member.getParent().getId() : member.getId();
     }
 
@@ -72,6 +88,7 @@ public class AlertStorageTypeApiTest extends CrewApiTestBase {
         AlertFixture.TypedAlertSeed seed = alertFixture.seedAlertForType(
                 storageFixture, resourceFixture, inventoryFixture,
                 parentId, type, AlertFixture.DEFAULT_LIMIT);
+        createdSeeds.add(seed);
 
         assertThat(seed.alert().getId()).as("POST alert id").isNotNull();
         switch (type) {
@@ -97,6 +114,9 @@ public class AlertStorageTypeApiTest extends CrewApiTestBase {
                 .as("GET alerts by storage for type %s must not be empty", type)
                 .isNotNull();
         assertThat(byStorage.getId()).isEqualTo(seed.alert().getId());
+        assertThat(byStorage.getStorage().getId())
+                .as("API returns alerts for the requested location, type=%s", type)
+                .isEqualTo(seed.storage().getId());
         assertThat(byStorage.getResourceAlerts())
                 .as("resourceAlerts for type %s", type)
                 .isNotEmpty();

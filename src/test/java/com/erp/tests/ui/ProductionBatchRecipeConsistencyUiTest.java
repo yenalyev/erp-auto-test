@@ -4,6 +4,9 @@ import com.erp.annotations.TestCaseId;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.erp.data.factories.production.ProductionDataFactory;
+import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
+import com.erp.utils.helpers.ProductionStockAssertions;
+import com.erp.utils.helpers.ProductionBatchAssertions;
 import com.erp.enums.StorageTechnologicalMapMode;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
@@ -39,6 +42,7 @@ import org.testng.annotations.Test;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -54,6 +58,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
 
     private static final double MIN_STOCK = 200.0;
+    private static final DateTimeFormatter BATCH_DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     private final List<Long> createdProductionIds = new ArrayList<>();
     private ProductionFixture productionFixture;
@@ -70,6 +75,8 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
     private StorageResponse otherStorage;
     private TechnologicalMapResponse firstMap;
     private TechnologicalMapResponse secondMap;
+    private TechnologicalMapResponse thirdMap;
+    private TechnologicalMapResponse singleMap;
     private String productName;
     private String groupName;
     private String firstAlternativeName;
@@ -79,17 +86,18 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
         storageFixture = new StorageFixture(testContext, apiExecutor);
+        long parentId = storageFixture.createRootStorage("ui-prd-recipe-parent").getId();
         StorageResponse storage = storageFixture.createProductionStorage(
-                ConfigProvider.getOwner1StorageId(), "ui-prd-recipe-");
+                parentId, "ui-prd-recipe-");
         storageId = storage.getId();
         storageName = storage.getName();
         otherStorage = storageFixture.createProductionStorage(
-                ConfigProvider.getOwner1StorageId(), "ui-prd-recipe-other-");
+                parentId, "ui-prd-recipe-other-");
         userFixture = new UserFixture(testContext, apiExecutor);
         ownerActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
                 List.of(storage, otherStorage));
-        apiExecutor.setSessionForRole(UserRole.OWNER_1, ownerActor.username(), ownerActor.password());
+        apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, ownerActor.username(), ownerActor.password());
         shiftFixture = new ShiftFixture(testContext, apiExecutor);
         shiftId = shiftFixture.create(UserRole.ADMIN, storageId,
                 shiftFixture.uniqueRequest("ui-prd-recipe-")).getId();
@@ -99,9 +107,16 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         techMapFixture = productionFixture.getTechMapFixture();
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
-        firstMap = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
+        techMapFixture.setMode(otherStorage.getId(), StorageTechnologicalMapMode.EDIT_ALLOWED);
+        var sharedRecipe = TechnologicalMapDataFactory.createProductionMapWithAlternativeGroup(
+                techMapFixture.createAltGroupResources(), storageId);
+        sharedRecipe.setStorageIds(Set.of(storageId, otherStorage.getId()));
+        firstMap = techMapFixture.createTechMapWithRequest(UserRole.ADMIN, sharedRecipe);
         trackMapResources(firstMap);
         secondMap = techMapFixture.createAlternateActiveTechMap(UserRole.ADMIN, firstMap);
+        thirdMap = techMapFixture.createAlternateActiveTechMap(UserRole.ADMIN, firstMap);
+        singleMap = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
+        trackMapResources(singleMap);
         productName = firstMap.getOutput().getFirst().getResource().getName().trim();
         groupName = firstMap.getGroups().getFirst().getName();
         firstAlternativeName = firstMap.getGroups().getFirst().getAlternativeResources().stream()
@@ -119,7 +134,7 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
         }
         productionFixture.ensureStockForTechMapInputs(storageId, firstMap, MIN_STOCK);
         productionFixture.ensureStockForTechMapInputs(storageId, secondMap, MIN_STOCK);
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     @AfterMethod(alwaysRun = true)
@@ -150,7 +165,7 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
                 storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
             }
             if (apiExecutor != null) {
-                apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+                apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
             }
             if (userFixture != null) {
                 userFixture.deactivateTrackedUsers();
@@ -159,6 +174,11 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
             return;
         }
         try {
+            for (TechnologicalMapResponse map : new TechnologicalMapResponse[]{thirdMap, singleMap}) {
+                if (map != null) {
+                    techMapFixture.deactivateTechMap(UserRole.ADMIN, map.getId(), storageId);
+                }
+            }
             if (secondMap != null) {
                 techMapFixture.deactivateTechMap(UserRole.ADMIN, secondMap.getId(), storageId);
             }
@@ -189,7 +209,7 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
             storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
         }
         cleanupResources();
-        apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+        apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
         }
@@ -226,9 +246,9 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
 
     @Test(priority = 10)
     @TestCaseId("TC-UI-PROD-BATCH-001")
-    @Story("Non-empty batch locks recipe")
+    @Story("Changing an alternative switches away from the occupied batch")
     @Severity(SeverityLevel.BLOCKER)
-    @Description("Create form: existing batch auto-fills its tech map and alternative, disables both and shows the batch hint.")
+    @Description("Зайнята партія підставляє техкарту й альтернативу. Заміна альтернативи підбирає іншу партію, а старий запис і залишок зберігаються.")
     public void nonEmptyBatchAutofillsAndLocksRecipe() {
         String batch = createAnchor(firstMap);
 
@@ -239,11 +259,31 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
         assertThat(form.getSelectedTechMapLabel()).contains(firstMap.getName());
         assertThat(form.isTechMapDisabled()).isTrue();
         assertThat(form.getSelectedAlternativeResourceLabel(groupName)).contains(firstAlternativeName);
-        assertThat(form.isAlternativeSelectionDisabled(groupName)).isTrue();
+        assertThat(form.isAlternativeSelectionDisabled(groupName)).isFalse();
         assertThat(form.getBatchRecipeHint())
                 .isEqualTo("Техкарту визначено партією " + batch
                         + ", якщо треба використати іншу - вкажіть інший номер партії для цього запису");
         form.attachScreenshot("TC-UI-PROD-BATCH-001 — recipe locked by batch");
+
+        var alternative = firstMap.getGroups().getFirst().getAlternativeResources().stream()
+                .filter(item -> !Boolean.TRUE.equals(item.getIsDefault())).findFirst().orElseThrow();
+        long productId = outputId(firstMap);
+        var oldBatch = ProductionBatchAssertions.captureProducedBatch(apiExecutor, storageId, UserRole.ADMIN,
+                productId, batch, "до зміни альтернативи");
+        form.selectAlternativeResource(groupName, alternative.getResource().getName().trim()).fillAmount("1");
+        String suggested = waitForIndexedBatch(form, productId);
+        assertThat(suggested).isNotEqualTo(batch);
+        assertThat(form.getSelectedTechMapLabel()).contains(firstMap.getName());
+        form.attachScreenshot("TC-UI-PROD-BATCH-001 — інша партія для нової альтернативи");
+
+        var saved = saveProduction(form, firstMap, suggested);
+        assertThat(saved.getInput()).extracting(input -> input.getResource().getId())
+                .contains(alternative.getResource().getId());
+        var original = ProductionBatchAssertions.captureProducedBatch(apiExecutor, storageId, UserRole.ADMIN,
+                productId, batch, "після зміни альтернативи");
+        assertThat(original).isEqualTo(oldBatch);
+        assertThat(ProductionBatchAssertions.captureProducedBatch(apiExecutor, storageId, UserRole.ADMIN,
+                productId, suggested, "нова партія").amount()).isEqualTo(1.0);
     }
 
     @Test(priority = 11)
@@ -308,7 +348,7 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
     public void editFormDisablesTechMapAndBatchNumber() {
         String batch = ProductionDataFactory.uniqueBatchNumber();
         ManufacturingItemResponse anchor = productionFixture.createAs(
-                UserRole.OWNER_1, storageId, firstMap, 1.0, batch);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, firstMap, 1.0, batch);
         createdProductionIds.add(anchor.getId());
 
         ProductionUpdateFormPage form = new ProductionUpdateFormPage(page)
@@ -323,32 +363,28 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
 
     @Test(priority = 30)
     @TestCaseId("TC-UI-PROD-BATCH-006")
-    @Story("Default batch number follows date, location and product")
+    @Story("Default batch number follows date, product and index")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Форма спочатку пропонує номер за датою й локацією, а після вибору продукту додає його до номера.")
+    @Description("Після вибору рецепта форма пропонує номер у форматі дата–ID ресурсу–індекс.")
     public void defaultBatchNumberIncludesSelectedProduct() {
         ProductionCreateFormPage form = new ProductionCreateFormPage(page).open().ensureShiftSelected();
         Locator batchInput = page.locator("label")
                 .filter(new Locator.FilterOptions().setHasText("Номер партії"))
                 .locator("xpath=following-sibling::input[1]").first();
-        String beforeProduct = batchInput.inputValue();
-        long productId = firstMap.getOutput().getFirst().getResource().getId();
-
         assertThat(batchInput.isEnabled()).isTrue();
-        assertThat(beforeProduct).endsWith("-" + storageId);
+        assertThat(batchInput.inputValue()).isBlank();
         form.selectProduct(productName);
-
-        String expected = beforeProduct + "-" + productId;
-        page.waitForCondition(() -> expected.equals(batchInput.inputValue()),
-                new Page.WaitForConditionOptions().setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000L));
-        assertThat(batchInput.inputValue()).isEqualTo(expected);
+        assertThat(form.getBatchNumber()).isBlank();
+        form.selectTechMapById(firstMap.getId());
+        waitForIndexedBatch(form, outputId(firstMap));
+        form.attachScreenshot("TC-UI-PROD-BATCH-006 — дата, ресурс та індекс партії");
     }
 
     @Test(priority = 31)
     @TestCaseId("TC-UI-PROD-BATCH-007")
     @Story("Manually entered batch number survives product selection")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Вибір продукту не замінює номер партії, який керівник локації ввів вручну.")
+    @Description("Вибір продукту й перемикання техкарт не замінюють номер партії, який керівник локації ввів вручну.")
     public void selectingProductKeepsManualBatchNumber() {
         ProductionCreateFormPage form = new ProductionCreateFormPage(page).open().ensureShiftSelected();
         Locator batchInput = page.locator("label")
@@ -361,61 +397,158 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
 
         form.selectProduct(productName);
         assertThat(batchInput.inputValue()).isEqualTo(manualNumber);
+        form.selectTechMapById(firstMap.getId());
+        assertThat(form.getBatchNumber()).isEqualTo(manualNumber);
+        form.selectTechMapById(secondMap.getId());
+        assertThat(form.getBatchNumber()).isEqualTo(manualNumber);
+        form.attachScreenshot("TC-UI-PROD-BATCH-007 — manual number survives map changes");
     }
 
     @Test(priority = 32)
     @TestCaseId("TC-UI-PROD-BATCH-008")
     @Story("Changing date regenerates batch number")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Після зміни дати форма замінює вручну введений номер новим початковим номером.")
+    @Description("Після зміни дати форма замінює ручний номер автоматичним з новою датою, ID ресурсу та індексом.")
     public void changingDateRegeneratesBatchNumber() {
         ProductionCreateFormPage form = openFormForProduct();
-        Locator dateInput = page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText("Дата"))
-                .locator("xpath=following-sibling::input[1]").first();
-        Locator batchInput = page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText("Номер партії"))
-                .locator("xpath=following-sibling::input[1]").first();
-        LocalDate changedDate = LocalDate.parse(dateInput.inputValue()).minusDays(1);
+        form.selectTechMapById(firstMap.getId());
+        LocalDate changedDate = LocalDate.parse(form.getDate()).minusDays(1);
         String manualNumber = "manual-batch-" + System.currentTimeMillis() % 1_000_000;
         form.fillBatchNumber(manualNumber);
-        assertThat(batchInput.inputValue()).isEqualTo(manualNumber);
-
-        dateInput.fill(changedDate.toString());
-
-        long productId = firstMap.getOutput().getFirst().getResource().getId();
-        String expected = changedDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
-                + "-" + storageId + "-" + productId;
-        page.waitForCondition(() -> expected.equals(batchInput.inputValue()),
-                new Page.WaitForConditionOptions().setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000L));
-        assertThat(batchInput.inputValue()).isEqualTo(expected);
+        assertThat(form.getBatchNumber()).isEqualTo(manualNumber);
+        form.fillDate(changedDate.toString());
+        assertThat(form.getDate()).isEqualTo(changedDate.toString());
+        waitForIndexedBatch(form, outputId(firstMap));
+        assertThat(form.getSelectedTechMapLabel()).contains(firstMap.getName());
+        form.attachScreenshot("TC-UI-PROD-BATCH-008 — автономер для нової дати");
     }
 
     @Test(priority = 33)
     @TestCaseId("TC-UI-PROD-BATCH-009")
     @Story("Changing location updates only the suggested batch number")
     @Severity(SeverityLevel.NORMAL)
-    @Description("При зміні робочої локації запропонований номер оновлюється, а власний номер зберігається.")
+    @Description("Зміна робочої локації виключає зайняту партію іншої локації з пропозиції. Ручне значення залишається.")
     public void changingLocationPreservesManualBatchNumber() {
-        new ProductionCreateFormPage(page).open().ensureShiftSelected();
-        Locator batchInput = page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText("Номер партії"))
-                .locator("xpath=following-sibling::input[1]").first();
-        String firstLocationNumber = batchInput.inputValue();
-        assertThat(firstLocationNumber).endsWith("-" + storageId);
+        ProductionCreateFormPage form = openFormForProduct();
+        long productId = outputId(firstMap);
+        String firstLocationNumber = batchPrefix(form, productId) + "91";
+        createAnchor(firstMap, firstLocationNumber, LocalDate.parse(form.getDate()));
+        form.selectTechMapById(firstMap.getId()).waitForBatchNumber(firstLocationNumber);
 
         AppSidebarPage sidebar = new AppSidebarPage(page);
         sidebar.selectWorkspaceByName(otherStorage.getName());
-        String secondLocationNumber = firstLocationNumber.replaceFirst(
-                "-" + storageId + "$", "-" + otherStorage.getId());
-        page.waitForCondition(() -> secondLocationNumber.equals(batchInput.inputValue()),
+        page.waitForCondition(() -> !firstLocationNumber.equals(form.getBatchNumber()),
                 new Page.WaitForConditionOptions().setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000L));
-        assertThat(batchInput.inputValue()).isEqualTo(secondLocationNumber);
+        assertThat(waitForIndexedBatch(form, productId)).isNotEqualTo(firstLocationNumber);
 
         String manualNumber = "manual-location-" + System.currentTimeMillis() % 1_000_000;
-        batchInput.fill(manualNumber);
+        form.fillBatchNumber(manualNumber);
         sidebar.selectWorkspaceByName(storageName);
-        assertThat(batchInput.inputValue()).isEqualTo(manualNumber);
+        assertThat(form.getBatchNumber()).isEqualTo(manualNumber);
+        attachScreenshot("TC-UI-PROD-BATCH-009 — location preserves manual number");
+    }
+
+    @Test(priority = 34)
+    @TestCaseId("TC-UI-PROD-BATCH-010")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Для трьох карт існують окремі індексні партії. А→Б→В→А повертає номер відповідного збереженого рецепта.")
+    public void switchingTechMapsReplacesSuffixWithoutAccumulation() {
+        ProductionCreateFormPage form = openFormForProduct();
+        String prefix = batchPrefix(form, outputId(firstMap));
+        Map<Long, String> expectedByMap = Map.of(
+                firstMap.getId(), prefix + "101",
+                secondMap.getId(), prefix + "102",
+                thirdMap.getId(), prefix + "103");
+        LocalDate date = LocalDate.parse(form.getDate());
+        for (TechnologicalMapResponse map : List.of(firstMap, secondMap, thirdMap)) {
+            createAnchor(map, expectedByMap.get(map.getId()), date);
+        }
+        for (TechnologicalMapResponse map : List.of(firstMap, secondMap, thirdMap, firstMap, firstMap)) {
+            String expected = expectedByMap.get(map.getId());
+            form.selectTechMapById(map.getId()).waitForBatchNumber(expected);
+            assertThat(form.getBatchNumber()).isEqualTo(expected);
+        }
+        form.attachScreenshot("TC-UI-PROD-BATCH-010 — своя партія для кожної техкарти");
+    }
+
+    @Test(priority = 35)
+    @TestCaseId("TC-UI-PROD-BATCH-011")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Через UI зберегти А і Б за одну дату з різними індексами. GET підтверджує записи, партії та точне списання. Повтор А додається в його партію.")
+    public void twoTechMapsOnSameDayPersistSeparateBatches() {
+        long outputId = firstMap.getOutput().getFirst().getResource().getId();
+        var before = ProductionStockAssertions.capture(apiExecutor, storageId, UserRole.ADMIN,
+                createdResourceIds, "до трьох виготовлень");
+        var otherBefore = ProductionStockAssertions.capture(apiExecutor, otherStorage.getId(), UserRole.ADMIN,
+                createdResourceIds, "інша локація до виготовлень");
+        List<ManufacturingItemResponse> saved = new ArrayList<>();
+        for (TechnologicalMapResponse map : List.of(firstMap, secondMap, firstMap)) {
+            ProductionCreateFormPage form = openFormForProduct().selectTechMapById(map.getId()).fillAmount("1");
+            String suggested = waitForIndexedBatch(form, outputId);
+            form.attachScreenshot("TC-UI-PROD-BATCH-011 — before save " + map.getId());
+            saved.add(saveProduction(form, map, suggested));
+        }
+        assertThat(saved.get(0).getBatchNumber()).isNotEqualTo(saved.get(1).getBatchNumber())
+                .isEqualTo(saved.get(2).getBatchNumber());
+        assertThat(ProductionBatchAssertions.captureProducedBatch(apiExecutor, storageId, UserRole.ADMIN,
+                outputId, saved.get(0).getBatchNumber(), "партія А").amount()).isEqualTo(2.0);
+        assertThat(ProductionBatchAssertions.captureProducedBatch(apiExecutor, storageId, UserRole.ADMIN,
+                outputId, saved.get(1).getBatchNumber(), "партія Б").amount()).isEqualTo(1.0);
+        var after = ProductionStockAssertions.capture(apiExecutor, storageId, UserRole.ADMIN,
+                createdResourceIds, "після виготовлень");
+        Map<Long, Double> deltas = new java.util.LinkedHashMap<>();
+        createdResourceIds.forEach(id -> deltas.put(id, 0.0));
+        saved.forEach(item -> item.getInput().forEach(input ->
+                deltas.merge(input.getResource().getId(), -input.getTotalAmount(), Double::sum)));
+        deltas.put(outputId, 3.0);
+        ProductionStockAssertions.assertDelta(before, after, deltas, outputId);
+        var otherAfter = ProductionStockAssertions.capture(apiExecutor, otherStorage.getId(), UserRole.ADMIN,
+                createdResourceIds, "інша локація після виготовлень");
+        assertThat(otherAfter.amounts()).isEqualTo(otherBefore.amounts());
+    }
+
+    @Test(priority = 36)
+    @TestCaseId("TC-UI-PROD-BATCH-012")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Перехід між продуктами з кількома та однією картою оновлює ID ресурсу в автоматичному номері.")
+    public void singleTechMapAndProductChangeKeepCorrectNumber() {
+        ProductionCreateFormPage form = openFormForProduct().selectTechMapById(firstMap.getId());
+        waitForIndexedBatch(form, outputId(firstMap));
+        form.selectProduct(singleMap.getOutput().getFirst().getResource().getName());
+        waitForIndexedBatch(form, outputId(singleMap));
+        form.selectProduct(productName).selectTechMapById(secondMap.getId());
+        waitForIndexedBatch(form, outputId(secondMap));
+        form.attachScreenshot("TC-UI-PROD-BATCH-012 — номер для поточного продукту");
+    }
+
+    private static long outputId(TechnologicalMapResponse map) {
+        return map.getOutput().getFirst().getResource().getId();
+    }
+
+    private static String batchPrefix(ProductionCreateFormPage form, long productId) {
+        return LocalDate.parse(form.getDate()).format(BATCH_DATE) + "-" + productId + "-";
+    }
+
+    private String waitForIndexedBatch(ProductionCreateFormPage form, long productId) {
+        Pattern indexedBatch = Pattern.compile(Pattern.quote(batchPrefix(form, productId)) + "[1-9][0-9]{0,8}");
+        page.waitForCondition(() -> indexedBatch.matcher(form.getBatchNumber()).matches(),
+                new Page.WaitForConditionOptions().setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000L));
+        return form.getBatchNumber();
+    }
+
+    private ManufacturingItemResponse saveProduction(ProductionCreateFormPage form, TechnologicalMapResponse map,
+                                                       String batchNumber) {
+        var response = form.submitAndCapture();
+        assertThat(response.ok()).as(response.text()).isTrue();
+        List<ManufacturingItemResponse> items = io.restassured.path.json.JsonPath.from(response.text())
+                .getList("", ManufacturingItemResponse.class);
+        items.forEach(item -> createdProductionIds.add(item.getId()));
+        assertThat(items).hasSize(1);
+        ManufacturingItemResponse saved = productionFixture.getById(UserRole.ADMIN, items.getFirst().getId(), storageId);
+        assertThat(saved.getBatchNumber()).isEqualTo(batchNumber);
+        assertThat(saved.getTechnologicalMap().getId()).isEqualTo(map.getId());
+        assertThat(saved.getProduct().getId()).isEqualTo(outputId(map));
+        return saved;
     }
 
     private ProductionCreateFormPage openFormForProduct() {
@@ -426,26 +559,18 @@ public class ProductionBatchRecipeConsistencyUiTest extends BaseUITest {
 
     private String createAnchor(TechnologicalMapResponse map) {
         String batch = ProductionDataFactory.uniqueBatchNumber();
-        ManufacturingItemResponse anchor = productionFixture.createAs(
-                UserRole.OWNER_1, storageId, map, 1.0, batch);
-        createdProductionIds.add(anchor.getId());
+        createAnchor(map, batch, LocalDate.now());
         return batch;
     }
 
+    private void createAnchor(TechnologicalMapResponse map, String batch, LocalDate date) {
+        ManufacturingItemResponse anchor = productionFixture.createAs(
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, map, 1.0, batch, date);
+        createdProductionIds.add(anchor.getId());
+    }
+
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        String username = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.username() : role.getUsername();
-        String password = role == UserRole.OWNER_1 && ownerActor != null
-                ? ownerActor.password() : role.getPassword();
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(username, password);
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');"
-                        + "localStorage.setItem('selectedStorageId:" + username
-                        + "', '" + selectedStorageId + "');");
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectWorkspaceView(role, selectedStorageId);
     }
 }

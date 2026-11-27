@@ -40,8 +40,8 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
 
     private IncidentFixture incidentFixture;
     private InventoryFixture inventoryFixture;
-    private Long owner1Storage;
-    private Long owner2Storage;
+    private Long primaryTestLocation;
+    private Long secondaryTestLocation;
     private Long resourceId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
@@ -49,8 +49,8 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
         incidentFixture = new IncidentFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         incidentFixture.prepareContext();
-        owner1Storage = ConfigProvider.getOwner1StorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
     }
 
@@ -62,29 +62,29 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
         String marker = IncidentDataFactory.uniqueDescription();
         double amount = 3.0;
 
-        double senderIncidentBefore = incidentSummaryAmount(owner1Storage, resourceId, UserRole.OWNER_1);
-        double recipientIncidentBefore = incidentSummaryAmount(owner2Storage, resourceId, UserRole.OWNER_2);
+        double senderIncidentBefore = incidentSummaryAmount(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
+        double recipientIncidentBefore = incidentSummaryAmount(secondaryTestLocation, resourceId, UserRole.SECONDARY_LOCATION_OWNER);
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, amount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, amount, marker);
 
-        incidentFixture.createIncident(UserRole.OWNER_1, sent, marker);
+        incidentFixture.createIncident(UserRole.PRIMARY_LOCATION_OWNER, sent, marker);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(lost).as("Relocation appears in LOST journal").isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
         assertThat(incident.getRelocationId()).isEqualTo(sent.getId());
         assertThat(incident.getDescription()).isEqualTo(marker);
         assertThat(incident.getResources()).isNotEmpty();
         assertThat(incident.getResources().getFirst().getOperation())
                 .isEqualTo(IncidentResourceOperation.WRITE_OFF);
-        assertThat(incident.getResources().getFirst().getStorageId()).isEqualTo(owner1Storage);
+        assertThat(incident.getResources().getFirst().getStorageId()).isEqualTo(primaryTestLocation);
         assertThat(incident.getResources().getFirst().getResourceId()).isEqualTo(resourceId);
 
-        Response senderHistory = inventoryFixture.getOperationHistoryToday(owner1Storage, UserRole.OWNER_1);
+        Response senderHistory = inventoryFixture.getOperationHistoryToday(primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(senderHistory.statusCode()).isEqualTo(200);
         assertThat(senderHistory.getBody().asString())
                 .as("INCIDENT_WRITE_OFF must appear in sender operation history")
@@ -93,7 +93,7 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
                 .as("Sender totalIncidentResources must increase by write-off amount")
                 .isCloseTo(amount, within(0.01));
 
-        assertThat(incidentSummaryAmount(owner2Storage, resourceId, UserRole.OWNER_2))
+        assertThat(incidentSummaryAmount(secondaryTestLocation, resourceId, UserRole.SECONDARY_LOCATION_OWNER))
                 .as("Recipient history must not get INCIDENT_WRITE_OFF for this loss")
                 .isCloseTo(recipientIncidentBefore, within(0.01));
     }
@@ -108,16 +108,16 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
         Set<Long> tracked = Set.of(resourceId);
 
         ProductionStockAssertions.StockSnapshot beforeRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ДО incident");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ДО incident");
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, amount, marker);
-        incidentFixture.createIncident(UserRole.OWNER_1, sent, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, amount, marker);
+        incidentFixture.createIncident(UserRole.PRIMARY_LOCATION_OWNER, sent, marker);
 
         ProductionStockAssertions.StockSnapshot afterRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ПІСЛЯ incident");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ПІСЛЯ incident");
         RelocationStockAssertions.assertUnchanged(
-                beforeRecipient, afterRecipient, owner2Storage, resourceId,
+                beforeRecipient, afterRecipient, secondaryTestLocation, resourceId,
                 "recipient must not receive cargo after incident");
     }
 
@@ -128,8 +128,8 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
     public void resolveLostRelocationIsRejected() {
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 1.0, marker);
-        incidentFixture.createIncident(UserRole.OWNER_1, sent, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 1.0, marker);
+        incidentFixture.createIncident(UserRole.PRIMARY_LOCATION_OWNER, sent, marker);
 
         RelocationUpdateRequest resolveRequest = RelocationUpdateRequest.builder()
                 .state(RelocationState.FINISHED)
@@ -137,7 +137,7 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
                 .description("must fail on LOST")
                 .build();
         Response response = apiExecutor.executeRelocationResolve(
-                sent.getId(), owner2Storage, resolveRequest, UserRole.OWNER_2);
+                sent.getId(), secondaryTestLocation, resolveRequest, UserRole.SECONDARY_LOCATION_OWNER);
 
         assertThat(response.statusCode())
                 .as("Resolve on LOST must be rejected")
@@ -152,16 +152,16 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
         String marker = IncidentDataFactory.uniqueDescription();
         double amount = 1.0;
 
-        double incidentBefore = incidentSummaryAmount(owner1Storage, resourceId, UserRole.OWNER_1);
+        double incidentBefore = incidentSummaryAmount(primaryTestLocation, resourceId, UserRole.PRIMARY_LOCATION_OWNER);
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, amount, marker);
-        incidentFixture.createIncident(UserRole.OWNER_1, sent, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, amount, marker);
+        incidentFixture.createIncident(UserRole.PRIMARY_LOCATION_OWNER, sent, marker);
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
         assertThat(incident.getDescription()).contains(marker);
 
-        Response historyAfterCreate = inventoryFixture.getOperationHistoryToday(owner1Storage, UserRole.OWNER_1);
+        Response historyAfterCreate = inventoryFixture.getOperationHistoryToday(primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(historyAfterCreate.statusCode()).isEqualTo(200);
         assertThat(historyAfterCreate.getBody().asString())
                 .as("History must record INCIDENT_WRITE_OFF after create")
@@ -170,19 +170,19 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
                 .as("totalIncidentResources must increase by write-off amount")
                 .isCloseTo(amount, within(0.01));
 
-        incidentFixture.deleteIncident(UserRole.OWNER_1, sent.getId());
+        incidentFixture.deleteIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
 
         Response getAfterDelete = apiExecutor.execute(
-                ApiEndpointDefinition.INCIDENT_GET_BY_RELOCATION, UserRole.OWNER_1, null,
+                ApiEndpointDefinition.INCIDENT_GET_BY_RELOCATION, UserRole.PRIMARY_LOCATION_OWNER, null,
                 String.valueOf(sent.getId()));
         assertThat(getAfterDelete.statusCode()).isEqualTo(404);
 
         RelocationResponse inTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(inTransit).as("After delete relocation returns to CREATED / in-transit").isNotNull();
         assertThat(inTransit.getState()).isEqualTo(RelocationState.CREATED);
 
-        Response historyAfterDelete = inventoryFixture.getOperationHistoryToday(owner1Storage, UserRole.OWNER_1);
+        Response historyAfterDelete = inventoryFixture.getOperationHistoryToday(primaryTestLocation, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(historyAfterDelete.statusCode()).isEqualTo(200);
         assertThat(incidentSummaryAmount(historyAfterDelete, resourceId))
                 .as("Delete must clear this incident from totalIncidentResources")
@@ -217,12 +217,12 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
     public void createIncidentOnFinishedIsRejected() {
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 1.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 1.0, marker);
         incidentFixture.relocation().resolve(
-                UserRole.OWNER_2, sent.getId(), owner2Storage, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         Response response = apiExecutor.executeIncidentCreate(
-                IncidentDataFactory.buildFullCargoLoss(sent, marker), UserRole.OWNER_1);
+                IncidentDataFactory.buildFullCargoLoss(sent, marker), UserRole.PRIMARY_LOCATION_OWNER);
 
         assertThat(response.statusCode())
                 .as("Create incident on FINISHED must fail")
@@ -231,35 +231,35 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
 
     @Test
     @TestCaseId("TC-INC-006")
-    @Story("BC-INC-40: sender (alkatras/OWNER_1) creates incident → LOST")
+    @Story("BC-INC-40: sender (PRIMARY_LOCATION_OWNER) creates incident → LOST")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Staging/dev: alkatras (OWNER_1) → bar (OWNER_2). Обидва мають incident::create.
+            Staging/dev: динамічний PRIMARY_LOCATION_OWNER → динамічний SECONDARY_LOCATION_OWNER. Обидва мають incident::create.
             Відправник створює повну втрату на своєму send → HTTP 200, relocation → LOST
             (фактично автоматичне завершення переміщення як «Втрачено», resolve недоступний).
             """)
     public void ownerCanCreateIncident() {
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 1.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 1.0, marker);
         Response response = apiExecutor.executeIncidentCreate(
-                IncidentDataFactory.buildFullCargoLoss(sent, marker), UserRole.OWNER_1);
+                IncidentDataFactory.buildFullCargoLoss(sent, marker), UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(response.statusCode())
-                .as("Sender (OWNER_1/alkatras) can create incident")
+                .as("Sender (PRIMARY_LOCATION_OWNER) can create incident")
                 .isEqualTo(200);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(lost).as("After sender incident relocation is LOST").isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
     }
 
     @Test
     @TestCaseId("TC-INC-012")
-    @Story("BC-INC-41: recipient (bar/OWNER_2) creates incident → LOST")
+    @Story("BC-INC-41: the generated recipient owner creates an incident → LOST")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Staging/dev: alkatras (OWNER_1) відправляє на bar (OWNER_2).
+            Staging/dev: динамічний PRIMARY_LOCATION_OWNER відправляє на динамічного SECONDARY_LOCATION_OWNER.
             Одержувач з incident::create і доступом до relocation (hasAccessToRelocation)
             створює повну втрату → HTTP 200, relocation → LOST
             (так само «автозавершення» переміщення через інцидент).
@@ -267,21 +267,21 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
     public void recipientCanCreateIncidentAndTerminatesAsLost() {
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, 1.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, 1.0, marker);
 
         Response response = apiExecutor.executeIncidentCreate(
-                IncidentDataFactory.buildFullCargoLoss(sent, marker), UserRole.OWNER_2);
+                IncidentDataFactory.buildFullCargoLoss(sent, marker), UserRole.SECONDARY_LOCATION_OWNER);
         assertThat(response.statusCode())
-                .as("Recipient (OWNER_2/bar) can create incident on incoming relocation")
+                .as("The generated recipient owner can create an incident on the incoming relocation")
                 .isEqualTo(200);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_2, owner2Storage, marker);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation, marker);
         assertThat(lost).as("After recipient incident relocation is LOST").isNotNull();
         assertThat(lost.getState()).isEqualTo(RelocationState.LOST);
 
         RelocationResponse stillInTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(stillInTransit).as("Must not remain CREATED after incident").isNull();
     }
 
@@ -304,33 +304,33 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
         Set<Long> tracked = Set.of(resourceId);
 
         ProductionStockAssertions.StockSnapshot beforeRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ДО exceeding WRITE_OFF");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ДО exceeding WRITE_OFF");
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId, sentAmount, marker);
 
         Response response = incidentFixture.createIncidentRaw(
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 IncidentDataFactory.buildWriteOff(
-                        sent.getId(), owner1Storage, resourceId, writeOffAmount, marker));
+                        sent.getId(), primaryTestLocation, resourceId, writeOffAmount, marker));
 
         assertThat(response.statusCode())
                 .as("WRITE_OFF > sent must be rejected")
                 .isGreaterThanOrEqualTo(400);
 
         RelocationResponse stillInTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(stillInTransit).as("Relocation stays CREATED after rejected WRITE_OFF").isNotNull();
         assertThat(stillInTransit.getState()).isEqualTo(RelocationState.CREATED);
 
         RelocationResponse lost = incidentFixture.findLostByDescription(
-                UserRole.OWNER_1, owner1Storage, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, marker);
         assertThat(lost).as("Must not appear in LOST after rejected WRITE_OFF").isNull();
 
         ProductionStockAssertions.StockSnapshot afterRecipient = RelocationStockAssertions.capture(
-                apiExecutor, owner2Storage, UserRole.OWNER_2, tracked, "ПІСЛЯ rejected WRITE_OFF");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, tracked, "ПІСЛЯ rejected WRITE_OFF");
         RelocationStockAssertions.assertUnchanged(
-                beforeRecipient, afterRecipient, owner2Storage, resourceId,
+                beforeRecipient, afterRecipient, secondaryTestLocation, resourceId,
                 "rejected WRITE_OFF must not change recipient inventory");
     }
 }

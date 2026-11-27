@@ -45,7 +45,7 @@ public class TechnologicalMapValidationTest extends BaseFunctionalTest {
     public void setupTechnologicalMapValidationTest() {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
         resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         SchemaRegistry.logSchemaCoverage();
 
@@ -65,7 +65,7 @@ public class TechnologicalMapValidationTest extends BaseFunctionalTest {
     @Step("Деактивувати техкарту після update-тесту")
     public void cleanupCreatedTechMap() {
         if (techMapForCleanup != null && techMapFixture != null && storageId != null) {
-            techMapFixture.deactivateTechMap(UserRole.OWNER_1, techMapForCleanup.getId(), storageId);
+            techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, techMapForCleanup.getId(), storageId);
             techMapForCleanup = null;
         }
     }
@@ -114,7 +114,7 @@ public class TechnologicalMapValidationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testCannotUpdateTechMapWithInputOutputOverlap() {
         TechnologicalMapResponse source = Allure.step("Arrange: створити валідну техкарту", () ->
-                techMapFixture.createTechMapAs(UserRole.OWNER_1, storageId));
+                techMapFixture.createTechMapAs(UserRole.PRIMARY_LOCATION_OWNER, storageId));
         techMapForCleanup = source;
 
         TechnologicalMapRequest updateRequest = Allure.step(
@@ -123,10 +123,10 @@ public class TechnologicalMapValidationTest extends BaseFunctionalTest {
 
         String overlappingResourceName = source.getInput().getFirst().getResource().getName();
 
-        Response response = Allure.step("OWNER_1: PUT update with input/output overlap", () ->
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: PUT update with input/output overlap", () ->
                 apiExecutor.execute(
                         ApiEndpointDefinition.TECH_MAP_UPDATE_NAME,
-                        UserRole.OWNER_1,
+                        UserRole.PRIMARY_LOCATION_OWNER,
                         updateRequest,
                         String.valueOf(source.getId())));
 
@@ -154,8 +154,8 @@ public class TechnologicalMapValidationTest extends BaseFunctionalTest {
     private void assertCreateRejectedWithOverlap(TechnologicalMapRequest request, String overlappingResourceName) {
         long countBefore = techMapFixture.countTechMapsByName(storageId, UserRole.ADMIN, request.getName());
 
-        Response response = Allure.step("OWNER_1: POST create with input/output overlap", () ->
-                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.OWNER_1, request));
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: POST create with input/output overlap", () ->
+                apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.PRIMARY_LOCATION_OWNER, request));
 
         Allure.step("Validate rejection", () ->
                 techMapFixture.assertInputOutputOverlapRejection(response, overlappingResourceName));

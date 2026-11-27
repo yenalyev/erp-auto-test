@@ -2,12 +2,30 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "AssemblyReadinessResponse",
   "type": "object",
-  "required": ["technologicalMapId", "technologicalMapName", "productName", "unit", "components"],
+  "required": ["technologicalMapId", "technologicalMapName", "components"],
+  "anyOf": [{"required": ["outputs"]}, {"required": ["productName", "unit"]}],
   "properties": {
     "technologicalMapId": { "type": "integer" },
     "technologicalMapName": { "type": "string" },
     "productName": { "type": "string" },
     "unit": { "type": "string" },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["resource", "unit", "amountPerRun"],
+        "properties": {
+          "resource": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {"id": {"type": "integer"}, "name": {"type": "string"}}
+          },
+          "unit": {"type": "string"},
+          "amountPerRun": {"type": "number"}
+        }
+      }
+    },
     "components": {
       "type": "array",
       "items": { "$ref": "assembly-readiness-component-schema.json" }

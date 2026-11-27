@@ -1,7 +1,6 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
-import com.erp.enums.UserRole;
 import com.erp.fixtures.InventoryNameFilterFixture;
 import com.erp.pages.InventoryNameFilterPage;
 import com.erp.utils.assertions.InventoryProcessExcelAssertions;
@@ -14,7 +13,7 @@ import java.util.*;
 @Epic("Inventory")
 @Feature("REQ-INV-NAME")
 @Story("Інвентаризація → Закриті — пошук та Excel у браузері")
-public class InventoryNameFilterUiTest extends BaseUITest {
+public class InventoryNameFilterUiTest extends ScopedInventoryHistoryUiTestBase {
     private InventoryNameFilterFixture data;
     @BeforeClass(alwaysRun = true)
     @Override
@@ -22,6 +21,7 @@ public class InventoryNameFilterUiTest extends BaseUITest {
         super.baseTestClassSetup();
         data = new InventoryNameFilterFixture(testContext, apiExecutor);
         data.arrange();
+        prepareHistoryViewer();
     }
     @AfterMethod(alwaysRun = true)
     public void unchanged() { if (data != null) data.assertUnchanged(); }
@@ -82,8 +82,7 @@ public class InventoryNameFilterUiTest extends BaseUITest {
     }
 
     private InventoryNameFilterPage open() {
-        injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
-        injectWorkspaceView(UserRole.ADMIN, data.storage.getId());
+        enterHistoryWorkspace(data.storage.getId());
         return new InventoryNameFilterPage(page).open()
                 .expectProcesses(data.mixed.getId(), data.cableOnly.getId(), data.manual.getId(), data.rejected.getId());
     }

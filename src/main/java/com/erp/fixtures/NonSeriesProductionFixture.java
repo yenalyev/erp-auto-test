@@ -43,12 +43,12 @@ public class NonSeriesProductionFixture extends BaseFixture {
             return;
         }
 
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         ResourceResponse resource = resolveResourceForStorage(storageId);
 
         RelocationStockSeeder.receiveFromSupplier(
                 apiExecutor,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 storageId,
                 Map.of(resource.getId(), DEFAULT_SEEDED_STOCK));
 
@@ -70,7 +70,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
     private ResourceResponse resolveResourceForStorage(Long storageId) {
         Response invResponse = apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_INVENTORY_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 String.valueOf(storageId));
         List<StorageItemResponse> items = DatabaseIntegrityValidator.extractList(
                 invResponse, StorageItemResponse.class);
@@ -103,7 +103,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
         double toAdd = minimum - current;
         RelocationStockSeeder.receiveFromSupplier(
                 apiExecutor,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 storageId,
                 Map.of(resourceId, toAdd));
         double after = getResourceStock(storageId, resourceId);
@@ -113,9 +113,14 @@ public class NonSeriesProductionFixture extends BaseFixture {
 
     @Step("API: GET non-series production /{id}?storageId={storageId}")
     public NonSeriesProductionResponse getById(Long id, Long storageId) {
+        return getById(UserRole.PRIMARY_LOCATION_OWNER, id, storageId);
+    }
+
+    @Step("API: GET non-series production /{id}?storageId={storageId} як {role}")
+    public NonSeriesProductionResponse getById(UserRole role, Long id, Long storageId) {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_BY_ID,
-                UserRole.OWNER_1,
+                role,
                 null,
                 String.valueOf(id),
                 String.valueOf(storageId));
@@ -136,7 +141,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
                                                 double productAmount,
                                                 Long resourceId,
                                                 double resourceAmountPerUnit) {
-        return createAs(role, ConfigProvider.getOwner1StorageId(), status, product,
+        return createAs(role, ConfigProvider.getPrimaryTestLocationId(), status, product,
                 productAmount, resourceId, resourceAmountPerUnit);
     }
 
@@ -219,6 +224,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
                 .end(source.getEnd())
                 .workerQty(source.getWorkerQty())
                 .product(source.getProduct())
+                .productKind(source.getProductKind())
                 .amount(source.getAmount())
                 .description(source.getDescription())
                 .status(source.getStatus())
@@ -228,15 +234,20 @@ public class NonSeriesProductionFixture extends BaseFixture {
 
     @Step("API: Отримати залишок ресурсу {resourceId} на складі {storageId}")
     public double getResourceStock(Long storageId, Long resourceId) {
+        return getResourceStock(UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId);
+    }
+
+    @Step("API: залишок ресурсу {resourceId} на локації {storageId} як {role}")
+    public double getResourceStock(UserRole role, Long storageId, Long resourceId) {
         return com.erp.utils.helpers.ProductionStockAssertions.resourceStockExact(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceId);
+                apiExecutor, storageId, role, resourceId);
     }
 
     @Step("API: Знімок залишків усіх ресурсів на складі {storageId}")
     public Map<Long, Double> getInventorySnapshot(Long storageId) {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_INVENTORY_GET,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 String.valueOf(storageId));
         List<StorageItemResponse> items = DatabaseIntegrityValidator.extractList(
                 response, StorageItemResponse.class);
@@ -261,7 +272,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
 
     @Step("API: Знайти несерійне виробництво за назвою «{product}»")
     public NonSeriesProductionResponse findByProduct(String product) {
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         NonSeriesProductionQuery query = NonSeriesProductionQuery.builder()
                 .storageId(storageId)
                 .productSearch(product)
@@ -278,7 +289,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
     public List<NonSeriesProductionResponse> getList(NonSeriesProductionQuery query) {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_ALL,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 query.toListQueryParams());
         validateSuccess(response, "Get non-series production list");
 
@@ -289,7 +300,7 @@ public class NonSeriesProductionFixture extends BaseFixture {
     public BigDecimal getTotalAmount(NonSeriesProductionQuery query) {
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.NON_SERIES_PRODUCTION_GET_TOTAL,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 query.toTotalQueryParams());
         validateSuccess(response, "Get non-series production total");
 

@@ -12,8 +12,7 @@ public class CommercialDocumentPage extends BasePage {
     public CommercialDocumentPage(Page page) { super(page); }
 
     public void open() {
-        navigateTo(ConfigProvider.getBaseUrl() + "/virtual-storage", "Облік надходжень");
-        new AppSidebarPage(page).openGroup("Облік надходжень");
+        navigateTo(ConfigProvider.getBaseUrl() + "/oblik", "Облік надходжень");
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions()
                 .setName("Комерційні документи").setExact(true)).click();
         addButton().click();
@@ -71,8 +70,8 @@ public class CommercialDocumentPage extends BasePage {
         assertThat(dialog().getByRole(AriaRole.HEADING)).containsText(number);
     }
 
-    public Response submit(Long storageId) {
-        String path = ApiEndpointDefinition.COMMERCIAL_DOCUMENT_CREATE.getPath(storageId);
+    public Response submit() {
+        String path = ApiEndpointDefinition.COMMERCIAL_DOCUMENT_CREATE.getPath();
         Response response = page.waitForResponse(r -> r.request().method().equals("POST")
                 && r.url().endsWith(path), () -> save().click());
         return response;

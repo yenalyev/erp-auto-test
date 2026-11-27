@@ -61,7 +61,7 @@ public class NotificationEscapingTest extends BaseFunctionalTest {
     private AlertFixture alertFixture;
     private DefectFixture defectFixture;
 
-    private Long owner1StorageId;
+    private Long primaryTestLocationId;
     private Long resourceId;
     private final List<Integer> recipientIds = new ArrayList<>();
     private final List<Long> storageIds = new ArrayList<>();
@@ -79,7 +79,7 @@ public class NotificationEscapingTest extends BaseFunctionalTest {
         relocationFixture.prepareContext();
         resourceFixture.prepareContext();
 
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
         ResourceResponse resource = resourceFixture.createUniqueResource("notif-esc-res-");
         resourceId = resource.getId();
         testContext.set(ContextKey.RELOCATION_RESOURCE_ID, resourceId);
@@ -218,7 +218,7 @@ public class NotificationEscapingTest extends BaseFunctionalTest {
     }
 
     private StorageResponse createStorageWithName(String name) {
-        Long parentId = owner1StorageId;
+        Long parentId = primaryTestLocationId;
         StorageRequest request = StorageDataFactory.childStorage(parentId)
                 .name(name)
                 .alias(StorageDataFactory.shortAlias())

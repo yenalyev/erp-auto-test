@@ -168,8 +168,8 @@ public class GlobalTestContext implements TestContext {
             case DYNAMIC_TECH_MAP -> dynamicTechnologicalMap;
             case DYNAMIC_TECH_MAP_ID -> dynamicTechnologicalMapId;
             case DYNAMIC_TECH_MAP_NEW_NAME -> dynamicTechnologicalMapNewName;
-            case OWNER_1_STORAGE_ID -> ConfigProvider.getOwner1StorageId();
-            case OWNER_2_STORAGE_ID -> ConfigProvider.getOwner2StorageId();
+            case PRIMARY_TEST_LOCATION_ID -> ConfigProvider.getPrimaryTestLocationId();
+            case SECONDARY_TEST_LOCATION_ID -> ConfigProvider.getSecondaryTestLocationId();
             case OWNER_INCORRECT_STORAGE_ID -> ConfigProvider.getIncorrectStorageId();
             case DYNAMIC_PRODUCTIONS ->  dynamicProductionList;
             case DYNAMIC_STORAGE -> dynamicStorage;

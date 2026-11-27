@@ -145,6 +145,8 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
                 try {
                     int status = resourceFixture.deactivate(UserRole.ADMIN, resource.getId()).statusCode();
                     if (status < 200 || status >= 300) throw new IllegalStateException("Resource cleanup HTTP " + status);
+                    if (!Boolean.FALSE.equals(resourceFixture.getById(UserRole.ADMIN, resource.getId()).getActive()))
+                        throw new IllegalStateException("Resource remains active after cleanup: " + resource.getId());
                 } catch (Exception ex) { if (failure == null) failure = ex; else failure.addSuppressed(ex); }
             }
         }

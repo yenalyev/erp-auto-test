@@ -54,7 +54,7 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
     }
 
     @DataProvider public Object[][] roles() {
-        return new Object[][]{{UserRole.ADMIN}, {UserRole.OWNER_1}};
+        return new Object[][]{{UserRole.ADMIN}, {UserRole.PRIMARY_LOCATION_OWNER}};
     }
 
     @Test(dataProvider = "roles") @TestCaseId("TC-TM-CAT-UI-001")
@@ -62,10 +62,10 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
     public void singleCategoryFiltersOutput(UserRole role) {
         var list = open(role);
         assertThat(list.categoryFilter()).isVisible();
-        assertThat(list.categoryFilter()).hasText("Категорії");
+        assertThat(list.categoryFilter().locator("input")).hasAttribute("placeholder", "Категорії");
         assertThat(categoryIdsInUrl()).isEmpty();
         rows(f.a, f.b, f.parentMap, f.multi);
-        list.toggleProductCategory(f.categoryA.getId());
+        list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
         list.attachScreenshot("TC-TM-CAT-UI-001 — category A — " + role);
         rows(f.a, f.multi);
         assertThat(categoryIdsInUrl()).containsExactly(f.categoryA.getId());
@@ -75,27 +75,28 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
     @Description("Кілька категорій об'єднують результати без дублів; повторний клік прибирає категорію, Скинути вибір відновлює список і прибирає category з URL.")
     public void multipleSelectionToggleAndClear() {
         var list = open(UserRole.ADMIN);
-        list.toggleProductCategory(f.categoryA.getId()).toggleProductCategory(f.categoryB.getId());
+        list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName())
+                .toggleProductCategory(f.categoryB.getId(), f.categoryB.getName());
         rows(f.a, f.b, f.multi);
         assertThat(categoryIdsInUrl()).containsExactlyInAnyOrder(f.categoryA.getId(), f.categoryB.getId());
         list.attachScreenshot("TC-TM-CAT-UI-002 — multiple categories");
-        list.toggleProductCategory(f.categoryA.getId());
+        list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
         rows(f.b, f.multi);
         list.clearProductCategories();
         rows(f.a, f.b, f.parentMap, f.multi);
         assertThat(categoryIdsInUrl()).isEmpty();
-        assertThat(list.categoryFilter()).hasText("Категорії");
+        assertThat(list.categoryFilter().locator("input")).hasAttribute("placeholder", "Категорії");
     }
 
     @Test @TestCaseId("TC-TM-CAT-UI-003")
     @Description("Батьківська категорія вибирає все піддерево; дочірню можна зняти окремо. Стороння категорія не потрапляє в результат.")
     public void parentSelectsSubtreeAndChildCanBeRemoved() {
         var list = open(UserRole.ADMIN);
-        list.toggleProductCategory(f.parent.getId());
+        list.toggleProductCategory(f.parent.getId(), f.parent.getName());
         rows(f.a, f.parentMap, f.multi);
         assertThat(categoryIdsInUrl()).containsExactlyInAnyOrder(f.parent.getId(), f.categoryA.getId());
         list.attachScreenshot("TC-TM-CAT-UI-003 — parent and descendants");
-        list.toggleProductCategory(f.categoryA.getId());
+        list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
         rows(f.parentMap);
         assertThat(categoryIdsInUrl()).containsExactly(f.parent.getId());
     }
@@ -106,7 +107,7 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
         var list = open(UserRole.ADMIN);
         list.filterByIngredient(f.raw.getName()).filterByProduct(f.productB.getName());
         rows(f.b, f.multi);
-        list.toggleProductCategory(f.categoryA.getId());
+        list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
         assertThat(page.getByText("Немає даних", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true)))
                 .isVisible();
         list.attachScreenshot("TC-TM-CAT-UI-004 — incompatible product and category");
@@ -120,7 +121,7 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
     @Description("Вибір категорії зберігається після reload та переходу в історію версій і назад; зміна категорії скидає page на першу.")
     public void selectionSurvivesReloadNavigationAndResetsPage() {
         var list = open(UserRole.ADMIN);
-        list.toggleProductCategory(f.categoryA.getId());
+        list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
         page.reload();
         list.waitForLoaded();
         rows(f.a, f.multi);
@@ -133,7 +134,7 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
         assertThat(categoryIdsInUrl()).containsExactly(f.categoryA.getId());
         page.navigate(page.url() + "&page=1");
         list.waitForLoaded();
-        list.toggleProductCategory(f.categoryB.getId());
+        list.toggleProductCategory(f.categoryB.getId(), f.categoryB.getName());
         rows(f.a, f.b, f.multi);
         assertThat(URI.create(page.url()).getQuery()).doesNotContain("page=");
         list.attachScreenshot("TC-TM-CAT-UI-005 — selection restored and page reset");

@@ -63,7 +63,7 @@ public class OrderBookingUiTest extends OrderUiTestBase {
 
     @AfterClass(alwaysRun = true)
     public void cleanupBookingOrderAdmin() {
-        apiExecutor.evictSessionForRole(ORDER_ADMIN);
+        apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
         if (bookingUserFixture != null) {
             bookingUserFixture.deactivateTrackedUsers();
         }

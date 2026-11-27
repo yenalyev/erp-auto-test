@@ -53,8 +53,8 @@ public class AccountantCabinetUITest extends BaseUITest {
     private StorageFixture storageFixture;
     private StorageRegionFixture regionFixture;
     private Long resourceId;
-    private long owner1StorageId;
-    private long owner2StorageId;
+    private long primaryTestLocationId;
+    private long secondaryTestLocationId;
 
     private static final List<String> EXPECTED_MAIN_SECTIONS = List.of(
             "Виробництво",
@@ -90,8 +90,8 @@ public class AccountantCabinetUITest extends BaseUITest {
         relocationFixture.prepareContext();
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         ResourceResponse resource = resourceFixture.createUniqueResource("acc-ui-rel-");
         resourceId = resource.getId();
     }
@@ -294,7 +294,7 @@ public class AccountantCabinetUITest extends BaseUITest {
                 SEND_AMOUNT);
 
         loginAsAccountant();
-        injectAccountantStorage(owner1StorageId);
+        injectAccountantStorage(primaryTestLocationId);
 
         RelocationPage logistics = new RelocationPage(page).openLogistics().openSentTab();
         Set<String> journalText = logistics.getDisplayedJournalRows().stream()

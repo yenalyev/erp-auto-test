@@ -48,8 +48,8 @@ public class RelocationOperationHistoryCommentTest extends BaseFunctionalTest {
         inventory = new InventoryFixture(testContext, apiExecutor);
         resources = new ResourceFixture(testContext, apiExecutor);
         relocations.prepareContext();
-        senderId = ConfigProvider.getOwner1StorageId();
-        recipientId = ConfigProvider.getOwner2StorageId();
+        senderId = ConfigProvider.getPrimaryTestLocationId();
+        recipientId = ConfigProvider.getSecondaryTestLocationId();
         supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
     }
 
@@ -69,13 +69,13 @@ public class RelocationOperationHistoryCommentTest extends BaseFunctionalTest {
         double amount = 3.0;
 
         RelocationResponse sent = relocations.createSendWithDescription(
-                UserRole.OWNER_1, senderId, recipientId, resource.getId(), amount, beforeNote);
+                UserRole.PRIMARY_LOCATION_OWNER, senderId, recipientId, resource.getId(), amount, beforeNote);
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
         List<ResourceHistoryResponse> before = history(senderId);
         ResourceHistoryResponse original = onlyRowWithComment(before, beforeNote);
         assertThat(original.getAmount()).isEqualTo(amount);
 
-        relocations.editSend(UserRole.OWNER_1, sent.getId(), senderId,
+        relocations.editSend(UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), senderId,
                 RelocationDataFactory.buildSendEditRequest(resource.getId(), amount, afterNote));
 
         PollUtils.waitUntilTrue(() -> hasComment(senderId, afterNote), 15_000,
@@ -96,7 +96,7 @@ public class RelocationOperationHistoryCommentTest extends BaseFunctionalTest {
         RelocationInputRequest request = RelocationDataFactory.buildReceiveRequest(
                 supplierId, senderId, resource.getId(), amount, batch)
                 .toBuilder().description(beforeNote).build();
-        Response response = apiExecutor.executeRelocationReceive(request, UserRole.OWNER_1);
+        Response response = apiExecutor.executeRelocationReceive(request, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(response.statusCode()).isBetween(200, 299);
         RelocationResponse received = response.as(RelocationResponse.class);
         List<ResourceHistoryResponse> before = history(senderId);
@@ -121,9 +121,9 @@ public class RelocationOperationHistoryCommentTest extends BaseFunctionalTest {
         relocations.ensureStock(senderId, resource.getId(), 10.0);
         String note = marker("accepted");
         RelocationResponse sent = relocations.createSendWithDescription(
-                UserRole.OWNER_1, senderId, recipientId, resource.getId(), 2.0, note);
+                UserRole.PRIMARY_LOCATION_OWNER, senderId, recipientId, resource.getId(), 2.0, note);
 
-        relocations.resolve(UserRole.OWNER_2, sent.getId(), recipientId,
+        relocations.resolve(UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), recipientId,
                 RelocationState.FINISHED, note);
 
         PollUtils.waitUntilTrue(() -> hasComment(recipientId, note), 15_000,
@@ -147,13 +147,13 @@ public class RelocationOperationHistoryCommentTest extends BaseFunctionalTest {
                 RelocationDataFactory.usage(secondResource.getId(), 3.0));
 
         RelocationResponse sent = relocations.createSendMultiItem(
-                UserRole.OWNER_1, senderId, recipientId, items, beforeNote);
+                UserRole.PRIMARY_LOCATION_OWNER, senderId, recipientId, items, beforeNote);
         List<ResourceHistoryResponse> firstBefore = history(senderId, resource.getId());
         List<ResourceHistoryResponse> secondBefore = history(senderId, secondResource.getId());
         ResourceHistoryResponse firstOriginal = onlyRowWithComment(firstBefore, beforeNote);
         ResourceHistoryResponse secondOriginal = onlyRowWithComment(secondBefore, beforeNote);
 
-        relocations.editSend(UserRole.OWNER_1, sent.getId(), senderId,
+        relocations.editSend(UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), senderId,
                 RelocationOutputEditRequest.builder()
                         .description(afterNote)
                         .date(LocalDate.now())

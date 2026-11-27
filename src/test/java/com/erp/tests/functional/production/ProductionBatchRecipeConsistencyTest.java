@@ -3,22 +3,26 @@ package com.erp.tests.functional.production;
 import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.production.ProductionDataFactory;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.StorageTechnologicalMapMode;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.ProductionFixture;
+import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.ShiftFixture;
+import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.TechnologicalMapFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.request.AlternativeInputRequest;
 import com.erp.models.request.ManufacturingListRequest;
 import com.erp.models.request.ShiftSnapshotRequest;
 import com.erp.models.response.BatchRecipeResponse;
 import com.erp.models.response.ManufacturingItemResponse;
+import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.ShiftResponse;
 import com.erp.models.response.TechnologicalMapAlternativeGroupResourceResponse;
 import com.erp.models.response.TechnologicalMapAlternativeGroupResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
-import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionStockAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -52,13 +56,20 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
 
     private static final double MIN_STOCK = 300.0;
     private static final double AMOUNT = 2.0;
+    private static final String BATCH_NUMBER_FIELD = "outputs[0].batchNumber";
 
     private final List<Long> createdProductionIds = new ArrayList<>();
     private final List<TechnologicalMapResponse> createdMaps = new ArrayList<>();
+    private final Set<Long> createdResourceIds = new LinkedHashSet<>();
 
     private ProductionFixture productionFixture;
     private TechnologicalMapFixture techMapFixture;
     private ShiftFixture shiftFixture;
+    private Long createdShiftId;
+    private Long retainedShiftId;
+    private StorageFixture storages;
+    private UserFixture users;
+    private Long parentId;
     private Long storageId;
     private TechnologicalMapResponse oneGroupMap;
     private TechnologicalMapResponse alternateMap;
@@ -66,19 +77,34 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setupBatchRecipeTests() {
+        storages = new StorageFixture(testContext, apiExecutor);
+        users = new UserFixture(testContext, apiExecutor);
+        parentId = storages.createRootStorage("recipe-parent").getId();
+        var location = storages.createProductionStorage(parentId, "recipe-production");
+        storageId = location.getId();
+        var owner = users.createBusinessActor(getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
+                List.of(location));
+        apiExecutor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, owner.username(), owner.password());
         productionFixture = new ProductionFixture(testContext, apiExecutor);
-        productionFixture.prepareContext();
         techMapFixture = productionFixture.getTechMapFixture();
         shiftFixture = new ShiftFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        var resources = new ResourceFixture(testContext, apiExecutor);
+        resources.fetchSharedUnit(1);
+        resources.fetchSharedResourceCategory();
+        retainedShiftId = shiftFixture.create(UserRole.ADMIN, storageId,
+                shiftFixture.uniqueRequest("recipe-start-")).getId();
 
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
-        oneGroupMap = registerMap(techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId));
+        var oneGroupResources = techMapFixture.createAltGroupResources();
+        oneGroupResources.stream().map(ResourceResponse::getId).forEach(createdResourceIds::add);
+        oneGroupMap = registerMap(techMapFixture.createTechMapWithRequest(UserRole.ADMIN,
+                TechnologicalMapDataFactory.createProductionMapWithAlternativeGroup(oneGroupResources, storageId)));
         alternateMap = registerMap(techMapFixture.createAlternateActiveTechMap(UserRole.ADMIN, oneGroupMap));
+        var twoGroupResources = techMapFixture.createTwoGroupAltResources();
+        twoGroupResources.stream().map(ResourceResponse::getId).forEach(createdResourceIds::add);
         twoGroupMap = registerMap(techMapFixture.createTechMapWithRequest(
                 UserRole.ADMIN,
-                TechnologicalMapDataFactory.createProductionMapWithTwoGroups(
-                        techMapFixture.createTwoGroupAltResources(), storageId)));
+                TechnologicalMapDataFactory.createProductionMapWithTwoGroups(twoGroupResources, storageId)));
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -100,10 +126,17 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
             }
         }
         createdProductionIds.clear();
+        if (createdShiftId != null) {
+            Response deleted = shiftFixture.deleteRaw(UserRole.ADMIN, createdShiftId, storageId);
+            assertThat(deleted.statusCode()).as(deleted.asString()).isIn(200, 204);
+            assertThat(shiftFixture.getAll(UserRole.ADMIN, storageId))
+                    .extracting(ShiftResponse::getId).contains(retainedShiftId).doesNotContain(createdShiftId);
+            createdShiftId = null;
+        }
     }
 
     @AfterClass(alwaysRun = true)
-    public void cleanupMaps() {
+    public void cleanupOwnedArtifacts() {
         List<TechnologicalMapResponse> reverse = new ArrayList<>(createdMaps);
         Collections.reverse(reverse);
         for (TechnologicalMapResponse map : reverse) {
@@ -113,10 +146,23 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
                 log.warn("Failed to deactivate tech map {} during cleanup", map.getId(), cleanupError);
             }
         }
-        try {
-            techMapFixture.setMode(storageId, StorageTechnologicalMapMode.READ_ONLY);
-        } catch (RuntimeException cleanupError) {
-            log.warn("Failed to restore READ_ONLY tech-map mode", cleanupError);
+        if (users != null) {
+            apiExecutor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
+            users.deactivateTrackedUsers();
+        }
+        if (storageId != null) {
+            assertThat(storages.archiveStorage(UserRole.ADMIN, storageId)).isTrue();
+            assertThat(storages.getById(UserRole.ADMIN, storageId).getActive()).isFalse();
+        }
+        if (parentId != null) {
+            assertThat(storages.archiveStorage(UserRole.ADMIN, parentId)).isTrue();
+            assertThat(storages.getById(UserRole.ADMIN, parentId).getActive()).isFalse();
+        }
+        var resources = new ResourceFixture(testContext, apiExecutor);
+        for (Long id : createdResourceIds) {
+            Response deleted = resources.deactivate(UserRole.ADMIN, id);
+            assertThat(deleted.statusCode()).as(deleted.asString()).isIn(200, 204);
+            assertThat(resources.getById(UserRole.ADMIN, id).getActive()).isFalse();
         }
     }
 
@@ -130,20 +176,20 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         Long productId = outputId(oneGroupMap);
 
         BatchRecipeResponse empty = productionFixture.getBatchRecipe(
-                UserRole.OWNER_1, storageId, productId, batch);
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, productId, batch);
         assertThat(empty.getTechMapId()).isNull();
         assertThat(empty.getSelections()).isEmpty();
 
         ManufacturingItemResponse first = track(productionFixture.createAs(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
         ManufacturingItemResponse second = track(productionFixture.createAs(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
 
         assertThat(first.getBatchNumber()).isEqualTo(batch);
         assertThat(second.getBatchNumber()).isEqualTo(batch);
 
         BatchRecipeResponse recipe = productionFixture.getBatchRecipe(
-                UserRole.OWNER_1, storageId, productId, batch);
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, productId, batch);
         assertThat(recipe.getTechMapId()).isEqualTo(oneGroupMap.getId());
         assertThat(recipe.getTechMapVersion()).isEqualTo(oneGroupMap.getVersion());
         assertThat(recipe.getSelections()).hasSize(oneGroupMap.getGroups().size());
@@ -156,15 +202,15 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
     @Description("Другий запис тієї самої product+batch з іншою ТК → 400; склад і партія не змінюються.")
     public void differentTechMapIsRejectedWithoutStockSideEffects() {
         String batch = ProductionDataFactory.uniqueBatchNumber();
-        track(productionFixture.createAs(UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
+        track(productionFixture.createAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
         Set<Long> resources = resourceIds(oneGroupMap, alternateMap);
         ProductionStockAssertions.StockSnapshot before = snapshot(resources, "before rejected map mismatch");
 
         ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
                 alternateMap, AMOUNT, LocalDate.now(), batch);
-        Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request);
+        Response response = productionFixture.tryCreateAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, request);
 
-        String message = assertValidation(response, "batchNumber");
+        String message = assertValidation(response, BATCH_NUMBER_FIELD);
         assertThat(message)
                 .contains("Одна партія виробів повинна робитися за одним рецептом")
                 .contains("за різними техкартами")
@@ -185,15 +231,15 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         TechnologicalMapAlternativeGroupResourceResponse candidate = nonDefaultAlternative(group);
 
         track(productionFixture.createAsWithAlternatives(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch,
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch,
                 alternativeInputs(oneGroupMap, Map.of(group.getId(), reference.getResource().getId()))));
 
         ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
                 oneGroupMap, AMOUNT, LocalDate.now(), batch,
                 alternativeInputs(oneGroupMap, Map.of(group.getId(), candidate.getResource().getId())));
-        Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request);
+        Response response = productionFixture.tryCreateAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, request);
 
-        String message = assertValidation(response, "batchNumber");
+        String message = assertValidation(response, BATCH_NUMBER_FIELD);
         assertThat(message)
                 .contains(oneGroupMap.getName())
                 .contains(group.getName())
@@ -216,14 +262,14 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         }
 
         track(productionFixture.createAsWithAlternatives(
-                UserRole.OWNER_1, storageId, twoGroupMap, AMOUNT, batch,
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, twoGroupMap, AMOUNT, batch,
                 alternativeInputs(twoGroupMap, defaults)));
         ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
                 twoGroupMap, AMOUNT, LocalDate.now(), batch,
                 alternativeInputs(twoGroupMap, alternatives));
 
-        Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request);
-        String message = assertValidation(response, "batchNumber");
+        Response response = productionFixture.tryCreateAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, request);
+        String message = assertValidation(response, BATCH_NUMBER_FIELD);
         assertThat(message).contains(";");
         for (TechnologicalMapAlternativeGroupResponse group : twoGroupMap.getGroups()) {
             assertThat(message).contains(group.getName());
@@ -240,7 +286,7 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
                 techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId));
         productionFixture.ensureStockForTechMapInputs(storageId, source, MIN_STOCK);
         String batch = ProductionDataFactory.uniqueBatchNumber();
-        track(productionFixture.createAs(UserRole.OWNER_1, storageId, source, AMOUNT, batch));
+        track(productionFixture.createAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, source, AMOUNT, batch));
 
         double changedInputAmount = source.getInput().getFirst().getAmount() + 0.5;
         Response update = techMapFixture.updateTechMap(
@@ -252,11 +298,11 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         productionFixture.ensureStockForTechMapInputs(storageId, nextVersion, MIN_STOCK);
 
         Response response = productionFixture.tryCreateAs(
-                UserRole.OWNER_1,
+                UserRole.DYNAMIC_LOCATION_OWNER,
                 storageId,
                 ProductionDataFactory.buildCreateRequest(nextVersion, AMOUNT, LocalDate.now(), batch));
 
-        String message = assertValidation(response, "batchNumber");
+        String message = assertValidation(response, BATCH_NUMBER_FIELD);
         assertThat(message)
                 .contains(source.getName() + " (версія " + source.getVersion() + ")")
                 .contains(nextVersion.getName() + " (версія " + nextVersion.getVersion() + ")");
@@ -270,16 +316,16 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
     public void singleStoredRecordTechMapIsImmutable() {
         String batch = ProductionDataFactory.uniqueBatchNumber();
         ManufacturingItemResponse stored = track(productionFixture.createAs(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
 
         Response response = productionFixture.updateRaw(
-                UserRole.OWNER_1, stored.getId(), storageId, alternateMap, AMOUNT, batch);
+                UserRole.DYNAMIC_LOCATION_OWNER, stored.getId(), storageId, alternateMap, AMOUNT, batch);
 
         assertThat(assertValidation(response, "technologicalMapId"))
                 .isEqualTo("Технологічну карту збереженого запису змінити не можна. "
                         + "Створіть новий запис за потрібною картою");
         ManufacturingItemResponse unchanged = productionFixture.getById(
-                UserRole.OWNER_1, stored.getId(), storageId);
+                UserRole.DYNAMIC_LOCATION_OWNER, stored.getId(), storageId);
         assertThat(unchanged.getTechnologicalMap().getId()).isEqualTo(oneGroupMap.getId());
     }
 
@@ -290,11 +336,11 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
     public void techMapChangeInMultiRecordBatchReturnsImmutableError() {
         String batch = ProductionDataFactory.uniqueBatchNumber();
         ManufacturingItemResponse first = track(productionFixture.createAs(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
-        track(productionFixture.createAs(UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
+        track(productionFixture.createAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
 
         Response response = productionFixture.updateRaw(
-                UserRole.OWNER_1, first.getId(), storageId, alternateMap, AMOUNT, batch);
+                UserRole.DYNAMIC_LOCATION_OWNER, first.getId(), storageId, alternateMap, AMOUNT, batch);
 
         assertThat(assertValidation(response, "technologicalMapId"))
                 .contains("Технологічну карту збереженого запису змінити не можна");
@@ -310,18 +356,18 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         String occupiedBatch = ProductionDataFactory.uniqueBatchNumber();
         String emptyBatch = ProductionDataFactory.uniqueBatchNumber();
         ManufacturingItemResponse stored = track(productionFixture.createAs(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, originalBatch));
-        track(productionFixture.createAs(UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, occupiedBatch));
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, originalBatch));
+        track(productionFixture.createAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, occupiedBatch));
 
         for (String target : List.of(occupiedBatch, emptyBatch)) {
             Response response = productionFixture.updateRaw(
-                    UserRole.OWNER_1, stored.getId(), storageId, oneGroupMap, AMOUNT, target);
-            assertThat(assertValidation(response, "batchNumber"))
+                    UserRole.DYNAMIC_LOCATION_OWNER, stored.getId(), storageId, oneGroupMap, AMOUNT, target);
+            assertThat(assertValidation(response, BATCH_NUMBER_FIELD))
                     .isEqualTo("Номер партії збереженого запису змінити не можна - запис лишається в партії "
                             + originalBatch + ". Створіть новий запис з потрібним номером партії");
         }
 
-        assertThat(productionFixture.getById(UserRole.OWNER_1, stored.getId(), storageId).getBatchNumber())
+        assertThat(productionFixture.getById(UserRole.DYNAMIC_LOCATION_OWNER, stored.getId(), storageId).getBatchNumber())
                 .isEqualTo(originalBatch);
     }
 
@@ -333,10 +379,9 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
     public void amountDateAndShiftCanBeEditedWithoutChangingRecipe() {
         String batch = ProductionDataFactory.uniqueBatchNumber();
         ManufacturingItemResponse stored = track(productionFixture.createAs(
-                UserRole.OWNER_1, storageId, oneGroupMap, AMOUNT, batch));
-        ShiftResponse shift = shiftFixture.getAll(UserRole.OWNER_1, storageId).stream()
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException("No production shift available at storage " + storageId));
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, oneGroupMap, AMOUNT, batch));
+        ShiftResponse shift = shiftFixture.create(UserRole.ADMIN, storageId, shiftFixture.uniqueRequest("recipe-edit-"));
+        createdShiftId = shift.getId();
         LocalDate changedDate = LocalDate.now().minusDays(1);
         double changedAmount = AMOUNT + 1.0;
         ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
@@ -350,7 +395,7 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
                 .build());
 
         Response response = productionFixture.updateRaw(
-                UserRole.OWNER_1, stored.getId(), storageId, request);
+                UserRole.DYNAMIC_LOCATION_OWNER, stored.getId(), storageId, request);
 
         assertThat(response.statusCode()).isEqualTo(200);
         ManufacturingItemResponse updated = response.as(ManufacturingItemResponse.class);
@@ -360,6 +405,12 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         assertThat(updated.getTechnologicalMap().getId()).isEqualTo(oneGroupMap.getId());
         assertThat(updated.getShift()).isNotNull();
         assertThat(updated.getShift().getShiftId()).isEqualTo(shift.getId());
+        ManufacturingItemResponse reread = productionFixture.getById(UserRole.DYNAMIC_LOCATION_OWNER, stored.getId(), storageId);
+        assertThat(reread.getDate()).isEqualTo(changedDate);
+        assertThat(reread.getAmount()).isEqualTo(changedAmount);
+        assertThat(reread.getBatchNumber()).isEqualTo(batch);
+        assertThat(reread.getTechnologicalMap().getId()).isEqualTo(oneGroupMap.getId());
+        assertThat(reread.getShift().getShiftId()).isEqualTo(shift.getId());
     }
 
     @Test(priority = 40)
@@ -379,12 +430,12 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         Set<Long> resources = resourceIds(oneGroupMap, alternateMap);
         ProductionStockAssertions.StockSnapshot before = snapshot(resources, "before rejected bulk request");
 
-        Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, bulk);
+        Response response = productionFixture.tryCreateAs(UserRole.DYNAMIC_LOCATION_OWNER, storageId, bulk);
 
-        assertThat(assertValidation(response, "batchNumber")).contains("за різними техкартами");
+        assertThat(assertValidation(response, BATCH_NUMBER_FIELD)).contains("за різними техкартами");
         assertStockUnchanged(before, snapshot(resources, "after rejected bulk request"));
         BatchRecipeResponse recipe = productionFixture.getBatchRecipe(
-                UserRole.OWNER_1, storageId, outputId(oneGroupMap), batch);
+                UserRole.DYNAMIC_LOCATION_OWNER, storageId, outputId(oneGroupMap), batch);
         assertThat(recipe.getTechMapId()).isNull();
     }
 
@@ -466,7 +517,7 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
 
     private ProductionStockAssertions.StockSnapshot snapshot(Set<Long> resourceIds, String label) {
         return ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, label);
+                apiExecutor, storageId, UserRole.DYNAMIC_LOCATION_OWNER, resourceIds, label);
     }
 
     private void assertStockUnchanged(ProductionStockAssertions.StockSnapshot before,

@@ -30,8 +30,6 @@ locationProfiles:
 
 parentPools:
   BATTALION_PARENT_UNITS:
-    candidates:
-      - 156
+    locations: [UNIT]
   TSUK_PARENT_UNITS:
-    candidates:
-      - 2151
+    locations: [CUKRARNIA_ROOT]

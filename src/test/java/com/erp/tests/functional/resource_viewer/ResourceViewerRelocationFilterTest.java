@@ -20,6 +20,8 @@ import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceRelocationSumViewerResponse;
 import com.erp.models.response.ResourceRelocationViewerResponse;
 import com.erp.models.response.ResourceResponse;
+import com.erp.models.response.ResourceViewerReceiverGroupResponse;
+import com.erp.models.response.StorageHierarchyResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.validators.SchemaRegistry;
@@ -325,6 +327,77 @@ public class ResourceViewerRelocationFilterTest extends BaseFunctionalTest {
         assertThat(total)
                 .as("подальші outside→CREW/FLY_POINT не змінюють історичний підсумок TSUK→outside")
                 .isEqualTo(initialAmount);
+    }
+
+    @Test(priority = 40)
+    @TestCaseId("TC-RVW-API-024")
+    @Story("Receiver tree includes active reporting locations")
+    public void receiverTreeContainsCreatedReceiver() {
+        Response response = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_VIEWER_RECEIVERS_GET,
+                UserRole.RESOURCE_VIEWER);
+        assertThat(response.statusCode()).isEqualTo(200);
+        List<ResourceViewerReceiverGroupResponse> groups = response.jsonPath()
+                .getList("", ResourceViewerReceiverGroupResponse.class);
+        assertThat(groups).extracting(ResourceViewerReceiverGroupResponse::getName)
+                .containsExactly("ПМ 414", "СБС без ПМ 414", "Інші");
+        List<Long> treeIds = groups.stream().flatMap(g -> flattenReceiverTree(g.getStorages()).stream()).toList();
+        assertThat(treeIds).contains(unitReceiverId, secondUnit.getId())
+                .doesNotContain(storageSourceId, productionSourceId);
+        for (var group : groups) {
+            assertThat(flattenReceiverTree(group.getStorages())).as(group.getName()).doesNotHaveDuplicates();
+        }
+    }
+
+    @Test(priority = 50)
+    @TestCaseId("TC-RVW-API-025")
+    @Story("Receiver subtrees combine and exclusions subtract from journal and sums")
+    @Description("UI передає receiverIds батька і другого отримувача, потім excludedReceiverIds дитини; перевіряються контрольні переміщення, підсумки й ізоляція")
+    public void receiverSubtreeExclusionFiltersJournalAndSums() {
+        ResourceResponse tracked = resourceFixture.createUniqueResource("rvw-tree-filter-");
+        try {
+            StorageResponse child = storageFixture.createUnitStorage(unitReceiverId, "rvw-tree-child-");
+            relocationFixture.ensureStock(storageSourceId, tracked.getId(), 20.0, UserRole.ADMIN);
+            RelocationResponse first = relocationFixture.createSend(UserRole.ADMIN, storageSourceId,
+                    child.getId(), tracked.getId(), 6.0);
+            RelocationResponse second = relocationFixture.createSend(UserRole.ADMIN, storageSourceId,
+                    secondUnit.getId(), tracked.getId(), 4.0);
+            Map<String, Object> params = new HashMap<>();
+            params.put("resourceIds", List.of(tracked.getId()));
+            params.put("receiverIds", List.of(unitReceiverId));
+            assertReceiverResult(params, List.of(first.getId()), 6.0);
+            params.put("receiverIds", List.of(unitReceiverId, secondUnit.getId()));
+            assertReceiverResult(params, List.of(first.getId(), second.getId()), 10.0);
+            params.put("excludedReceiverIds", List.of(child.getId()));
+            assertReceiverResult(params, List.of(second.getId()), 4.0);
+            params.put("receiverIds", List.of(unitReceiverId));
+            assertReceiverResult(params, List.of(), 0.0);
+            params.remove("excludedReceiverIds");
+            assertReceiverResult(params, List.of(first.getId()), 6.0);
+        } finally {
+            resourceFixture.deactivate(UserRole.ADMIN, tracked.getId());
+        }
+    }
+
+    private void assertReceiverResult(Map<String, Object> params, List<Long> ids, double amount) {
+        Response response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_VIEWER_RELOCATIONS_GET,
+                UserRole.RESOURCE_VIEWER, params);
+        assertThat(response.statusCode()).isEqualTo(200);
+        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.RESOURCE_VIEWER_RELOCATIONS_GET);
+        var result = response.as(PagedResourceRelocationViewerResponse.class);
+        assertThat(result.getContent()).extracting(ResourceRelocationViewerResponse::getRelocationId)
+                .containsExactlyInAnyOrderElementsOf(ids);
+        double actual = result.getSums().stream().map(ResourceRelocationSumViewerResponse::getAmount)
+                .mapToDouble(Number::doubleValue).sum();
+        assertThat(actual).isEqualTo(amount);
+    }
+
+    private List<Long> flattenReceiverTree(List<StorageHierarchyResponse> nodes) {
+        List<Long> ids = new java.util.ArrayList<>();
+        for (var node : nodes) {
+            ids.add(node.getId());
+            if (node.getChildren() != null) ids.addAll(flattenReceiverTree(node.getChildren()));
+        }
+        return ids;
     }
 
     private Map<String, Object> viewerParams() {

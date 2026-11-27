@@ -79,7 +79,7 @@ public class UserFixture extends BaseFixture {
 
     @Step("FIXTURE: Ensure project-production users with granular permissions")
     public void ensureProjectProductionUsers(PlaywrightSessionProvider playwright) {
-        Long storageId = ConfigProvider.getOwner1StorageId();
+        Long storageId = ConfigProvider.getPrimaryTestLocationId();
         ensureProjectProductionUser(playwright, UserRole.PROJECT_ADMIN,
                 "Проектний", "Адмін", storageId);
         ensureProjectProductionUser(playwright, UserRole.PROJECT_MANAGER,
@@ -107,9 +107,9 @@ public class UserFixture extends BaseFixture {
 
     @Step("FIXTURE: Ensure LOCATION_MIXED user (full A1/A2 + RO B1/B2)")
     public LocationPermissionIds ensureLocationMixedUser(PlaywrightSessionProvider playwright, long ro2StorageId) {
-        long a1 = ConfigProvider.getOwner1StorageId();
+        long a1 = ConfigProvider.getPrimaryTestLocationId();
         long a2 = ConfigProvider.getUnitStorageId();
-        long b1 = ConfigProvider.getOwner2StorageId();
+        long b1 = ConfigProvider.getSecondaryTestLocationId();
         long b2 = ro2StorageId;
         if (b2 <= 0 || b2 == a1 || b2 == a2 || b2 == b1) {
             throw new IllegalArgumentException("ro2StorageId must be distinct from A1/A2/B1, got: " + b2);
@@ -366,7 +366,7 @@ public class UserFixture extends BaseFixture {
     public BusinessActor createPermissionActor(PlaywrightSessionProvider playwright,
                                                List<String> roleNames, List<String> permissionKeys) {
         String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-        String username = "autotest-pdf-" + suffix;
+        String username = "autotest-permission-" + suffix;
         String password = "Autotest1!" + suffix;
         UserModelResponse user = createUserProfile(username, "Autotest", "PDF", playwright, password);
         trackForCleanup(user.getId());
@@ -452,7 +452,7 @@ public class UserFixture extends BaseFixture {
                     + " access roles for overflow, got " + roles.size());
         }
         accessFixture.ensureGrants(user.getId(), List.copyOf(roles), List.of(), GrantScopeKind.LOCATION,
-                ConfigProvider.getOwner1StorageId());
+                ConfigProvider.getPrimaryTestLocationId());
         return getUser(UserRole.ADMIN, user.getId());
     }
 
@@ -526,16 +526,17 @@ public class UserFixture extends BaseFixture {
                                                 String lastName,
                                                 PlaywrightSessionProvider playwright,
                                                 String permanentPassword) {
+        if (playwright == null) {
+            throw new IllegalStateException("Playwright is required before creating a login-capable test user");
+        }
         UserRequest request = UserRequest.builder().username(username).firstName(firstName).lastName(lastName)
                 .rank("").enabled(true).build();
         Response response = apiExecutor.execute(ApiEndpointDefinition.USER_POST_CREATE, UserRole.ADMIN, request);
         validateSuccess(response, "Create user " + username);
         OneTimeUserCredentialsResponse credentials = response.as(OneTimeUserCredentialsResponse.class);
-        if (playwright == null) {
-            throw new IllegalStateException("User " + username + " created but password cannot be bootstrapped");
-        }
-        playwright.bootstrapPermanentPassword(username, credentials.getPassword(), permanentPassword);
         String userId = credentials.getUserId() != null ? credentials.getUserId() : findUserIdByUsername(username);
+        trackForCleanup(userId);
+        playwright.bootstrapPermanentPassword(username, credentials.getPassword(), permanentPassword);
         return waitForUser(UserRole.ADMIN, userId);
     }
 

@@ -8,17 +8,17 @@ import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import io.qameta.allure.Step;
-import lombok.extern.slf4j.Slf4j;
 
+import java.net.URI;
 import java.util.List;
 
-@Slf4j
+import static org.assertj.core.api.Assertions.assertThat;
+
 public class GlobalPlansPage extends BasePage {
 
     private static final String PATH = "/global-plans";
     private static final String LIST_TAB = "Глобальні плани";
     private static final String CREATE_BUTTON_TEXT = "Новий Глобальний план";
-    private static final String DELETE_BUTTON_TITLE = "Видалити";
     private static final String LIST_VIEW_TEST_ID = "global-plans-view-toggle-list";
     private static final String RESOURCES_VIEW_TEST_ID = "global-plans-view-toggle-resources";
     private static final String CATEGORY_FILTER_TEST_ID = "global-plans-resources-category-filter";
@@ -131,12 +131,11 @@ public class GlobalPlansPage extends BasePage {
     }
 
     @Step("Глобальні плани pivot: перемкнути категорію «{categoryName}»")
-    public GlobalPlansPage togglePivotCategory(String categoryName) {
+    public GlobalPlansPage togglePivotCategory(long categoryId, String categoryName) {
         Locator input = categoryFilter().locator("input").first();
         input.click();
-        page.getByRole(AriaRole.OPTION,
-                        new Page.GetByRoleOptions().setName(categoryName).setExact(true))
-                .click();
+        input.fill(categoryName);
+        page.getByTestId(CATEGORY_FILTER_TEST_ID + "-item-" + categoryId).click();
         page.keyboard().press("Escape");
         return this;
     }
@@ -188,14 +187,14 @@ public class GlobalPlansPage extends BasePage {
         return this;
     }
 
-    @Step("Список: видалити план «{descriptionFragment}»")
-    public GlobalPlansPage deletePlanAndConfirm(String descriptionFragment) {
-        log.info("Global plans list — delete plan matching: {}", descriptionFragment);
+    @Step("Список: видалити глобальний план {planId}")
+    public GlobalPlansPage deletePlanAndConfirm(long planId) {
+        page.getByTestId("global-plans-row-" + planId + "-menu").click();
         page.onceDialog(Dialog::accept);
-        planRow(descriptionFragment)
-                .getByTitle(DELETE_BUTTON_TITLE)
-                .click();
-        page.waitForTimeout(500);
+        var response = page.waitForResponse(candidate -> "DELETE".equals(candidate.request().method())
+                        && URI.create(candidate.url()).getPath().endsWith("/api/v1/global-plans/" + planId),
+                () -> page.getByTestId("global-plans-row-" + planId + "-delete").click());
+        assertThat(response.ok()).as("Видалення глобального плану %s, HTTP %s", planId, response.status()).isTrue();
         return this;
     }
 

@@ -10,6 +10,8 @@
         <classes>
             <class name="com.erp.tests.ui.EquipmentHistoryOnOperationsUiTest"/>
             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
         </classes>
     </test>
 </suite>

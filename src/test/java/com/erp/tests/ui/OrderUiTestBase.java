@@ -39,8 +39,8 @@ abstract class OrderUiTestBase extends BaseUITest {
 
     /** Fresh location head on the dynamically created requester location. */
     protected static final UserRole REQUESTER = UserRole.UNIT_ANALYST;
-    /** Existing foreign-unit user for negative visibility checks. */
-    protected static final UserRole OUTSIDER = UserRole.OWNER_1;
+    /** Owner of a test location outside the requester and gathering scopes. */
+    protected static final UserRole OUTSIDER = UserRole.PRIMARY_LOCATION_OWNER;
     /** System admin for cross-module arrange steps. */
     protected static final UserRole MANAGER = UserRole.ADMIN;
     /** Fresh location head on the dynamically created gathering STORAGE. */
@@ -72,7 +72,6 @@ abstract class OrderUiTestBase extends BaseUITest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         locationProfiles = new LocationProfileFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
-        orderFixture.ensureAvailabilityRootConfig(getDbHelper());
         long availabilityRootId = ConfigProvider.getOrderAvailabilityRootStorageId();
         if (availabilityRootId <= 0) {
             throw new IllegalStateException("Dynamic order gathering needs order.availability.root.storage.id");
@@ -148,8 +147,8 @@ abstract class OrderUiTestBase extends BaseUITest {
             return;
         }
         cleanupCreatedOrders();
-        apiExecutor.evictSessionForRole(REQUESTER);
-        apiExecutor.evictSessionForRole(GATHERER);
+        apiExecutor.restoreDefaultSessionForRole(REQUESTER);
+        apiExecutor.restoreDefaultSessionForRole(GATHERER);
         if (userFixture != null) {
             userFixture.deactivateTrackedUsers();
         }
@@ -218,23 +217,11 @@ abstract class OrderUiTestBase extends BaseUITest {
 
     protected Map<String, String> orderRoleSession(UserRole role) {
         requireOrderUiContext();
-        if (role == REQUESTER && requesterActor != null) {
-            return authService.getSessionForUser(requesterActor.username(), requesterActor.password());
-        }
-        if (role == GATHERER && gathererActor != null) {
-            return authService.getSessionForUser(gathererActor.username(), gathererActor.password());
-        }
         return cachedSessionCookies(role);
     }
 
     protected String orderRoleUsername(UserRole role) {
-        if (role == REQUESTER && requesterActor != null) {
-            return requesterActor.username();
-        }
-        if (role == GATHERER && gathererActor != null) {
-            return gathererActor.username();
-        }
-        return role.getUsername();
+        return apiExecutor.usernameForRole(role);
     }
 
     protected void requireOrderUiContext() {

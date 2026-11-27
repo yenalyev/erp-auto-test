@@ -19,5 +19,7 @@ public enum BusinessRole {
     /** Global read-only actor for the Resource Viewer journal and export. */
     RESOURCE_VIEWER,
     /** Global read-only actor for the Logistics journal and totals. */
-    LOGIST
+    LOGIST,
+    QUALITY_DEPARTMENT,
+    ACCOUNTANT
 }

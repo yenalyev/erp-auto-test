@@ -44,7 +44,7 @@ public class MyNotificationsUITest extends BaseUITest {
         notifications = new NotificationFixture(testContext, apiExecutor);
         users = new UserFixture(testContext, apiExecutor);
         StorageResponse storage = new StorageFixture(testContext, apiExecutor)
-                .getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+                .getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         storageId = storage.getId();
 
         orderAdmin = users.createBusinessActor(
@@ -57,7 +57,7 @@ public class MyNotificationsUITest extends BaseUITest {
         unsubscribeQuietly(ORDER_ADMIN, NotificationDataFactory.TEMPLATE_ORDER_CREATED);
         unsubscribeQuietly(PRODUCTION_ORDER_ADMIN,
                 NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED);
-        apiExecutor.evictSessionForRole(ORDER_ADMIN);
+        apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
         apiExecutor.evictSessionForRole(PRODUCTION_ORDER_ADMIN);
         if (users != null) {
             users.deactivateTrackedUsers();

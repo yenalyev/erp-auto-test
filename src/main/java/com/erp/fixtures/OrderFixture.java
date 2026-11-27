@@ -35,6 +35,7 @@ import org.testng.SkipException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -86,7 +87,7 @@ public class OrderFixture extends BaseFixture {
         if (resources.isEmpty()) {
             throw new IllegalStateException(
                     "No resources in requester UNIT " + requesterStorage + " grant. "
-                            + "Cannot seed orders for 3bat.");
+                            + "Cannot seed orders for the generated requester.");
         }
         Long resourceId = resources.getFirst().getId();
         testContext.set(ContextKey.SHARED_AVAILABLE_RESOURCES, resources);
@@ -96,16 +97,15 @@ public class OrderFixture extends BaseFixture {
         Long gatheringStorage = ConfigProvider.getOrderGatheringStorageId();
         testContext.set(ContextKey.ORDER_REQUESTER_STORAGE_ID, requesterStorage);
         testContext.set(ContextKey.ORDER_GATHERING_STORAGE_ID, gatheringStorage);
-        testContext.set(ContextKey.OWNER_1_STORAGE_ID, ConfigProvider.getOwner1StorageId());
-        testContext.set(ContextKey.OWNER_2_STORAGE_ID, ConfigProvider.getOwner2StorageId());
+        testContext.set(ContextKey.PRIMARY_TEST_LOCATION_ID, ConfigProvider.getPrimaryTestLocationId());
+        testContext.set(ContextKey.SECONDARY_TEST_LOCATION_ID, ConfigProvider.getSecondaryTestLocationId());
 
         testContext.set(ContextKey.ORDER_RESOURCE_ID, resourceId);
 
         new StorageFixture(testContext, apiExecutor).ensureOrderHub(UserRole.ADMIN, gatheringStorage);
         relocationFixture.ensureStock(gatheringStorage, resourceId, DEFAULT_SEED_STOCK);
-        log.info("Order fixture ready: requester={}, gathering={} ({}), resource={} ({} visible)",
-                requesterStorage, gatheringStorage, ConfigProvider.getOrderGatheringUsername(),
-                resourceId, resources.size());
+        log.info("Order fixture ready: requester={}, gathering={}, resource={} ({} visible)",
+                requesterStorage, gatheringStorage, resourceId, resources.size());
     }
 
     /** First resources the requester UNIT can pick (same grant as order line validation). */
@@ -118,80 +118,104 @@ public class OrderFixture extends BaseFixture {
                 return new ArrayList<>(asRequester);
             }
         } catch (RuntimeException e) {
-            log.warn("Resource list as 3bat for UNIT {} failed: {}", requesterStorageId, e.getMessage());
+            log.warn("Resource list as requester for UNIT {} failed: {}", requesterStorageId, e.getMessage());
         }
-        return new ArrayList<>(resourceFixture.getPageForStorage(
-                UserRole.ADMIN, requesterStorageId, null, true, null));
+        List<ResourceResponse> visible = resourceFixture.getPageForStorage(
+                UserRole.ADMIN, requesterStorageId, null, true, null);
+        if (!visible.isEmpty()) return new ArrayList<>(visible);
+        List<ResourceResponse> catalog = resourceFixture.getPage(UserRole.ADMIN, true, null);
+        if (catalog.isEmpty()) {
+            throw new IllegalStateException("No active catalog resource available for a fresh requester location");
+        }
+        ResourceResponse resource = catalog.getFirst();
+        relocationFixture.seedExactStock(requesterStorageId, resource.getId(), 1.0);
+        new InventoryFixture(testContext, apiExecutor).resetResourceStock(
+                requesterStorageId, resource.getId(), 0.0, UserRole.ADMIN);
+        return new ArrayList<>(List.of(resource));
     }
 
-    /**
-     * Upserts global {@code app_config.order_availability_root_storage} when
-     * {@code order.availability.root.storage.id} &gt; 0 and JDBC is available.
-     */
-    @Step("DB: ensure order_availability_root_storage={rootId}")
-    public void ensureAvailabilityRootConfig(DatabaseHelper dbHelper) {
-        long rootId = ConfigProvider.getOrderAvailabilityRootStorageId();
-        if (dbHelper == null || rootId <= 0) {
-            log.info("Skip order_availability_root_storage upsert (db={}, rootId={})",
-                    dbHelper != null, rootId);
+    @Step("Перевірити доступність замовлення без налаштованого кореня на ізольованій ERP")
+    public void withoutAvailabilityRootConfig(DatabaseHelper dbHelper, Runnable checks) {
+        if (!Boolean.getBoolean("order.availability.isolated-erp") || dbHelper == null) {
+            throw new SkipException("TC-ORD-052 requires an isolated ERP and JDBC "
+                    + "(-Dorder.availability.isolated-erp=true -Duse.database=true)");
+        }
+        Connection connection = dbHelper.getConnection();
+        AvailabilityRoot original = readAvailabilityRoot(connection);
+        if (original == null) {
+            checks.run();
             return;
         }
-        String json = "[{\"name\": \"storageId\", \"values\": [\"" + rootId + "\"]}]";
-        Connection connection = dbHelper.getConnection();
+
+        boolean removed = false;
+        Throwable failure = null;
         try {
-            int updated;
-            try (PreparedStatement update = connection.prepareStatement(
-                    "UPDATE app_config SET value = ?::jsonb "
-                            + "WHERE name = 'order_availability_root_storage' AND username IS NULL")) {
-                update.setString(1, json);
-                updated = update.executeUpdate();
-            }
-            if (updated == 0) {
-                try (PreparedStatement insert = connection.prepareStatement(
-                        "INSERT INTO app_config (name, value, username) VALUES "
-                                + "('order_availability_root_storage', ?::jsonb, NULL)")) {
-                    insert.setString(1, json);
-                    insert.executeUpdate();
+            try (PreparedStatement delete = connection.prepareStatement("""
+                    DELETE FROM app_config
+                    WHERE id = ? AND name = 'order_availability_root_storage' AND username IS NULL
+                    """)) {
+                delete.setLong(1, original.id());
+                removed = delete.executeUpdate() == 1;
+                if (!removed) {
+                    throw new IllegalStateException("Order availability root changed during test setup");
                 }
             }
-            try (PreparedStatement check = connection.prepareStatement(
-                    "SELECT value::text FROM app_config "
-                            + "WHERE name = 'order_availability_root_storage' AND username IS NULL");
-                 ResultSet rs = check.executeQuery()) {
-                if (rs.next()) {
-                    log.info("order_availability_root_storage = {}", rs.getString(1));
-                }
-            }
-            long gatheringId = ConfigProvider.getOrderGatheringStorageId();
-            if (gatheringId > 0) {
-                try (PreparedStatement hub = connection.prepareStatement(
-                        "UPDATE storage SET is_order_hub = true WHERE id = ? AND is_order_hub = false")) {
-                    hub.setLong(1, gatheringId);
-                    int hubs = hub.executeUpdate();
-                    if (hubs > 0) {
-                        log.info("Enabled is_order_hub on gathering storage {}", gatheringId);
+            checks.run();
+        } catch (SQLException e) {
+            var error = new IllegalStateException("Could not remove the isolated ERP availability root", e);
+            failure = error;
+            throw error;
+        } catch (RuntimeException | Error e) {
+            failure = e;
+            throw e;
+        } finally {
+            if (removed) {
+                try {
+                    restoreAvailabilityRoot(connection, original);
+                } catch (SQLException e) {
+                    var error = new IllegalStateException("Could not restore the isolated ERP availability root", e);
+                    if (failure == null) {
+                        throw error;
                     }
+                    failure.addSuppressed(error);
                 }
             }
-        } catch (Exception e) {
-            throw new IllegalStateException(
-                    "Failed to upsert order_availability_root_storage=" + rootId + ": " + e.getMessage(), e);
         }
     }
 
-    @Step("DB: прибрати order_availability_root_storage (TC-ORD-052)")
-    public void clearAvailabilityRootConfig(DatabaseHelper dbHelper) {
-        if (dbHelper == null) {
-            throw new SkipException("TC-ORD-052 потребує БД, щоб тимчасово зняти order_availability_root_storage");
+    private AvailabilityRoot readAvailabilityRoot(Connection connection) {
+        try {
+            if (!connection.getAutoCommit()) {
+                throw new IllegalStateException("Availability root experiment requires an auto-commit JDBC connection");
+            }
+            try (PreparedStatement query = connection.prepareStatement("""
+                    SELECT id, value::text FROM app_config
+                    WHERE name = 'order_availability_root_storage' AND username IS NULL
+                    """); ResultSet rows = query.executeQuery()) {
+                if (!rows.next()) return null;
+                var original = new AvailabilityRoot(rows.getLong("id"), rows.getString("value"));
+                if (rows.next()) {
+                    throw new IllegalStateException("More than one global order availability root is configured");
+                }
+                return original;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not read the isolated ERP availability root", e);
         }
-        try (PreparedStatement delete = dbHelper.getConnection().prepareStatement(
-                "DELETE FROM app_config WHERE name = 'order_availability_root_storage' AND username IS NULL")) {
-            int removed = delete.executeUpdate();
-            log.info("Cleared order_availability_root_storage rows={}", removed);
-        } catch (Exception e) {
-            throw new IllegalStateException(
-                    "Failed to clear order_availability_root_storage: " + e.getMessage(), e);
+    }
+
+    private void restoreAvailabilityRoot(Connection connection, AvailabilityRoot original) throws SQLException {
+        try (PreparedStatement insert = connection.prepareStatement("""
+                INSERT INTO app_config (id, name, value, username)
+                VALUES (?, 'order_availability_root_storage', ?::jsonb, NULL)
+                """)) {
+            insert.setLong(1, original.id());
+            insert.setString(2, original.value());
+            insert.executeUpdate();
         }
+    }
+
+    private record AvailabilityRoot(long id, String value) {
     }
 
     @Step("API: POST create order")
@@ -242,35 +266,20 @@ public class OrderFixture extends BaseFixture {
         return locations == null ? List.of() : locations;
     }
 
-    /**
-     * Prefer configured owner2 gathering if API lists it; otherwise first candidate ≠ requester.
-     */
-    @Step("Resolve gathering storage in availability scope for order {orderId}")
+    @Step("Знайти створену для тесту локацію збору замовлення {orderId}")
     public Long resolveGatheringStorageId(UserRole manager, Long orderId, Long requesterStorageId) {
-        List<SimpleEntityResponse> candidates = getGatheringLocations(manager, orderId, requesterStorageId);
-        if (candidates.isEmpty()) {
-            throw new SkipException(
-                    "No gathering-location candidates for order " + orderId
-                            + " — need active STORAGE/PRODUCTION with orderHub=true under "
-                            + "order_availability_root_storage, ≠ requester");
-        }
-        Long preferred = testContext.get(ContextKey.ORDER_GATHERING_STORAGE_ID);
-        if (preferred == null) {
-            preferred = testContext.get(ContextKey.OWNER_2_STORAGE_ID);
-        }
-        Long preferredId = preferred;
-        return candidates.stream()
+        List<Long> candidateIds = getGatheringLocations(manager, orderId, requesterStorageId).stream()
                 .map(SimpleEntityResponse::getId)
-                .filter(id -> id != null && !id.equals(requesterStorageId))
-                .filter(id -> preferredId != null && preferredId.equals(id))
-                .findFirst()
-                .or(() -> candidates.stream()
-                        .map(SimpleEntityResponse::getId)
-                        .filter(id -> id != null && !id.equals(requesterStorageId))
-                        .findFirst())
-                .orElseThrow(() -> new IllegalStateException(
-                        "Gathering candidates only include requester storage " + requesterStorageId
-                                + "; candidates=" + candidates.stream().map(SimpleEntityResponse::getId).toList()));
+                .toList();
+        Long expectedId = testContext.get(ContextKey.ORDER_GATHERING_STORAGE_ID);
+        if (expectedId == null) {
+            expectedId = ConfigProvider.getOrderGatheringStorageId();
+        }
+        if (expectedId.equals(requesterStorageId) || !candidateIds.contains(expectedId)) {
+            throw new IllegalStateException("Created gathering location " + expectedId + " is unavailable for order "
+                    + orderId + "; requester=" + requesterStorageId + "; candidates=" + candidateIds);
+        }
+        return expectedId;
     }
 
     @Step("API: PUT set gathering storage for order {orderId}")
@@ -382,7 +391,7 @@ public class OrderFixture extends BaseFixture {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_PUT_MARK_DONE,
                 role,
-                null,
+                OrderDataFactory.buildCommentRequest("Завершення тестового замовлення"),
                 orderId,
                 requesterStorageId);
         validateSuccess(response, "Mark order done");
@@ -395,7 +404,7 @@ public class OrderFixture extends BaseFixture {
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_PUT_CANCEL,
                 role,
-                null,
+                OrderDataFactory.buildCommentRequest("Скасування тестового замовлення"),
                 orderId,
                 requesterStorageId);
         validateSuccess(response, "Cancel order");
@@ -451,7 +460,7 @@ public class OrderFixture extends BaseFixture {
                         Response cancelResponse = apiExecutor.execute(
                                 ApiEndpointDefinition.ORDER_PUT_CANCEL,
                                 manager,
-                                null,
+                                OrderDataFactory.buildCommentRequest("Прибирання тестового замовлення"),
                                 order.getId(),
                                 cancelStorageId);
                         if (cancelResponse.statusCode() >= 400) {
@@ -644,84 +653,16 @@ public class OrderFixture extends BaseFixture {
     }
 
     /**
-     * Requester is the підрозділ UNIT (e.g. 3bat), not {@code owner1} / alkatras.
-     * Resolved from {@code order.requester.storage.id}, then 3bat {@code my-units}, then admin names.
+     * Requester is a suite-owned location created through the admin API.
      */
     @Step("Resolve requester UNIT (підрозділ) for orders")
     public Long resolveRequesterUnitStorageId() {
-        StorageFixture storageFixture = new StorageFixture(testContext, apiExecutor);
-        long configured = ConfigProvider.getOrderRequesterStorageId();
-        if (configured > 0) {
-            return requireUnitStorageId(storageFixture, configured);
-        }
-        String hint = ConfigProvider.getOrderRequesterUnitName();
-        Long fromUnitUser = pickUnitId(tryMyUnits(storageFixture, UserRole.UNIT_ANALYST), hint, true);
-        if (fromUnitUser != null) {
-            return requireUnitStorageId(storageFixture, fromUnitUser);
-        }
-        Long fromNames = pickUnitId(storageFixture.getNames(UserRole.ADMIN, true, hint), hint, true);
-        if (fromNames != null) {
-            return requireUnitStorageId(storageFixture, fromNames);
-        }
-        throw new IllegalStateException(
-                "Cannot resolve requester UNIT for hint '" + hint
-                        + "'. Set order.requester.storage.id or order.requester.unit.name.");
-    }
-
-    private List<StorageResponse> tryMyUnits(StorageFixture storageFixture, UserRole role) {
-        try {
-            return storageFixture.getMyUnits(role);
-        } catch (Exception e) {
-            log.warn("GET my-units as {} failed: {}", role, e.getMessage());
-            return List.of();
-        }
-    }
-
-    private static Long pickUnitId(List<StorageResponse> units, String hint, boolean fallbackToFirst) {
-        if (units == null || units.isEmpty()) {
-            return null;
-        }
-        String normalizedHint = normalizeUnitHint(hint);
-        var matching = units.stream()
-                .filter(storage -> storage.getId() != null)
-                .filter(storage -> storage.getFeatures() == null || supportsOrders(storage))
-                .filter(storage -> matchesUnitHint(storage, normalizedHint))
-                .map(StorageResponse::getId)
-                .findFirst();
-        if (matching.isPresent()) {
-            return matching.get();
-        }
-        if (!fallbackToFirst) {
-            return null;
-        }
-        return units.stream()
-                .filter(storage -> storage.getId() != null)
-                .filter(storage -> storage.getFeatures() == null || supportsOrders(storage))
-                .map(StorageResponse::getId)
-                .findFirst()
-                .orElse(null);
-    }
-
-    private static boolean matchesUnitHint(StorageResponse storage, String hint) {
-        if (hint.isEmpty()) {
-            return true;
-        }
-        return normalizeUnitHint(storage.getName()).contains(hint)
-                || normalizeUnitHint(storage.getAlias()).contains(hint);
+        return requireUnitStorageId(new StorageFixture(testContext, apiExecutor),
+                ConfigProvider.getOrderRequesterStorageId());
     }
 
     private static boolean supportsOrders(StorageResponse storage) {
         return storage.getFeatures() != null && storage.getFeatures().contains(LocationFeature.ORDERS);
-    }
-
-    private static String normalizeUnitHint(String value) {
-        if (value == null) {
-            return "";
-        }
-        return value.toLowerCase()
-                .replace("батальйон", "бат")
-                .replace(" ", "")
-                .replace("-", "");
     }
 
     private Long requireUnitStorageId(StorageFixture storageFixture, Long storageId) {
@@ -738,14 +679,13 @@ public class OrderFixture extends BaseFixture {
         }
         throw new IllegalStateException(
                 "Order requester must be a UNIT (підрозділ); storage " + storageId
-                        + " is not a UNIT and has no UNIT parent. "
-                        + "Set order.requester.storage.id or order.requester.unit.name (e.g. 3bat).");
+                        + " has no ORDERS capability on itself or its parents.");
     }
 
     private Long requireRequesterStorageId() {
         Long storageId = testContext.get(ContextKey.ORDER_REQUESTER_STORAGE_ID);
         if (storageId == null) {
-            storageId = testContext.get(ContextKey.OWNER_1_STORAGE_ID);
+            storageId = testContext.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
         }
         if (storageId == null) {
             throw new IllegalStateException("Requester storage id is not set in test context");

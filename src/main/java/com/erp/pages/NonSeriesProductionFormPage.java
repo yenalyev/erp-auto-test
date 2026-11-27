@@ -108,7 +108,18 @@ public class NonSeriesProductionFormPage extends BasePage {
     }
 
     public NonSeriesProductionFormPage fillProductName(String name) {
-        inputNearLabel("Назва виробу").fill(name);
+        page.getByPlaceholder("Назва виробу", new Page.GetByPlaceholderOptions().setExact(true)).fill(name);
+        return this;
+    }
+
+    public NonSeriesProductionFormPage selectProductWithoutStock() {
+        page.getByTestId("non-series-production-product-kind-NONE").check();
+        return this;
+    }
+
+    public NonSeriesProductionFormPage fillDescription(String description) {
+        page.getByText("Опис проекту", new Page.GetByTextOptions().setExact(true))
+                .locator("..").locator("textarea").fill(description);
         return this;
     }
 

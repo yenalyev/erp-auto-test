@@ -6,6 +6,7 @@ import com.erp.enums.UserRole;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.assertions.PlanAnalyticsExportAssertions;
 import com.erp.utils.helpers.PlanAnalyticsRowsSnapshot;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.*;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
@@ -24,19 +25,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Analytics")
 @Feature("Plan analytics Excel export")
 public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
+    private static final boolean REQUIRE_STABLE_DATASET = Boolean.getBoolean("plan.analytics.export.requireStableDataset");
+    private static final int SNAPSHOT_PAGE_SIZE = REQUIRE_STABLE_DATASET ? 2000 : 100;
     private Map<String, Object> selection;
     private PlanAnalyticsRowsSnapshot baseline;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
-    public void prepareReadOnlySelection() {
+    public void prepareReadOnlySelection() throws Exception {
         var categories = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.ADMIN);
         assertThat(categories.statusCode()).as("Повний довідник категорій").isEqualTo(200);
         List<Long> categoryIds = categories.jsonPath().getList("id", Long.class);
         assertThat(categoryIds).as("Категорії для повного каталогу, включно з ресурсами поза першою сторінкою").isNotEmpty();
         selection = period();
         selection.put("categoryIds", categoryIds.stream().distinct().toList());
-        baseline = PlanAnalyticsRowsSnapshot.load(apiExecutor, selection, 100);
+        baseline = PlanAnalyticsRowsSnapshot.load(apiExecutor, selection, SNAPSHOT_PAGE_SIZE);
         assertThat(baseline.rows()).as("Потрібні дані для перевірки експорту за межами сторінки").hasSizeGreaterThan(2);
+        if (REQUIRE_STABLE_DATASET) {
+            Allure.step("Перевірити повну вибірку після п’ятисекундного вікна стабільності");
+            Thread.sleep(5_000);
+            assertStableDataset(selection, baseline, "preflight");
+        }
     }
 
     @Test
@@ -46,11 +54,15 @@ public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
             + "Два аркуші у визначеному порядку, кожна числова комірка та підсумки за одиницею. "
             + "Навіть page=1&size=1 в export не обрізають повну вибірку. Дані ERP лише читаються.")
     public void workbookIncludesAllPagesAndTotalsByUnit() throws Exception {
+        // Read immediately before export: a class-wide baseline may become stale on shared dev.
+        var expected = PlanAnalyticsRowsSnapshot.load(apiExecutor, selection, SNAPSHOT_PAGE_SIZE);
         var paged = new LinkedHashMap<>(selection);
         paged.put("page", 1);
         paged.put("size", 1);
-        PlanAnalyticsExportAssertions.assertMatches(export(paged), baseline.rows(), baseline.totals());
-        assertThat(baseline.totals()).as("Контроль різних одиниць без змішування").hasSizeGreaterThan(1);
+        byte[] bytes = export(paged);
+        assertStableDataset(selection, expected, "all pages export");
+        PlanAnalyticsExportAssertions.assertMatches(bytes, expected.rows(), expected.totals());
+        assertThat(expected.totals()).as("Контроль різних одиниць без змішування").hasSizeGreaterThan(1);
     }
 
     @DataProvider(name = "filters")
@@ -77,30 +89,51 @@ public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("REQ-PLAN-ANL-EXCEL / AC-03. Експорт і всі сторінки rows отримують ідентичні бізнес-фільтри: "
             + "ресурси, категорії, повторювані supplier/factory, період та їх перетин. "
-            + "Порівнюються всі рядки, п'ять метрик і підсумки; для неможливого збігу обидві вибірки порожні.")
+            + "Порівнюються всі рядки, сім метрик і підсумки; для неможливого збігу обидві вибірки порожні.")
     public void exportMatchesFilteredRows(String scenario, Map<String, Object> changes) throws Exception {
         var filters = new LinkedHashMap<>(selection);
         filters.putAll(changes);
-        var expected = PlanAnalyticsRowsSnapshot.load(apiExecutor, filters, 100);
+        var expected = PlanAnalyticsRowsSnapshot.load(apiExecutor, filters, SNAPSHOT_PAGE_SIZE);
         if (scenario.startsWith("empty")) assertThat(expected.rows()).as(scenario).isEmpty();
         if (scenario.equals("resource")) assertThat(expected.rows()).as(scenario).hasSize(1);
         if (scenario.equals("resources")) assertThat(expected.rows()).as(scenario).hasSize(2);
-        PlanAnalyticsExportAssertions.assertMatches(export(filters), expected.rows(), expected.totals());
+        byte[] bytes = export(filters);
+        assertStableDataset(filters, expected, scenario);
+        PlanAnalyticsExportAssertions.assertMatches(bytes, expected.rows(), expected.totals());
     }
 
     @Test
     @TestCaseId("TC-PLAN-ANL-XLSX-API-003")
     @Description("REQ-PLAN-ANL-EXCEL / AC-04. Узгоджено користувачем 2026-10-15: без resourceIds/categoryIds "
-            + "прямий export повертає весь каталог за періодом. UI rows без вибору залишається порожнім, кнопка прихована. "
+            + "прямий export повертає весь каталог за періодом. UI rows без вибору залишається порожнім, кнопка вимкнена. "
             + "Еталон — усі сторінки rows з повним довідником categoryIds. Кількість ресурсів не фіксується числом 1929.")
     public void exportWithoutSelectionContainsWholeCatalog() throws Exception {
         var withoutSelection = PlanAnalyticsRowsSnapshot.load(apiExecutor, period(), 20);
         assertThat(withoutSelection.rows()).isEmpty();
         assertThat(withoutSelection.totals()).isEmpty();
-        var expected = PlanAnalyticsRowsSnapshot.load(apiExecutor, selection, 100);
+        var expected = PlanAnalyticsRowsSnapshot.load(apiExecutor, selection, SNAPSHOT_PAGE_SIZE);
         assertThat(expected.rows()).as("Каталог містить дані для перевірки експорту без вибору").isNotEmpty();
         Allure.addAttachment("Кількість ресурсів у повному каталозі", String.valueOf(expected.rows().size()));
-        PlanAnalyticsExportAssertions.assertMatches(export(period()), expected.rows(), expected.totals());
+        byte[] bytes = export(period());
+        assertStableDataset(selection, expected, "export without selection");
+        PlanAnalyticsExportAssertions.assertMatches(bytes, expected.rows(), expected.totals());
+    }
+
+    @Step("Підтвердити незмінність повної вибірки до/після експорту: {label}")
+    private void assertStableDataset(Map<String, Object> filters, PlanAnalyticsRowsSnapshot before, String label) throws Exception {
+        if (!REQUIRE_STABLE_DATASET) return;
+        var after = PlanAnalyticsRowsSnapshot.load(apiExecutor, filters, SNAPSHOT_PAGE_SIZE);
+        var mapper = new ObjectMapper();
+        Allure.addAttachment("Stable dataset — " + label, "application/json", mapper.writeValueAsString(Map.of(
+                "filters", filters, "before", before, "after", after)));
+        var categories = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.ADMIN);
+        assertThat(categories.statusCode()).isEqualTo(200);
+        assertThat(categories.jsonPath().getList("id", Long.class)).as("Повний набір категорій не змінився")
+                .containsExactlyInAnyOrderElementsOf((List<Long>) selection.get("categoryIds"));
+        assertThat(after.rows()).as("Незмінні resource IDs, метадані й сім показників: %s", label)
+                .containsExactlyInAnyOrderElementsOf(before.rows());
+        assertThat(after.totals()).as("Незмінні сім підсумків за кожною одиницею: %s", label)
+                .containsExactlyInAnyOrderElementsOf(before.totals());
     }
 
     @Test
@@ -206,7 +239,10 @@ public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
                 UserRole.ADMIN, filters);
         assertThat(response.statusCode()).as("GET plan/export").isEqualTo(200);
         assertThat(response.getHeader("Content-Disposition")).contains("attachment").containsIgnoringCase(".xlsx");
-        return response.asByteArray();
+        byte[] bytes = response.asByteArray();
+        Allure.addAttachment("Аналітика для плану — Excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                new java.io.ByteArrayInputStream(bytes), ".xlsx");
+        return bytes;
     }
 
     public static Map<String, Object> period() {

@@ -10,6 +10,9 @@ import com.erp.pages.RelocationPage;
 import com.erp.pages.RelocationUpdateOutputPage;
 import com.erp.pages.UnitManagementPage;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -19,6 +22,8 @@ import io.qameta.allure.Story;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -41,17 +46,30 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
     @TestCaseId("TC-ORD-101")
     @Story("Inventory free quantity")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("UI «Вільна к-сть» + жовтий бейдж після ACTIVE hold.")
+    @Description("Після активної броні рядок ресурсу показує «Вільна к-сть», бейдж 5 і підказку зі складською кількістю 10, бронею 5 та вільною кількістю 5.")
     public void inventoryShowsFreeQuantityHeaderAfterHold() {
         OrderResponse order = prepareManagedInProgressUi();
+        new InventoryFixture(testContext, apiExecutor).resetResourceStock(
+                gatheringStorageId, resourceId, TOTAL_STOCK, MANAGER);
         orderFixture.book(MANAGER, order.getId(), requesterStorageId, resourceId, 5.0);
 
         reopenPageWithSession(GATHERER, gatheringStorageId);
-        UnitManagementPage stock = new UnitManagementPage(page).open();
+        UnitManagementPage stock = new UnitManagementPage(page).open().waitForInventoryTableSettled();
+        var row = page.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(resourceName));
+        var badge = row.locator("span:has(> svg.lucide-bookmark)").first();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(badge).hasText("5");
+        badge.hover();
+        var tooltip = page.getByRole(AriaRole.TOOLTIP);
+        for (var value : Map.of("Всього:", 10, "Заброньовано:", 5, "Вільно:", 5).entrySet()) {
+            var line = tooltip.getByText(value.getKey(), new Locator.GetByTextOptions().setExact(true))
+                    .locator("..");
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(line.locator(":scope > :last-child"))
+                    .hasText(value.getValue() + " шт");
+        }
         stock.attachScreenshot("TC-ORD-101 — inventory free qty");
-        assertThat(page.getByText("Вільна к-сть").count())
-                .as("Колонка «Вільна к-сть»")
-                .isGreaterThan(0);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByText(
+                "Вільна к-сть", new Page.GetByTextOptions().setExact(true)).first())
+                .isVisible();
     }
 
     @Test(priority = 2)
@@ -142,10 +160,10 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
     }
 
     private Long elsewhereRecipientId() {
-        long owner1 = ConfigProvider.getOwner1StorageId();
-        if (owner1 != gatheringStorageId) {
-            return owner1;
+        long controlStorageId = ConfigProvider.getPrimaryTestLocationId();
+        if (controlStorageId != gatheringStorageId) {
+            return controlStorageId;
         }
-        return ConfigProvider.getOwner2StorageId();
+        return ConfigProvider.getSecondaryTestLocationId();
     }
 }

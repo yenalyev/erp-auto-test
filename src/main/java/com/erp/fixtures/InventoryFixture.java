@@ -444,6 +444,7 @@ public class InventoryFixture extends BaseFixture {
         return InventoryProcessRequest.builder()
                 .storageId(storageId)
                 .comment(comment)
+                .reason("PARTIAL_RECOUNT")
                 .build();
     }
 

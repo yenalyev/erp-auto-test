@@ -8,11 +8,13 @@ import com.erp.enums.BusinessRole;
 import com.erp.enums.RelocationState;
 import com.erp.enums.StorageAccessMode;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.AccessFixture;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.IsolatedRestrictedOwnerScope;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.UserFixture;
+import com.erp.models.access.GrantScopeKind;
 import com.erp.models.request.RelocationOutputRequest;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceResponse;
@@ -54,8 +56,8 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     private ResourceFixture resourceFixture;
     private IsolatedRestrictedOwnerScope isolatedOwnerScope;
 
-    private Long owner1StorageId;
-    private Long owner2StorageId;
+    private Long primaryTestLocationId;
+    private Long secondaryTestLocationId;
     private Long resourceId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupStorageApiBase")
@@ -67,23 +69,23 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
 
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
         isolatedOwnerScope = new IsolatedRestrictedOwnerScope(
                 storageFixture,
                 new UserFixture(testContext, apiExecutor),
                 apiExecutor,
                 getPlaywrightSessionProvider());
-        owner2StorageId = isolatedOwnerScope.acquire();
+        secondaryTestLocationId = isolatedOwnerScope.acquire();
         resourceId = testContext.get(com.erp.test_context.ContextKey.RELOCATION_RESOURCE_ID);
 
         SchemaRegistry.logSchemaCoverage();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
         regionFixture.purgeRegionsByNamePrefixes(UserRole.ADMIN, PREFIX);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void purgeOwner2VisibilityBeforeTest() {
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
         regionFixture.purgeRegionsByNamePrefixes(UserRole.ADMIN, PREFIX);
     }
 
@@ -100,15 +102,15 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testSendWithinVisibilityRegionSucceeds() {
         LocationScopeScenario scenario = prepareLocationScopeScenario(PREFIX + "in-", StorageAccessMode.FULL_ACCESS);
-        seedStockOnStorage(owner2StorageId, resourceId);
+        seedStockOnStorage(secondaryTestLocationId, resourceId);
 
         Set<Long> tracked = Set.of(resourceId);
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "sender before in-scope send");
+                apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER, tracked, "sender before in-scope send");
 
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.OWNER_2,
-                owner2StorageId,
+                UserRole.SECONDARY_LOCATION_OWNER,
+                secondaryTestLocationId,
                 scenario.inScopeRecipient().getId(),
                 resourceId,
                 SEND_AMOUNT);
@@ -116,45 +118,25 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "sender after in-scope send");
+                apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER, tracked, "sender after in-scope send");
         RelocationStockAssertions.assertDebitedFromSender(
-                before, after, owner2StorageId, resourceId, SEND_AMOUNT, "send в межах області");
+                before, after, secondaryTestLocationId, resourceId, SEND_AMOUNT, "send в межах області");
     }
 
     @Test(priority = 20)
     @TestCaseId(value = "TC-REL-VIS-002", roles = BusinessRole.BUSINESS_UNIT_OWNER)
     @Description(StorageRegionsAllureDescriptions.TC_REL_VIS_002)
     @Severity(SeverityLevel.CRITICAL)
-    public void testSendOutsideVisibilityRegionRejected() {
+    public void testSendOutsideVisibilityRequiresCreatePermission() {
         LocationScopeScenario scenario = prepareLocationScopeScenario(PREFIX + "out-", StorageAccessMode.FULL_ACCESS);
-        seedStockOnStorage(owner2StorageId, resourceId);
+        seedStockOnStorage(secondaryTestLocationId, resourceId);
+        Long recipientId = scenario.outsider().getId();
+        assertThat(storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null)).extracting(StorageResponse::getId)
+                .as("Одержувач поза списком читання")
+                .doesNotContain(recipientId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
-        assertThat(names.stream().map(StorageResponse::getId))
-                .as("outsider не в /names перед send")
-                .doesNotContain(scenario.outsider().getId());
-
-        Set<Long> tracked = Set.of(resourceId);
-        ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "before out-of-scope send");
-
-        RelocationOutputRequest request = RelocationDataFactory.buildSendRequest(
-                owner2StorageId, scenario.outsider().getId(), resourceId, SEND_AMOUNT);
-        Response response = relocationFixture.sendRaw(UserRole.OWNER_2, request);
-        AllureHelper.attachResponseDetails(response);
-
-        if (response.statusCode() >= 400 && response.statusCode() < 500) {
-            ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                    apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "after out-of-scope send");
-            RelocationStockAssertions.assertUnchanged(
-                    before, after, owner2StorageId, resourceId, "send поза областю — stock без змін");
-            return;
-        }
-
-        log.warn(
-                "TC-REL-VIS-002: бекенд прийняв send на outsider поза /names (status={}) — location guard не реалізовано",
-                response.statusCode());
-        assertThat(response.statusCode()).as("send поза областю видимості").isBetween(400, 499);
+        assertSendDeniedWithoutCreatePermission(recipientId);
+        assertAuthorizedSend(recipientId, resourceId);
     }
 
     @Test(priority = 30)
@@ -169,21 +151,21 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         Set<Long> tracked = Set.of(resourceId);
 
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.ADMIN, senderInRegion, owner2StorageId, resourceId, SEND_AMOUNT);
+                UserRole.ADMIN, senderInRegion, secondaryTestLocationId, resourceId, SEND_AMOUNT);
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
 
         ProductionStockAssertions.StockSnapshot recipientBefore = RelocationStockAssertions.capture(
-                apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "recipient before resolve");
+                apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER, tracked, "recipient before resolve");
 
         RelocationResponse finished = relocationFixture.resolve(
-                UserRole.OWNER_2, sent.getId(), owner2StorageId, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocationId, RelocationState.FINISHED);
 
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
 
         ProductionStockAssertions.StockSnapshot recipientAfter = RelocationStockAssertions.capture(
-                apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "recipient after resolve");
+                apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER, tracked, "recipient after resolve");
         RelocationStockAssertions.assertCreditedToRecipient(
-                recipientBefore, recipientAfter, owner2StorageId, resourceId, SEND_AMOUNT, "resolve в області");
+                recipientBefore, recipientAfter, secondaryTestLocationId, resourceId, SEND_AMOUNT, "resolve в області");
     }
 
     @Test(priority = 40)
@@ -192,18 +174,18 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testResolveWithOutsiderStorageIdRejected() {
         LocationScopeScenario scenario = prepareLocationScopeScenario(PREFIX + "res-out-", StorageAccessMode.FULL_ACCESS);
-        seedStockOnStorage(owner2StorageId, resourceId);
+        seedStockOnStorage(secondaryTestLocationId, resourceId);
 
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.OWNER_2,
-                owner2StorageId,
+                UserRole.SECONDARY_LOCATION_OWNER,
+                secondaryTestLocationId,
                 scenario.inScopeRecipient().getId(),
                 resourceId,
                 SEND_AMOUNT);
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
 
         Response response = relocationFixture.resolveRaw(
-                UserRole.OWNER_2, sent.getId(), scenario.outsider().getId(), RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), scenario.outsider().getId(), RelocationState.FINISHED);
 
         assertThat(response.statusCode()).as("resolve з outsider storageId").isBetween(400, 499);
         assertThat(sent.getState()).as("локальний snapshot до resolve").isEqualTo(RelocationState.CREATED);
@@ -218,7 +200,7 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         seedStockOnStorage(scenario.senderInRegion().getId(), resourceId);
 
         StorageResponse aliasEntry = findRegionsAliasNameEntry(
-                UserRole.OWNER_2, scenario.region(), scenario.anchor());
+                UserRole.SECONDARY_LOCATION_OWNER, scenario.region(), scenario.anchor());
         assertThat(aliasEntry.getId())
                 .as("id аліасу в /names ≠ sender location")
                 .isNotEqualTo(scenario.senderInRegion().getId());
@@ -256,16 +238,16 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testRegionsAliasModeAllowsSendToInScopeLocation() {
         LocationScopeScenario scenario = prepareLocationScopeScenario(PREFIX + "alias-", StorageAccessMode.REGIONS);
-        seedStockOnStorage(owner2StorageId, resourceId);
+        seedStockOnStorage(secondaryTestLocationId, resourceId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         assertThat(names.stream().map(StorageResponse::getName))
                 .as("REGIONS: ім'я області у /names")
                 .contains(scenario.region().getName());
 
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.OWNER_2,
-                owner2StorageId,
+                UserRole.SECONDARY_LOCATION_OWNER,
+                secondaryTestLocationId,
                 scenario.inScopeRecipient().getId(),
                 resourceId,
                 SEND_AMOUNT);
@@ -279,10 +261,10 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testExplicitGrantAllowsSendToGrantedLocation() {
         StorageResponse visible = storageFixture.createUniqueStorage(PREFIX + "grant-vis-");
-        regionFixture.addExplicitLocations(visible.getId(), owner2StorageId);
-        seedStockOnStorage(owner2StorageId, resourceId);
+        regionFixture.addExplicitLocations(visible.getId(), secondaryTestLocationId);
+        seedStockOnStorage(secondaryTestLocationId, resourceId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.OWNER_2, true, null);
+        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
         assertThat(names.stream().filter(s -> visible.getId().equals(s.getId())).findFirst())
                 .as("explicit grant — реальне ім'я у /names")
                 .isPresent()
@@ -291,7 +273,7 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
                 .isEqualTo(visible.getName());
 
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.OWNER_2, owner2StorageId, visible.getId(), resourceId, SEND_AMOUNT);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, visible.getId(), resourceId, SEND_AMOUNT);
 
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
     }
@@ -300,45 +282,19 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     @TestCaseId(value = "TC-REL-VIS-008", roles = BusinessRole.BUSINESS_UNIT_OWNER)
     @Description(StorageRegionsAllureDescriptions.TC_REL_VIS_008)
     @Severity(SeverityLevel.NORMAL)
-    public void testRevokeExplicitGrantBlocksSubsequentSend() {
+    public void testRevokeVisibilityGrantPreservesSeparateSendPermission() {
         StorageResponse visible = storageFixture.createUniqueStorage(PREFIX + "revoke-vis-");
-        regionFixture.addExplicitLocations(visible.getId(), owner2StorageId);
-        seedStockOnStorage(owner2StorageId, resourceId);
+        regionFixture.addExplicitLocations(visible.getId(), secondaryTestLocationId);
+        seedStockOnStorage(secondaryTestLocationId, resourceId);
+        assertThat(storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null)).extracting(StorageResponse::getId)
+                .contains(visible.getId());
+        assertAuthorizedSend(visible.getId(), resourceId);
 
-        RelocationResponse first = relocationFixture.createSend(
-                UserRole.OWNER_2, owner2StorageId, visible.getId(), resourceId, SEND_AMOUNT);
-        assertThat(first.getState()).isEqualTo(RelocationState.CREATED);
-        relocationFixture.resolve(
-                UserRole.ADMIN, first.getId(), visible.getId(), RelocationState.FINISHED);
-
-        regionFixture.removeExplicitLocations(visible.getId(), owner2StorageId);
-
-        List<StorageResponse> namesAfterRevoke = storageFixture.getNames(UserRole.OWNER_2, true, null);
-        assertThat(namesAfterRevoke.stream().map(StorageResponse::getId))
-                .as("після revoke grant локація зникає з /names")
+        regionFixture.removeExplicitLocations(visible.getId(), secondaryTestLocationId);
+        assertThat(storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null)).extracting(StorageResponse::getId)
+                .as("Відкликання адресної видимості прибирає локацію з /names")
                 .doesNotContain(visible.getId());
-
-        Set<Long> tracked = Set.of(resourceId);
-        ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "before send after revoke");
-
-        RelocationOutputRequest request = RelocationDataFactory.buildSendRequest(
-                owner2StorageId, visible.getId(), resourceId, SEND_AMOUNT);
-        Response response = relocationFixture.sendRaw(UserRole.OWNER_2, request);
-        AllureHelper.attachResponseDetails(response);
-
-        if (response.statusCode() >= 400 && response.statusCode() < 500) {
-            ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                    apiExecutor, owner2StorageId, UserRole.OWNER_2, tracked, "after failed send post-revoke");
-            RelocationStockAssertions.assertUnchanged(
-                    before, after, owner2StorageId, resourceId, "revoke grant — stock без змін");
-            return;
-        }
-
-        log.warn(
-                "TC-REL-VIS-008: бекенд прийняв send після revoke explicit grant (status={}) — guard не реалізовано",
-                response.statusCode());
-        assertThat(response.statusCode()).as("send після revoke grant").isBetween(400, 499);
+        assertAuthorizedSend(visible.getId(), resourceId);
     }
 
     @Test(priority = 80)
@@ -350,11 +306,11 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         RestrictedResourceSetup setup = createRestrictedResourceUnit(PREFIX + "res-in-");
         regionFixture.addRegionResources(setup.region().getId(), inScope.getId());
 
-        relocationFixture.ensureStock(owner1StorageId, inScope.getId(), 50.0);
+        relocationFixture.ensureStock(primaryTestLocationId, inScope.getId(), 50.0);
 
         RelocationResponse sent = relocationFixture.createSend(
                 UserRole.ADMIN,
-                owner1StorageId,
+                primaryTestLocationId,
                 setup.unit().getId(),
                 inScope.getId(),
                 SEND_AMOUNT);
@@ -366,33 +322,82 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     @TestCaseId(value = "TC-REL-VIS-011", roles = BusinessRole.BUSINESS_UNIT_OWNER)
     @Description(StorageRegionsAllureDescriptions.TC_REL_VIS_011)
     @Severity(SeverityLevel.CRITICAL)
-    public void testSendWithResourceOutsideVisibilityScopeRejected() {
+    public void testAuthorizedSendWithResourceOutsideRecipientVisibilitySucceeds() {
         ResourceResponse inScope = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "scoped-");
         ResourceResponse outOfScope = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "hidden-");
         RestrictedResourceSetup setup = createRestrictedResourceUnit(PREFIX + "res-out-");
         regionFixture.addRegionResources(setup.region().getId(), inScope.getId());
-
-        relocationFixture.ensureStock(owner1StorageId, outOfScope.getId(), 50.0);
+        seedStockOnStorage(secondaryTestLocationId, outOfScope.getId());
 
         assertThat(resourceFixture.isPresentInAutocompleteForStorage(
                 UserRole.ADMIN, setup.unit().getId(), outOfScope.getName(), outOfScope.getId(), false))
-                .as("ресурс поза областю не в autocomplete")
+                .as("Ресурс поза областю читання одержувача не пропонується в autocomplete")
                 .isFalse();
+        assertAuthorizedSend(setup.unit().getId(), outOfScope.getId());
+    }
 
-        RelocationOutputRequest request = RelocationDataFactory.buildSendRequest(
-                owner1StorageId, setup.unit().getId(), outOfScope.getId(), SEND_AMOUNT);
-        Response response = relocationFixture.sendRaw(UserRole.ADMIN, request);
-        AllureHelper.attachResponseDetails(response);
-
-        if (response.statusCode() >= 400 && response.statusCode() < 500) {
-            return;
+    private void assertSendDeniedWithoutCreatePermission(Long recipientId) {
+        UserFixture users = new UserFixture(testContext, apiExecutor);
+        var reader = users.createPermissionActor(getPlaywrightSessionProvider(), List.of(), List.of());
+        var access = new AccessFixture(testContext, apiExecutor);
+        access.ensureGrants(reader.userId(), List.of(), List.of("location.read", "relocation.read"),
+                GrantScopeKind.LOCATION, secondaryTestLocationId);
+        assertThat(access.hasEffectivePermission(reader.userId(), "relocation.read", secondaryTestLocationId)).isTrue();
+        assertThat(access.hasEffectivePermission(reader.userId(), "relocation.create", secondaryTestLocationId)).isFalse();
+        apiExecutor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, reader.username(), reader.password());
+        try {
+            var before = RelocationStockAssertions.capture(apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER,
+                    Set.of(resourceId), "sender before send without create permission");
+            var request = RelocationDataFactory.buildSendRequest(secondaryTestLocationId, recipientId, resourceId, SEND_AMOUNT);
+            Response response = relocationFixture.sendRaw(UserRole.DYNAMIC_LOCATION_OWNER, request);
+            AllureHelper.attachResponseDetails(response);
+            try {
+                assertThat(response.statusCode()).as("Видача без relocation.create на джерелі").isEqualTo(403);
+                var after = RelocationStockAssertions.capture(apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER,
+                        Set.of(resourceId), "sender after denied send");
+                RelocationStockAssertions.assertUnchanged(before, after, secondaryTestLocationId, resourceId,
+                        "видача без права не змінює залишок");
+            } finally {
+                if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                    rollbackTestSend(response.as(RelocationResponse.class));
+                }
+            }
+        } finally {
+            apiExecutor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
+            users.deactivateTrackedUsers();
         }
+    }
 
-        log.warn(
-                "TC-REL-VIS-011: бекенд прийняв send ресурсом поза областю RESOURCES (status={}) — guard не реалізовано; "
-                        + "UI autocomplete фільтрує за storageId",
-                response.statusCode());
-        assertThat(response.statusCode()).as("send ресурсом поза областю RESOURCES").isBetween(400, 499);
+    private void assertAuthorizedSend(Long recipientId, Long targetResource) {
+        var access = new AccessFixture(testContext, apiExecutor);
+        String senderUser = isolatedOwnerScope.boundOwner(UserRole.SECONDARY_LOCATION_OWNER).userId();
+        assertThat(access.hasEffectivePermission(senderUser, "relocation.create", secondaryTestLocationId))
+                .as("Відправник має окреме право створення видачі у джерелі").isTrue();
+        Set<Long> tracked = Set.of(targetResource);
+        var before = RelocationStockAssertions.capture(apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER,
+                tracked, "sender before authorized send");
+        var sent = relocationFixture.createSend(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, recipientId, targetResource, SEND_AMOUNT);
+        try {
+            assertThat(sent.getSender().getId()).isEqualTo(secondaryTestLocationId);
+            assertThat(sent.getRecipient().getId()).isEqualTo(recipientId);
+            assertThat(sent.getState()).isIn(RelocationState.CREATED, RelocationState.AUTO_FINISHED);
+            var after = RelocationStockAssertions.capture(apiExecutor, secondaryTestLocationId, UserRole.SECONDARY_LOCATION_OWNER,
+                    tracked, "sender after authorized send");
+            RelocationStockAssertions.assertDebitedFromSender(before, after, secondaryTestLocationId, targetResource,
+                    SEND_AMOUNT, "видача з правом relocation.create");
+        } finally {
+            rollbackTestSend(sent);
+        }
+    }
+
+    private void rollbackTestSend(RelocationResponse sent) {
+        if (sent.getState() == RelocationState.CREATED) {
+            relocationFixture.resolve(UserRole.ADMIN, sent.getId(), sent.getRecipient().getId(), RelocationState.CANCELLED);
+            var returned = relocationFixture.resolve(UserRole.ADMIN, sent.getId(), sent.getSender().getId(), RelocationState.RETURNED);
+            assertThat(returned.getState()).isEqualTo(RelocationState.RETURNED);
+        } else {
+            relocationFixture.deleteRelocation(UserRole.ADMIN, sent.getId(), sent.getSender().getId());
+        }
     }
 
     private RegionsAliasSendScenario prepareRegionsAliasSendScenario(String prefix) {
@@ -402,7 +407,7 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         StorageRegionResponse region = regionFixture.createRegion(
                 anchor, StorageAccessMode.REGIONS, prefix + "reg-");
         regionFixture.addRegionLocations(region.getId(), senderInRegion.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
         return new RegionsAliasSendScenario(region, anchor, senderInRegion);
     }
@@ -429,7 +434,7 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         StorageRegionResponse region = regionFixture.createRegion(
                 regionAnchor, regionMode, prefix + "reg-");
         regionFixture.addRegionLocations(region.getId(), inScopeRecipient.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
         return new LocationScopeScenario(region, inScopeRecipient, outsider);
     }

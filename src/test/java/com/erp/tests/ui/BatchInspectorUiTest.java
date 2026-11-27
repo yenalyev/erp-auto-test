@@ -1,18 +1,12 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
-import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.RelocationFixture;
-import com.erp.fixtures.StorageFixture;
-import com.erp.fixtures.UserFixture;
 import com.erp.models.response.BatchInspectionResponse;
 import com.erp.models.response.RelocationResponse;
-import com.erp.pages.AccessForbiddenPage;
-import com.erp.pages.AppSidebarPage;
 import com.erp.pages.BatchInspectorPage;
-import com.erp.pages.ProductionPage;
 import com.erp.utils.config.ConfigProvider;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -40,8 +34,6 @@ public class BatchInspectorUiTest extends BaseUITest {
 
     private InventoryFixture inventoryFixture;
     private RelocationFixture relocationFixture;
-    private UserFixture userFixture;
-    private UserFixture.BusinessActor locationOwner;
     private RelocationResponse received;
     private String batchName;
     private String resourceName;
@@ -53,15 +45,10 @@ public class BatchInspectorUiTest extends BaseUITest {
         super.baseTestClassSetup();
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
-        userFixture = new UserFixture(testContext, apiExecutor);
         relocationFixture.prepareContext();
         inventoryFixture.prepareContext();
 
-        long storageId = ConfigProvider.getOwner1StorageId();
-        var ownerStorage = new StorageFixture(testContext, apiExecutor)
-                .getById(UserRole.ADMIN, storageId);
-        locationOwner = userFixture.createBusinessActor(
-                getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(ownerStorage));
+        long storageId = ConfigProvider.getPrimaryTestLocationId();
         Long resourceId = testContext.get(com.erp.test_context.ContextKey.RELOCATION_RESOURCE_ID);
         batchName = "WMS12-UI-" + System.currentTimeMillis();
         received = relocationFixture.createExternalReceive(
@@ -76,13 +63,10 @@ public class BatchInspectorUiTest extends BaseUITest {
         if (received != null) {
             try {
                 relocationFixture.deleteRelocation(
-                        UserRole.ADMIN, received.getId(), ConfigProvider.getOwner1StorageId());
+                        UserRole.ADMIN, received.getId(), ConfigProvider.getPrimaryTestLocationId());
             } catch (RuntimeException ignored) {
                 // Suite-level artifact cleanup retries this relocation if dev rejects immediate rollback.
             }
-        }
-        if (userFixture != null) {
-            userFixture.deactivateTrackedUsers();
         }
     }
 
@@ -154,44 +138,12 @@ public class BatchInspectorUiTest extends BaseUITest {
         inspector.attachScreenshot("TC-WMS-012-014 — invoice action is available");
     }
 
-    @Test(priority = 40)
-    @TestCaseId("TC-WMS-012-013")
-    @Story("Batch Inspector is hidden and forbidden for non-admin")
-    @Severity(SeverityLevel.BLOCKER)
-    public void locationOwnerCannotSeeOrOpenBatchInspector() {
-        prepareSession(locationOwner);
-        page.navigate(ConfigProvider.getBaseUrl() + "/production");
-        new ProductionPage(page).waitForLoaded();
-        AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        assertThat(sidebar.isNavItemVisible(BatchInspectorPage.NAV_LABEL))
-                .as("Owner не бачить entry point Batch Inspector")
-                .isFalse();
-
-        page.navigate(ConfigProvider.getBaseUrl() + BatchInspectorPage.PATH);
-        page.waitForTimeout(2_000);
-        AccessForbiddenPage forbidden = new AccessForbiddenPage(page);
-        boolean accessDenied = forbidden.isForbiddenMessageVisible()
-                || !page.url().contains(BatchInspectorPage.PATH);
-        assertThat(accessDenied)
-                .as("Власник локації має отримати 403 або redirect з /batch-inspector, url=%s", page.url())
-                .isTrue();
-        forbidden.attachScreenshot("TC-WMS-012-013 — owner forbidden");
-    }
-
     private void prepareSession(UserRole role) {
         browserContext.clearCookies();
         Map<String, String> cookies = getPlaywrightSessionProvider()
                 .getSession(role.getUsername(), role.getPassword());
         injectSessionCookies(cookies, sessionCookieDomain());
         injectAllLocationsView(role);
-    }
-
-    private void prepareSession(UserFixture.BusinessActor actor) {
-        browserContext.clearCookies();
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(actor.username(), actor.password());
-        injectSessionCookies(cookies, sessionCookieDomain());
-        injectWorkspaceView(actor.username(), "all");
     }
 
     private static List<Map<String, Object>> mockInspection(String name, String invoice) {

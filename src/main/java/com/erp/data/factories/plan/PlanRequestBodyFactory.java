@@ -16,7 +16,7 @@ import static com.erp.data.RequestBodyFactory.register;
 public class PlanRequestBodyFactory {
     public static void registerStrategies() {
         register(ApiEndpointDefinition.PLAN_POST_CREATE, context -> {
-            Long storeId = context.get(ContextKey.OWNER_1_STORAGE_ID);
+            Long storeId = context.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
             ResourceResponse resource = context.get(ContextKey.SHARED_RESOURCE);
             YearMonth period = YearMonth.now().plusMonths(1);
 

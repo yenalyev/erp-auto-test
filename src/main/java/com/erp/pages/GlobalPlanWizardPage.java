@@ -278,12 +278,21 @@ public class GlobalPlanWizardPage extends BasePage {
 
     @Step("Tab 1: додати виріб «{resourceName}» кількість {amount}")
     public GlobalPlanWizardPage addOutputProduct(String resourceName, String amount) {
+        appendOutputProduct(resourceName, amount);
+        return waitForSaveChangesEnabled();
+    }
+
+    @Step("Tab 1: додати виріб «{resourceName}» кількість {amount} до нового плану")
+    public GlobalPlanWizardPage addOutputProductOnCreate(String resourceName, String amount) {
+        appendOutputProduct(resourceName, amount);
+        return waitForCreatePlanEnabled();
+    }
+
+    private void appendOutputProduct(String resourceName, String amount) {
         log.info("Global plan wizard — add output: {} x {}", resourceName, amount);
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(ADD_PRODUCT_BUTTON))
                 .click();
         fillOutputProductAtLastRow(resourceName, amount);
-        waitForSaveChangesEnabled();
-        return this;
     }
 
     @Step("Tab 1: дочекатися активної кнопки «Зберегти зміни»")

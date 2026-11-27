@@ -63,7 +63,7 @@ public class GlobalPlanTechMapEditUiTest extends BaseUITest {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         globalPlanFixture.getResourceFixture().fetchSharedUnit(1);
         globalPlanFixture.getResourceFixture().fetchSharedResourceCategory();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
 
         Map<String, String> cookies = cachedSessionCookies(UserRole.ADMIN);

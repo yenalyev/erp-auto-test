@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * API: генерація та завантаження накладних при видачі з дочірніх локацій (STORAGE / PRODUCTION)
- * у межах області видимості REGIONS. UI journal для ephemeral child недоступний OWNER_2 через JWT scope —
+ * у межах області видимості REGIONS. UI journal для ephemeral child недоступний SECONDARY_LOCATION_OWNER через JWT scope —
  * перевірка journal/download лишається на API (ADMIN).
  */
 @Slf4j
@@ -48,7 +48,7 @@ public class RelocationInvoiceVisibilityTest extends StorageApiTestBase {
     private InvoiceFixture invoiceFixture;
     private IsolatedRestrictedOwnerScope isolatedOwnerScope;
 
-    private Long owner2StorageId;
+    private Long secondaryTestLocationId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupStorageApiBase")
     @Step("Підготовка: isolated REGIONS UNIT + relocation/invoice fixtures")
@@ -61,8 +61,8 @@ public class RelocationInvoiceVisibilityTest extends StorageApiTestBase {
                 new UserFixture(testContext, apiExecutor),
                 apiExecutor,
                 getPlaywrightSessionProvider());
-        owner2StorageId = isolatedOwnerScope.acquire();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        secondaryTestLocationId = isolatedOwnerScope.acquire();
+        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
     }
 
     @AfterClass(alwaysRun = true)
@@ -167,14 +167,14 @@ public class RelocationInvoiceVisibilityTest extends StorageApiTestBase {
     }
 
     private ChildSenderScenario prepareChildSenderScenario(UnitType senderType) {
-        StorageResponse regionAnchor = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
+        StorageResponse regionAnchor = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId);
         StorageResponse senderStorage = createChildSenderStorage(senderType);
         StorageResponse recipientStorage = storageFixture.createUniqueStorage(SCENARIO_PREFIX + "to-");
 
         StorageRegionResponse region = regionFixture.createRegion(
                 regionAnchor, StorageAccessMode.FULL_ACCESS, SCENARIO_PREFIX + senderType.name().toLowerCase() + "-");
         regionFixture.addRegionLocations(region.getId(), senderStorage.getId(), recipientStorage.getId());
-        regionFixture.addRegionMembers(region.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region.getId(), secondaryTestLocationId);
 
         Long resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         RelocationStockSeeder.receiveFromSupplier(
@@ -200,9 +200,9 @@ public class RelocationInvoiceVisibilityTest extends StorageApiTestBase {
     private StorageResponse createChildSenderStorage(UnitType senderType) {
         String prefix = SCENARIO_PREFIX + senderType.name().toLowerCase() + "-snd-";
         return switch (senderType) {
-            case STORAGE -> storageFixture.createChildStorage(owner2StorageId, prefix);
+            case STORAGE -> storageFixture.createChildStorage(secondaryTestLocationId, prefix);
             case PRODUCTION -> storageFixture.createChildStorage(
-                    owner2StorageId, prefix, UnitType.PRODUCTION, StorageRelation.INTERNAL);
+                    secondaryTestLocationId, prefix, UnitType.PRODUCTION, StorageRelation.INTERNAL);
             default -> throw new IllegalArgumentException("Unsupported child sender type: " + senderType);
         };
     }

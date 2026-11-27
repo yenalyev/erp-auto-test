@@ -48,7 +48,7 @@ public class ResourceBundleManageUiTest extends BaseUITest {
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         bundleFixture.relocation().ensureStock(storageId, resource.getId(), 30.0);
         injectOwner1Session();
@@ -78,7 +78,7 @@ public class ResourceBundleManageUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("ADMIN + «Всі локації» → tab «Комплекти для видачі» відсутній.")
     public void bundlesTabHiddenForAllLocations() {
-        // OWNER_1 often has a single storage → StorageContext forces that id (isAllLocations=false).
+        // The generated owner has one assigned location → StorageContext forces that id (isAllLocations=false).
         // ADMIN with multiple locations can select «Всі локації».
         browserContext.clearCookies();
         Map<String, String> cookies = getPlaywrightSessionProvider()
@@ -115,7 +115,7 @@ public class ResourceBundleManageUiTest extends BaseUITest {
                 .waitForBundleVisible(name);
         assertThat(tab.isBundleRowVisible(name)).isTrue();
         // track for cleanup via API delete
-        bundleFixture.deleteBundleRaw(UserRole.OWNER_1, storageId, name);
+        bundleFixture.deleteBundleRaw(UserRole.PRIMARY_LOCATION_OWNER, storageId, name);
         attachScreenshot("TC-BUNDLE-UI-003");
     }
 
@@ -125,7 +125,7 @@ public class ResourceBundleManageUiTest extends BaseUITest {
     @Description("Duplicate name (case-insensitive) → UI error, save disabled.")
     public void duplicateNameBlocked() {
         String name = bundleFixture.uniqueBundleName("ui-dup-");
-        bundleFixture.createBundle(UserRole.OWNER_1, storageId, name, List.of(resource.getId()));
+        bundleFixture.createBundle(UserRole.PRIMARY_LOCATION_OWNER, storageId, name, List.of(resource.getId()));
 
         RelocationBundlesTabPage tab = new RelocationPage(page).open().openBundlesTab();
         tab.openCreateDialog()
@@ -142,7 +142,7 @@ public class ResourceBundleManageUiTest extends BaseUITest {
     @Description("Edit: назва disabled; можна зберегти з існуючими ресурсами.")
     public void editBundleNameLocked() {
         String name = bundleFixture.uniqueBundleName("ui-edit-");
-        bundleFixture.createBundle(UserRole.OWNER_1, storageId, name, List.of(resource.getId()));
+        bundleFixture.createBundle(UserRole.PRIMARY_LOCATION_OWNER, storageId, name, List.of(resource.getId()));
 
         RelocationBundlesTabPage tab = new RelocationPage(page).open().openBundlesTab();
         tab.openEdit(name);
@@ -157,7 +157,7 @@ public class ResourceBundleManageUiTest extends BaseUITest {
     @Description("Delete confirm → рядок зникає.")
     public void deleteBundleViaUi() {
         String name = bundleFixture.uniqueBundleName("ui-del-");
-        bundleFixture.createBundle(UserRole.OWNER_1, storageId, name, List.of(resource.getId()));
+        bundleFixture.createBundle(UserRole.PRIMARY_LOCATION_OWNER, storageId, name, List.of(resource.getId()));
 
         RelocationBundlesTabPage tab = new RelocationPage(page).open().openBundlesTab();
         tab.openDelete(name).confirmDelete().waitForBundleGone(name);
@@ -168,16 +168,16 @@ public class ResourceBundleManageUiTest extends BaseUITest {
     @Test(priority = 7)
     @TestCaseId("TC-BUNDLE-UI-007")
     @Severity(SeverityLevel.NORMAL)
-    @Description("OWNER_2: empty state «Комплектів не знайдено» коли список порожній.")
+    @Description("Для другої створеної локації без комплектів показується «Комплектів не знайдено».")
     public void emptyStateWhenNoBundles() {
-        long owner2Storage = ConfigProvider.getOwner2StorageId();
-        // Ensure empty list on OWNER_2 (isolated from OWNER_1 fixtures in this class).
-        for (var existing : bundleFixture.listBundles(UserRole.OWNER_2, owner2Storage)) {
-            bundleFixture.deleteBundleRaw(UserRole.OWNER_2, owner2Storage, existing.getBundleName());
+        long secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
+        // Check the second test location where this class creates no bundles.
+        for (var existing : bundleFixture.listBundles(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation)) {
+            bundleFixture.deleteBundleRaw(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation, existing.getBundleName());
         }
 
         browserContext.clearCookies();
-        injectOwner2Session(owner2Storage);
+        injectOwner2Session(secondaryTestLocation);
 
         RelocationBundlesTabPage tab = new RelocationPage(page).open().openBundlesTab();
         assertThat(tab.isEmptyStateVisible()).isTrue();
@@ -201,11 +201,11 @@ public class ResourceBundleManageUiTest extends BaseUITest {
     }
 
     private void injectOwner1Session() {
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
-    private void injectOwner2Session(long owner2StorageId) {
-        injectRoleSession(UserRole.OWNER_2, owner2StorageId);
+    private void injectOwner2Session(long secondaryTestLocationId) {
+        injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {

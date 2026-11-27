@@ -24,8 +24,8 @@ import java.util.Set;
 
 /**
  * Class-scoped ephemeral UNITs plus new Keycloak owners (ADMIN {@code POST /users}).
- * Tests keep calling {@link UserRole#OWNER_2} / {@link UserRole#OWNER_1} — this fixture swaps
- * those roles' sessions, so shared {@code bar}/{@code alkatras} are not mutated.
+ * Tests keep calling {@link UserRole#SECONDARY_LOCATION_OWNER} / {@link UserRole#PRIMARY_LOCATION_OWNER} — this fixture swaps
+ * those roles' sessions, so suite-generated owners are not mutated.
  * <p>{@link #release()} from {@code @AfterClass(alwaysRun=true)}: evict sessions, deactivate
  * users, zero leftover stock via inventory, then archive UNITs. UNITs are untracked so
  * {@code @AfterMethod} does not archive them mid-class.
@@ -62,7 +62,7 @@ public class IsolatedRestrictedOwnerScope {
     public Long acquire() {
         synchronized (LOCK) {
             return acquireOwner(
-                    UserRole.OWNER_2,
+                    UserRole.SECONDARY_LOCATION_OWNER,
                     storageFixture.createStorage(
                             StorageDataFactory.restrictedUnitStorage(
                                     storageFixture.resolveParentUnit().getId(),
@@ -91,7 +91,7 @@ public class IsolatedRestrictedOwnerScope {
                 request.features(features);
             }
             return acquireOwner(
-                    UserRole.OWNER_2,
+                    UserRole.SECONDARY_LOCATION_OWNER,
                     storageFixture.createStorage(request.build()));
         }
     }
@@ -100,7 +100,7 @@ public class IsolatedRestrictedOwnerScope {
     public Long acquireFullAccessOwner() {
         synchronized (LOCK) {
             return acquireOwner(
-                    UserRole.OWNER_1,
+                    UserRole.PRIMARY_LOCATION_OWNER,
                     storageFixture.createStorage(
                             StorageDataFactory.unitStorage(
                                     storageFixture.resolveParentUnit().getId(),
@@ -113,9 +113,9 @@ public class IsolatedRestrictedOwnerScope {
         synchronized (LOCK) {
             for (UserRole role : boundRoles) {
                 try {
-                    apiExecutor.evictSessionForRole(role);
+                    apiExecutor.restoreDefaultSessionForRole(role);
                 } catch (Exception e) {
-                    log.warn("Failed to evict isolated {} session: {}", role, e.getMessage());
+                    log.warn("Failed to restore the default actor for {}: {}", role, e.getMessage());
                 }
             }
             boundRoles.clear();

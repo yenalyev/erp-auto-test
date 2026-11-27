@@ -53,13 +53,13 @@ public class RelocationSupplierDefectEditUiTest extends BaseUITest {
         Long resourceId = fixture.createFreshResource();
         String batchNumber = "ui-supplier-defect-" + UUID.randomUUID();
         RelocationResponse receipt = fixture.createExternalReceipt(resourceId, 10.0, batchNumber);
-        DefectResponse defect = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse defect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(
                         storageId, resourceId, receipt.getId(), 8.0, LocalDate.now()));
-        assertThat(fixture.getById(UserRole.OWNER_1, defect.getId()).getAmount().doubleValue())
+        assertThat(fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId()).getAmount().doubleValue())
                 .isCloseTo(8.0, within(0.01));
         assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, batchNumber, false, "before admin UI edit").amount())
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "before admin UI edit").amount())
                 .isCloseTo(2.0, within(0.01));
 
         String storageName = fixture.getIsolatedStorageFixture()
@@ -106,10 +106,10 @@ public class RelocationSupplierDefectEditUiTest extends BaseUITest {
                 .filter(item -> receipt.getId().equals(item.getId()))
                 .findFirst()
                 .orElseThrow();
-        DefectResponse savedDefect = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse savedDefect = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         double stock = fixture.resourceStock(resourceId);
         double batchStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, batchNumber, false, "after admin UI edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "after admin UI edit").amount();
         assertThat(savedReceipt.getItems().getFirst().getAmount().doubleValue())
                 .isCloseTo(10.0, within(0.01));
         assertThat(savedDefect.getAmount().doubleValue()).isCloseTo(8.0, within(0.01));
@@ -126,18 +126,18 @@ public class RelocationSupplierDefectEditUiTest extends BaseUITest {
         String otherBatch = "ui-other-source-" + UUID.randomUUID();
         RelocationResponse receipt = fixture.createExternalReceipt(resourceId, 10.0, receiptBatch);
         fixture.createExternalReceipt(resourceId, 10.0, otherBatch);
-        DefectResponse defect = fixture.createAs(UserRole.OWNER_1,
+        DefectResponse defect = fixture.createAs(UserRole.PRIMARY_LOCATION_OWNER,
                 DefectDataFactory.buildRelocationDefect(
                         storageId, resourceId, receipt.getId(), 8.0, LocalDate.now()));
-        DefectResponse savedDefect = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse savedDefect = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         assertThat(savedDefect.getRelocationId()).isEqualTo(receipt.getId());
         assertThat(savedDefect.getAmount().doubleValue()).isCloseTo(8.0, within(0.01));
         assertThat(fixture.resourceStock(resourceId)).isCloseTo(12.0, within(0.01));
         assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, receiptBatch, false, "linked batch before UI edit").amount())
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, receiptBatch, false, "linked batch before UI edit").amount())
                 .isCloseTo(2.0, within(0.01));
         assertThat(RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, otherBatch, false, "other batch before UI edit").amount())
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, otherBatch, false, "other batch before UI edit").amount())
                 .isCloseTo(10.0, within(0.01));
 
         String storageName = fixture.getIsolatedStorageFixture()
@@ -168,12 +168,12 @@ public class RelocationSupplierDefectEditUiTest extends BaseUITest {
                                 .pageSize(100).build(), UserRole.ADMIN).stream()
                 .filter(item -> receipt.getId().equals(item.getId()))
                 .findFirst().orElseThrow();
-        DefectResponse defectAfterEdit = fixture.getById(UserRole.OWNER_1, defect.getId());
+        DefectResponse defectAfterEdit = fixture.getById(UserRole.PRIMARY_LOCATION_OWNER, defect.getId());
         double stock = fixture.resourceStock(resourceId);
         double linkedStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, receiptBatch, false, "linked batch after UI edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, receiptBatch, false, "linked batch after UI edit").amount();
         double otherStock = RelocationBatchAssertions.captureBatch(apiExecutor, storageId,
-                UserRole.OWNER_1, resourceId, otherBatch, false, "other batch after UI edit").amount();
+                UserRole.PRIMARY_LOCATION_OWNER, resourceId, otherBatch, false, "other batch after UI edit").amount();
         attachScreenshot("Other batch present — result of admin save attempt");
         assertThat(uiResponse.status())
                 .as("admin UI save: receipt=%s, defect=%s, stock=%s, linked batch=%s, other batch=%s",

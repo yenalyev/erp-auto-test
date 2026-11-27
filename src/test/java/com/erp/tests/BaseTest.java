@@ -7,6 +7,8 @@ import com.erp.annotations.DynamicResourceViewer;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.GlobalBusinessActorScope;
+import com.erp.fixtures.RuntimeIdentityFixture;
+import com.erp.utils.config.RuntimeTestData;
 import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.fixtures.UserFixture;
 import com.erp.services.CleanupService;
@@ -58,6 +60,7 @@ public abstract class BaseTest {
     private static boolean useDocker;
     protected static SessionClient sessionClient;
     private static PlaywrightSessionProvider playwrightSessionProvider;
+    private static RuntimeIdentityFixture runtimeIdentities;
 
     // Зберігаємо створені ресурси для cleanup
     protected List<String> createdItemIds = new ArrayList<>();
@@ -128,6 +131,10 @@ public abstract class BaseTest {
         // Налаштовуємо RestAssured
         configureRestAssured();
 
+        runtimeIdentities = new RuntimeIdentityFixture(
+                new ApiExecutor(sessionClient, authService), playwrightSessionProvider);
+        RuntimeTestData.initialize(runtimeIdentities);
+
         log.info("✅ Test suite setup completed");
     }
 
@@ -135,22 +142,28 @@ public abstract class BaseTest {
     public void globalTeardown() {
         log.info("🧹 Starting test suite cleanup...");
 
-        sweepOrphanAutotestArtifactsQuietly("after suite", true);
+        try {
+            if (runtimeIdentities != null) runtimeIdentities.cleanup();
+        } finally {
+            sweepOrphanAutotestArtifactsQuietly("after suite", true);
+            RuntimeTestData.reset();
+            runtimeIdentities = null;
 
-        // Зупиняємо Testcontainers
-        if (isTestcontainersMode) {
-            log.info("🐳 Stopping Testcontainers...");
-            TestcontainersManager.stop();
-        }
+            // Зупиняємо Testcontainers
+            if (isTestcontainersMode) {
+                log.info("🐳 Stopping Testcontainers...");
+                TestcontainersManager.stop();
+            }
 
-        // Закриваємо DB connection
-        if (dbHelper != null) {
-            dbHelper.closeConnection();
-        }
+            // Закриваємо DB connection
+            if (dbHelper != null) {
+                dbHelper.closeConnection();
+            }
 
-        // Закриваємо Playwright браузер
-        if (playwrightSessionProvider != null) {
-            playwrightSessionProvider.close();
+            // Закриваємо Playwright браузер
+            if (playwrightSessionProvider != null) {
+                playwrightSessionProvider.close();
+            }
         }
 
         log.info("✅ Test suite cleanup completed");
@@ -464,10 +477,11 @@ public abstract class BaseTest {
      * ({@code use.database=false} on dev). Historical GP seeds need a live connection.
      */
     protected DatabaseHelper ensureDatabaseHelper() {
-        if (dbHelper != null) {
-            return dbHelper;
-        }
         try {
+            if (dbHelper != null) {
+                dbHelper.getValidatedConnection();
+                return dbHelper;
+            }
             DatabaseHelper helper = new DatabaseHelper();
             if (!helper.ping()) {
                 helper.closeConnection();

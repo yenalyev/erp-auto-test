@@ -135,4 +135,34 @@ public class InventoryConcurrentIssueUiTest extends BaseUITest {
                 .resultCellText(fixture.process.getId()))
                 .contains(fixture.edited.getName()).doesNotContain(fixture.partial.getName(), fixture.exhausted.getName());
     }
+
+    @Test
+    @TestCaseId("TC-INV-CONCURRENT-UI-004")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Відкрито форму з B=20; API-отримання B=7; рядок B видалено. Очікується 412, попередження про конфлікт, залишок B=27 і відкрита інвентаризація.")
+    public void removedRowAfterConcurrentReceiptShowsConflictWarning() throws Exception {
+        new UnitManagementPage(page).openForStorage(fixture.source.getId())
+                .waitForConductButtonEnabled().clickConductInventory();
+        InventoryEditPage form = new InventoryEditPage(page).waitForLoaded();
+        assertThat(form.getResourceAmountInputValue(fixture.partial.getName())).isEqualTo("20");
+        fixture.receivePartial(7);
+        fixture.assertStock(10, 27, 30);
+        form.removeResource(fixture.partial.getName()).fillComment(fixture.marker + " delete received row");
+        assertThat(form.isResourceListed(fixture.partial.getName())).isFalse();
+        form.attachScreenshot("Receipt before row deletion — draft without B");
+        var response = form.saveChangesRaw();
+        if (response.status() == 200) new UnitManagementPage(page).waitForLoaded();
+        boolean conflictVisible = page.getByTestId("inventory-conflicts").isVisible();
+        var payload = new ObjectMapper().readTree(response.request().postData());
+        String observed = "HTTP=" + response.status() + "; conflictVisible=" + conflictVisible
+                + "; payload=" + payload + "; stock=" + fixture.stock()
+                + "; process=" + fixture.currentProcess();
+        Allure.addAttachment("Receipt / removed row — actual browser outcome", observed);
+        form.attachScreenshot("Receipt / removed row — after submit");
+        assertThat(response.status()).as(observed).isEqualTo(412);
+        form.waitForConflicts();
+        assertThat(form.conflictText(fixture.partial.getId())).contains(fixture.partial.getName(), "27");
+        fixture.assertStock(10, 27, 30);
+        assertThat(fixture.currentProcess().getState()).isEqualTo("OPEN");
+    }
 }

@@ -72,7 +72,7 @@ public class FlyPointDashboardApiTest extends CrewApiTestBase {
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1, scenario.memberStorageId(), flyPointId, resourceId, ISSUE_AMOUNT);
+                UserRole.ADMIN, scenario.memberStorageId(), flyPointId, resourceId, ISSUE_AMOUNT);
 
         refreshRoleSessions(UserRole.ADMIN);
     }

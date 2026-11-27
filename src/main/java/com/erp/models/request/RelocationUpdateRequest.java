@@ -19,6 +19,10 @@ import java.time.LocalDate;
 public class RelocationUpdateRequest {
     private RelocationState state;
     private String description;
-    /** Date selected in the «Прийняти» dialog for a FINISHED internal relocation. */
+    /** Comment of the resolution itself, as sent by the current receive dialog. */
+    private String resolutionComment;
+    /** Current receipt day for FINISHED; acceptance has no user date picker. */
     private LocalDate receivedDate;
+    /** Journal snapshot token, as sent by the client on acceptance. */
+    private Long version;
 }

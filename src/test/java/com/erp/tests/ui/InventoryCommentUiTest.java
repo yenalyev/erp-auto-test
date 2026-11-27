@@ -25,8 +25,6 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import java.util.Map;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
@@ -42,7 +40,8 @@ public class InventoryCommentUiTest extends BaseUITest {
     private static final double STOCK_AMOUNT = 25.0;
     private static final double ISSUE_AMOUNT = 10.0;
 
-    private record UiLocationSeed(String label, long storageId, long resourceId, String resourceName) {}
+    private record UiLocationSeed(String label, long storageId, long historyStorageId,
+                                  long resourceId, String resourceName) {}
 
     private StorageFixture storageFixture;
     private StorageRegionFixture regionFixture;
@@ -75,7 +74,7 @@ public class InventoryCommentUiTest extends BaseUITest {
         resourceFixture.fetchSharedResourceCategory();
         relocationFixture.prepareContext();
 
-        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         parentId = member.getParent() != null ? member.getParent().getId() : member.getId();
 
         unitSeed = seedSimpleLocation(UnitType.UNIT, PREFIX + "unit-");
@@ -124,6 +123,7 @@ public class InventoryCommentUiTest extends BaseUITest {
     public void inventoryCommentVisibleInOperationHistoryUi(UiLocationSeed seed) {
         Allure.parameter("locationType", seed.label());
         Allure.parameter("storageId", seed.storageId());
+        Allure.parameter("historyStorageId", seed.historyStorageId());
         String comment = "UI коментар " + seed.label() + " " + seed.storageId();
 
         inventoryFixture.openSession(seed.storageId());
@@ -131,7 +131,8 @@ public class InventoryCommentUiTest extends BaseUITest {
         double before = inventoryFixture.getResourceStock(seed.storageId(), seed.resourceId(), UserRole.ADMIN);
         double target = before + 4.0;
 
-        injectRoleSession(UserRole.ADMIN, seed.storageId());
+        // CREW/FLY_POINT are not selectable workspaces; their parent location's history includes descendants.
+        injectRoleSession(UserRole.ADMIN, seed.historyStorageId());
         page = browserContext.newPage();
 
         InventoryEditPage form = Allure.step("Відкрити форму інвентаризації", () -> {
@@ -151,6 +152,8 @@ public class InventoryCommentUiTest extends BaseUITest {
 
         assertThat(inventoryFixture.getResourceStock(seed.storageId(), seed.resourceId(), UserRole.ADMIN))
                 .isCloseTo(target, within(0.01));
+        assertThat(inventoryFixture.findInventoryHistoryComment(seed.storageId(), seed.resourceId(), UserRole.ADMIN))
+                .isEqualTo(comment);
 
         Allure.step("Перевірити comment у «Історія операцій»", () -> {
             OperationHistoryPage history = new OperationHistoryPage(page).open();
@@ -202,6 +205,7 @@ public class InventoryCommentUiTest extends BaseUITest {
         return new UiLocationSeed(
                 type.name(),
                 location.getId(),
+                location.getId(),
                 resource.getId(),
                 normalizeResourceName(resource.getName()));
     }
@@ -211,15 +215,16 @@ public class InventoryCommentUiTest extends BaseUITest {
         ResourceResponse resource = resourceFixture.createUniqueResource(prefix + "res-");
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 scenario.flyPoint().getId(),
                 resource.getId(),
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        apiExecutor.clearSessionCache();
         return new UiLocationSeed(
                 UnitType.FLY_POINT.name(),
                 scenario.flyPoint().getId(),
+                scenario.unit().getId(),
                 resource.getId(),
                 normalizeResourceName(resource.getName()));
     }
@@ -229,24 +234,18 @@ public class InventoryCommentUiTest extends BaseUITest {
         ResourceResponse resource = resourceFixture.createUniqueResource(prefix + "res-");
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resource.getId(),
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        apiExecutor.clearSessionCache();
         return new UiLocationSeed(
                 UnitType.CREW.name(),
                 scenario.crew().getId(),
+                scenario.unit().getId(),
                 resource.getId(),
                 normalizeResourceName(resource.getName()));
-    }
-
-    private void refreshRoleSessions(UserRole... roles) {
-        for (UserRole role : roles) {
-            authService.invalidateSession(role.getUsername(), role.getPassword());
-        }
-        apiExecutor.clearSessionCache();
     }
 
     private static String normalizeResourceName(String name) {
@@ -254,12 +253,7 @@ public class InventoryCommentUiTest extends BaseUITest {
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(role.getUsername(), role.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
         injectWorkspaceView(role, selectedStorageId);
     }
 }

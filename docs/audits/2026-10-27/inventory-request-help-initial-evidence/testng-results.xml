@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="1" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T15:19:26 EET" name="Inventory request help" finished-at="2026-10-27T15:20:42 EET" duration-ms="76176">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T15:19:26 EET" name="Request help and submission" finished-at="2026-10-27T15:20:42 EET" duration-ms="76176">
+      <class name="com.erp.tests.ui.InventoryRequestHelpUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:16 EET" name="globalSetup" finished-at="2026-10-27T15:19:26 EET" duration-ms="9505" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:26 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:19:44 EET" duration-ms="17646" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:44 EET" name="testSetup" finished-at="2026-10-27T15:19:44 EET" duration-ms="304" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsReasons()[pri:10, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:44 EET" name="helpShowsReasons" finished-at="2026-10-27T15:19:53 EET" duration-ms="8434" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.LocatorImpl.getByRole(LocatorImpl.java:316)
+at com.erp.pages.InventoryRequestHelpPage.revealHelp(InventoryRequestHelpPage.java:26)
+at com.erp.pages.InventoryRequestHelpPage.visibleHelp(InventoryRequestHelpPage.java:38)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.expect(InventoryRequestHelpUiTest.java:60)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsReasons(InventoryRequestHelpUiTest.java:70)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsReasons -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:53 EET" name="verifyIsolation" finished-at="2026-10-27T15:19:56 EET" duration-ms="3100" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsReasons()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:56 EET" name="uiTestTeardown" finished-at="2026-10-27T15:19:56 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:56 EET" name="testTeardown" finished-at="2026-10-27T15:19:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:56 EET" name="testSetup" finished-at="2026-10-27T15:19:56 EET" duration-ms="194" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsRequestGuidance()[pri:20, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:19:56 EET" name="helpShowsRequestGuidance" finished-at="2026-10-27T15:20:00 EET" duration-ms="3571" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.LocatorImpl.getByRole(LocatorImpl.java:316)
+at com.erp.pages.InventoryRequestHelpPage.revealHelp(InventoryRequestHelpPage.java:26)
+at com.erp.pages.InventoryRequestHelpPage.visibleHelp(InventoryRequestHelpPage.java:38)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.expect(InventoryRequestHelpUiTest.java:60)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsRequestGuidance(InventoryRequestHelpUiTest.java:84)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsRequestGuidance -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:00 EET" name="verifyIsolation" finished-at="2026-10-27T15:20:03 EET" duration-ms="2497" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsRequestGuidance()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:03 EET" name="uiTestTeardown" finished-at="2026-10-27T15:20:03 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:03 EET" name="testTeardown" finished-at="2026-10-27T15:20:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:03 EET" name="testSetup" finished-at="2026-10-27T15:20:03 EET" duration-ms="155" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsCompletionGuidance()[pri:30, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:03 EET" name="helpShowsCompletionGuidance" finished-at="2026-10-27T15:20:07 EET" duration-ms="3633" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.LocatorImpl.getByRole(LocatorImpl.java:316)
+at com.erp.pages.InventoryRequestHelpPage.revealHelp(InventoryRequestHelpPage.java:26)
+at com.erp.pages.InventoryRequestHelpPage.visibleHelp(InventoryRequestHelpPage.java:38)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.expect(InventoryRequestHelpUiTest.java:60)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsCompletionGuidance(InventoryRequestHelpUiTest.java:98)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsCompletionGuidance -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:07 EET" name="verifyIsolation" finished-at="2026-10-27T15:20:10 EET" duration-ms="3272" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsCompletionGuidance()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:10 EET" name="uiTestTeardown" finished-at="2026-10-27T15:20:10 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:10 EET" name="testTeardown" finished-at="2026-10-27T15:20:10 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:10 EET" name="testSetup" finished-at="2026-10-27T15:20:10 EET" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpShowsExclusions()[pri:40, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:10 EET" name="helpShowsExclusions" finished-at="2026-10-27T15:20:14 EET" duration-ms="3791" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.LocatorImpl.getByRole(LocatorImpl.java:316)
+at com.erp.pages.InventoryRequestHelpPage.revealHelp(InventoryRequestHelpPage.java:26)
+at com.erp.pages.InventoryRequestHelpPage.visibleHelp(InventoryRequestHelpPage.java:38)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.expect(InventoryRequestHelpUiTest.java:60)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsExclusions(InventoryRequestHelpUiTest.java:110)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpShowsExclusions -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:14 EET" name="verifyIsolation" finished-at="2026-10-27T15:20:17 EET" duration-ms="2275" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpShowsExclusions()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:17 EET" name="uiTestTeardown" finished-at="2026-10-27T15:20:17 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:17 EET" name="testTeardown" finished-at="2026-10-27T15:20:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:17 EET" name="testSetup" finished-at="2026-10-27T15:20:17 EET" duration-ms="263" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="helpPreservesDraftAndCancelIsReadOnly()[pri:50, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:17 EET" name="helpPreservesDraftAndCancelIsReadOnly" finished-at="2026-10-27T15:20:21 EET" duration-ms="4174" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.LocatorImpl.getByRole(LocatorImpl.java:316)
+at com.erp.pages.InventoryRequestHelpPage.revealHelp(InventoryRequestHelpPage.java:26)
+at com.erp.pages.InventoryRequestHelpPage.visibleHelp(InventoryRequestHelpPage.java:38)
+at com.erp.tests.ui.InventoryRequestHelpUiTest.helpPreservesDraftAndCancelIsReadOnly(InventoryRequestHelpUiTest.java:121)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- helpPreservesDraftAndCancelIsReadOnly -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:21 EET" name="verifyIsolation" finished-at="2026-10-27T15:20:23 EET" duration-ms="2260" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.helpPreservesDraftAndCancelIsReadOnly()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:23 EET" name="uiTestTeardown" finished-at="2026-10-27T15:20:23 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:23 EET" name="testTeardown" finished-at="2026-10-27T15:20:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:23 EET" name="testSetup" finished-at="2026-10-27T15:20:24 EET" duration-ms="203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="requestValidationAndPersistence()[pri:60, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:24 EET" name="requestValidationAndPersistence" finished-at="2026-10-27T15:20:31 EET" duration-ms="7192" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requestValidationAndPersistence -->
+        <test-method is-config="true" signature="verifyIsolation(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:31 EET" name="verifyIsolation" finished-at="2026-10-27T15:20:32 EET" duration-ms="1418" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.InventoryRequestHelpUiTest.requestValidationAndPersistence()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyIsolation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:32 EET" name="uiTestTeardown" finished-at="2026-10-27T15:20:32 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:32 EET" name="testTeardown" finished-at="2026-10-27T15:20:32 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnedLocations()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:32 EET" name="cleanupOwnedLocations" finished-at="2026-10-27T15:20:42 EET" duration-ms="9614" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnedLocations -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:42 EET" name="classTeardown" finished-at="2026-10-27T15:20:42 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.InventoryRequestHelpUiTest@69f2cb04]" started-at="2026-10-27T15:20:42 EET" name="globalTeardown" finished-at="2026-10-27T15:20:43 EET" duration-ms="740" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.InventoryRequestHelpUiTest -->
+    </test> <!-- Request help and submission -->
+  </suite> <!-- Inventory request help -->
+</testng-results>

@@ -97,7 +97,7 @@ Endpoint:
 
 DEV-перевірка 2026-09-25:
 
-- `TC-GP-063` і параметризований `TC-GP-054` для OWNER_1/ADMIN: `3 tests, 0 failures, 0 errors, 0 skipped`;
+- `TC-GP-063` і параметризований `TC-GP-054` для керівника локації та ADMIN: `3 tests, 0 failures, 0 errors, 0 skipped`;
 - `TC-GP-061/064` historical+live versioning і перегенерація того самого GP: `2 tests, 0 failures, 0 errors, 0 skipped`;
 - `TC-GP-UI-063`: `1 test, 0 failures, 0 errors, 0 skipped`;
 - `TC-GP-UI-064` confirmation popup: `1 test, 0 failures, 0 errors, 0 skipped`; перевірено точний title/description/actions і відсутність version bump після «Скасувати»;

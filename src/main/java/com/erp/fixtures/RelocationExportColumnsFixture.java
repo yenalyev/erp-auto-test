@@ -43,7 +43,7 @@ public class RelocationExportColumnsFixture {
         inventory = new InventoryFixture(context, executor);
         regions = new StorageRegionFixture(context, executor);
         context.set(ContextKey.RELOCATION_SUPPLIER_ID,
-                RelocationStockSeeder.resolveSupplierStorageId(executor, UserRole.ADMIN));
+                RelocationStockSeeder.resolveSupplierStorageId());
     }
 
     public void arrangeKinds(long parent) {
@@ -59,15 +59,23 @@ public class RelocationExportColumnsFixture {
         send(sender, recipients.getFirst(), null, null);
     }
 
+    public void arrangeKinds() {
+        var parent = storages.createRootStorage("rel-columns-root-");
+        locations.add(parent);
+        arrangeKinds(parent.getId());
+    }
+
     public void arrangeGroups(Connection connection) throws Exception {
         initProducts();
         var parents = new ArrayList<>(RemainderExportParents.resolve(connection).entrySet());
         for (int i = 0; i < parents.size(); i++) {
             var recipientParent = parents.get(i);
             var senderParent = parents.get((i + 1) % parents.size());
-            var sender = location(senderParent.getValue(), StorageKind.LOCATION);
+            var ownedSenderParent = location(senderParent.getValue(), StorageKind.LOCATION);
+            var ownedRecipientParent = location(recipientParent.getValue(), StorageKind.LOCATION);
+            var sender = location(ownedSenderParent.getId(), StorageKind.LOCATION);
             for (var kind : StorageKind.values()) {
-                send(sender, location(recipientParent.getValue(), kind),
+                send(sender, location(ownedRecipientParent.getId(), kind),
                         senderParent.getKey(), recipientParent.getKey());
             }
         }
@@ -168,7 +176,10 @@ public class RelocationExportColumnsFixture {
             try { assertThat(resources.deactivate(UserRole.ADMIN, product.getId()).statusCode()).isBetween(200, 299); }
             catch (Throwable error) { errors.add(error); }
         }
-        try { TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages); }
+        try {
+            TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages);
+            for (var location : locations) assertThat(storages.getById(UserRole.ADMIN, location.getId()).getActive()).isFalse();
+        }
         catch (Throwable error) { errors.add(error); }
         if (!errors.isEmpty()) {
             var failure = new AssertionError("Relocation columns cleanup failed");

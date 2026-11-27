@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class TechnologicalMapAlternativeGroupResourceResponse {
+    private com.erp.models.request.WeightSpec weightSpec;
     private Long id;
     private ResourceResponse resource;
     private Double amount;

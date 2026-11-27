@@ -50,8 +50,8 @@ API-тести життєвого циклу локацій: створення,
 | **TC-STR-REG-050** | `StorageRegionTest` | Explicit grant: `PUT /storages/{visible}/locations?locations={viewer}`; revoke; перевірка links | Critical |
 | **TC-STR-REG-054** | `StorageRegionTest` | GET `/storages/{visible}/locations` — перегляд viewers з explicit grant | Normal |
 | **TC-STR-REG-020** | `StorageVisibilityTest` | POST підрозділ з `accessMode=REGIONS` (RESTRICTED) | Critical |
-| **TC-STR-REG-021** | `StorageVisibilityTest` | Контраст FULL vs REGIONS: OWNER_1 `/names` ширший; OWNER_2 рівно 1 (власний id); перевірка accessMode обох storages | Normal |
-| **TC-STR-REG-022** | `StorageVisibilityTest` | OWNER_2 без областей: `/names` = лише `owner2.storage.id` | Critical |
+| **TC-STR-REG-021** | `StorageVisibilityTest` | `/names` керівника тестового FULL_ACCESS ширший. Керівник тестового REGIONS бачить тільки ID своєї локації. API підтверджує режими обох локацій | Normal |
+| **TC-STR-REG-022** | `StorageVisibilityTest` | `/names` тимчасового керівника REGIONS без областей містить тільки ID створеної для нього локації | Critical |
 | **TC-STR-REG-030** | `StorageVisibilityTest` | Region REGIONS: у `/names` — `region.name`, не `recipient.name`; outsider прихований | Critical |
 | **TC-STR-REG-031** | `StorageVisibilityTest` | Region FULL_ACCESS: реальні імена локацій у `/names` | Critical |
 | **TC-STR-REG-034** | `StorageVisibilityTest` | Member у 3 областях — спільна локація без дублікатів id у `/names` | Critical |
@@ -83,7 +83,7 @@ RESTRICTED підрозділ = `accessMode=REGIONS`; фільтр номенк�
 | **TC-STR-RES-013** | `StorageResourceVisibilityTest` | UNIT type=UNIT: autocomplete + GET page лише granted | Critical |
 | **TC-STR-RES-014** | `StorageResourceVisibilityTest` | UNIT scoped GET page + categoryIds фільтр | Normal |
 | **TC-STR-RES-015** | `StorageResourceVisibilityTest` | Global vs scoped dictionary width для UNIT | Normal |
-| **TC-STR-RES-RBAC-001** | `StorageResourceVisibilityTest` | OWNER_2: PUT/DELETE region resources → 403 | Critical |
+| **TC-STR-RES-RBAC-001** | `StorageResourceVisibilityTest` | PUT/DELETE ресурсів області від тимчасового керівника без права керувати областю → 403 | Critical |
 | **TC-UI-RES-UNIT-001** | `UnitResourceDictionaryUiTest` | UI /resources: UNIT workspace показує лише granted | Critical |
 | **TC-UI-RES-UNIT-002** | `UnitResourceDictionaryUiTest` | UI: перемикання workspace змінює словник | Critical |
 
@@ -99,11 +99,11 @@ RESTRICTED підрозділ = `accessMode=REGIONS`; фільтр номенк�
 | UI dropdown (позитив) | TC-UI-REL-010 | «Кому відправляю» = `/names`, dedup | Без негативу outsider |
 | UI send form items | TC-UI-REL-016..017 | Нумерація рядків; згорнути/розгорнути «Доступні партії» | `RelocationSendFormItemsUiTest` |
 | UI invoice in-region | TC-UI-REL-011..014 | Накладна при видачі в області | Журнал/негативи |
-| Загальний relocation | TC-REL-010, TC-REL-005 | Lifecycle без REGIONS setup | Owner1↔Owner2 без областей |
+| Загальний relocation | TC-REL-010, TC-REL-005 | Lifecycle двох тестових локацій із грантами керівників | Підготовка без областей |
 
 | ID | Клас | Сценарій | Severity |
 |:---|:-----|:---------|:---------|
-| **TC-REL-VIS-001** | `RelocationVisibilityTest` | Send в межах області (OWNER_2 member) → CREATED, stock −N | Critical |
+| **TC-REL-VIS-001** | `RelocationVisibilityTest` | Видача зі створеної локації учасника області → CREATED, запас відправника −N | Critical |
 | **TC-REL-VIS-002** | `RelocationVisibilityTest` | Send поза областю → 4xx, stock без змін | Critical |
 | **TC-REL-VIS-003** | `RelocationVisibilityTest` | Resolve FINISHED отримувачем у області | Critical |
 | **TC-REL-VIS-004** | `RelocationVisibilityTest` | Resolve з outsider storageId → 4xx | Critical |
@@ -132,7 +132,7 @@ mvn test -Denv=dev -Dsuite=storage-regions
 mvn test -Denv=dev -Dtest=StorageResourceVisibilityTest
 ```
 
-**Передумова `StorageVisibilityTest`:** `@BeforeClass` тимчасово ставить `accessMode=REGIONS` для OWNER_2 (`owner2.storage.id`) і **purge** member/grants лише для об’єктів поточного suite через `purgeViewerVisibilityScope`; `@AfterClass` відновлює accessMode.
+`StorageVisibilityTest` у `@BeforeClass` створює два листові підрозділи з режимами `FULL_ACCESS` і `REGIONS`. Фікстура призначає кожному підрозділу окремого тимчасового керівника. Сценарії використовують ID з API створення. `@AfterClass` звільняє прив’язки сесій, прибирає тимчасових користувачів і архівує створені локації.
 
 **Модель explicit grant:** `storage_location.storage_id` = видима локація, `location_storage_id` = viewer (підрозділ).
 
@@ -162,7 +162,7 @@ mvn test -Denv=dev -Dsuite=db-dependent
 ```
 Covers TC-DEF-030, TC-FAITA-IMPL-002, TC-FLY-WO-001, TC-RVW-BOM-032.
 
-**OWNER_2 scope preflight** (explains TC-STR-REG-020…052 class skip):
+**Перевірка області доступу тимчасового керівника.** `/users/me` має повертати рівно ID локації, створеної для цього керівника. Для запуску використовуйте suite `owner2-scope-check`.
 ```bash
 mvn test -Denv=staging -Dsuite=owner2-scope-check
 ```
@@ -170,7 +170,7 @@ mvn test -Denv=staging -Dsuite=owner2-scope-check
 | ID | Клас | Сценарій | Severity |
 |:---|:-----|:---------|:---------|
 | **TC-UI-CREW-012..014** | `CrewJournalNameVisibilityUiTest` | UI «Видано»/«Отримано»: назва CREW завжди реальна поза REGIONS scope; non-CREW → `_приховано_` | Critical |
-| **TC-CREW-INV-001,006,007,007b,008,008B** | `CrewInventoryTest` | STOCK report; OWNER_1 attached crew → 200; unattached → 403; Crew-Manager; OWNER_2 denied | Critical |
+| **TC-CREW-INV-001,006,007,007b,008,008B** | `CrewInventoryTest` | Звіт STOCK, читання attached CREW керівником учасника → 200, обмеження для unattached → 403, права оператора інвентаризації та відмова сторонньому керівнику | Critical |
 | **TC-CREW-INV-002** | `CrewInventoryTest` | INCOME report — **disabled** (див. коментар у тесті) | Normal |
 | **TC-CREW-INV-009…015, NEG-01** | `CrewInventoryTest` | Session RBAC/conduct; closed→403; Crew-Manager open+PUT | Critical |
 | **TC-FLY-INV-*** | `FlyPointInventoryTest` | FLY_POINT session/conduct/history/multi/RBAC/NEG | Critical |
@@ -187,7 +187,7 @@ mvn test -Denv=dev -Dsuite=crew-fly-inventory
 
 **Fixture:** `CrewRegionFixture` — `prepareSingleCrewScenario`, `prepareAttachedCrewScenario`, `prepareFlyPointScenario`, `prepareHierarchyScenario`.
 
-**Crew-Manager UI/API:** `user.unit.username=argument` (`UserRole.CREW_MANAGER`), `unit.storage.id=77` — Keycloak `Crew-Manager-ROLE` для direct crew inventory (`TC-UI-CREW-004`, `TC-CREW-INV-007b`).
+**Crew-Manager UI/API:** `UserRole.CREW_MANAGER` — користувач та підрозділ створюються `RuntimeIdentityFixture` через адміна з правами обліку екіпажів для direct crew inventory (`TC-UI-CREW-004`, `TC-CREW-INV-007b`).
 
 **Cleanup:** API crew-тести extends `CrewApiTestBase` → `StorageApiTestBase` (`@AfterMethod`/`@AfterClass`). UI — `TestArtifactCleanup` (див. `CrewIssuanceUITest`).
 

@@ -52,7 +52,7 @@ public class EquipmentCreateUITest extends BaseUITest {
         regionFixture = new StorageRegionFixture(testContext, apiExecutor);
         equipmentFixture.prepareCategoryContext();
 
-        long owner1Home = ConfigProvider.getOwner1StorageId();
+        long owner1Home = ConfigProvider.getPrimaryTestLocationId();
         storageId = storageFixture.createChildStorage(owner1Home, "ui-eq-batch-").getId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
         supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
@@ -107,7 +107,7 @@ public class EquipmentCreateUITest extends BaseUITest {
         Allure.parameter("equipmentA", nameA);
         Allure.parameter("equipmentB", nameB);
 
-        // ADMIN can select the isolated child location. OWNER_1 may only select its home.
+        // ADMIN can select the isolated child location. The generated owner may only select their assigned location.
         injectRoleSession(UserRole.ADMIN, storageId);
 
         EquipmentListPage listPage = Allure.step("UI: створити 2 позиції обладнання з постачальником", () -> {

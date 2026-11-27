@@ -56,7 +56,7 @@ public class ResourceBundleApplyUiTest extends BaseUITest {
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         resourceWithStock = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "ok-");
         resourceNoStock = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "zero-");
         bundleFixture.relocation().ensureStock(storageId, resourceWithStock.getId(), 40.0);
@@ -64,9 +64,9 @@ public class ResourceBundleApplyUiTest extends BaseUITest {
         applyBundleName = bundleFixture.uniqueBundleName("ui-apply-");
         noStockBundleName = bundleFixture.uniqueBundleName("ui-nostock-");
         bundleFixture.createBundle(
-                UserRole.OWNER_1, storageId, applyBundleName, List.of(resourceWithStock.getId()));
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, applyBundleName, List.of(resourceWithStock.getId()));
         bundleFixture.createBundle(
-                UserRole.OWNER_1, storageId, noStockBundleName, List.of(resourceNoStock.getId()));
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, noStockBundleName, List.of(resourceNoStock.getId()));
 
         injectOwner1Session();
     }
@@ -154,7 +154,7 @@ public class ResourceBundleApplyUiTest extends BaseUITest {
         ResourceResponse second = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "p2-");
         bundleFixture.relocation().ensureStock(storageId, second.getId(), 20.0);
         bundleFixture.createBundle(
-                UserRole.OWNER_1, storageId, multiName,
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, multiName,
                 List.of(resourceWithStock.getId(), second.getId()));
 
         RelocationCreateOutputPage form = openSendForm();
@@ -211,7 +211,7 @@ public class ResourceBundleApplyUiTest extends BaseUITest {
 
     private void injectOwner1Session() {
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
+                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
                 .split("/")[0];

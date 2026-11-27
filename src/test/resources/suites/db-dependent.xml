@@ -24,6 +24,7 @@
 
     <test name="DB-Dependent API">
         <classes>
+            <class name="com.erp.tests.functional.inventory.InventoryCommentMigrationTest"/>
             <class name="com.erp.tests.functional.defect.DefectTest">
                 <methods>
                     <include name="testOwnerCannotDeleteDefectOlderThanTwoDays"/>

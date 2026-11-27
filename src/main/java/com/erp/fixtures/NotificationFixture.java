@@ -19,6 +19,7 @@ import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ApiResponseHelper;
+import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
@@ -32,16 +33,18 @@ import java.util.Optional;
 public class NotificationFixture extends BaseFixture {
 
     private final List<Integer> trackedRecipientIds = new ArrayList<>();
+    private final UserFixture recipientUsers;
 
     public NotificationFixture(TestContext testContext, ApiExecutor apiExecutor) {
         super(testContext, apiExecutor);
+        recipientUsers = new UserFixture(testContext, apiExecutor);
     }
 
     public void prepareContext() {
-        Long owner1 = ConfigProvider.getOwner1StorageId();
-        Long owner2 = ConfigProvider.getOwner2StorageId();
-        testContext.set(ContextKey.OWNER_1_STORAGE_ID, owner1);
-        testContext.set(ContextKey.OWNER_2_STORAGE_ID, owner2);
+        Long owner1 = ConfigProvider.getPrimaryTestLocationId();
+        Long owner2 = ConfigProvider.getSecondaryTestLocationId();
+        testContext.set(ContextKey.PRIMARY_TEST_LOCATION_ID, owner1);
+        testContext.set(ContextKey.SECONDARY_TEST_LOCATION_ID, owner2);
     }
 
     @Step("API: створити notification recipient")
@@ -57,7 +60,14 @@ public class NotificationFixture extends BaseFixture {
 
     @Step("API: створити ACTIVE recipient (factory)")
     public NotificationRecipientResponse createActiveRecipient(UserRole role) {
-        return createRecipient(role, NotificationDataFactory.newActiveRecipient());
+        return createRecipient(role, newActiveRecipientRequest(NotificationDataFactory.randomPhone()));
+    }
+
+    public NotificationRecipientRequest newActiveRecipientRequest(String addressInfo) {
+        String userId = recipientUsers.createTestUser("autotest-notification-recipient").getId();
+        testContext.set(ContextKey.NOTIFICATION_RECIPIENT_USER_ID, userId);
+        return NotificationDataFactory.recipient(userId, NotificationDataFactory.uniqueCaption(),
+                addressInfo, NotificationDataFactory.STATE_ACTIVE);
     }
 
     @Step("API: GET recipient {id}")
@@ -93,6 +103,7 @@ public class NotificationFixture extends BaseFixture {
         NotificationRecipientRequest disable = NotificationRecipientRequest.builder()
                 .id(id)
                 .type(current.getType() != null ? current.getType() : NotificationDataFactory.TYPE_WHATSAPP)
+                .userId(current.getUserId())
                 .caption(current.getCaption())
                 .addressInfo(current.getAddressInfo())
                 .state(NotificationDataFactory.STATE_DISABLED)
@@ -203,21 +214,13 @@ public class NotificationFixture extends BaseFixture {
 
     @Step("API: підписати {role} на персональне сповіщення {templateCode}")
     public void subscribeMy(UserRole role, String templateCode, List<Long> storageIds) {
+        // ERP provisions the WEB_PUSH recipient asynchronously after login.
+        Integer recipientId = PollUtils.waitUntil(
+                () -> webPushRecipientId(getMyConfiguration(role)), Objects::nonNull,
+                20_000, "WEB_PUSH recipient for " + role);
         NotificationSubscriptionRequest request = NotificationDataFactory.subscription(
-                null, templateCode, storageIds != null ? storageIds : List.of());
-        // WEB_PUSH recipient is created asynchronously on first login — retry 404 briefly.
-        com.erp.utils.helpers.PollUtils.waitUntilTrue(
-                () -> {
-                    Response response = subscribeMyRaw(role, request);
-                    if (response.statusCode() >= 200 && response.statusCode() < 300) {
-                        return true;
-                    }
-                    log.info("Subscribe {} to {} returned {} body={}",
-                            role, templateCode, response.statusCode(), response.getBody().asString());
-                    return false;
-                },
-                20_000,
-                "Subscribe " + role + " to " + templateCode);
+                recipientId, templateCode, storageIds != null ? storageIds : List.of());
+        validateSuccess(subscribeMyRaw(role, request), "Subscribe " + role + " to " + templateCode);
     }
 
     public Response subscribeMyRaw(UserRole role, NotificationSubscriptionRequest request) {
@@ -231,11 +234,20 @@ public class NotificationFixture extends BaseFixture {
 
     @Step("API: зняти підписку {role} з персонального сповіщення {templateCode}")
     public void unsubscribeMy(UserRole role, String templateCode) {
+        Response configuration = apiExecutor.execute(ApiEndpointDefinition.NOTIFICATION_MY_GET, role);
+        if (configuration.statusCode() < 200 || configuration.statusCode() >= 300) {
+            log.warn("Read configuration before unsubscribing {} from {} returned {}",
+                    role, templateCode, configuration.statusCode());
+            return;
+        }
+        Integer recipientId = webPushRecipientId(configuration.as(UserNotificationConfigResponse.class));
+        if (recipientId == null) {
+            return;
+        }
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.NOTIFICATION_MY_UNSUBSCRIBE,
                 role,
-                NotificationDataFactory.removeSubscription(
-                        null, templateCode));
+                NotificationDataFactory.removeSubscription(recipientId, templateCode));
         if (response.statusCode() >= 200 && response.statusCode() < 300) {
             return;
         }
@@ -247,6 +259,14 @@ public class NotificationFixture extends BaseFixture {
         Response response = apiExecutor.execute(ApiEndpointDefinition.NOTIFICATION_MY_GET, role);
         validateSuccess(response, "GET my notification configuration");
         return response.as(UserNotificationConfigResponse.class);
+    }
+
+    private static Integer webPushRecipientId(UserNotificationConfigResponse configuration) {
+        return configuration.getRecipients().stream()
+                .filter(recipient -> NotificationDataFactory.TYPE_WEB_PUSH.equals(recipient.type()))
+                .map(UserNotificationConfigResponse.Recipient::recipientId)
+                .filter(Objects::nonNull)
+                .findFirst().orElse(null);
     }
 
     public List<String> availableMyTemplateCodes(UserRole role) {
@@ -359,7 +379,7 @@ public class NotificationFixture extends BaseFixture {
         }
     }
 
-    @Step("Cleanup: disable tracked notification recipients")
+    @Step("Cleanup: disable tracked notification recipients and their test users")
     public void disableTrackedRecipients(UserRole role) {
         for (Integer id : new ArrayList<>(trackedRecipientIds)) {
             try {
@@ -369,6 +389,7 @@ public class NotificationFixture extends BaseFixture {
             }
         }
         trackedRecipientIds.clear();
+        recipientUsers.deactivateTrackedUsers();
     }
 
     public List<Integer> getTrackedRecipientIds() {

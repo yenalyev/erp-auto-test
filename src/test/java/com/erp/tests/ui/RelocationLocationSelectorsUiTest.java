@@ -77,7 +77,7 @@ public class RelocationLocationSelectorsUiTest extends BaseUITest {
         exposeToOwner(receiveAllowed);
         exposeToOwner(receiveBlocked);
 
-        var owner = ownerScope.boundOwner(UserRole.OWNER_2);
+        var owner = ownerScope.boundOwner(UserRole.SECONDARY_LOCATION_OWNER);
         injectSessionCookies(getPlaywrightSessionProvider().getSession(
                 owner.username(), owner.password()), sessionCookieDomain());
         browserContext.addInitScript("localStorage.setItem('selectedStorageId', '" + workspaceId + "');"

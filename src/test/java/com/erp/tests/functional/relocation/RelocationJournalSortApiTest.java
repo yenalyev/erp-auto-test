@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class RelocationJournalSortApiTest extends BaseFunctionalTest {
 
     private RelocationFixture fixture;
-    private Long owner1Storage;
+    private Long primaryTestLocation;
     private Long resourceId;
     private Long categoryId;
 
@@ -40,22 +40,22 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
     public void setupRelocationJournalSortTests() {
         fixture = new RelocationFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        owner1Storage = ConfigProvider.getOwner1StorageId();
+        primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         categoryId = fixture.getSharedCategoryId();
 
         fixture.createExternalReceive(
-                UserRole.OWNER_1,
-                owner1Storage,
+                UserRole.PRIMARY_LOCATION_OWNER,
+                primaryTestLocation,
                 resourceId,
                 5.0,
                 RelocationDataFactory.uniqueBatchNumber());
-        log.info("Relocation journal sort tests ready — storageId={}, categoryId={}", owner1Storage, categoryId);
+        log.info("Relocation journal sort tests ready — storageId={}, categoryId={}", primaryTestLocation, categoryId);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void ensureStock() {
-        fixture.ensureStock(owner1Storage, resourceId, 200.0);
+        fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
     }
 
     @Test(priority = 1)
@@ -64,7 +64,7 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Отримано + фільтр категорії + сортування за «До» (recipient.name ASC)")
     public void receivedHistoryCategoryFilterSortByRecipientNameAsc() {
-        RelocationJournalQuery query = RelocationJournalQuery.receivedHistoryUi(owner1Storage)
+        RelocationJournalQuery query = RelocationJournalQuery.receivedHistoryUi(primaryTestLocation)
                 .toBuilder()
                 .categoryId(categoryId)
                 .sortField(RelocationJournalQuery.SortField.RECIPIENT_NAME)
@@ -79,7 +79,7 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Отримано + фільтр категорії + сортування за «Від» (sender.name ASC)")
     public void receivedHistoryCategoryFilterSortBySenderNameAsc() {
-        RelocationJournalQuery query = RelocationJournalQuery.receivedHistoryUi(owner1Storage)
+        RelocationJournalQuery query = RelocationJournalQuery.receivedHistoryUi(primaryTestLocation)
                 .toBuilder()
                 .categoryId(categoryId)
                 .sortField(RelocationJournalQuery.SortField.SENDER_NAME)
@@ -94,7 +94,7 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Отримано + фільтр продукту + сортування за «До» (recipient.name DESC)")
     public void receivedHistoryProductFilterSortByRecipientNameDesc() {
-        RelocationJournalQuery query = RelocationJournalQuery.receivedHistoryUi(owner1Storage)
+        RelocationJournalQuery query = RelocationJournalQuery.receivedHistoryUi(primaryTestLocation)
                 .toBuilder()
                 .productId(resourceId)
                 .sortField(RelocationJournalQuery.SortField.RECIPIENT_NAME)
@@ -110,7 +110,7 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Видано + фільтр категорії + сортування за «Від» (sender.name ASC)")
     public void sentHistoryCategoryFilterSortBySenderNameAsc() {
-        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(owner1Storage)
+        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(primaryTestLocation)
                 .toBuilder()
                 .categoryId(categoryId)
                 .sortField(RelocationJournalQuery.SortField.SENDER_NAME)
@@ -125,7 +125,7 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Видано + фільтр продукту + сортування за «До» (recipient.name ASC)")
     public void sentHistoryProductFilterSortByRecipientNameAsc() {
-        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(owner1Storage)
+        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(primaryTestLocation)
                 .toBuilder()
                 .productId(resourceId)
                 .sortField(RelocationJournalQuery.SortField.RECIPIENT_NAME)

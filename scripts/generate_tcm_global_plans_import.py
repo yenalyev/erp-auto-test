@@ -13,7 +13,7 @@ OUTPUT = Path(__file__).resolve().parent.parent / "docs" / "tcm-import-global-pl
 
 FEAT = "REQ-GLOBAL-PLAN"
 PRE_ADMIN = "@Admin залогінений. Середовище dev/staging. Підготовлені техкарти M1/M2/M3 (див. REQ-GLOBAL-PLAN-MAN.md)."
-PRE_OWNER = "@Owner 1 залогінений без perm_global-plan::view."
+PRE_OWNER = "ADMIN створює тимчасового керівника тестової локації без perm_global-plan::view. Увійти цим користувачем."
 
 
 def case(
@@ -62,7 +62,7 @@ CASES = [
         "RBAC sidebar",
         role_name=ROLE_OWNER,
         steps=[
-            ("Відкрити SPA під Owner 1", "Пункт «Глобальні плани» відсутній у sidebar"),
+            ("Відкрити SPA сесією створеного керівника", "Пункт «Глобальні плани» відсутній у sidebar"),
         ],
     ),
     case(

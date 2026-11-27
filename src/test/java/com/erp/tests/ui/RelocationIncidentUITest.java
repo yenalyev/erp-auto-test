@@ -39,7 +39,7 @@ public class RelocationIncidentUITest extends BaseUITest {
 
     private IncidentFixture incidentFixture;
     private long storageId;
-    private Long owner2Storage;
+    private Long secondaryTestLocation;
     private Long resourceId;
     private String resourceName;
 
@@ -49,12 +49,12 @@ public class RelocationIncidentUITest extends BaseUITest {
         super.baseTestClassSetup();
         incidentFixture = new IncidentFixture(testContext, apiExecutor);
         incidentFixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
         resourceName = resources.getFirst().getName().trim();
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
@@ -74,7 +74,7 @@ public class RelocationIncidentUITest extends BaseUITest {
     public void createViewAndDeleteIncidentViaUi() {
         String marker = IncidentDataFactory.uniqueDescription();
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, 1.0, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, 1.0, marker);
 
         RelocationPage relocationPage = new RelocationPage(page).open().openInTransitTab();
         assertThat(relocationPage.isCreateIncidentButtonVisibleInRow(marker))
@@ -102,7 +102,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         relocationPage.deleteIncidentFromDetails();
 
         RelocationResponse restored = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, storageId, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, marker);
         assertThat(restored).as("Після delete relocation знову CREATED").isNotNull();
         assertThat(restored.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(restored.getId()).isEqualTo(sent.getId());
@@ -113,7 +113,7 @@ public class RelocationIncidentUITest extends BaseUITest {
     @Story("BC-INC-12: incident write-off on «Історія операцій»")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після створення надзвичайної події (setup через API) Owner 1 відкриває
+            Після створення надзвичайної події (setup через API) керівник створеної локації відкриває
             «Історія операцій» (/history): видима картка «Надзвичайні події»,
             маркер «Надзвичайна подія: втрата», сума write-off для ресурсу.
             """)
@@ -122,9 +122,9 @@ public class RelocationIncidentUITest extends BaseUITest {
         String marker = IncidentDataFactory.uniqueDescription();
 
         incidentFixture.sendAndCreateIncident(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, amount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, amount, marker);
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         OperationHistoryPage history = new OperationHistoryPage(page).open().waitForLoaded();
@@ -158,9 +158,9 @@ public class RelocationIncidentUITest extends BaseUITest {
         double writeOffAmount = 3.0;
 
         incidentFixture.sendAndCreateIncident(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, writeOffAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, writeOffAmount, marker);
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         RelocationPage relocationPage = new RelocationPage(page).open().openLostTab();
@@ -181,7 +181,7 @@ public class RelocationIncidentUITest extends BaseUITest {
     @Story("BC-INC-PD-50: UI часткова доставка → Втрачено → details")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Owner 1: В дорозі → Створити інцидент → radio «Часткова доставка» →
+            Керівник створеної локації: В дорозі → Створити інцидент → radio «Часткова доставка» →
             склад отримувача → «Доставлено» < amount → Зберегти → вкладка Втрачено →
             деталі показують «Частково доставлено до {recipient}».
             """)
@@ -191,7 +191,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         double delivered = 2.0;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, sentAmount, marker);
         String recipientName = sent.getRecipient().getName();
 
         RelocationPage relocationPage = new RelocationPage(page).open().openInTransitTab();
@@ -215,7 +215,7 @@ public class RelocationIncidentUITest extends BaseUITest {
                 .as("Рядок у вкладці Втрачено")
                 .isTrue();
 
-        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.OWNER_1, sent.getId());
+        RelocationIncidentResponse incident = incidentFixture.getIncident(UserRole.PRIMARY_LOCATION_OWNER, sent.getId());
         assertThat(incident.getResources())
                 .as("API: PARTIAL_DELIVERY після UI create")
                 .anyMatch(r -> r.getOperation() == IncidentResourceOperation.PARTIAL_DELIVERY
@@ -236,7 +236,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         relocationPage.deleteIncidentFromDetails();
 
         RelocationResponse restored = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, storageId, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, marker);
         assertThat(restored).as("Після delete relocation знову CREATED").isNotNull();
         assertThat(restored.getState()).isEqualTo(RelocationState.CREATED);
     }
@@ -247,8 +247,8 @@ public class RelocationIncidentUITest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Після API partial delivery:
-            — Owner 1 / склад відправника: картка «Надзвичайні події» += remainder (INCIDENT_WRITE_OFF);
-            — Owner 2 / склад отримувача: картка «Отримано» += delivered (ADDED).
+            — Створений склад відправника: картка «Надзвичайні події» += remainder (INCIDENT_WRITE_OFF);
+            — Створений склад отримувача: картка «Отримано» += delivered (ADDED).
             """)
     public void operationHistoryAfterPartialDeliveryUi() {
         String marker = IncidentDataFactory.uniqueDescription();
@@ -257,11 +257,11 @@ public class RelocationIncidentUITest extends BaseUITest {
         double expectedWriteOff = sentAmount - delivered;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, sentAmount, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         OperationHistoryPage senderHistory = new OperationHistoryPage(page).open().waitForLoaded();
@@ -279,7 +279,7 @@ public class RelocationIncidentUITest extends BaseUITest {
 
         senderHistory.attachScreenshot("TC-UI-INC-PD-002 — sender history");
 
-        injectRoleSession(UserRole.OWNER_2, owner2Storage);
+        injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation);
         page = browserContext.newPage();
 
         OperationHistoryPage recipientHistory = new OperationHistoryPage(page).open().waitForLoaded();
@@ -315,11 +315,11 @@ public class RelocationIncidentUITest extends BaseUITest {
         double expectedLost = sentAmount - delivered;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, sentAmount, marker);
         incidentFixture.createPartialDeliveryIncident(
-                UserRole.OWNER_1, sent, owner2Storage, resourceId, delivered, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, sent, secondaryTestLocation, resourceId, delivered, marker);
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         RelocationPage relocationPage = new RelocationPage(page).open().openLostTab();
@@ -355,7 +355,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         double delivered = 8.0;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, sentAmount, marker);
         String recipientName = sent.getRecipient().getName();
 
         var form = new RelocationPage(page).open().openInTransitTab()
@@ -393,7 +393,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         double sentAmount = 4.0;
 
         RelocationResponse sent = incidentFixture.relocation().createSendWithDescription(
-                UserRole.OWNER_1, storageId, owner2Storage, resourceId, sentAmount, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, sentAmount, marker);
         String recipientName = sent.getRecipient().getName();
 
         var form = new RelocationPage(page).open().openInTransitTab()
@@ -411,7 +411,7 @@ public class RelocationIncidentUITest extends BaseUITest {
                 .isTrue();
 
         RelocationResponse stillInTransit = incidentFixture.relocation().findInTransitByDescription(
-                UserRole.OWNER_1, storageId, marker);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, marker);
         assertThat(stillInTransit).as("Relocation лишається CREATED").isNotNull();
         assertThat(stillInTransit.getState()).isEqualTo(RelocationState.CREATED);
 

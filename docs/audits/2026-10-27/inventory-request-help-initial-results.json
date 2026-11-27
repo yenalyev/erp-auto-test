@@ -1,0 +1,107 @@
+{
+  "environment": "dev",
+  "frontend": "https://dev.cukerochka.sbs",
+  "backend": "https://dev.cukerochka.sbs/server",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "configurationFailures": [],
+  "counts": {
+    "FAIL": 5,
+    "PASS": 1
+  },
+  "screenshots": [
+    {
+      "testId": "TC-INV-HELP-UI-001",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-001-0.png",
+      "name": "TC-INV-HELP-UI-001 - failure"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-002-0.png",
+      "name": "TC-INV-HELP-UI-002 - failure"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-003-0.png",
+      "name": "TC-INV-HELP-UI-003 - failure"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-004",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-004-0.png",
+      "name": "TC-INV-HELP-UI-004 - failure"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-005",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-005-0.png",
+      "name": "TC-INV-HELP-UI-005 - failure"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-006",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-006-0.png",
+      "name": "TC-INV-HELP-UI-006 — valid request"
+    },
+    {
+      "testId": "TC-INV-HELP-UI-006",
+      "path": "docs\\audits\\2026-10-27\\inventory-request-help-initial-evidence\\TC-INV-HELP-UI-006-1.png",
+      "name": "TC-INV-HELP-UI-006 - final state"
+    }
+  ],
+  "testngCounts": {
+    "ignored": "0",
+    "total": "6",
+    "passed": "1",
+    "failed": "5",
+    "skipped": "0"
+  },
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "inventory-request-help-dev-20261027-initial",
+    "environment": "dev",
+    "suite": "inventory-request-help",
+    "runName": "Довідка для інвентаризації / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-HELP-UI-001",
+        "status": "FAIL",
+        "durationMs": 8780,
+        "executedAt": "2026-10-27T15:19:44.814000",
+        "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-002",
+        "status": "FAIL",
+        "durationMs": 3768,
+        "executedAt": "2026-10-27T15:19:56.994000",
+        "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-003",
+        "status": "FAIL",
+        "durationMs": 3818,
+        "executedAt": "2026-10-27T15:20:03.447000",
+        "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-004",
+        "status": "FAIL",
+        "durationMs": 3977,
+        "executedAt": "2026-10-27T15:20:10.746000",
+        "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-005",
+        "status": "FAIL",
+        "durationMs": 4361,
+        "executedAt": "2026-10-27T15:20:17.314000",
+        "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+      },
+      {
+        "testCaseId": "TC-INV-HELP-UI-006",
+        "status": "PASS",
+        "durationMs": 7320,
+        "executedAt": "2026-10-27T15:20:24.176000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

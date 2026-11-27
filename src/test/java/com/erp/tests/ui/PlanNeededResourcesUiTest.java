@@ -63,7 +63,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
-        ownerStorageId = ConfigProvider.getOwner1StorageId();
+        ownerStorageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @AfterMethod(alwaysRun = true)
@@ -152,7 +152,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("Вкладка «Потрібні ресурси» активна для поточного місяця на конкретній локації.")
     public void neededTabActiveForCurrentMonth() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
 
         assertThat(planPage.isNeededTabEnabled()).isTrue();
@@ -174,7 +174,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
         plans.add(fixture.createPlan(
                 isolated.storageId(), isolated.chain().getProduct().getId(), past, 5));
 
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         assertThat(planPage.isNeededTabEnabled()).isTrue();
 
@@ -211,7 +211,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("Колонки, бейдж «виробляється», дефіцитні рядки.")
     public void tableColumnsAndProducedBadge() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
 
         assertThat(planPage.isNeededHeaderVisible("Ресурс")).isTrue();
@@ -237,7 +237,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
         storagesNewestFirst.add(0, storage.getId());
         PlanNeededResourcesFixture.Chain chain = trackChain(storage.getId(), fixture.createTwoLevelChain(storage.getId()));
 
-        injectRoleSession(UserRole.OWNER_1, storage.getId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storage.getId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         assertThat(planPage.isNeededEmptyVisible()).isTrue();
         assertThat(chain.getProduct().getName()).isNotBlank();
@@ -264,7 +264,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
                         categories.get(1).getId()));
         plans.add(fixture.createCurrentMonthPlan(storage.getId(), chain.getProduct().getId(), 20));
 
-        injectRoleSession(UserRole.OWNER_1, storage.getId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storage.getId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         assertThat(planPage.isNeededRowVisible(chain.getIntermediate().getName())).isTrue();
         assertThat(planPage.isNeededRowVisible(chain.getRaw().getName())).isTrue();
@@ -287,7 +287,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
         plans.add(fixture.createCurrentMonthPlan(storage.getId(), chain.getProduct().getId(), 10));
         fixture.seedStock(storage.getId(), chain.getIntermediate().getId(), 1000);
 
-        injectRoleSession(UserRole.OWNER_1, storage.getId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storage.getId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         assertThat(planPage.isNeededRowVisible(chain.getIntermediate().getName())).isTrue();
 
@@ -304,7 +304,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("Перемикач «Враховувати залишки на складі» перемикає includeStock.")
     public void includeStockCheckbox() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         planPage.setIncludeStock(true);
         assertThat(planPage.isIncludeStockChecked()).isTrue();
@@ -327,14 +327,14 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("Режим «Залишок до виконання» перемикає includeProduced.")
     public void includeProducedCheckbox() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
-        planPage.setIncludeProduced(false);
-        double fullPlan = planPage.getNeededAmount(isolated.chain().getIntermediate().getName());
+        String component = isolated.chain().getIntermediate().getName();
+        planPage.setIncludeProduced(false).waitForNeededAmount(component, 200);
+        assertThat(planPage.getNeededAmount(component)).isEqualTo(200);
 
-        planPage.setIncludeProduced(true);
-        double remaining = planPage.getNeededAmount(isolated.chain().getIntermediate().getName());
-        assertThat(remaining).isLessThan(fullPlan);
+        planPage.setIncludeProduced(true).waitForNeededAmount(component, 140);
+        assertThat(planPage.getNeededAmount(component)).isEqualTo(140);
         planPage.attachScreenshot("TC-PLN-NR-023 include produced");
     }
 
@@ -345,7 +345,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("Сортування таблиці потреби за назвою.")
     public void sortByResourceName() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         planPage.clickNeededSort("Ресурс");
         List<String> asc = planPage.neededResourceNames();
@@ -363,7 +363,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("«Скопіювати» — TSV потреби.")
     public void copyNeededTableTsv() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         planPage.installClipboardCapture();
         planPage.clickCopyNeeded();
@@ -382,7 +382,7 @@ public class PlanNeededResourcesUiTest extends BaseUITest {
     @Description("Розгортання рядка показує «Звідки потреба» з ланцюжком техкарт.")
     public void expandRowShowsSources() {
         IsolatedChain isolated = arrangeCanonicalUnderOwner();
-        injectRoleSession(UserRole.OWNER_1, isolated.storageId());
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, isolated.storageId());
         PlanExecutionPage planPage = new PlanExecutionPage(page).open().openNeededResourcesTab();
         planPage.expandNeededRow(isolated.chain().getRaw().getName());
         String sources = planPage.getNeededSourcesText();

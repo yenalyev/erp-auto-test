@@ -125,9 +125,7 @@ public class LowValueWriteOffFixture {
 
     public Map<String, Object> body(long storage, List<Map<String, Object>> assets) {
         return new LinkedHashMap<>(Map.of("storageId", storage, "date", today(), "assets", assets,
-                "comment", marker + " списання", "actors", Map.of("suppliedByName", "Автотест видав",
-                        "suppliedByPosition", "Комірник", "acceptedByName", "Автотест прийняв",
-                        "acceptedByPosition", "Бухгалтер")));
+                "reason", marker + " зношення", "comment", marker + " списання"));
     }
 
     public Response post(UserRole role, Map<String, Object> body) {
@@ -144,7 +142,7 @@ public class LowValueWriteOffFixture {
         return response.jsonPath().getLong("id");
     }
 
-    public void track(long id, long storage) { operations.put(id, storage); saveManifest(); }
+    public synchronized void track(long id, long storage) { operations.put(id, storage); saveManifest(); }
 
     public Response get(UserRole role, long id, long storage) {
         return api.execute(ApiEndpointDefinition.LOW_VALUE_WRITE_OFF_GET, role, null, id, storage);
@@ -214,11 +212,13 @@ public class LowValueWriteOffFixture {
             java.nio.file.Path path = java.nio.file.Path.of(System.getProperty("test.output.directory", "target"),
                     "low-value-write-off-owned.json");
             java.nio.file.Files.createDirectories(path.getParent());
-            new com.fasterxml.jackson.databind.ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(path.toFile(),
-                    Map.of("environment", "dev", "marker", marker,
+            var manifest = Map.of("environment", "dev", "marker", marker,
                             "locations", locations.stream().map(s -> Map.of("id", s.getId(), "name", s.getName())).toList(),
                             "resources", ownedResources.stream().map(r -> Map.of("id", r.getId(), "name", r.getName())).toList(),
-                            "operations", operations, "receives", receives));
+                            "operations", operations, "receives", receives);
+            var writer = new com.fasterxml.jackson.databind.ObjectMapper().writerWithDefaultPrettyPrinter();
+            writer.writeValue(path.toFile(), manifest);
+            writer.writeValue(path.resolveSibling("low-value-write-off-owned-" + marker + ".json").toFile(), manifest);
         } catch (java.io.IOException error) { throw new IllegalStateException("Save own cleanup manifest", error); }
     }
 
@@ -246,7 +246,7 @@ public class LowValueWriteOffFixture {
                 UserRole.ADMIN, null, storage, row.getResourceId()).statusCode()).isEqualTo(404);
     }
 
-    private void recoverPreviousRun() {
+    public void recoverPreviousRun() {
         String path = System.getProperty("mshp.recovery");
         if (path == null || path.isBlank()) return;
         try {

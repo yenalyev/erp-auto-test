@@ -8,6 +8,8 @@ import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public final class InventoryProcessExcelAssertions {
+    static final int RESOURCE_COLUMN = 13;
+    private static final int DELTA_COLUMN = 16;
     private InventoryProcessExcelAssertions() { }
     public record Difference(long processId, String resource, Double delta) { }
 
@@ -26,8 +28,8 @@ public final class InventoryProcessExcelAssertions {
             assertThat(sheet).isNotNull();
             var format = new DataFormatter();
             assertThat(format.formatCellValue(sheet.getRow(0).getCell(0))).isEqualTo("№");
-            assertThat(format.formatCellValue(sheet.getRow(0).getCell(12))).isEqualTo("Ресурс");
-            assertThat(format.formatCellValue(sheet.getRow(0).getCell(13))).isEqualTo("Різниця");
+            assertThat(format.formatCellValue(sheet.getRow(0).getCell(RESOURCE_COLUMN))).isEqualTo("Ресурс");
+            assertThat(format.formatCellValue(sheet.getRow(0).getCell(DELTA_COLUMN))).isEqualTo("Різниця");
             var actual = new ArrayList<Difference>();
             for (int index = 1; index <= sheet.getLastRowNum(); index++) {
                 var row = sheet.getRow(index);
@@ -37,14 +39,14 @@ public final class InventoryProcessExcelAssertions {
                     if (merged.isInRange(index, 0)) processCell = sheet.getRow(merged.getFirstRow()).getCell(0);
                 }
                 assertThat(processCell.getCellType()).isEqualTo(CellType.NUMERIC);
-                var amount = row.getCell(13);
+                var amount = row.getCell(DELTA_COLUMN);
                 Double delta = null;
                 if (amount != null && amount.getCellType() != CellType.BLANK) {
                     assertThat(amount.getCellType()).isEqualTo(CellType.NUMERIC);
                     delta = amount.getNumericCellValue();
                 }
                 actual.add(new Difference((long) processCell.getNumericCellValue(),
-                        format.formatCellValue(row.getCell(12)), delta));
+                        format.formatCellValue(row.getCell(RESOURCE_COLUMN)), delta));
             }
             assertThat(actual).as("Exact process/resource/delta rows, including merged process cells")
                     .containsExactlyInAnyOrderElementsOf(expected);

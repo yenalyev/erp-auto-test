@@ -137,11 +137,11 @@ public class PlanNeededResourcesApiTest extends BaseFunctionalTest {
     @TestCaseId("TC-PLN-NR-004")
     @Story("RBAC")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_2 не має statistics-plan-execution::read на склад OWNER_1 → 403.")
+    @Description("SECONDARY_LOCATION_OWNER не має statistics-plan-execution::read на склад PRIMARY_LOCATION_OWNER → 403.")
     public void neededResourcesForbiddenWithoutRead() {
         Long storageId = newStorage("nr-rbac-");
         Response response = fixture.requestNeededRaw(
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 storageId,
                 fixture.currentMonth());
         assertThat(response.statusCode()).isEqualTo(403);
@@ -606,10 +606,10 @@ public class PlanNeededResourcesApiTest extends BaseFunctionalTest {
     @TestCaseId("TC-PLN-NR-046")
     @Story("Parent location")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_2 не читає парент чужого піддерева; ADMIN читає.")
+    @Description("SECONDARY_LOCATION_OWNER не читає парент чужого піддерева; ADMIN читає.")
     public void parentForbiddenForForeignOwner() {
         ParentTree tree = parentTreeWithPlans(10, 0);
-        Response forbidden = fixture.requestNeededRaw(UserRole.OWNER_2, tree.parentId(), fixture.currentMonth());
+        Response forbidden = fixture.requestNeededRaw(UserRole.SECONDARY_LOCATION_OWNER, tree.parentId(), fixture.currentMonth());
         assertThat(forbidden.statusCode()).isEqualTo(403);
         PlanNeededResourcesResponse allowed = fixture.requestNeeded(
                 UserRole.ADMIN, tree.parentId(), fixture.currentMonth());

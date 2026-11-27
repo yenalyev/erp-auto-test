@@ -1,6 +1,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
-  Focused coverage for the inventory request/approval/rejection/completion history workflow.
+  REQ-WMS-003: request/approval/rejection, conduct, comments/history and concurrency.
+  Stock browsing, stock exports and unrelated inventory-domain features are excluded.
 
   Run:
     mvn test -Denv=dev -Dsuite=inventory-process -Dtcm.enabled=false -Dgoogle.sheets.enabled=false
@@ -17,15 +18,49 @@
     <test name="Inventory Process API">
         <classes>
             <class name="com.erp.tests.functional.inventory.InventoryNameFilterApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryProcessExportApiTest"/>
             <class name="com.erp.tests.ui.InventoryNameFilterUiTest"/>
+            <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
+            <class name="com.erp.tests.ui.InventoryProcessExportUiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryCommentMigrationTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryRevertApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventorySessionApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConductApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConcurrentIssueApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryCommentApiTest"/>
+            <class name="com.erp.tests.functional.inventory.StorageRelationInventoryTest">
+                <methods>
+                    <include name="testConductInventoryOnExternalStorageViaSession"/>
+                </methods>
+            </class>
         </classes>
     </test>
-    <test name="Inventory Concurrent Issue UI">
+    <test name="Inventory Process UI">
         <classes>
+            <class name="com.erp.tests.ui.InventoryRevertUiTest"/>
             <class name="com.erp.tests.ui.InventoryConcurrentIssueUiTest"/>
+            <class name="com.erp.tests.ui.InventoryUiTest">
+                <methods>
+                    <include name="ownerRequestsInventoryWithReasonUi"/>
+                    <include name="adminCannotRequestInventoryWithoutReasonUi"/>
+                    <include name="adminApprovesInventoryRequestUi"/>
+                    <include name="adminInventoryRequestPageShowsRequiredDetailsUi"/>
+                    <include name="adminCompletedInventoryHistoryShowsResultUi"/>
+                    <include name="adminOpensInventoryWithoutDecisionCommentUi"/>
+                    <include name="ownerSeesRejectedInventoryRequestUi"/>
+                    <include name="adminClosedInventoryTabIncludesRejectedRequestUi"/>
+                    <include name="manuallyClosedInventoryHasNoCompletionCommentUi"/>
+                    <include name="allLocationsDisablesSessionButtonUi"/>
+                    <include name="ownerConductButtonActiveUi"/>
+                    <include name="ownerUpdatesAmountUi"/>
+                    <include name="adminUpdatesAmountUi"/>
+                    <include name="conductBlockedWhenClosedUi"/>
+                    <include name="addNewResourceUi"/>
+                    <include name="removeResourceUi"/>
+                    <include name="quickSearchFiltersInventoryResourcesUi"/>
+                </methods>
+            </class>
+            <class name="com.erp.tests.ui.InventoryCommentUiTest"/>
         </classes>
     </test>
 </suite>

@@ -96,13 +96,13 @@ public class TechnologicalMapResourceCalculatorApiTest extends BaseFunctionalTes
     @TestCaseId("TC-TM-CALC-003")
     @Story("RBAC")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_2 не має tech-map-list::read на новій виробничій локації → 403.")
+    @Description("SECONDARY_LOCATION_OWNER не має tech-map-list::read на новій виробничій локації → 403.")
     public void calculateForbiddenWithoutRead() {
         Long storageId = newStorage("calc-denied-");
         ResourceCalculatorFixture.Chain chain = trackChain(
                 storageId, fixture.createCanonicalChain(storageId));
         Response response = fixture.calculateRaw(
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 storageId,
                 chain.getProductMap().getId(),
                 "1",
@@ -326,18 +326,18 @@ public class TechnologicalMapResourceCalculatorApiTest extends BaseFunctionalTes
     @TestCaseId("TC-TM-CALC-015")
     @Story("Validation")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("amount=0 і від’ємний amount → 400, поле amount.")
+    @Description("Нульова або від’ємна кількість запусків → 400, поле amountOfTechMapRuns.")
     public void nonPositiveAmountRejected() {
         IsolatedChain isolated = canonicalChain();
         Response zero = fixture.calculateRaw(
                 UserRole.ADMIN, isolated.storageId(), isolated.chain().getProductMap().getId(), "0", List.of());
         assertThat(zero.statusCode()).isEqualTo(400);
-        assertThat(zero.jsonPath().getString("errors[0].field")).isEqualTo("amount");
+        assertThat(zero.jsonPath().getString("errors[0].field")).isEqualTo("amountOfTechMapRuns");
 
         Response negative = fixture.calculateRaw(
                 UserRole.ADMIN, isolated.storageId(), isolated.chain().getProductMap().getId(), "-1", List.of());
         assertThat(negative.statusCode()).isEqualTo(400);
-        assertThat(negative.jsonPath().getString("errors[0].field")).isEqualTo("amount");
+        assertThat(negative.jsonPath().getString("errors[0].field")).isEqualTo("amountOfTechMapRuns");
     }
 
     @Test(priority = 90)

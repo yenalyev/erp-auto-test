@@ -1,0 +1,204 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResult": {
+    "runId": 383,
+    "matched": 16,
+    "created": 16,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "saved": {
+    "id": 383,
+    "name": "AUTO nsp-null-description-dev-20261030",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 26,
+    "testPlanName": "AUTO TP REQ-NSP-EXCEL",
+    "startedAt": "2026-10-30T11:23:00.196587",
+    "completedAt": "2026-10-30T11:23:01.553877",
+    "createdAt": "2026-10-30T11:23:00.201449",
+    "items": [
+      {
+        "id": 21997,
+        "testId": "TC-NSP-XLSX-API-001",
+        "title": "Повний файл і поля виробів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-001",
+        "executedAt": "2026-10-30T13:10:00"
+      },
+      {
+        "id": 21998,
+        "testId": "TC-NSP-XLSX-API-002",
+        "title": "Назва виробу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-002",
+        "executedAt": "2026-10-30T13:10:06"
+      },
+      {
+        "id": 21999,
+        "testId": "TC-NSP-XLSX-API-003",
+        "title": "Експорт без застарілого статусу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-003",
+        "executedAt": "2026-10-30T13:09:59"
+      },
+      {
+        "id": 22000,
+        "testId": "TC-NSP-XLSX-API-004",
+        "title": "Період і його межі",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-004",
+        "executedAt": "2026-10-30T13:10:01"
+      },
+      {
+        "id": 22001,
+        "testId": "TC-NSP-XLSX-API-005",
+        "title": "Матеріал і перетин усіх фільтрів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-005",
+        "executedAt": "2026-10-30T13:10:14"
+      },
+      {
+        "id": 22002,
+        "testId": "TC-NSP-XLSX-API-006",
+        "title": "Порожній результат і нові фільтри",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-006",
+        "executedAt": "2026-10-30T13:10:09"
+      },
+      {
+        "id": 22003,
+        "testId": "TC-NSP-XLSX-API-007",
+        "title": "Усі сторінки та локації без мутацій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-007",
+        "executedAt": "2026-10-30T13:09:44"
+      },
+      {
+        "id": 22004,
+        "testId": "TC-NSP-XLSX-API-008",
+        "title": "Кількість на одиницю",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-008",
+        "executedAt": "2026-10-30T13:09:58"
+      },
+      {
+        "id": 22005,
+        "testId": "TC-NSP-XLSX-API-009",
+        "title": "Розрахована кількість матеріалу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-009",
+        "executedAt": "2026-10-30T13:10:17"
+      },
+      {
+        "id": 22006,
+        "testId": "TC-NSP-XLSX-API-010",
+        "title": "Опис виробництва",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-010",
+        "executedAt": "2026-10-30T13:09:57"
+      },
+      {
+        "id": 22007,
+        "testId": "TC-NSP-XLSX-API-011",
+        "title": "Відсутній опис і порожня комірка Excel",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-011",
+        "executedAt": "2026-10-30T13:10:21"
+      },
+      {
+        "id": 22008,
+        "testId": "TC-NSP-XLSX-UI-001",
+        "title": "Кожен активний UI-фільтр",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-001",
+        "executedAt": "2026-10-30T13:12:10"
+      },
+      {
+        "id": 22009,
+        "testId": "TC-NSP-XLSX-UI-002",
+        "title": "Поєднання, зміна й очищення UI-фільтрів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-002",
+        "executedAt": "2026-10-30T13:12:00"
+      },
+      {
+        "id": 22010,
+        "testId": "TC-NSP-XLSX-UI-003",
+        "title": "Експорт порожнього журналу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-003",
+        "executedAt": "2026-10-30T13:12:18"
+      },
+      {
+        "id": 22011,
+        "testId": "TC-NSP-XLSX-UI-004",
+        "title": "Експорт із другої сторінки",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-004",
+        "executedAt": "2026-10-30T13:12:28"
+      },
+      {
+        "id": 22012,
+        "testId": "TC-NSP-XLSX-UI-005",
+        "title": "Завантаження кількостей і опису через UI",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-005",
+        "executedAt": "2026-10-30T13:12:23"
+      }
+    ]
+  }
+}

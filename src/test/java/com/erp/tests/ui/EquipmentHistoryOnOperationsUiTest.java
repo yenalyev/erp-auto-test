@@ -37,8 +37,8 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
     private EquipmentFixture equipmentFixture;
     private RelocationFixture relocationFixture;
     private InventoryFixture inventoryFixture;
-    private long owner1StorageId;
-    private long owner2StorageId;
+    private long primaryTestLocationId;
+    private long secondaryTestLocationId;
     private Long categoryId;
     private Boolean equipmentInventoryWasOpen;
 
@@ -50,14 +50,14 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         equipmentFixture.prepareCategoryContext();
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void snapshotEquipmentInventoryStatus() {
-        InventorySessionStatus status = inventoryFixture.getEquipmentStatus(owner1StorageId, UserRole.ADMIN);
+        InventorySessionStatus status = inventoryFixture.getEquipmentStatus(primaryTestLocationId, UserRole.ADMIN);
         equipmentInventoryWasOpen = Boolean.TRUE.equals(status.getOpen());
     }
 
@@ -68,13 +68,13 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         }
         try {
             if (equipmentInventoryWasOpen) {
-                inventoryFixture.openEquipmentSession(owner1StorageId);
+                inventoryFixture.openEquipmentSession(primaryTestLocationId);
             } else {
-                inventoryFixture.ensureEquipmentClosed(owner1StorageId);
+                inventoryFixture.ensureEquipmentClosed(primaryTestLocationId);
             }
         } catch (RuntimeException e) {
             log.warn("Could not restore equipment inventory session on storage {}: {}",
-                    owner1StorageId, e.getMessage());
+                    primaryTestLocationId, e.getMessage());
         }
     }
 
@@ -83,22 +83,22 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
     @Story("Sent equipment card on operation history")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після send Owner1→Owner2 на складі відправника в «Історія операцій»
+            Після передачі між створеними локаціями на складі відправника в «Історія операцій»
             видима картка «Відправлено (Обладнання)» і в таблиці є назва/інв.№.
             """)
     public void sentEquipmentShowsOnOperationHistory() {
-        EquipmentResponse equipment = Allure.step("API: створити обладнання на Owner 1 і видати на Owner 2", () -> {
+        EquipmentResponse equipment = Allure.step("API: створити обладнання на складі відправника й видати створеному отримувачу", () -> {
             EquipmentResponse created = equipmentFixture.createEquipmentOnStorage(
-                    UserRole.ADMIN, owner1StorageId, categoryId);
+                    UserRole.ADMIN, primaryTestLocationId, categoryId);
             equipmentFixture.sendEquipment(
-                    UserRole.OWNER_1, owner1StorageId, owner2StorageId, created.getId());
+                    UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId, created.getId());
             return created;
         });
 
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("inventoryNumber", equipment.getInventoryNumber());
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
         OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі відправника", () ->
@@ -128,15 +128,15 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             """)
     public void receivedEquipmentShowsOnOperationHistory() {
         EquipmentResponse equipment = Allure.step(
-                "API: створити, видати Owner1→Owner2 і підтвердити FINISHED", () -> {
+                "API: створити обладнання та підтвердити видачу між створеними локаціями", () -> {
                     EquipmentResponse created = equipmentFixture.createEquipmentOnStorage(
-                            UserRole.ADMIN, owner1StorageId, categoryId);
+                            UserRole.ADMIN, primaryTestLocationId, categoryId);
                     RelocationResponse relocation = equipmentFixture.sendEquipment(
-                            UserRole.OWNER_1, owner1StorageId, owner2StorageId, created.getId());
+                            UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId, created.getId());
                     equipmentFixture.resolveEquipment(
-                            UserRole.OWNER_2, relocation.getId(), owner2StorageId, RelocationState.FINISHED);
+                            UserRole.SECONDARY_LOCATION_OWNER, relocation.getId(), secondaryTestLocationId, RelocationState.FINISHED);
                     EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                            UserRole.OWNER_2, owner2StorageId, created.getId());
+                            UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, created.getId());
                     assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
                     return created;
                 });
@@ -144,7 +144,7 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("inventoryNumber", equipment.getInventoryNumber());
 
-        injectRoleSession(UserRole.OWNER_2, owner2StorageId);
+        injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         page = browserContext.newPage();
 
         OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі отримувача", () ->
@@ -173,19 +173,19 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             в картку «Отримано (Обладнання)» на /history.
             """)
     public void inventoryAddedEquipmentShowsOnOperationHistory() {
-        inventoryFixture.openEquipmentSession(owner1StorageId);
+        inventoryFixture.openEquipmentSession(primaryTestLocationId);
         EquipmentResponse equipment = Allure.step(
                 "API: створити обладнання без постачальника при відкритій сесії", () ->
                         equipmentFixture.createEquipmentWithoutSupplier(
-                                UserRole.OWNER_1, owner1StorageId, categoryId));
+                                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, categoryId));
 
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("inventoryNumber", equipment.getInventoryNumber());
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі Owner 1", () ->
+        OperationHistoryPage historyPage = Allure.step("Відкрити /history на створеному складі відправника", () ->
                 new OperationHistoryPage(page).open());
 
         Allure.step("Перевірити картку «Отримано (Обладнання)» та таблицю", () -> {
@@ -210,18 +210,18 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             Підтверджене правило (REQ-OPER-HIST AC-11): після UI RETURNED рядка SENT немає.
             """)
     public void cancelledEquipmentRelocationRemovedFromOperationHistory() {
-        EquipmentResponse equipment = Allure.step("API: створити обладнання на Owner 1 і видати на Owner 2", () -> {
+        EquipmentResponse equipment = Allure.step("API: створити обладнання на складі відправника й видати створеному отримувачу", () -> {
             EquipmentResponse created = equipmentFixture.createEquipmentOnStorage(
-                    UserRole.ADMIN, owner1StorageId, categoryId);
+                    UserRole.ADMIN, primaryTestLocationId, categoryId);
             equipmentFixture.sendEquipment(
-                    UserRole.ADMIN, owner1StorageId, owner2StorageId, created.getId());
+                    UserRole.ADMIN, primaryTestLocationId, secondaryTestLocationId, created.getId());
             return created;
         });
 
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("inventoryNumber", equipment.getInventoryNumber());
 
-        injectRoleSession(UserRole.ADMIN, owner1StorageId);
+        injectRoleSession(UserRole.ADMIN, primaryTestLocationId);
         page = browserContext.newPage();
 
         OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі відправника", () ->
@@ -270,20 +270,20 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             """)
     public void editedEquipmentSendShowsUpdatedDescriptionOnOperationHistory() {
         String marker = "ui-eq-hist-edit-" + (System.currentTimeMillis() % 1_000_000);
-        EquipmentResponse equipment = Allure.step("API: створити обладнання і видати Owner1→Owner2", () -> {
+        EquipmentResponse equipment = Allure.step("API: створити обладнання й видати його іншій тестовій локації", () -> {
             EquipmentResponse created = equipmentFixture.createEquipmentOnStorage(
-                    UserRole.ADMIN, owner1StorageId, categoryId);
+                    UserRole.ADMIN, primaryTestLocationId, categoryId);
             RelocationResponse sent = equipmentFixture.sendEquipment(
-                    UserRole.OWNER_1, owner1StorageId, owner2StorageId, created.getId());
+                    UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId, created.getId());
             relocationFixture.waitUntilInTransitReadyForEdit(
-                    UserRole.OWNER_1, owner1StorageId, sent.getId());
+                    UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, sent.getId());
             return created;
         });
 
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("editMarker", marker);
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
         Allure.step("UI: редагувати видачу на «В дорозі» — примітки з актуальним version", () -> {
@@ -318,14 +318,14 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             """)
     public void deletedSupplierReceiveRemovesEquipmentFromOperationHistory() {
         EquipmentResponse equipment = Allure.step(
-                "API: створити обладнання від стороннього постачальника на Owner 1", () ->
+                "API: оформити надходження обладнання від стороннього постачальника на створений склад", () ->
                         equipmentFixture.createEquipmentOnStorage(
-                                UserRole.ADMIN, owner1StorageId, categoryId));
+                                UserRole.ADMIN, primaryTestLocationId, categoryId));
 
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("inventoryNumber", equipment.getInventoryNumber());
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
         OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі отримувача", () ->
@@ -340,14 +340,14 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         });
 
         Allure.step("UI: Admin видаляє отримання на табі «Отримано»", () -> {
-            reopenWithSession(UserRole.ADMIN, owner1StorageId);
+            reopenWithSession(UserRole.ADMIN, primaryTestLocationId);
             RelocationPage journal = new RelocationPage(page).open().openReceivedTab();
             journal.attachScreenshot("TC-UI-HIST-EQ-006 — received tab before delete");
             journal.deleteRowAndConfirm(equipment.getName());
         });
 
         Allure.step("Оновити /history і перевірити, що запис зник", () -> {
-            reopenWithSession(UserRole.OWNER_1, owner1StorageId);
+            reopenWithSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
             OperationHistoryPage afterDelete = new OperationHistoryPage(page).open();
             afterDelete.attachScreenshot("TC-UI-HIST-EQ-006 — receive removed after UI delete");
             assertThat(afterDelete.equipmentHistoryContains(equipment.getName()))
@@ -371,15 +371,15 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         long[] relocationId = new long[1];
         EquipmentResponse equipment = Allure.step("Створити обладнання і відправити його на інший склад", () -> {
             EquipmentResponse created = equipmentFixture.createEquipmentOnStorage(
-                    UserRole.ADMIN, owner1StorageId, categoryId);
+                    UserRole.ADMIN, primaryTestLocationId, categoryId);
             RelocationResponse sent = equipmentFixture.sendEquipment(
-                    UserRole.ADMIN, owner1StorageId, owner2StorageId, created.getId());
+                    UserRole.ADMIN, primaryTestLocationId, secondaryTestLocationId, created.getId());
             relocationId[0] = sent.getId();
             assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
             return created;
         });
 
-        injectRoleSession(UserRole.ADMIN, owner1StorageId);
+        injectRoleSession(UserRole.ADMIN, primaryTestLocationId);
         page = browserContext.newPage();
         OperationHistoryPage historyPage = new OperationHistoryPage(page).open();
 
@@ -394,7 +394,7 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
 
         Allure.step("Спробувати видалити обладнання, яке ще в дорозі", () -> {
             var response = equipmentFixture.deleteRelocationRaw(
-                    UserRole.ADMIN, relocationId[0], owner1StorageId);
+                    UserRole.ADMIN, relocationId[0], primaryTestLocationId);
             assertThat(response.statusCode())
                     .as("Відправлення обладнання в дорозі не можна видалити")
                     .isEqualTo(400);
@@ -433,7 +433,7 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         try {
             StorageResponse storageA = storageFixture.createUniqueStorage("hist-eq-mloc-a-");
             StorageResponse storageB = storageFixture.createUniqueStorage("hist-eq-mloc-b-");
-            long forbiddenStorageId = owner1StorageId;
+            long forbiddenStorageId = primaryTestLocationId;
 
             EquipmentResponse equipmentA = Allure.step("API: створити обладнання на дозволеній локації A", () ->
                     equipmentFixture.createEquipmentOnStorage(
@@ -449,9 +449,9 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             UserFixture.RestrictedOwnerUser owner = userFixture.createMultiLocationOwner(
                     getPlaywrightSessionProvider(),
                     java.util.List.of(storageA, storageB));
-            apiExecutor.setSessionForRole(UserRole.OWNER_3, owner.username(), owner.password());
+            apiExecutor.setSessionForRole(UserRole.ISOLATED_LOCATION_OWNER, owner.username(), owner.password());
 
-            UserMeResponse me = userFixture.getMe(UserRole.OWNER_3);
+            UserMeResponse me = userFixture.getMe(UserRole.ISOLATED_LOCATION_OWNER);
             assertThat(me.getAllowedStorageIds())
                     .as("Multi-location owner має доступ до обох ізольованих локацій")
                     .contains(storageA.getId(), storageB.getId());
@@ -515,7 +515,7 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             });
         } finally {
             try {
-                apiExecutor.evictSessionForRole(UserRole.OWNER_3);
+                apiExecutor.restoreDefaultSessionForRole(UserRole.ISOLATED_LOCATION_OWNER);
             } catch (RuntimeException e) {
                 log.warn("Could not evict ephemeral multi-owner session: {}", e.getMessage());
             }

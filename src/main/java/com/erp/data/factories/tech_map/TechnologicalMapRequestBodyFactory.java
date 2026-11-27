@@ -25,7 +25,7 @@ public class TechnologicalMapRequestBodyFactory {
                     }
                     return createProductionTechMap(
                             sharedResourceList,
-                            ConfigProvider.getOwner1StorageId()).build();
+                            ConfigProvider.getPrimaryTestLocationId()).build();
                 }
 
         );

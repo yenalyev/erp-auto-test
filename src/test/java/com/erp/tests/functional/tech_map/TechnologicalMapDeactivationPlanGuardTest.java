@@ -38,7 +38,7 @@ public class TechnologicalMapDeactivationPlanGuardTest extends BaseFunctionalTes
     public void setupPlanGuardTests() {
         techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         techMapFixture.prepareContext();
-        storageId = techMapFixture.getOwner1StorageId();
+        storageId = techMapFixture.getPrimaryTestLocationId();
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
         SchemaRegistry.logSchemaCoverage();
     }
@@ -80,7 +80,7 @@ public class TechnologicalMapDeactivationPlanGuardTest extends BaseFunctionalTes
     @DataProvider(name = "ownerAndAdminRoles")
     public Object[][] ownerAndAdminRoles() {
         return new Object[][]{
-                {UserRole.OWNER_1},
+                {UserRole.PRIMARY_LOCATION_OWNER},
                 {UserRole.ADMIN}
         };
     }

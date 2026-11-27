@@ -1,21 +1,19 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
-import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.StorageAccessMode;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.IsolatedRestrictedOwnerScope;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TestArtifactCleanup;
-import com.erp.models.request.StorageRequest;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.response.StorageRegionResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.pages.RelocationCreateOutputPage;
 import com.erp.pages.RelocationPage;
 import com.erp.tests.functional.storage.StorageRegionsAllureDescriptions;
-import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.*;
-import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
@@ -35,21 +33,18 @@ import static org.assertj.core.api.Assertions.assertThat;
  * <p>Дзеркало API-сценарію {@code TC-STR-REG-034}: member у кількох областях з однією спільною
  * локацією — локація з'являється в селекторі рівно один раз.
  */
-@Slf4j
 @Epic("Relocation")
 @Feature("Relocation UI")
 @Story("Send form recipient selector")
 public class RelocationSendRecipientUiTest extends BaseUITest {
 
-    private static final Object OWNER2_ACCESS_LOCK = new Object();
     private static final String SCENARIO_PREFIX = "ui-rel-vis-";
 
     private StorageFixture storageFixture;
     private StorageRegionFixture regionFixture;
+    private IsolatedRestrictedOwnerScope restrictedOwnerScope;
 
-    private Long owner2StorageId;
-    private String originalOwner2AccessMode;
-    private boolean owner2AccessModeChanged;
+    private Long senderStorageId;
 
     @BeforeClass(alwaysRun = true)
     @Override
@@ -57,14 +52,14 @@ public class RelocationSendRecipientUiTest extends BaseUITest {
         super.baseTestClassSetup();
         storageFixture = new StorageFixture(testContext, apiExecutor);
         regionFixture = new StorageRegionFixture(testContext, apiExecutor);
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
-        ensureOwner2RestrictedAccess();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, owner2StorageId, storageFixture);
+        restrictedOwnerScope = new IsolatedRestrictedOwnerScope(storageFixture, new UserFixture(testContext, apiExecutor),
+                apiExecutor, getPlaywrightSessionProvider());
+        senderStorageId = restrictedOwnerScope.acquire();
     }
 
     @AfterClass(alwaysRun = true)
-    public void restoreOwner2AccessMode() {
-        restoreOwner2AccessIfChanged();
+    public void cleanupRestrictedOwner() {
+        if (restrictedOwnerScope != null) restrictedOwnerScope.release();
     }
 
     @AfterMethod(alwaysRun = true)
@@ -78,11 +73,11 @@ public class RelocationSendRecipientUiTest extends BaseUITest {
     @Description(StorageRegionsAllureDescriptions.TC_UI_REL_010)
     public void sendFormRecipientListMatchesVisibilityRegions() {
         VisibilityScenario scenario = prepareThreeRegionsSharedLocationScenario();
-        injectOwner2Session(owner2StorageId);
+        injectRestrictedOwnerSession();
 
         List<StorageResponse> apiNames = Allure.step(
-                "API: GET /storages/names?isActive=true для OWNER_2",
-                () -> storageFixture.getNames(UserRole.OWNER_2, true, null));
+                "API: GET /storages/names?isActive=true як керівник створеної локації",
+                () -> storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null));
 
         Allure.step("Assert API: union областей видимості без дублікатів id", () -> {
             List<Long> ids = apiNames.stream().map(StorageResponse::getId).toList();
@@ -95,9 +90,9 @@ public class RelocationSendRecipientUiTest extends BaseUITest {
                     .hasSize(ids.size());
         });
 
-        Set<String> expectedRecipientNames = expectedSendFormRecipientNames(apiNames, owner2StorageId);
+        Set<String> expectedRecipientNames = expectedSendFormRecipientNames(apiNames, senderStorageId);
         assertThat(expectedRecipientNames)
-                .as("Спільна локація видима через області для OWNER_2")
+                .as("Спільна локація видима керівнику створеної локації через області")
                 .contains(scenario.sharedLocation().getName());
 
         RelocationCreateOutputPage sendForm = Allure.step(
@@ -155,9 +150,9 @@ public class RelocationSendRecipientUiTest extends BaseUITest {
         regionFixture.addRegionLocations(region1.getId(), sharedLocation.getId());
         regionFixture.addRegionLocations(region2.getId(), sharedLocation.getId());
         regionFixture.addRegionLocations(region3.getId(), sharedLocation.getId());
-        regionFixture.addRegionMembers(region1.getId(), owner2StorageId);
-        regionFixture.addRegionMembers(region2.getId(), owner2StorageId);
-        regionFixture.addRegionMembers(region3.getId(), owner2StorageId);
+        regionFixture.addRegionMembers(region1.getId(), senderStorageId);
+        regionFixture.addRegionMembers(region2.getId(), senderStorageId);
+        regionFixture.addRegionMembers(region3.getId(), senderStorageId);
 
         return new VisibilityScenario(sharedLocation);
     }
@@ -178,46 +173,12 @@ public class RelocationSendRecipientUiTest extends BaseUITest {
         return new HashSet<>(uniqueById.values());
     }
 
-    private void injectOwner2Session(long selectedStorageId) {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_2.getUsername(), UserRole.OWNER_2.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');");
-    }
-
-    private void ensureOwner2RestrictedAccess() {
-        synchronized (OWNER2_ACCESS_LOCK) {
-            StorageResponse owner2Storage = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
-            originalOwner2AccessMode = owner2Storage.getAccessMode();
-            if (!StorageAccessMode.REGIONS.name().equals(originalOwner2AccessMode)) {
-                StorageRequest update = StorageDataFactory.withAccessMode(
-                        owner2Storage, StorageAccessMode.REGIONS);
-                storageFixture.update(UserRole.ADMIN, owner2StorageId, update);
-                owner2AccessModeChanged = true;
-                log.info("OWNER_2 storage {} set to REGIONS for TC-UI-REL-010", owner2StorageId);
-            }
-        }
-    }
-
-    private void restoreOwner2AccessIfChanged() {
-        if (!owner2AccessModeChanged || originalOwner2AccessMode == null) {
-            return;
-        }
-        synchronized (OWNER2_ACCESS_LOCK) {
-            try {
-                StorageResponse current = storageFixture.getById(UserRole.ADMIN, owner2StorageId);
-                StorageRequest restore = StorageDataFactory.withAccessMode(
-                        current, StorageAccessMode.valueOf(originalOwner2AccessMode));
-                storageFixture.update(UserRole.ADMIN, owner2StorageId, restore);
-                log.info("OWNER_2 storage {} accessMode restored to {}", owner2StorageId, originalOwner2AccessMode);
-            } catch (Exception e) {
-                log.warn("Failed to restore OWNER_2 storage accessMode: {}", e.getMessage());
-            }
-        }
+    private void injectRestrictedOwnerSession() {
+        UserRole owner = UserRole.SECONDARY_LOCATION_OWNER;
+        apiExecutor.evictSessionForRole(owner);
+        browserContext.clearCookies();
+        injectSessionCookies(cachedSessionCookies(owner), sessionCookieDomain());
+        injectWorkspaceView(owner, senderStorageId);
     }
 
     private record VisibilityScenario(StorageResponse sharedLocation) {

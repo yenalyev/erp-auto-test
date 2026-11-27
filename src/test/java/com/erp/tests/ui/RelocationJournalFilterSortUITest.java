@@ -30,7 +30,7 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
 
     private RelocationFixture fixture;
     private long storageId;
-    private long owner2StorageId;
+    private long secondaryTestLocationId;
     private Long unitStorageId;
     private Long resourceId;
     private String resourceName;
@@ -42,8 +42,8 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
         super.baseTestClassSetup();
         fixture = new RelocationFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         unitStorageId = testContext.get(ContextKey.RELOCATION_UNIT_STORAGE_ID);
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
         List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
@@ -53,7 +53,7 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
                 ? resourceName.substring(0, Math.min(resourceName.length(), 8))
                 : resourceName;
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
@@ -90,27 +90,27 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
 
         fixture.ensureStock(storageId, resourceId, 50.0);
 
-        RelocationResponse sendToOwner2 = Allure.step("API: видача на owner2 storage", () ->
+        RelocationResponse sendToOwner2 = Allure.step("API: видати ресурс на другий створений склад", () ->
                 fixture.createSendWithDescription(
-                        UserRole.OWNER_1, storageId, owner2StorageId, resourceId, amount, markerToOwner2));
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocationId, resourceId, amount, markerToOwner2));
 
         Allure.step("API: підтвердити видачу (FINISHED)", () ->
                 fixture.resolve(
-                        UserRole.OWNER_2, sendToOwner2.getId(), owner2StorageId,
+                        UserRole.SECONDARY_LOCATION_OWNER, sendToOwner2.getId(), secondaryTestLocationId,
                         RelocationState.FINISHED, markerToOwner2));
 
         RelocationResponse sendToUnit = Allure.step("API: видача на UNIT", () ->
                 fixture.createSendWithDescription(
-                        UserRole.OWNER_1, storageId, unitStorageId, resourceId, amount, markerToUnit));
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, unitStorageId, resourceId, amount, markerToUnit));
 
         assertThat(sendToUnit.getState()).as("EXTERNAL recipient does not require confirmation")
                 .isEqualTo(RelocationState.AUTO_FINISHED);
 
         String recipientOwner2 = sendToOwner2.getRecipient().getName();
         String recipientUnit = sendToUnit.getRecipient().getName();
-        Allure.parameter("markerToOwner2", markerToOwner2);
+        Allure.parameter("secondRecipientMarker", markerToOwner2);
         Allure.parameter("markerToUnit", markerToUnit);
-        Allure.parameter("recipientOwner2", recipientOwner2);
+        Allure.parameter("secondRecipient", recipientOwner2);
         Allure.parameter("recipientUnit", recipientUnit);
         Allure.parameter("productSearchTerm", productSearchTerm);
 
@@ -135,7 +135,7 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
 
         Allure.step("Перевірити, що тестові переміщення є у повному відфільтрованому наборі", () -> {
             RelocationJournalUiVerification.assertFilteredRowsContainRelocationIds(
-                    fixture, filteredQuery, UserRole.OWNER_1,
+                    fixture, filteredQuery, UserRole.PRIMARY_LOCATION_OWNER,
                     List.of(sendToOwner2.getId(), sendToUnit.getId()));
         });
 
@@ -152,7 +152,7 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
                 relocationPage,
                 fixture,
                 sortedQuery,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 "UI-таблиця «Видано» має збігатися з API після фільтра продукту та сорту за «До»");
     }
 }

@@ -43,9 +43,9 @@ public class RelocationUITest extends BaseUITest {
         super.baseTestClassSetup();
         fixture = new RelocationFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
@@ -87,12 +87,12 @@ public class RelocationUITest extends BaseUITest {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         Set<Long> tracked = fixture.trackedResource(resourceId);
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ДО receive");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО receive");
 
-        fixture.createExternalReceive(UserRole.OWNER_1, storageId, resourceId, amount, batchNumber);
+        fixture.createExternalReceive(UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId, amount, batchNumber);
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ПІСЛЯ receive");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ receive");
         RelocationStockAssertions.assertCreditedToRecipient(
                 before, after, storageId, resourceId, amount, "receive stock check");
 
@@ -110,7 +110,7 @@ public class RelocationUITest extends BaseUITest {
             без посилання на завантаження.
             """)
     public void supplierInvoiceNumberIsPlainTextInReceivedHistory() {
-        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.OWNER_1);
+        Long supplierId = RelocationStockSeeder.resolveSupplierStorageId();
         String invoiceNumber = "SUP-" + RelocationDataFactory.uniqueInvoiceNumber();
 
         RelocationInputRequest numberedReceive = RelocationDataFactory.buildReceiveRequest(
@@ -119,7 +119,7 @@ public class RelocationUITest extends BaseUITest {
                 .toBuilder()
                 .invoiceNumber(invoiceNumber)
                 .build();
-        Response numberedResponse = apiExecutor.executeRelocationReceive(numberedReceive, UserRole.OWNER_1);
+        Response numberedResponse = apiExecutor.executeRelocationReceive(numberedReceive, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(numberedResponse.statusCode()).isBetween(200, 299);
         assertThat(numberedResponse.as(RelocationResponse.class).getInvoiceNumber())
                 .isEqualTo(invoiceNumber);
@@ -130,7 +130,7 @@ public class RelocationUITest extends BaseUITest {
                 .toBuilder()
                 .invoiceNumber(null)
                 .build();
-        Response unnumberedResponse = apiExecutor.executeRelocationReceive(unnumberedReceive, UserRole.OWNER_1);
+        Response unnumberedResponse = apiExecutor.executeRelocationReceive(unnumberedReceive, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(unnumberedResponse.statusCode())
                 .as("Зовнішнє отримання без номера накладної дозволене")
                 .isBetween(200, 299);
@@ -162,7 +162,7 @@ public class RelocationUITest extends BaseUITest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse created = fixture.createExternalReceive(
-                UserRole.OWNER_1, storageId, resourceId, initial, batchNumber);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId, initial, batchNumber);
 
         ProductionStockAssertions.StockSnapshot stockBefore = RelocationStockAssertions.capture(
                 apiExecutor, storageId, UserRole.ADMIN, tracked, "ДО UI admin edit");
@@ -200,7 +200,7 @@ public class RelocationUITest extends BaseUITest {
 
         RelocationResponse created = Allure.step("Setup external receive via API", () ->
                 fixture.createExternalReceive(
-                        UserRole.OWNER_1, storageId, resourceId, amount, batchNumber));
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId, amount, batchNumber));
 
         ProductionStockAssertions.StockSnapshot stockBefore = RelocationStockAssertions.capture(
                 apiExecutor, storageId, UserRole.ADMIN, tracked, "ДО UI delete");
@@ -229,20 +229,20 @@ public class RelocationUITest extends BaseUITest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot senderBefore = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ДО send");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО send");
 
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, storageId, ConfigProvider.getOwner2StorageId(), resourceId, amount);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, ConfigProvider.getSecondaryTestLocationId(), resourceId, amount);
 
         RelocationPage relocationPage = new RelocationPage(page);
         relocationPage.open().openActiveTab();
         relocationPage.attachScreenshot("Active relocations after send");
 
-        fixture.resolve(UserRole.OWNER_2, sent.getId(), ConfigProvider.getOwner2StorageId(),
+        fixture.resolve(UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), ConfigProvider.getSecondaryTestLocationId(),
                 RelocationState.FINISHED);
 
         ProductionStockAssertions.StockSnapshot senderAfter = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ПІСЛЯ resolve");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ resolve");
         RelocationStockAssertions.assertDebitedFromSender(
                 senderBefore, senderAfter, storageId, resourceId, amount, "UI journal send+resolve");
     }
@@ -256,16 +256,16 @@ public class RelocationUITest extends BaseUITest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ДО UNIT send");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО UNIT send");
 
-        fixture.createSend(UserRole.OWNER_1, storageId, unitId, resourceId, amount);
+        fixture.createSend(UserRole.PRIMARY_LOCATION_OWNER, storageId, unitId, resourceId, amount);
 
         RelocationPage relocationPage = new RelocationPage(page);
         relocationPage.open().openHistoryTab();
         relocationPage.attachScreenshot("History after UNIT send");
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ПІСЛЯ UNIT send");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ UNIT send");
         RelocationStockAssertions.assertDebitedFromSender(
                 before, after, storageId, resourceId, amount, "UNIT send UI");
     }
@@ -275,21 +275,22 @@ public class RelocationUITest extends BaseUITest {
     @Story("Cancel and return flow")
     public void cancelAndReturnFlow() {
         double amount = 5.0;
-        long owner2 = ConfigProvider.getOwner2StorageId();
+        long recipientId = ConfigProvider.getSecondaryTestLocationId();
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ДО cancel/return");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ДО cancel/return");
 
         fixture.cancelThenReturn(
-                UserRole.OWNER_1, UserRole.OWNER_2, storageId, owner2, resourceId, amount);
+                UserRole.PRIMARY_LOCATION_OWNER, UserRole.SECONDARY_LOCATION_OWNER,
+                storageId, recipientId, resourceId, amount);
 
         RelocationPage relocationPage = new RelocationPage(page);
         relocationPage.open().openHistoryTab();
         relocationPage.attachScreenshot("History after cancel/return");
 
         ProductionStockAssertions.StockSnapshot after = RelocationStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, tracked, "ПІСЛЯ cancel/return");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, tracked, "ПІСЛЯ cancel/return");
         RelocationStockAssertions.assertUnchanged(
                 before, after, storageId, resourceId, "stock restored");
     }
@@ -307,7 +308,7 @@ public class RelocationUITest extends BaseUITest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationResponse sent = fixture.createSend(
-                UserRole.OWNER_1, storageId, unitId, resourceId, initial);
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, unitId, resourceId, initial);
 
         ProductionStockAssertions.StockSnapshot before = RelocationStockAssertions.capture(
                 apiExecutor, storageId, UserRole.ADMIN, tracked, "ДО edit send");
@@ -335,10 +336,10 @@ public class RelocationUITest extends BaseUITest {
         Set<Long> tracked = fixture.trackedResource(resourceId);
 
         RelocationBatchAssertions.BatchSnapshot batchBefore = RelocationBatchAssertions.captureBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceId, batchNumber, false, "ДО UI batch send");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "ДО UI batch send");
 
         fixture.createSendWithBatch(
-                UserRole.OWNER_1, storageId, ConfigProvider.getOwner2StorageId(),
+                UserRole.PRIMARY_LOCATION_OWNER, storageId, ConfigProvider.getSecondaryTestLocationId(),
                 resourceId, sendAmount, batchNumber, false);
 
         RelocationPage relocationPage = new RelocationPage(page);
@@ -346,7 +347,7 @@ public class RelocationUITest extends BaseUITest {
         relocationPage.attachScreenshot("Active after batch send");
 
         RelocationBatchAssertions.BatchSnapshot batchAfter = RelocationBatchAssertions.captureBatch(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceId, batchNumber, false, "ПІСЛЯ UI batch send");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceId, batchNumber, false, "ПІСЛЯ UI batch send");
         RelocationBatchAssertions.assertBatchDebited(
                 batchBefore, batchAfter, sendAmount, "UI batch send");
     }

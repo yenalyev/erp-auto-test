@@ -41,8 +41,8 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     private EquipmentFixture equipmentFixture;
     private RelocationFixture relocationFixture;
     private EmployeeFixture employeeFixture;
-    private Long owner1Storage;
-    private Long owner2Storage;
+    private Long primaryTestLocation;
+    private Long secondaryTestLocation;
     private Long unitStorageId;
     private Long internalUnitWithoutEquipmentId;
     private StorageFixture storageFixture;
@@ -56,13 +56,13 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         equipmentFixture.prepareContext();
         employeeFixture = new EmployeeFixture(testContext, apiExecutor);
-        owner1Storage = ConfigProvider.getOwner1StorageId();
-        owner2Storage = ConfigProvider.getOwner2StorageId();
+        primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
         unitStorageId = testContext.get(ContextKey.RELOCATION_UNIT_STORAGE_ID);
         storageFixture = new StorageFixture(testContext, apiExecutor);
         storageFixture.trackForCleanup(unitStorageId);
         internalUnitWithoutEquipmentId = storageFixture.createStorage(
-                StorageDataFactory.unitStorage(owner1Storage, "eq-no-equipment-")
+                StorageDataFactory.unitStorage(primaryTestLocation, "eq-no-equipment-")
                         .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.ORDERS))
                         .build()).getId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
@@ -82,18 +82,18 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void sendCreatesPendingRelocationAndMarksEquipmentInTransit() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         EquipmentStatus before = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId);
         assertThat(before).isEqualTo(EquipmentStatus.AVAILABLE);
 
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
         assertThat(relocation.getState()).isEqualTo(RelocationState.CREATED);
 
         EquipmentStatus after = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId);
         assertThat(after).isEqualTo(EquipmentStatus.IN_TRANSIT);
     }
 
@@ -102,16 +102,16 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Equipment send to external recipient AUTO_FINISHED")
     public void sendToUnitAutoFinishesAndMovesEquipment() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipmentToUnit(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, equipmentId);
         assertThat(relocation.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
                 UserRole.ADMIN, unitStorageId, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
-        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), owner1Storage)
+        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), primaryTestLocation)
                 .then().statusCode(org.hamcrest.Matchers.anyOf(
                         org.hamcrest.Matchers.is(200), org.hamcrest.Matchers.is(204)));
     }
@@ -121,16 +121,16 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Resolve FINISHED moves equipment")
     public void resolveFinishedMovesEquipmentToRecipient() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_2, relocation.getId(), owner2Storage, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, relocation.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_2, owner2Storage, equipmentId);
+                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocation, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
     }
 
@@ -139,18 +139,18 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Cancel then return restores equipment")
     public void cancelThenReturnRestoresEquipmentToSender() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_2, relocation.getId(), owner2Storage, RelocationState.CANCELLED);
+                UserRole.SECONDARY_LOCATION_OWNER, relocation.getId(), secondaryTestLocation, RelocationState.CANCELLED);
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_1, relocation.getId(), owner1Storage, RelocationState.RETURNED);
+                UserRole.PRIMARY_LOCATION_OWNER, relocation.getId(), primaryTestLocation, RelocationState.RETURNED);
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
     }
 
@@ -159,16 +159,16 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Sender direct RETURNED shortcut")
     public void senderCancelsOwnPendingRelocationReturnsEquipmentToSender() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_1, relocation.getId(), owner1Storage, RelocationState.RETURNED);
+                UserRole.PRIMARY_LOCATION_OWNER, relocation.getId(), primaryTestLocation, RelocationState.RETURNED);
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
     }
 
@@ -177,17 +177,17 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Recipient cannot RETURNED directly")
     public void recipientCannotCancelPendingRelocationDirectlyToReturned() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         Response response = equipmentFixture.resolveEquipmentRaw(
-                UserRole.OWNER_2, relocation.getId(), owner2Storage, RelocationState.RETURNED);
+                UserRole.SECONDARY_LOCATION_OWNER, relocation.getId(), secondaryTestLocation, RelocationState.RETURNED);
         assertThat(response.statusCode()).isIn(403, 400);
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.IN_TRANSIT);
     }
 
@@ -196,16 +196,16 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Cannot send retired equipment")
     public void cannotSendRetiredEquipment() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
         equipmentFixture.changeEquipmentStatus(UserRole.ADMIN, equipmentId, EquipmentStatus.RETIRED);
 
         EquipmentRelocationSendRequest request = EquipmentRelocationSendRequest.builder()
-                .fromStorageId(owner1Storage)
-                .toStorageId(owner2Storage)
+                .fromStorageId(primaryTestLocation)
+                .toStorageId(secondaryTestLocation)
                 .equipmentIds(List.of(equipmentId))
                 .date(LocalDate.now())
                 .build();
-        Response response = equipmentFixture.sendEquipmentRaw(UserRole.OWNER_1, request);
+        Response response = equipmentFixture.sendEquipmentRaw(UserRole.PRIMARY_LOCATION_OWNER, request);
         assertThat(response.statusCode()).isBetween(400, 499);
     }
 
@@ -214,19 +214,19 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Cannot send equipment not at sender")
     public void cannotSendEquipmentNotAtSender() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
         RelocationResponse moved = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_2, moved.getId(), owner2Storage, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, moved.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         EquipmentRelocationSendRequest request = EquipmentRelocationSendRequest.builder()
-                .fromStorageId(owner1Storage)
-                .toStorageId(owner2Storage)
+                .fromStorageId(primaryTestLocation)
+                .toStorageId(secondaryTestLocation)
                 .equipmentIds(List.of(equipmentId))
                 .date(LocalDate.now())
                 .build();
-        Response response = equipmentFixture.sendEquipmentRaw(UserRole.OWNER_1, request);
+        Response response = equipmentFixture.sendEquipmentRaw(UserRole.PRIMARY_LOCATION_OWNER, request);
         assertThat(response.statusCode()).isBetween(400, 499);
     }
 
@@ -235,11 +235,11 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Delete supplier receive removes equipment")
     public void deleteRelocationFromSupplierSenderDeletesEquipmentFromSystem() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
-        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocationId, owner1Storage)
+        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocationId, primaryTestLocation)
                 .then().statusCode(org.hamcrest.Matchers.anyOf(
                         org.hamcrest.Matchers.is(200),
                         org.hamcrest.Matchers.is(204)));
@@ -247,7 +247,7 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
         Response page = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.EQUIPMENT_GET_PAGE,
                 UserRole.ADMIN,
-                java.util.Map.of("storageIds", owner1Storage, "size", 100));
+                java.util.Map.of("storageIds", primaryTestLocation, "size", 100));
         assertThat(page.statusCode()).isEqualTo(200);
         assertThat(page.asString()).doesNotContain(equipment.getInventoryNumber());
     }
@@ -266,16 +266,16 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     public void deleteRelocationFailsWhenEquipmentIsAssigned() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
         EmployeeResponse employee = employeeFixture.createEmployee(
-                UserRole.ADMIN, owner1Storage, "eq-del-asgn-" + System.currentTimeMillis() % 1_000_000);
+                UserRole.ADMIN, primaryTestLocation, "eq-del-asgn-" + System.currentTimeMillis() % 1_000_000);
         equipmentFixture.assignEquipment(UserRole.ADMIN, equipment.getId(), employee.getId());
 
         Response response = equipmentFixture.deleteRelocationRaw(
-                UserRole.ADMIN, relocationId, owner1Storage);
+                UserRole.ADMIN, relocationId, primaryTestLocation);
         assertThat(response.statusCode())
                 .as("нельзя delete assigned equipment receive; body=%s", response.asString())
                 .isBetween(400, 499);
@@ -294,14 +294,14 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.NORMAL)
     public void deleteReceiveFailsWhenEquipmentAlreadyInTransitElsewhere() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long initialRelocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
-        equipmentFixture.sendEquipment(UserRole.OWNER_1, owner1Storage, owner2Storage, equipment.getId());
+        equipmentFixture.sendEquipment(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipment.getId());
 
         Response response = equipmentFixture.deleteRelocationRaw(
-                UserRole.ADMIN, initialRelocationId, owner1Storage);
+                UserRole.ADMIN, initialRelocationId, primaryTestLocation);
         assertThat(response.statusCode()).isEqualTo(400);
     }
 
@@ -312,9 +312,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.NORMAL)
     public void editEquipmentReceiveRemovesInvoicePhoto() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
         EquipmentRelocationReceiveEditRequest request = EquipmentRelocationReceiveEditRequest.builder()
                 .fromStorageId(supplierId)
@@ -324,7 +324,7 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .removeInvoiceFile(true)
                 .build();
         RelocationResponse updated = equipmentFixture.editEquipmentReceive(
-                UserRole.ADMIN, relocationId, owner1Storage, request);
+                UserRole.ADMIN, relocationId, primaryTestLocation, request);
         assertThat(updated.getHasExternalInvoicePhoto()).isFalse();
     }
 
@@ -333,11 +333,11 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Delete supplier receive with assignment history")
     public void deleteRelocationFromSupplierWithReturnedAssignmentHistory() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
-        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocationId, owner1Storage)
+        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocationId, primaryTestLocation)
                 .then().statusCode(org.hamcrest.Matchers.anyOf(
                         org.hamcrest.Matchers.is(200),
                         org.hamcrest.Matchers.is(204)));
@@ -348,17 +348,17 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Delete fails when equipment relocated further")
     public void deleteRelocationFailsWhenEquipmentWasRelocatedFurther() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long initialRelocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
         RelocationResponse onward = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipment.getId());
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipment.getId());
         equipmentFixture.resolveEquipment(
-                UserRole.OWNER_2, onward.getId(), owner2Storage, RelocationState.FINISHED);
+                UserRole.SECONDARY_LOCATION_OWNER, onward.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         Response response = equipmentFixture.deleteRelocationRaw(
-                UserRole.ADMIN, initialRelocationId, owner1Storage);
+                UserRole.ADMIN, initialRelocationId, primaryTestLocation);
         assertThat(response.statusCode()).isEqualTo(400);
     }
 
@@ -367,14 +367,14 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Delete fails when equipment in transit")
     public void deleteRelocationFailsWhenEquipmentIsInTransit() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long initialRelocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
-        equipmentFixture.sendEquipment(UserRole.OWNER_1, owner1Storage, owner2Storage, equipment.getId());
+        equipmentFixture.sendEquipment(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipment.getId());
 
         Response response = equipmentFixture.deleteRelocationRaw(
-                UserRole.ADMIN, initialRelocationId, owner1Storage);
+                UserRole.ADMIN, initialRelocationId, primaryTestLocation);
         assertThat(response.statusCode()).isEqualTo(400);
     }
 
@@ -383,19 +383,19 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Delete storage AUTO_FINISHED send returns equipment")
     public void deleteRelocationFromStorageSenderReturnsEquipmentToSender() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipmentToUnit(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, equipmentId);
         assertThat(relocation.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
 
-        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), owner1Storage)
+        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), primaryTestLocation)
                 .then().statusCode(org.hamcrest.Matchers.anyOf(
                         org.hamcrest.Matchers.is(200),
                         org.hamcrest.Matchers.is(204)));
 
         EquipmentStatus status = equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId);
         assertThat(status).isEqualTo(EquipmentStatus.AVAILABLE);
     }
 
@@ -404,9 +404,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Edit receive non-equipment fields")
     public void editReceiveNonEquipmentFieldWithUnchangedEquipmentListSucceeds() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
         EquipmentRelocationReceiveEditRequest request = EquipmentRelocationReceiveEditRequest.builder()
                 .fromStorageId(supplierId)
@@ -416,7 +416,7 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .note("updated note")
                 .build();
         RelocationResponse updated = equipmentFixture.editEquipmentReceive(
-                UserRole.ADMIN, relocationId, owner1Storage, request);
+                UserRole.ADMIN, relocationId, primaryTestLocation, request);
         assertThat(updated.getDescription()).contains("updated");
     }
 
@@ -425,9 +425,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Edit receive removeInvoiceFile")
     public void editReceiveWithRemoveInvoiceFileClearsFlag() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
         EquipmentRelocationReceiveEditRequest request = EquipmentRelocationReceiveEditRequest.builder()
                 .fromStorageId(supplierId)
@@ -437,7 +437,7 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .removeInvoiceFile(true)
                 .build();
         RelocationResponse updated = equipmentFixture.editEquipmentReceive(
-                UserRole.ADMIN, relocationId, owner1Storage, request);
+                UserRole.ADMIN, relocationId, primaryTestLocation, request);
         assertThat(updated.getHasExternalInvoicePhoto()).isFalse();
     }
 
@@ -446,9 +446,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Edit receive without remove flag")
     public void editReceiveWithoutRemoveFlagKeepsInvoiceFields() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
-                UserRole.ADMIN, owner1Storage, supplierId, categoryId);
+                UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
         Long relocationId = equipmentFixture.findEquipmentReceiveRelocationId(
-                UserRole.ADMIN, owner1Storage, equipment.getId());
+                UserRole.ADMIN, primaryTestLocation, equipment.getId());
 
         EquipmentRelocationReceiveEditRequest request = EquipmentRelocationReceiveEditRequest.builder()
                 .fromStorageId(supplierId)
@@ -458,7 +458,7 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .removeInvoiceFile(false)
                 .build();
         RelocationResponse updated = equipmentFixture.editEquipmentReceive(
-                UserRole.ADMIN, relocationId, owner1Storage, request);
+                UserRole.ADMIN, relocationId, primaryTestLocation, request);
         assertThat(updated.getDescription()).contains("keep invoice");
     }
 
@@ -467,10 +467,10 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
     @Story("Edit send person fields without invoice")
     public void editSendUpdatesPersonFieldsWithoutCreatingInvoice() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipmentToUnit(
-                UserRole.OWNER_1, owner1Storage, unitStorageId, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, unitStorageId, equipmentId);
 
         EquipmentRelocationSendEditRequest request = EquipmentRelocationSendEditRequest.builder()
                 .toStorageId(unitStorageId)
@@ -483,9 +483,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .receivingPersonRank("Капітан")
                 .build();
         RelocationResponse updated = equipmentFixture.editEquipmentSend(
-                UserRole.ADMIN, relocation.getId(), owner1Storage, request);
+                UserRole.ADMIN, relocation.getId(), primaryTestLocation, request);
         assertThat(updated.getDescription()).isEqualTo("person fields");
-        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), owner1Storage)
+        equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), primaryTestLocation)
                 .then().statusCode(org.hamcrest.Matchers.anyOf(
                         org.hamcrest.Matchers.is(200), org.hamcrest.Matchers.is(204)));
     }
@@ -499,30 +499,30 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
             """)
     public void swapInTransitEquipmentUnit() {
         Long firstId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
         Long secondId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
 
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, firstId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, firstId);
         assertThat(relocation.getState()).isEqualTo(RelocationState.CREATED);
         assertThat(equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, firstId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, firstId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
 
         EquipmentRelocationSendEditRequest swap = EquipmentRelocationSendEditRequest.builder()
-                .toStorageId(owner2Storage)
+                .toStorageId(secondaryTestLocation)
                 .equipmentIds(List.of(secondId))
                 .date(LocalDate.now())
                 .description("swap in transit")
                 .build();
         RelocationResponse updated = equipmentFixture.editEquipmentSend(
-                UserRole.OWNER_1, relocation.getId(), owner1Storage, swap);
+                UserRole.PRIMARY_LOCATION_OWNER, relocation.getId(), primaryTestLocation, swap);
         assertThat(updated.getState()).isEqualTo(RelocationState.CREATED);
 
         assertThat(equipmentFixture.getEquipmentStatus(
-                UserRole.ADMIN, owner1Storage, firstId)).isEqualTo(EquipmentStatus.AVAILABLE);
+                UserRole.ADMIN, primaryTestLocation, firstId)).isEqualTo(EquipmentStatus.AVAILABLE);
         assertThat(equipmentFixture.getEquipmentStatus(
-                UserRole.ADMIN, owner1Storage, secondId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
+                UserRole.ADMIN, primaryTestLocation, secondId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
     }
 
     @Test
@@ -533,18 +533,18 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
             """)
     public void recipientCannotEditInTransitEquipment() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         EquipmentRelocationSendEditRequest request = EquipmentRelocationSendEditRequest.builder()
-                .toStorageId(owner2Storage)
+                .toStorageId(secondaryTestLocation)
                 .equipmentIds(List.of(equipmentId))
                 .date(LocalDate.now())
                 .description("recipient edit")
                 .build();
         Response response = equipmentFixture.editEquipmentSendRaw(
-                UserRole.OWNER_2, relocation.getId(), owner2Storage, request);
+                UserRole.SECONDARY_LOCATION_OWNER, relocation.getId(), secondaryTestLocation, request);
         assertThat(response.statusCode()).isIn(403, 401);
     }
 
@@ -556,9 +556,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
             """)
     public void inTransitEquipmentCannotBeEditedViaReceive() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         EquipmentRelocationReceiveEditRequest request = EquipmentRelocationReceiveEditRequest.builder()
                 .equipmentIds(List.of(equipmentId))
@@ -566,10 +566,10 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .description("receive on created")
                 .build();
         Response response = equipmentFixture.editEquipmentReceiveRaw(
-                UserRole.ADMIN, relocation.getId(), owner1Storage, request);
+                UserRole.ADMIN, relocation.getId(), primaryTestLocation, request);
         assertThat(response.statusCode()).isEqualTo(400);
         assertThat(equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
     }
 
     @Test
@@ -581,9 +581,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
             """)
     public void cannotRedirectInTransitEquipmentToUnitWithoutEquipmentAccounting() {
         Long equipmentId = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1Storage, categoryId).getId();
+                UserRole.ADMIN, primaryTestLocation, categoryId).getId();
         RelocationResponse relocation = equipmentFixture.sendEquipment(
-                UserRole.OWNER_1, owner1Storage, owner2Storage, equipmentId);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, equipmentId);
 
         EquipmentRelocationSendEditRequest request = EquipmentRelocationSendEditRequest.builder()
                 .toStorageId(internalUnitWithoutEquipmentId)
@@ -592,9 +592,9 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .description("redirect to unit")
                 .build();
         Response response = equipmentFixture.editEquipmentSendRaw(
-                UserRole.ADMIN, relocation.getId(), owner1Storage, request);
+                UserRole.ADMIN, relocation.getId(), primaryTestLocation, request);
         assertThat(response.statusCode()).isEqualTo(400);
         assertThat(equipmentFixture.getEquipmentStatus(
-                UserRole.OWNER_1, owner1Storage, equipmentId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, equipmentId)).isEqualTo(EquipmentStatus.IN_TRANSIT);
     }
 }

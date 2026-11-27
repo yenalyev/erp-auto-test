@@ -1,10 +1,11 @@
 package com.erp.pages;
 
 import com.erp.utils.config.ConfigProvider;
+import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import lombok.extern.slf4j.Slf4j;
@@ -14,7 +15,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * Page Object for resource tracking journal.
@@ -27,16 +27,26 @@ public class ResourceRelocationViewerPage extends BasePage {
     private static final String PAGE_TITLE = "Журнал переміщень ресурсів";
     private static final String CATEGORY_LABEL = "Категорії";
     private static final String RECEIVER_FILTER_LABEL = "Отримувачі";
-    private static final Pattern RECEIVER_BATTALION_LABEL = Pattern.compile(
-            "Отримувач\\s*[-–—]\\s*батальйон|Батальйони", Pattern.CASE_INSENSITIVE);
     private static final String RESOURCE_FILTER_LABEL = "Ресурси для відстеження";
     private static final String CLEAR_BUTTON_TEXT = "Очистити";
     private static final String SEARCH_PLACEHOLDER = "Пошук...";
     private static final String EXPORT_BUTTON_TEXT = "Експорт в Excel";
     private static final String AUTOCOMPLETE_OPTION_SELECTOR = "[cmdk-item], [role='option']";
 
+    private com.microsoft.playwright.Response receiverTreeResponse;
+
     public ResourceRelocationViewerPage(Page page) {
         super(page);
+        page.onRequest(request -> {
+            if (request.url().contains(ApiEndpointDefinition.RESOURCE_VIEWER_RECEIVERS_GET.getPath())) {
+                receiverTreeResponse = null;
+            }
+        });
+        page.onResponse(response -> {
+            if (response.url().contains(ApiEndpointDefinition.RESOURCE_VIEWER_RECEIVERS_GET.getPath())) {
+                receiverTreeResponse = response;
+            }
+        });
     }
 
     public ResourceRelocationViewerPage open() {
@@ -49,6 +59,14 @@ public class ResourceRelocationViewerPage extends BasePage {
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
         page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(PAGE_TITLE))
                 .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        // Searching before receiver data arrives leaves the matching branch collapsed:
+        // the tree computes expanded ancestors when the search text changes.
+        page.waitForCondition(() -> receiverTreeResponse != null,
+                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        receiverTreeResponse.finished();
+        if (receiverTreeResponse.status() != 200) {
+            throw new IllegalStateException("Receiver tree returned HTTP " + receiverTreeResponse.status());
+        }
         log.info("Resource relocation viewer loaded — url: {}", page.url());
         return this;
     }
@@ -70,9 +88,8 @@ public class ResourceRelocationViewerPage extends BasePage {
     public ResourceRelocationViewerPage clearFilters() {
         Locator clearButton = page.getByRole(AriaRole.BUTTON,
                 new Page.GetByRoleOptions().setName(CLEAR_BUTTON_TEXT));
-        if (clearButton.count() > 0 && clearButton.isVisible()) {
-            clearButton.click();
-        }
+        page.waitForResponse(response -> response.url().contains("/resources-viewer/relocations")
+                && response.status() == 200, clearButton::click);
         return this;
     }
 
@@ -80,8 +97,7 @@ public class ResourceRelocationViewerPage extends BasePage {
         resourceAutocompleteTrigger().click();
         Locator searchInput = page.getByPlaceholder(SEARCH_PLACEHOLDER).last();
         String searchToken = extractSearchPrefix(resourceName);
-        searchInput.fill(searchToken);
-        waitForAutocompleteOptionsSettled();
+        searchResourceOptions(searchInput, searchToken);
         popoverOptions()
                 .filter(new Locator.FilterOptions().setHasText(resourceName))
                 .first()
@@ -91,58 +107,54 @@ public class ResourceRelocationViewerPage extends BasePage {
     }
 
     public ResourceRelocationViewerPage selectReceiver(String receiverName) {
-        receiverAutocompleteTrigger().fill(extractSearchPrefix(receiverName));
-        waitForAutocompleteOptionsSettled();
-        popoverOptions()
-                .filter(new Locator.FilterOptions().setHasText(receiverName))
-                .first()
-                .click();
+        receiverAutocompleteTrigger().click();
+        page.getByPlaceholder(SEARCH_PLACEHOLDER).last().fill(receiverName);
+        receiverTreeNode(receiverName).click();
         page.keyboard().press("Escape");
         return this;
     }
 
-    public ResourceRelocationViewerPage enableOthersReceivers() {
-        Locator checkbox = page.locator("#isOthers");
-        if (!checkbox.isChecked()) {
-            checkbox.check();
-        }
+    public List<String> receiverRootNames() {
+        receiverAutocompleteTrigger().click();
+        List<String> names = List.of("ПМ 414", "СБС без ПМ 414", "Інші").stream()
+                .filter(name -> receiverTreeNode(name).isVisible()).toList();
+        page.keyboard().press("Escape");
+        return names;
+    }
+
+    public ResourceRelocationViewerPage resetReceivers() {
+        receiverAutocompleteTrigger().click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Скинути").setExact(true)).click();
+        page.keyboard().press("Escape");
         return this;
     }
 
-    public boolean isBattalionSelectorVisible() {
-        Locator selector = battalionSelectorTrigger();
-        return selector.count() == 1 && selector.isVisible();
+    public ResourceRelocationViewerPage returnExcludedReceiver(String name) {
+        receiverAutocompleteTrigger().click();
+        page.getByText("без " + name, new Page.GetByTextOptions().setExact(true))
+                .locator("..").getByRole(AriaRole.BUTTON,
+                        new Locator.GetByRoleOptions().setName("Повернути")).click();
+        page.keyboard().press("Escape");
+        return this;
     }
 
-    public boolean isBattalionSelectorDisabled() {
-        return battalionSelectorTrigger().isDisabled();
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> savedFilters() {
+        return (Map<String, Object>) page.evaluate(
+                "() => JSON.parse(localStorage.getItem('resourceRelocationFilters'))");
     }
 
-    public boolean isReceiverSelectorDisabled() {
-        return receiverAutocompleteTrigger().isDisabled();
-    }
-
-    public boolean areReceiverGroupsDisabled() {
-        return pmCheckbox().isDisabled()
-                && sbsCheckbox().isDisabled()
-                && othersCheckbox().isDisabled();
-    }
-
-    public boolean areReceiverGroupsEnabled() {
-        return !pmCheckbox().isDisabled()
-                && !sbsCheckbox().isDisabled()
-                && !othersCheckbox().isDisabled();
+    private Locator receiverTreeNode(String name) {
+        return page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName(name).setExact(true));
     }
 
     public ResourceRelocationViewerPage restoreReceiverOnlyFilter(Long receiverId, String receiverName) {
         Map<String, Object> filters = new HashMap<>();
         filters.put("selectedCategories", List.of());
         filters.put("selectedResources", List.of());
-        filters.put("selectedReceivers", List.of(Map.of(
-                "label", receiverName, "value", receiverId.toString())));
-        filters.put("isPm414", false);
-        filters.put("isSbsWithoutPm414", false);
-        filters.put("isOthers", false);
+        filters.put("selectedReceivers", List.of(receiverId.intValue()));
+        filters.put("excludedReceivers", List.of());
         filters.put("groupByLowestComponents", true);
         page.evaluate(
                 "filters => localStorage.setItem('resourceRelocationFilters', JSON.stringify(filters))",
@@ -157,39 +169,13 @@ public class ResourceRelocationViewerPage extends BasePage {
         filters.put("selectedResources", List.of(Map.of(
                 "id", resourceId.intValue(), "name", resourceName)));
         filters.put("selectedReceivers", List.of());
-        filters.put("isPm414", false);
-        filters.put("isSbsWithoutPm414", false);
-        filters.put("isOthers", false);
+        filters.put("excludedReceivers", List.of());
         filters.put("groupByLowestComponents", true);
         page.evaluate(
                 "filters => localStorage.setItem('resourceRelocationFilters', JSON.stringify(filters))",
                 filters);
         page.reload();
         return waitForLoaded();
-    }
-
-    public List<String> battalionOptions() {
-        Locator options = openBattalionOptions();
-        try {
-            options.first().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        } catch (TimeoutError e) {
-            page.keyboard().press("Escape");
-            return List.of();
-        }
-        List<String> names = readOptionNames(options);
-        page.keyboard().press("Escape");
-        return names;
-    }
-
-    public ResourceRelocationViewerPage selectBattalion(String battalionName) {
-        Locator options = openBattalionOptions();
-        options.first().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        options
-                .filter(new Locator.FilterOptions().setHasText(battalionName))
-                .first()
-                .click();
-        page.keyboard().press("Escape");
-        return this;
     }
 
     public boolean isLowestComponentGroupingEnabled() {
@@ -322,20 +308,23 @@ public class ResourceRelocationViewerPage extends BasePage {
     }
 
     public ResourceRelocationViewerPage selectCategory(String categoryName) {
-        categoryFilterTrigger().click();
-        popoverOptions()
-                .filter(new Locator.FilterOptions().setHasText(categoryName))
-                .first()
+        Locator input = page.getByTestId("category-multi-select-input");
+        input.click();
+        input.fill(categoryName);
+        page.locator("[data-testid^='category-multi-select-item-']")
+                .filter(new Locator.FilterOptions().setHas(
+                        page.getByText(categoryName, new Page.GetByTextOptions().setExact(true))))
                 .click();
+        input.press("Escape");
+        categoryFilterTrigger().getByText(categoryName, new Locator.GetByTextOptions().setExact(true))
+                .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
     public List<String> searchResourcesAndCollectOptionNames(String searchToken) {
         resourceAutocompleteTrigger().click();
         Locator searchInput = page.getByPlaceholder(SEARCH_PLACEHOLDER).last();
-        searchInput.fill(searchToken);
-
-        waitForAutocompleteOptionsSettled();
+        searchResourceOptions(searchInput, searchToken);
         return readAutocompleteOptionNames();
     }
 
@@ -347,6 +336,24 @@ public class ResourceRelocationViewerPage extends BasePage {
     public ResourceRelocationViewerPage closeResourceAutocomplete() {
         page.keyboard().press("Escape");
         return this;
+    }
+
+    private void searchResourceOptions(Locator searchInput, String searchToken) {
+        // Force a new query even when reopening the picker with the same search text.
+        searchInput.fill("");
+        page.getByText("Введіть мінімум 2 символи", new Page.GetByTextOptions().setExact(true)).waitFor();
+        var response = page.waitForResponse(r -> r.url().contains(ApiEndpointDefinition.RESOURCE_AUTOCOMPLETE.getPath())
+                        && r.status() == 200,
+                () -> searchInput.fill(searchToken));
+        response.finished();
+        try {
+            int expectedOptions = new ObjectMapper().readTree(response.text()).size();
+            page.waitForCondition(() -> popoverOptions().count() == expectedOptions,
+                    new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("Cannot read resource autocomplete response", e);
+        }
+        waitForAutocompleteOptionsSettled();
     }
 
     private void waitForAutocompleteOptionsSettled() {
@@ -381,48 +388,17 @@ public class ResourceRelocationViewerPage extends BasePage {
     }
 
     private Locator categoryFilterTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(CATEGORY_LABEL))
-                .locator("xpath=following::input[1]")
-                .first();
+        return page.getByTestId("category-multi-select");
     }
 
     private Locator resourceAutocompleteTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(RESOURCE_FILTER_LABEL))
-                .locator("xpath=following::button[@role='combobox'][1]")
-                .first();
+        return page.getByText(RESOURCE_FILTER_LABEL, new Page.GetByTextOptions().setExact(true))
+                .locator("..").getByRole(AriaRole.COMBOBOX);
     }
 
     private Locator receiverAutocompleteTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(RECEIVER_FILTER_LABEL))
-                .locator("xpath=following::input[1]")
-                .first();
-    }
-
-    private Locator battalionSelectorTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(RECEIVER_BATTALION_LABEL))
-                .locator("xpath=following::input[1]")
-                .first();
-    }
-
-    private Locator battalionOptionsLocator() {
-        String listboxId = battalionSelectorTrigger().getAttribute("aria-controls");
-        if (listboxId == null || listboxId.isBlank()) {
-            throw new IllegalStateException("Battalion selector has no associated listbox");
-        }
-        return page.locator("[id='" + listboxId + "']").locator(AUTOCOMPLETE_OPTION_SELECTOR);
-    }
-
-    private Locator openBattalionOptions() {
-        page.getByText("Завантаження...", new Page.GetByTextOptions().setExact(true))
-                .first().waitFor(new Locator.WaitForOptions()
-                        .setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN)
-                        .setTimeout(uiTimeoutMs()));
-        battalionSelectorTrigger().click();
-        return battalionOptionsLocator();
+        return page.getByText(RECEIVER_FILTER_LABEL, new Page.GetByTextOptions().setExact(true))
+                .locator("..").getByRole(AriaRole.COMBOBOX);
     }
 
     private Locator popoverOptions() {
@@ -441,12 +417,8 @@ public class ResourceRelocationViewerPage extends BasePage {
         Map<String, Object> filters = new HashMap<>();
         filters.put("selectedCategories", categoryIds);
         filters.put("selectedResources", resources);
-        filters.put("selectedReceivers", List.of(Map.of(
-                "label", receiverName,
-                "value", receiverId.toString())));
-        filters.put("isPm414", false);
-        filters.put("isSbsWithoutPm414", false);
-        filters.put("isOthers", false);
+        filters.put("selectedReceivers", List.of(receiverId.intValue()));
+        filters.put("excludedReceivers", List.of());
         filters.put("groupByLowestComponents", true);
         page.evaluate(
                 "filters => localStorage.setItem('resourceRelocationFilters', JSON.stringify(filters))",
@@ -457,18 +429,6 @@ public class ResourceRelocationViewerPage extends BasePage {
 
     private Locator groupByLowestComponentsCheckbox() {
         return page.locator("#groupByLowest");
-    }
-
-    private Locator pmCheckbox() {
-        return page.locator("#isPm414");
-    }
-
-    private Locator sbsCheckbox() {
-        return page.locator("#isSbs");
-    }
-
-    private Locator othersCheckbox() {
-        return page.locator("#isOthers");
     }
 
     private static String extractSearchPrefix(String resourceName) {

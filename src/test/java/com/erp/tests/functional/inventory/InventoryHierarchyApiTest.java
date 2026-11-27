@@ -132,7 +132,7 @@ public class InventoryHierarchyApiTest extends StorageApiTestBase {
     @Severity(SeverityLevel.NORMAL)
     @Description("""
             searchTerm за назвою child-only resource звужує hierarchy page.
-            OWNER_2 без доступу до чужої ієрархії → 403 (або skip якщо env дає 200 через shared grants).
+            SECONDARY_LOCATION_OWNER без доступу до чужої ієрархії → 403 (або skip якщо env дає 200 через shared grants).
             """)
     public void hierarchySearchTermAndRbac() {
         StorageResponse parent = storageFixture.createUniqueStorage("hier-f-");
@@ -152,12 +152,12 @@ public class InventoryHierarchyApiTest extends StorageApiTestBase {
                 row.getResource() != null
                         && Objects.equals(seed.childResourceId(), row.getResource().getId()));
 
-        Response denied = inventoryFixture.getHierarchyInventory(parent.getId(), UserRole.OWNER_2);
+        Response denied = inventoryFixture.getHierarchyInventory(parent.getId(), UserRole.SECONDARY_LOCATION_OWNER);
         assertThat(denied.statusCode())
-                .as("OWNER_2 must not read hierarchy of ADMIN-created parent outside their scope")
+                .as("SECONDARY_LOCATION_OWNER must not read hierarchy of ADMIN-created parent outside their scope")
                 .isIn(200, 403);
         if (denied.statusCode() == 200) {
-            System.err.println("OWNER_2 got 200 on hierarchy parent " + parent.getId()
+            System.err.println("SECONDARY_LOCATION_OWNER got 200 on hierarchy parent " + parent.getId()
                     + " — shared grants on this env; RBAC assert soft");
         }
 

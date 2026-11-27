@@ -3,6 +3,7 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import lombok.extern.slf4j.Slf4j;
@@ -212,6 +213,17 @@ public class DefectFormPage extends BasePage {
         row.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         row.click();
         return this;
+    }
+
+    public Locator productionSourceRow(String batchNumber) {
+        return page.getByRole(AriaRole.ROW).filter(new Locator.FilterOptions()
+                .setHas(page.getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(batchNumber).setExact(true))));
+    }
+
+    public Response createAndCapture() {
+        return page.waitForResponse(response -> "POST".equals(response.request().method()) &&
+                        java.net.URI.create(response.url()).getPath().endsWith("/api/v1/defects"),
+                () -> submitButton().click());
     }
 
     /**

@@ -41,7 +41,7 @@ public class EmployeeDictionaryApiTest extends BaseFunctionalTest {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setupEmployeeDictionaryTests() {
         employeeFixture = new EmployeeFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
     @Test(priority = 10)

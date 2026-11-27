@@ -1,0 +1,26 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Equipment operation history Excel export" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Equipment Excel contract and resource regression">
+        <classes>
+            <class name="com.erp.tests.ui.OperationHistoryTabsAccessUiTest">
+                <methods>
+                    <include name="resourceReaderCannotAccessEquipmentOrForeignResources"/>
+                    <include name="directHistoryLinkDoesNotBypassMissingPermissions"/>
+                    <include name="parentLocationExcelExportDoesNotLeakUngrantedChildren"/>
+                    <include name="parentSubtreeEquipmentScopeAndExportAvailability"/>
+                    <include name="parentLocationEquipmentExcelContainsOnlyParent"/>
+                    <include name="emptyEquipmentPeriodDownloadsHeadersOnly"/>
+                    <include name="equipmentExcelShowsLoadingAndGenerationError"/>
+                    <include name="equipmentExportEnforcesPermissionsAndRequestedLocations"/>
+                    <include name="equipmentExportUsesHistoricalOperationLocation"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

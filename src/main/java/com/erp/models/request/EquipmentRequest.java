@@ -1,6 +1,7 @@
 package com.erp.models.request;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,6 +34,8 @@ public class EquipmentRequest {
     private Boolean isPaidByCash;
     private BigDecimal paidAmount;
     private Long assigneeId;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Integer count;
     @Builder.Default
     private Map<String, String> parameters = new HashMap<>();
 }

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["content", "page"],
+  "properties": {
+    "content": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["crewId", "crewName", "parentId", "parentName", "battalionName", "positionId", "positionName", "fromDate", "toDate", "processed"],
+        "properties": {
+          "crewId": {"type": "integer"},
+          "crewName": {"type": "string"},
+          "parentId": {"type": ["integer", "null"]},
+          "parentName": {"type": ["string", "null"]},
+          "battalionName": {"type": ["string", "null"]},
+          "positionId": {"type": ["integer", "null"]},
+          "positionName": {"type": ["string", "null"]},
+          "fromDate": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "toDate": {"type": ["string", "null"]},
+          "processed": {"type": ["boolean", "null"]}
+        }
+      }
+    },
+    "page": {
+      "type": "object", "required": ["size", "number", "totalElements", "totalPages"],
+      "properties": {
+        "size": {"type": "integer", "minimum": 1},
+        "number": {"type": "integer", "minimum": 0},
+        "totalElements": {"type": "integer", "minimum": 0},
+        "totalPages": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

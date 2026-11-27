@@ -41,10 +41,10 @@ public class AssemblyReadinessUiTest extends BaseUITest {
 
     private AssemblyReadinessFixture fixture;
     private StorageFixture storageFixture;
-    private Long owner1StorageId;
-    private Long owner2StorageId;
-    private String owner1StorageName;
-    private String owner2StorageName;
+    private Long primaryTestLocationId;
+    private Long secondaryTestLocationId;
+    private String primaryTestLocationName;
+    private String secondaryTestLocationName;
 
     private final List<CleanupTechMap> techMapsToCleanup = new ArrayList<>();
     private final List<Long> resourcesToCleanup = new ArrayList<>();
@@ -59,11 +59,11 @@ public class AssemblyReadinessUiTest extends BaseUITest {
         fixture = new AssemblyReadinessFixture(testContext, apiExecutor);
         storageFixture = new StorageFixture(testContext, apiExecutor);
         fixture.prepareContext();
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
-        owner1StorageName = storageFixture.getNames(UserRole.ADMIN, true, null, owner1StorageId)
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
+        primaryTestLocationName = storageFixture.getNames(UserRole.ADMIN, true, null, primaryTestLocationId)
                 .getFirst().getName();
-        owner2StorageName = storageFixture.getNames(UserRole.ADMIN, true, null, owner2StorageId)
+        secondaryTestLocationName = storageFixture.getNames(UserRole.ADMIN, true, null, secondaryTestLocationId)
                 .getFirst().getName();
     }
 
@@ -83,9 +83,9 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @TestCaseId("TC-UI-AR-001")
     @Story("Navigation smoke")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1: «Виробництво» → PageTab «Готово до комплектації» → URL /assembly-readiness.")
+    @Description("Керівник створеної виробничої локації відкриває «Готово до комплектації» через вкладку «Виробництво» й переходить на /assembly-readiness.")
     public void testNavigationAndHeading() {
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page.navigate(ConfigProvider.getBaseUrl() + "/production");
         page.waitForLoadState(com.microsoft.playwright.options.LoadState.NETWORKIDLE);
 
@@ -105,9 +105,9 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("""
             ADMIN з кількома локаціями + «Всі локації» → warning без API-запиту і без таблиці.
-            OWNER_1 з однією локацією не може увійти в all-locations режим (tk-ui StorageContext).""")
+            Керівник з доступом до однієї створеної локації не може перейти в режим усіх локацій (tk-ui StorageContext).""")
     public void testAllLocationsGuard() {
-        prepareAuthenticatedPage(UserRole.ADMIN, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.ADMIN, primaryTestLocationId);
         injectAllLocationsView(UserRole.ADMIN);
 
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).open();
@@ -127,12 +127,12 @@ public class AssemblyReadinessUiTest extends BaseUITest {
         TechMapSetup setup = arrangeReadyTechMap(2.0, 1.0, 10.0, 5.0);
 
         AssemblyReadinessResponse apiRow = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId()).orElseThrow();
         int expectedReadyQty = computeReadyQty(apiRow);
         assertThat(expectedReadyQty).isEqualTo(5);
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
 
         assertThat(arPage.isProductRowVisible(setup.getTechMap().getName())).isTrue();
@@ -146,7 +146,7 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Порожня відповідь API → «Немає позицій, готових до комплектації».")
     public void testEmptyState() {
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page.route("**/api/v1/assembly-readiness/**", route -> route.fulfill(
                 new com.microsoft.playwright.Route.FulfillOptions()
                         .setStatus(200)
@@ -167,12 +167,12 @@ public class AssemblyReadinessUiTest extends BaseUITest {
         TechMapSetup setup = arrangeReadyTechMap(2.0, 3.0, 10.0, 7.0);
 
         AssemblyReadinessResponse apiRow = fixture.findByTechMapId(
-                fixture.getReadiness(UserRole.OWNER_1, owner1StorageId),
+                fixture.getReadiness(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId),
                 setup.getTechMap().getId()).orElseThrow();
         int expectedReadyQty = computeReadyQty(apiRow);
         assertThat(expectedReadyQty).isEqualTo(2);
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         arPage.expandRow(setup.getTechMap().getName());
 
@@ -192,11 +192,11 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Description("readyQty=0 → badge «Бракує компонентів».")
     public void testMissingComponentsBadge() {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), 3.0));
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         assertThat(arPage.isMissingComponentsBadgeVisible(setup.getTechMap().getName())).isTrue();
         assertThat(arPage.getReadyQtyForRow(setup.getTechMap().getName())).isZero();
@@ -210,7 +210,7 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Description("Розгорнутий рядок показує «вузьке місце» на лімітуючому компоненті.")
     public void testBottleneckBadge() {
         TechMapSetup setup = arrangeReadyTechMap(2.0, 3.0, 10.0, 7.0);
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
 
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         arPage.expandRow(setup.getTechMap().getName());
@@ -225,17 +225,17 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Description("Спільний компонент у 2 техкартах → badge «у 2 техкартах».")
     public void testSharedComponentBadge() {
         TechMapSetup first = arrangeReadyTechMap(1.0, 1.0, 8.0, 4.0);
-        var in2 = fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 1.0, 1.0);
+        var in2 = fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 1.0, 1.0);
         trackResource(in2.getInput2().getId());
         trackResource(in2.getProduct().getId());
         TechnologicalMapResponse second = fixture.createSecondTechMapWithSharedInput(
-                UserRole.ADMIN, owner1StorageId,
+                UserRole.ADMIN, primaryTestLocationId,
                 first.getInput1(), in2.getInput2(), in2.getProduct());
         trackTechMap(second);
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 in2.getInput2().getId(), 3.0));
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         arPage.expandRow(first.getTechMap().getName());
         assertThat(arPage.isSharedComponentBadgeVisible(2)).isTrue();
@@ -250,15 +250,15 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     public void testSorting() {
         TechMapSetup high = arrangeReadyTechMap(1.0, 1.0, 20.0, 20.0);
         TechMapSetup low = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, 5.0, 5.0));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, 5.0, 5.0));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 low.getInput1().getId(), 5.0,
                 low.getInput2().getId(), 5.0));
 
         String highName = high.getTechMap().getName();
         String lowName = low.getTechMap().getName();
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
 
         arPage.selectSortByQuantityDesc();
@@ -312,7 +312,7 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Description("ADMIN перемикає локацію → дані перезавантажуються, ізольована техкарта видима лише на своєму storage.")
     public void testStorageSwitchReloadsData() {
         TechMapSetup setup = arrangeReadyTechMap(1.0, 1.0, 5.0, 5.0);
-        prepareAuthenticatedPage(UserRole.ADMIN, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.ADMIN, primaryTestLocationId);
 
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         assertThat(arPage.isProductRowVisible(setup.getTechMap().getName())).isTrue();
@@ -321,14 +321,14 @@ public class AssemblyReadinessUiTest extends BaseUITest {
         page.waitForResponse(
                 r -> r.url().contains("/assembly-readiness/") && "GET".equals(r.request().method()),
                 new Page.WaitForResponseOptions().setTimeout(timeoutMs),
-                () -> new AppSidebarPage(page).selectWorkspaceByName(owner2StorageName));
+                () -> new AppSidebarPage(page).selectWorkspaceByName(secondaryTestLocationName));
         arPage.waitForDataSettled();
         assertThat(arPage.isProductRowVisible(setup.getTechMap().getName())).isFalse();
 
         page.waitForResponse(
                 r -> r.url().contains("/assembly-readiness/") && "GET".equals(r.request().method()),
                 new Page.WaitForResponseOptions().setTimeout(timeoutMs),
-                () -> new AppSidebarPage(page).selectWorkspaceByName(owner1StorageName));
+                () -> new AppSidebarPage(page).selectWorkspaceByName(primaryTestLocationName));
         arPage.waitForDataSettled();
         assertThat(arPage.isProductRowVisible(setup.getTechMap().getName())).isTrue();
         arPage.attachScreenshot("TC-UI-AR-010 — storage switch");
@@ -345,10 +345,10 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     public void testComponentTechMapLinkOpensInNewTab() {
         TechMapSetup assembly = arrangeReadyTechMap(1.0, 1.0, 5.0, 5.0);
         TechnologicalMapResponse producer = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner1StorageId, assembly.getInput1()),
-                owner1StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, primaryTestLocationId, assembly.getInput1()),
+                primaryTestLocationId);
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         arPage.expandRow(assembly.getTechMap().getName());
 
@@ -361,10 +361,13 @@ public class AssemblyReadinessUiTest extends BaseUITest {
                 .contains("/technological-maps/update/" + producer.getId());
 
         Page techMapTab = page.waitForPopup(() -> arPage.clickComponentTechMapLink(componentName, producerName));
-        techMapTab.waitForLoadState(com.microsoft.playwright.options.LoadState.DOMCONTENTLOADED);
-        assertThat(techMapTab.url()).contains("/technological-maps/update/" + producer.getId());
-        arPage.attachScreenshot("TC-UI-AR-011 — component tech map link");
-        techMapTab.close();
+        try {
+            techMapTab.waitForURL("**/technological-maps/update/" + producer.getId() + "**");
+            assertThat(techMapTab.url()).contains("/technological-maps/update/" + producer.getId());
+            arPage.attachScreenshot("TC-UI-AR-011 — component tech map link");
+        } finally {
+            techMapTab.close();
+        }
     }
 
     @Test(priority = 120)
@@ -375,7 +378,7 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     public void testNoTechMapLinkWhenComponentHasNoProducer() {
         TechMapSetup assembly = arrangeReadyTechMap(1.0, 1.0, 5.0, 5.0);
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         arPage.expandRow(assembly.getTechMap().getName());
 
@@ -389,29 +392,29 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     @Story("Component tech map link — admin vs owner storage scope")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Виробник на storage OWNER_2: ADMIN бачить лінк, OWNER_1 — ні
+            Адміністратор бачить посилання на виробника в іншій створеній локації. Керівник має доступ лише до власної локації.
             (UI visibleTechMaps: admin = усі, owner = перетин з allowedStorageIds).""")
     public void testAdminSeesForeignStorageProducerOwnerDoesNot() {
         TechMapSetup assembly = arrangeReadyTechMap(1.0, 1.0, 5.0, 5.0);
         TechnologicalMapResponse foreignProducer = trackTechMap(
-                fixture.createProducerTechMap(UserRole.ADMIN, owner2StorageId, assembly.getInput1()),
-                owner2StorageId);
+                fixture.createProducerTechMap(UserRole.ADMIN, secondaryTestLocationId, assembly.getInput1()),
+                secondaryTestLocationId);
 
-        prepareAuthenticatedPage(UserRole.OWNER_1, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         AssemblyReadinessPage ownerPage = new AssemblyReadinessPage(page).openAndWaitForApi();
         ownerPage.expandRow(assembly.getTechMap().getName());
         assertThat(ownerPage.isComponentTechMapLinkVisible(
                 assembly.getInput1().getName(), foreignProducer.getName())).isFalse();
 
-        prepareAuthenticatedPage(UserRole.ADMIN, owner1StorageId);
+        prepareAuthenticatedPage(UserRole.ADMIN, primaryTestLocationId);
         AssemblyReadinessPage adminPage = new AssemblyReadinessPage(page).openAndWaitForApi();
-        if (!new AppSidebarPage(page).getSelectedLocationName().contains(owner1StorageName)) {
+        if (!new AppSidebarPage(page).getSelectedLocationName().contains(primaryTestLocationName)) {
             page.waitForResponse(
                     response -> response.url().contains("/assembly-readiness/")
                             && "GET".equals(response.request().method()),
                     new Page.WaitForResponseOptions()
                             .setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000),
-                    () -> new AppSidebarPage(page).selectWorkspaceByName(owner1StorageName));
+                    () -> new AppSidebarPage(page).selectWorkspaceByName(primaryTestLocationName));
             adminPage.waitForDataSettled();
         }
         adminPage.expandRow(assembly.getTechMap().getName());
@@ -422,15 +425,15 @@ public class AssemblyReadinessUiTest extends BaseUITest {
 
     private TechMapSetup arrangeReadyTechMap(double in1Req, double in2Req, double in1Stock, double in2Stock) {
         TechMapSetup setup = createAndTrack(
-                fixture.createProductionTechMap(UserRole.ADMIN, owner1StorageId, in1Req, in2Req));
-        fixture.seedComponentStock(owner1StorageId, UserRole.OWNER_1, Map.of(
+                fixture.createProductionTechMap(UserRole.ADMIN, primaryTestLocationId, in1Req, in2Req));
+        fixture.seedComponentStock(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, Map.of(
                 setup.getInput1().getId(), in1Stock,
                 setup.getInput2().getId(), in2Stock));
         return setup;
     }
 
     private TechMapSetup createAndTrack(TechMapSetup setup) {
-        trackTechMap(setup.getTechMap(), owner1StorageId);
+        trackTechMap(setup.getTechMap(), primaryTestLocationId);
         trackResource(setup.getProduct().getId());
         trackResource(setup.getInput1().getId());
         trackResource(setup.getInput2().getId());
@@ -438,7 +441,7 @@ public class AssemblyReadinessUiTest extends BaseUITest {
     }
 
     private TechnologicalMapResponse trackTechMap(TechnologicalMapResponse techMap) {
-        return trackTechMap(techMap, owner1StorageId);
+        return trackTechMap(techMap, primaryTestLocationId);
     }
 
     private TechnologicalMapResponse trackTechMap(TechnologicalMapResponse techMap, Long storageId) {

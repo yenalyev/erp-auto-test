@@ -60,7 +60,7 @@ public class OrderCreatedNotificationApiTest extends OrderApiTestBase {
                 // Dynamic user cleanup below is authoritative.
             }
         }
-        apiExecutor.evictSessionForRole(ORDER_ADMIN);
+        apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
         if (notificationUserFixture != null) {
             notificationUserFixture.deactivateTrackedUsers();
         }

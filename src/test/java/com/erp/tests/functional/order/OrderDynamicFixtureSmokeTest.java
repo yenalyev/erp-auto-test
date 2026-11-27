@@ -168,7 +168,7 @@ public class OrderDynamicFixtureSmokeTest extends BaseUITest {
                         ORDER_ADMIN, createdOrderId, requesterId));
             }
             for (UserRole role : List.of(REQUESTER, ORDER_ADMIN, GATHERER)) {
-                apiExecutor.evictSessionForRole(role);
+                apiExecutor.restoreDefaultSessionForRole(role);
             }
             cleanupQuietly("deactivate users", users::deactivateTrackedUsers);
             if (gatheringId != null) {

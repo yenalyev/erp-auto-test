@@ -262,7 +262,7 @@ public class PlanExecutionImprovementApiTest extends BaseFunctionalTest {
 
     private StorageResponse isolatedStorage() {
         return storageFixture.createProductionStorage(
-                com.erp.utils.config.ConfigProvider.getOwner1StorageId(), "plan-exec-improvement-");
+                com.erp.utils.config.ConfigProvider.getPrimaryTestLocationId(), "plan-exec-improvement-");
     }
 
     private PlanExecutionResponse execution(List<Long> categoryIds, List<Long> resourceIds) {

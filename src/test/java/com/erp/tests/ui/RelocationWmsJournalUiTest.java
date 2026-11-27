@@ -64,7 +64,7 @@ public class RelocationWmsJournalUiTest extends BaseUITest {
         resourceFixture.fetchSharedResourceCategory();
         equipmentFixture.prepareCategoryContext();
 
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         activeResource = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "act-");
         archivedResource = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "arch-");
         archivedResourceId = archivedResource.getId();
@@ -165,13 +165,13 @@ public class RelocationWmsJournalUiTest extends BaseUITest {
         Long resourceId = activeResource.getId();
         for (int i = 0; i < toCreate; i++) {
             String batch = RelocationDataFactory.uniqueBatchNumber();
-            relocationFixture.createExternalReceive(UserRole.OWNER_1, storageId, resourceId, 1.0, batch);
+            relocationFixture.createExternalReceive(UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId, 1.0, batch);
         }
     }
 
     private void injectOwner1Session(int pageSize) {
         Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.OWNER_1.getUsername(), UserRole.OWNER_1.getPassword());
+                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
         String domain = ConfigProvider.getBaseUrl()
                 .replaceFirst("https?://", "")
                 .split("/")[0];

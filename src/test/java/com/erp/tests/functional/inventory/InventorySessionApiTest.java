@@ -4,12 +4,12 @@ import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.models.response.InventoryProcessResponse;
-import com.erp.models.response.InventorySessionStatus;
 import com.erp.models.response.InventoryStateResponse;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,20 +26,20 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
     public void ownerRequestsInventoryWithReason() {
         String reason = "Розбіжність фактичного та облікового залишку";
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                owner1StorageId,
-                UserRole.OWNER_1,
+                primaryTestLocationId,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 reason);
 
         assertThat(requested.getId()).isNotNull();
         assertThat(requested.getStorage()).isNotNull();
-        assertThat(requested.getStorage().getId()).isEqualTo(owner1StorageId);
+        assertThat(requested.getStorage().getId()).isEqualTo(primaryTestLocationId);
         assertThat(requested.getRequestedAt()).isNotNull();
         assertThat(requested.getRequestedBy()).isNotBlank();
 
         Response getResponse = apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_INVENTORY_STATUS_GET,
-                UserRole.OWNER_1,
-                String.valueOf(owner1StorageId));
+                UserRole.PRIMARY_LOCATION_OWNER,
+                String.valueOf(primaryTestLocationId));
         assertThat(getResponse.statusCode()).isEqualTo(200);
         SchemaRegistry.validateIfSuccess(getResponse, ApiEndpointDefinition.STORAGE_INVENTORY_STATUS_GET);
         InventoryStateResponse state = getResponse.as(InventoryStateResponse.class);
@@ -57,12 +57,12 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void adminApprovesInventoryRequest() {
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                owner1StorageId,
-                UserRole.OWNER_1,
+                primaryTestLocationId,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 "Планова звірка залишків");
 
         InventoryProcessResponse opened = inventoryFixture.approveInventory(
-                owner1StorageId,
+                primaryTestLocationId,
                 UserRole.ADMIN,
                 "Погоджено адміністратором");
 
@@ -70,7 +70,7 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
         assertThat(opened.getOpenedAt()).isNotNull();
         assertThat(opened.getResolutionBy()).isNotBlank();
         assertThat(opened.getResolutionComment()).isEqualTo("Погоджено адміністратором");
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.OWNER_1).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER).getState())
                 .isEqualTo("OPEN");
     }
 
@@ -80,13 +80,13 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Адміністратор закриває відкриту сесію інвентаризації обраної локації.")
     public void adminClosesInventorySession() {
-        inventoryFixture.openSession(owner1StorageId);
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.ADMIN).getState())
+        inventoryFixture.openSession(primaryTestLocationId);
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
                 .isEqualTo("OPEN");
 
-        inventoryFixture.closeSession(owner1StorageId);
+        inventoryFixture.closeSession(primaryTestLocationId);
 
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.ADMIN).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
                 .isEqualTo("CLOSED");
     }
 
@@ -96,13 +96,13 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void adminRejectsInventoryRequestWithExplanation() {
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
-                owner1StorageId,
-                UserRole.OWNER_1,
+                primaryTestLocationId,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 "Позапланова перевірка");
         String explanation = "Спочатку завершіть активне переміщення";
 
         InventoryProcessResponse rejected = inventoryFixture.rejectInventory(
-                owner1StorageId,
+                primaryTestLocationId,
                 UserRole.ADMIN,
                 explanation);
 
@@ -110,7 +110,7 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
         assertThat(rejected.getState()).isEqualTo("REJECTED");
         assertThat(rejected.getResolutionBy()).isNotBlank();
         assertThat(rejected.getResolutionComment()).isEqualTo(explanation);
-        InventoryStateResponse state = inventoryFixture.getInventoryState(owner1StorageId, UserRole.OWNER_1);
+        InventoryStateResponse state = inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(state.getState()).isEqualTo("REJECTED");
         assertThat(state.getComment()).isEqualTo(explanation);
     }
@@ -121,42 +121,66 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void ownerCannotApproveInventoryRequest() {
         inventoryFixture.requestInventory(
-                owner1StorageId,
-                UserRole.OWNER_1,
+                primaryTestLocationId,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 "Контрольна звірка");
 
         Response response = inventoryFixture.approveInventoryRaw(
-                owner1StorageId,
-                UserRole.OWNER_1,
+                primaryTestLocationId,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 "Самостійне погодження");
         assertThat(response.statusCode()).isEqualTo(403);
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.ADMIN).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
                 .isEqualTo("REQUESTED");
 
         InventoryProcessResponse opened = inventoryFixture.approveInventory(
-                owner1StorageId, UserRole.ADMIN, "Погоджено адміністратором");
+                primaryTestLocationId, UserRole.ADMIN, "Погоджено адміністратором");
         Response closeByOwner = apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_INVENTORY_CLOSE_DELETE,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 null,
                 String.valueOf(opened.getId()));
         assertThat(closeByOwner.statusCode()).isEqualTo(403);
-        assertThat(inventoryFixture.getInventoryState(owner1StorageId, UserRole.ADMIN).getState())
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
                 .isEqualTo("OPEN");
     }
 
-    @Test(priority = 50)
+    @DataProvider(name = "invalidInventoryRequestComments")
+    public Object[][] invalidInventoryRequestComments() {
+        return new Object[][]{{null}, {""}, {"   "}};
+    }
+
+    @Test(priority = 50, dataProvider = "invalidInventoryRequestComments")
     @TestCaseId("TC-INV-PROC-005")
-    @Story("Inventory request reason is mandatory")
+    @Story("API rejects an empty inventory request comment from owner")
     @Severity(SeverityLevel.CRITICAL)
-    public void inventoryRequestReasonIsMandatory() {
+    @Description("Запит без причини (null, порожній рядок або пробіли) має отримати 400. Відомий дефект dev: API зараз приймає такий comment.")
+    public void apiRejectsEmptyOwnerRequestComment(String comment) {
+        String stateBefore = inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState();
         Response response = inventoryFixture.requestInventoryRaw(
-                owner1StorageId,
-                UserRole.OWNER_1,
-                "   ");
+                primaryTestLocationId,
+                UserRole.PRIMARY_LOCATION_OWNER,
+                comment);
 
         assertThat(response.statusCode()).isEqualTo(400);
-        InventorySessionStatus status = inventoryFixture.getStatus(owner1StorageId, UserRole.ADMIN);
-        assertThat(status.getOpen()).isFalse();
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
+                .isEqualTo(stateBefore);
+    }
+
+    @Test(priority = 51, dataProvider = "invalidInventoryRequestComments")
+    @TestCaseId("TC-INV-PROC-008")
+    @Story("API rejects an empty inventory request comment from admin")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Вимога непорожньої причини поширюється і на запит адміністратора. Відомий дефект dev: API зараз приймає порожній comment.")
+    public void apiRejectsEmptyAdminRequestComment(String comment) {
+        String stateBefore = inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState();
+        Response response = inventoryFixture.requestInventoryRaw(
+                primaryTestLocationId,
+                UserRole.ADMIN,
+                comment);
+
+        assertThat(response.statusCode()).isEqualTo(400);
+        assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.ADMIN).getState())
+                .isEqualTo(stateBefore);
     }
 }

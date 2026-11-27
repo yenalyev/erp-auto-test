@@ -55,16 +55,16 @@ public class CrewRegionFixture extends BaseFixture {
 
     /**
      * Canonical setup (як {@code StorageFacadeForCrewsIT}):
-     * UNIT → CREW (екіпаж без точки вильоту); область CREWS з member=OWNER_1 та location=UNIT.
+     * UNIT → CREW (екіпаж без точки вильоту); область CREWS з member=PRIMARY_LOCATION_OWNER та location=UNIT.
      */
     @Step("FIXTURE: підготувати область CREWS з одним екіпажем (unattached)")
     public CrewRegionScenario prepareSingleCrewScenario(String namePrefix) {
-        return prepareSingleCrewScenario(namePrefix, ConfigProvider.getOwner1StorageId());
+        return prepareSingleCrewScenario(namePrefix, ConfigProvider.getPrimaryTestLocationId());
     }
 
     /** The stock source can be a fresh child location while role membership stays on its owner root. */
     public CrewRegionScenario prepareSingleCrewScenario(String namePrefix, Long stockSourceId) {
-        Long memberId = ConfigProvider.getOwner1StorageId();
+        Long memberId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
@@ -140,7 +140,7 @@ public class CrewRegionFixture extends BaseFixture {
      */
     @Step("FIXTURE: область CREWS з одним екіпажем, members={memberStorageIds}")
     public CrewRegionScenario prepareSingleCrewScenarioForMembers(String namePrefix, Long... memberStorageIds) {
-        Long issuerStorageId = ConfigProvider.getOwner1StorageId();
+        Long issuerStorageId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, issuerStorageId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : issuerStorageId;
 
@@ -248,7 +248,7 @@ public class CrewRegionFixture extends BaseFixture {
      */
     @Step("FIXTURE: підготувати область CREWS з екіпажем на точці вильоту (attached)")
     public CrewRegionScenario prepareAttachedCrewScenario(String namePrefix) {
-        Long memberId = ConfigProvider.getOwner1StorageId();
+        Long memberId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
@@ -279,7 +279,7 @@ public class CrewRegionFixture extends BaseFixture {
      */
     @Step("FIXTURE: підготувати область CREWS з точкою вильоту")
     public CrewRegionScenario prepareFlyPointScenario(String namePrefix) {
-        Long memberId = ConfigProvider.getOwner1StorageId();
+        Long memberId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
@@ -306,7 +306,7 @@ public class CrewRegionFixture extends BaseFixture {
      */
     @Step("FIXTURE: підготувати область CREWS з двома точками вильоту")
     public CrewRegionScenario prepareTwoFlyPointsScenario(String namePrefix) {
-        Long memberId = ConfigProvider.getOwner1StorageId();
+        Long memberId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
@@ -336,7 +336,7 @@ public class CrewRegionFixture extends BaseFixture {
      */
     @Step("FIXTURE: підготувати ієрархію UNIT→UNIT→CREW з областю CREWS")
     public CrewRegionScenario prepareHierarchyScenario(String namePrefix) {
-        Long memberId = ConfigProvider.getOwner1StorageId();
+        Long memberId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
@@ -429,9 +429,9 @@ public class CrewRegionFixture extends BaseFixture {
         return false;
     }
 
-    /** OWNER_1 (relocation API) + Crew-Manager UNIT member for appendGrantedCrews at login. */
+    /** PRIMARY_LOCATION_OWNER (relocation API) + Crew-Manager UNIT member for appendGrantedCrews at login. */
     private void addCrewRegionMembers(Long regionId) {
-        long ownerMember = ConfigProvider.getOwner1StorageId();
+        long ownerMember = ConfigProvider.getPrimaryTestLocationId();
         long crewManagerMember = ConfigProvider.getUnitStorageId();
         if (crewManagerMember == ownerMember) {
             regionFixture.addRegionMembers(regionId, ownerMember);

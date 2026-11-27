@@ -17,10 +17,10 @@ from tcm_import_common import ROLE_ADMIN, ROLE_OWNER, Case, Step, write_xlsx
 OUTPUT = Path(__file__).resolve().parent.parent / "docs" / "tcm-import-relocation-20260618.xlsx"
 
 PRE_OWNER = (
-    "@Owner 1 залогінений. Обрана конкретна локація (не «Всі локації»). "
+    "ADMIN створює тестовий склад і тимчасового керівника з грантом на нього. Керівник входить та обирає цей склад. "
     "На складі є ресурс із залишком ≥ 50 од. (або поповнити через «Отримати»)."
 )
-PRE_ADMIN = "@Admin залогінений. localStorage.selectedStorageId = склад Owner 1."
+PRE_ADMIN = "ADMIN створює й обирає тестовий склад. Його ID використовується як localStorage.selectedStorageId."
 PRE_EQ = PRE_OWNER + " На складі є одиниця обладнання AVAILABLE для видачі."
 
 
@@ -275,10 +275,10 @@ def delete_cases() -> list[Case]:
 def admin_cases() -> list[Case]:
     return [
         rel("TC-REL-054", "REQ-EDIT_REL", "AC-04", "Admin редагує amount і description",
-            "Admin зменшує кількість зовнішнього отримання Owner 1.",
+            "ADMIN зменшує кількість зовнішнього отримання тестового складу.",
             priority="HIGH", severity="CRITICAL", role_name=ROLE_ADMIN, preconditions=PRE_ADMIN,
             cross=["relocation", "batch"],
-            steps=[("Owner 1 створює зовнішнє отримання 20 од.", "Запис існує"),
+            steps=[("Тимчасовий керівник створює зовнішнє отримання на 20 од. для свого складу.", "Запис існує"),
                    ("Admin: «Редагувати» → 12 од., нова примітка", "HTTP 200"),
                    ("Перевірити залишок і партію", "−8 од. від загального залишку та партії")]),
         rel("TC-REL-055", "REQ-EDIT_REL", "AC-04", "Admin редагує поля накладної",
@@ -289,18 +289,18 @@ def admin_cases() -> list[Case]:
             "Повний відкат залишку та партії.",
             priority="HIGH", severity="CRITICAL", role_name=ROLE_ADMIN, preconditions=PRE_ADMIN,
             cross=["relocation", "batch"],
-            steps=[("Owner 1: отримання 15 од.", "Запис існує"),
+            steps=[("Тимчасовий керівник оформлює отримання 15 од.", "Запис існує"),
                    ("Admin: «Видалити» → підтвердити", "Повний відкат залишку та партії")]),
         rel("TC-REL-058", "REQ-EDIT_REL", "AC-04", "Edit потім delete — net zero",
             "Після create → edit → delete залишок = baseline.",
             priority="MEDIUM", severity="MAJOR", role_name=ROLE_ADMIN, preconditions=PRE_ADMIN,
             steps=[("Зафіксувати baseline залишку", "Baseline відомий"),
                    ("Отримання 20 → Admin edit 25 → Admin delete", "Залишок = baseline")]),
-        rel("TC-REL-059", "REQ-EDIT_REL", "AC-04", "Owner 2 не може edit/delete (негатив)",
-            "RBAC: чужий BU не має доступу до зовнішніх переміщень Owner 1.",
+        rel("TC-REL-059", "REQ-EDIT_REL", "AC-04", "Редагування та видалення від стороннього керівника заборонено",
+            "Тимчасовий керівник окремого підрозділу отримує відмову для зовнішніх переміщень тестового складу.",
             priority="HIGH", severity="MAJOR", tags="relocations,rbac",
-            preconditions="@Owner 2 залогінений. Owner 1 створив зовнішнє отримання.",
-            steps=[("Owner 2: спроба PUT receive / DELETE", "HTTP 403; залишки без змін")]),
+            preconditions="Створити два тестові склади й двох тимчасових керівників з окремими грантами. Керівник першого складу створює зовнішнє отримання. Увійти керівником другого складу.",
+            steps=[("Керівник другого складу викликає PUT receive або DELETE", "HTTP 403; залишки без змін")]),
     ]
 
 
@@ -410,7 +410,7 @@ def equipment_api_cases() -> list[Case]:
 def ui_resource_cases() -> list[Case]:
     specs = [
         ("TC-UI-REL-001", "AC-03", "Журнал + форма отримання + залишки", "CRITICAL",
-         [("Owner 1 → /relocations, обрана локація", "Кнопки «Отримати», «Видати» доступні"),
+         [("Тимчасовий керівник відкриває /relocations у створеній для нього локації", "Кнопки «Отримати», «Видати» доступні"),
           ("«Отримати» → повна форма (постачальник, ресурс, партія, накладна)", "Збережено"),
           ("Залишки: перевірити +N од. та партію", "Залишок і партія оновлені")]),
         ("TC-UI-REL-002", "AC-01", "Видача + підтвердження", "CRITICAL",
@@ -422,7 +422,7 @@ def ui_resource_cases() -> list[Case]:
           ("«Історія» — AUTO_FINISHED", "Запис завершений"),
           ("Залишок відправника −4", "Коректно")]),
         ("TC-UI-REL-004", "AC-04", "Admin edit зовнішнього отримання", "CRITICAL",
-         [("Owner 1: setup receive", "Запис існує"),
+         [("Тимчасовий керівник створює отримання", "Запис існує"),
           ("Admin: «Історія» → «Отримано» → «Редагувати» → зменшити qty", "Збережено"),
           ("Залишки: delta відповідає зміні", "Коректно")]),
         ("TC-UI-REL-005", "AC-04", "Admin delete зовнішнього отримання", "CRITICAL",

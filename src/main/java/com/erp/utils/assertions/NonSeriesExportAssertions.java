@@ -9,6 +9,7 @@ import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import io.qameta.allure.Step;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -17,18 +18,42 @@ public final class NonSeriesExportAssertions {
     private NonSeriesExportAssertions() {}
 
     public static final List<String> HEADERS = List.of("Дата", "Продукт", "Локація/Організм", "Об'єм",
-            "Використана сировина", "Кількість", "Од. вимір", "Люди", "Статус");
+            "Використана сировина", "Кількість на од.", "Кількість", "Од. вимір", "Люди", "Опис");
 
+    @Step("Перевірити кількість на одиницю у файлі Excel")
+    public static void assertPerUnitQuantities(byte[] bytes, List<NonSeriesProductionResponse> expected) throws Exception {
+        assertFields(bytes, expected, Set.of("Кількість на од."));
+    }
+
+    @Step("Перевірити Кількість = кількість на одиницю × об'єм у файлі Excel")
+    public static void assertTotalQuantities(byte[] bytes, List<NonSeriesProductionResponse> expected) throws Exception {
+        assertFields(bytes, expected, Set.of("Кількість"));
+    }
+
+    @Step("Перевірити описи виробів у файлі Excel")
+    public static void assertDescriptions(byte[] bytes, List<NonSeriesProductionResponse> expected) throws Exception {
+        assertFields(bytes, expected, Set.of("Опис"));
+    }
+
+    @Step("Перевірити повний контракт Excel несерійного виробництва")
     public static void assertMatches(byte[] bytes, List<NonSeriesProductionResponse> expected) throws Exception {
+        assertFields(bytes, expected, new LinkedHashSet<>(HEADERS));
+    }
+
+    private static void assertFields(byte[] bytes, List<NonSeriesProductionResponse> expected, Set<String> fields) throws Exception {
         try (var workbook = new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
             assertThat(workbook.getNumberOfSheets()).isEqualTo(1);
             Sheet sheet = workbook.getSheetAt(0);
             assertThat(sheet.getSheetName()).isEqualTo("Несерійне виробництво");
             DataFormatter format = new DataFormatter(Locale.US);
-            assertThat(sheet.getRow(0).getLastCellNum()).isEqualTo((short) HEADERS.size());
-            for (int col = 0; col < HEADERS.size(); col++) {
-                assertThat(text(sheet.getRow(0), col, format)).isEqualTo(HEADERS.get(col));
+            Map<String, Integer> columns = new LinkedHashMap<>();
+            for (Cell cell : sheet.getRow(0)) {
+                String title = format.formatCellValue(cell).trim();
+                assertThat(columns.put(title, cell.getColumnIndex())).as("Unique header %s", title).isNull();
             }
+            assertThat(columns.keySet()).as("Required Excel columns").containsAll(fields);
+            assertThat(columns.keySet()).contains("Продукт", "Використана сировина");
+            if (fields.size() == HEADERS.size()) assertThat(columns.keySet()).containsExactlyInAnyOrderElementsOf(HEADERS);
             Map<String, NonSeriesProductionResponse> byProduct = new LinkedHashMap<>();
             for (var product : expected) {
                 assertThat(byProduct.put(product.getProduct(), product)).as("Unique fixture product").isNull();
@@ -37,36 +62,44 @@ public final class NonSeriesExportAssertions {
             int rowIndex = 1;
             while (rowIndex <= sheet.getLastRowNum()) {
                 Row row = sheet.getRow(rowIndex);
-                String name = text(row, 1, format);
+                String name = text(row, columns.get("Продукт"), format);
                 actualProducts.add(name);
                 assertThat(byProduct).as("Unexpected production at Excel row %s", rowIndex + 1).containsKey(name);
                 var product = byProduct.get(name);
-                assertThat(text(row, 0, format)).isEqualTo(product.getStart().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
-                assertThat(text(row, 2, format)).isEqualTo(product.getStorage().getName());
-                number(row, 3, product.getAmount());
-                number(row, 7, BigDecimal.valueOf(product.getWorkerQty()));
-                assertThat(text(row, 8, format)).isEqualTo(product.getStatus() == NonSeriesProductionStatus.DONE
-                        ? "Завершено" : "В роботі");
+                if (fields.contains("Дата")) {
+                    assertThat(text(row, columns.get("Дата"), format)).isEqualTo(product.getStart().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+                    assertThat(text(row, columns.get("Локація/Організм"), format)).isEqualTo(product.getStorage().getName());
+                    number(row, columns.get("Об'єм"), product.getAmount());
+                    number(row, columns.get("Люди"), BigDecimal.valueOf(product.getWorkerQty()));
+                }
+                if (fields.contains("Опис")) {
+                    assertThat(format.formatCellValue(row.getCell(columns.get("Опис"))))
+                            .as("Description of %s", name).isEqualTo(Objects.requireNonNullElse(product.getDescription(), ""));
+                }
                 var usages = product.getResourceUsageList();
                 Map<String, BigDecimal> actualMaterials = new LinkedHashMap<>();
                 for (int i = 0; i < usages.size(); i++) {
                     Row materialRow = sheet.getRow(rowIndex + i);
-                    String materialName = text(materialRow, 4, format);
+                    String materialName = text(materialRow, columns.get("Використана сировина"), format);
                     var usage = usages.stream().filter(u -> u.getResource().getName().equals(materialName))
                             .findFirst().orElseThrow(() -> new AssertionError("Unexpected material " + materialName));
                     assertThat(actualMaterials.put(materialName, usage.getAmount())).as("No duplicate material").isNull();
-                    number(materialRow, 5, usage.getAmount());
-                    assertThat(text(materialRow, 6, format)).isEqualTo(usage.getUnit().getShortName());
+                    if (fields.contains("Кількість на од.")) number(materialRow, columns.get("Кількість на од."), usage.getAmount());
+                    if (fields.contains("Кількість")) number(materialRow, columns.get("Кількість"), usage.getAmount().multiply(product.getAmount()));
+                    if (fields.contains("Од. вимір")) assertThat(text(materialRow, columns.get("Од. вимір"), format)).isEqualTo(usage.getUnit().getShortName());
                     if (i > 0) {
-                        for (int col : List.of(0, 1, 2, 3, 7, 8)) {
-                            assertThat(text(materialRow, col, format)).as("Production values appear once").isEmpty();
+                        for (String title : List.of("Дата", "Продукт", "Локація/Організм", "Об'єм", "Люди", "Опис")) {
+                            if (fields.contains(title)) assertThat(text(materialRow, columns.get(title), format))
+                                    .as("Production values appear once: %s", title).isEmpty();
                         }
                     }
                 }
                 assertThat(actualMaterials.keySet()).containsExactlyInAnyOrderElementsOf(
                         usages.stream().map(u -> u.getResource().getName()).toList());
                 if (usages.isEmpty()) {
-                    for (int col : List.of(4, 5, 6)) assertThat(text(row, col, format)).isEmpty();
+                    for (String title : List.of("Використана сировина", "Кількість на од.", "Кількість", "Од. вимір")) {
+                        if (fields.contains(title)) assertThat(text(row, columns.get(title), format)).isEmpty();
+                    }
                 }
                 rowIndex += Math.max(1, usages.size());
             }

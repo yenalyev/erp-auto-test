@@ -44,9 +44,12 @@ public class InventoryNameFilterPage extends BasePage {
     }
 
     public void expectDifferences(long id, String... names) {
-        var entries = page.getByTestId("inventory-process-row-" + id).locator("li");
-        assertThat(entries).hasCount(names.length);
-        for (String name : names) assertThat(entries.filter(new Locator.FilterOptions().setHasText(name))).hasCount(1);
+        var labels = page.getByTestId("inventory-process-row-" + id).locator("li > span:first-child");
+        assertThat(labels).hasCount(names.length);
+        for (String name : names) {
+            assertThat(labels.and(page.getByText(name + ":",
+                    new Page.GetByTextOptions().setExact(true)))).hasCount(1);
+        }
     }
 
     public byte[] download(String expectedSearch) throws java.io.IOException {

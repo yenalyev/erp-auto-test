@@ -2,6 +2,7 @@ package com.erp.utils;
 
 import com.erp.models.request.AlternativeInputRequest;
 import com.erp.models.request.ResourceUsageRequest;
+import com.erp.models.request.WeightSpec;
 import com.erp.models.request.TechnologicalMapAlternativeGroupRequest;
 import com.erp.models.request.TechnologicalMapAlternativeGroupResourceRequest;
 import com.erp.models.response.ResourceUsageResponse;
@@ -21,10 +22,12 @@ public class DtoMapper {
      */
     public static ResourceUsageRequest mapToRequest(ResourceUsageResponse response) {
         if (response == null || response.getResource() == null) return null;
-        return new ResourceUsageRequest(
+        var request = new ResourceUsageRequest(
                 response.getResource().getId(),
                 response.getAmount()
         );
+        request.setWeightSpec(copyWeightSpec(response.getWeightSpec()));
+        return request;
     }
 
     public static List<ResourceUsageRequest> mapToRequestList(List<ResourceUsageResponse> responseList) {
@@ -72,8 +75,14 @@ public class DtoMapper {
                         .id(resource.getId())
                         .resourceId(resource.getResource() != null ? resource.getResource().getId() : null)
                         .amount(resource.getAmount())
+                        .weightSpec(copyWeightSpec(resource.getWeightSpec()))
                         .isDefault(resource.getIsDefault())
                         .build())
                 .collect(Collectors.toList());
+    }
+
+    private static WeightSpec copyWeightSpec(WeightSpec spec) {
+        return spec == null ? null : new WeightSpec(spec.getWeight(), spec.getAllowedDiff(),
+                spec.getMinWeight(), spec.getMaxWeight());
     }
 }

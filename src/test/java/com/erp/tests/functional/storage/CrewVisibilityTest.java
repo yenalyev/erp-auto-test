@@ -46,11 +46,11 @@ public class CrewVisibilityTest extends CrewApiTestBase {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-opt-");
 
         RelocationCreationOptionsResponse memberOptions =
-                crewFixture.getCreationOptions(UserRole.OWNER_1, scenario.memberStorageId());
+                crewFixture.getCreationOptions(UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId());
         assertThat(memberOptions.getHasCrews()).isTrue();
 
         RelocationCreationOptionsResponse outsiderOptions =
-                crewFixture.getCreationOptions(UserRole.OWNER_2, owner2StorageId);
+                crewFixture.getCreationOptions(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         assertThat(outsiderOptions.getHasCrews()).isFalse();
     }
 
@@ -67,9 +67,9 @@ public class CrewVisibilityTest extends CrewApiTestBase {
         regionFixture.addRegionLocations(region.getId(), unit.getId(), crew.getId());
 
         RelocationCreationOptionsResponse options =
-                crewFixture.getCreationOptions(UserRole.OWNER_2, owner2StorageId);
+                crewFixture.getCreationOptions(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         assertThat(options.getHasCrews())
-                .as("OWNER_2 не member цієї області — hasCrews має бути false")
+                .as("SECONDARY_LOCATION_OWNER не member цієї області — hasCrews має бути false")
                 .isFalse();
     }
 
@@ -82,14 +82,14 @@ public class CrewVisibilityTest extends CrewApiTestBase {
 
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_GET_CREW_UNITS,
-                UserRole.OWNER_1,
+                UserRole.PRIMARY_LOCATION_OWNER,
                 String.valueOf(scenario.memberStorageId()));
         assertThat(response.statusCode()).isEqualTo(200);
         AllureHelper.attachSchemaValidationInfo(ApiEndpointDefinition.STORAGE_GET_CREW_UNITS, response);
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.STORAGE_GET_CREW_UNITS);
 
         List<StorageHierarchyResponse> units =
-                crewFixture.getCrewUnits(UserRole.OWNER_1, scenario.memberStorageId());
+                crewFixture.getCrewUnits(UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId());
         assertThat(units).isNotEmpty();
         assertThat(CrewRegionFixture.hierarchyContainsUnitWithChild(
                 units, scenario.unit().getId(), scenario.childUnit().getId())).isTrue();
@@ -105,14 +105,14 @@ public class CrewVisibilityTest extends CrewApiTestBase {
         CrewRegionScenario scenario = crewFixture.prepareHierarchyScenario("crew-names-");
 
         List<StorageResponse> crews = crewFixture.getCrewNames(
-                UserRole.OWNER_1, scenario.childUnit().getId(), null);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.childUnit().getId(), null);
         assertThat(crews)
                 .extracting(StorageResponse::getId)
                 .contains(scenario.crew().getId());
 
         // Екіпажі шукаються рекурсивно — root UNIT теж містить crew нащадка
         List<StorageResponse> crewsUnderRoot = crewFixture.getCrewNames(
-                UserRole.OWNER_1, scenario.unit().getId(), null);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.unit().getId(), null);
         assertThat(crewsUnderRoot)
                 .extracting(StorageResponse::getId)
                 .contains(scenario.crew().getId());
@@ -120,7 +120,7 @@ public class CrewVisibilityTest extends CrewApiTestBase {
         Long parentId = storageFixture.resolveParentUnit().getId();
         StorageResponse outsideUnit = storageFixture.createUnitStorage(parentId, "crew-out-");
         List<StorageResponse> outsideCrews = crewFixture.getCrewNames(
-                UserRole.OWNER_1, outsideUnit.getId(), null);
+                UserRole.PRIMARY_LOCATION_OWNER, outsideUnit.getId(), null);
         assertThat(outsideCrews).isEmpty();
     }
 
@@ -132,7 +132,7 @@ public class CrewVisibilityTest extends CrewApiTestBase {
         CrewRegionScenario scenario = crewFixture.prepareHierarchyScenario("crew-rec-");
 
         List<StorageResponse> crewsFromParent = crewFixture.getCrewNames(
-                UserRole.OWNER_1, scenario.unit().getId(), null);
+                UserRole.PRIMARY_LOCATION_OWNER, scenario.unit().getId(), null);
         assertThat(crewsFromParent)
                 .extracting(StorageResponse::getId)
                 .contains(scenario.crew().getId());
@@ -146,7 +146,7 @@ public class CrewVisibilityTest extends CrewApiTestBase {
         CrewRegionScenario scenario = crewFixture.prepareHierarchyScenario("crew-tree-");
 
         List<StorageHierarchyResponse> units =
-                crewFixture.getCrewUnits(UserRole.OWNER_1, scenario.memberStorageId());
+                crewFixture.getCrewUnits(UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId());
 
         assertThat(units.stream().map(StorageHierarchyResponse::getId))
                 .contains(scenario.unit().getId());

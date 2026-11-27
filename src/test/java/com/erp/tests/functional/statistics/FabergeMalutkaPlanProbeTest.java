@@ -15,8 +15,10 @@ import com.erp.models.response.StorageResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -34,10 +36,8 @@ import java.util.stream.Collectors;
 @Slf4j
 public class FabergeMalutkaPlanProbeTest extends BaseFunctionalTest {
 
-    private static final long PRODUCT_ID = 2480L;
-    private static final String STORAGE_QUERY = "Малютка";
-    private static final double PLAN_QTY = 100.0;
-    private static final long FALLBACK_STORAGE_ID = 33L;
+    private String storageQuery;
+    private String resourceName;
 
     private PlanNeededResourcesFixture fixture;
     private StorageFixture storageFixture;
@@ -45,18 +45,23 @@ public class FabergeMalutkaPlanProbeTest extends BaseFunctionalTest {
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setup() {
+        storageQuery = System.getProperty("probe.storage.name");
+        resourceName = System.getProperty("probe.resource.name");
+        if (storageQuery == null || storageQuery.isBlank() || resourceName == null || resourceName.isBlank()) {
+            throw new SkipException("Supply -Dprobe.storage.name and -Dprobe.resource.name for this read-only diagnostic");
+        }
         fixture = new PlanNeededResourcesFixture(testContext, apiExecutor);
-        fixture.prepareContext();
         storageFixture = new StorageFixture(testContext, apiExecutor);
     }
 
     @Test
-    public void ensurePlanOnMalutkaAndAnalyzeNeededResources() throws IOException {
+    @Description("Read-only diagnostic. Resolve the supplied location and resource by name, locate their existing plan, and report needed-resource paths.")
+    public void analyzeExistingPlanAtRequestedLocation() throws IOException {
         ResourceResponse product = findProduct();
         append("Product id=%d name=%s%n".formatted(product.getId(), product.getName()));
 
-        List<StorageResponse> candidates = findMalutkaCandidates();
-        append("Storages matching '%s': %d%n".formatted(STORAGE_QUERY, candidates.size()));
+        List<StorageResponse> candidates = findStorageCandidates();
+        append("Storages matching '%s': %d%n".formatted(storageQuery, candidates.size()));
         for (StorageResponse s : candidates) {
             append("  id=%d name=%s alias=%s kind=%s features=%s parent=%s%n".formatted(
                     s.getId(), s.getName(), s.getAlias(), s.getKind(), s.getFeatures(),
@@ -65,20 +70,15 @@ public class FabergeMalutkaPlanProbeTest extends BaseFunctionalTest {
 
         Long storageId = resolveStorageWithTechMap(candidates, product.getId());
         if (storageId == null) {
-            storageId = resolveStorageWithTechMap(
-                    List.of(StorageResponse.builder().id(FALLBACK_STORAGE_ID).name("fallback-33").build()),
-                    product.getId());
-        }
-        if (storageId == null) {
             throw new AssertionError("No storage with PRODUCTION tech map for product " + product.getId()
                     + "; candidates=" + candidates.stream().map(StorageResponse::getId).toList());
         }
         append("Selected storageId=%d%n".formatted(storageId));
 
         YearMonth period = YearMonth.now();
-        PlanResponse plan = ensureCurrentMonthPlan(storageId, product.getId(), period, PLAN_QTY);
-        append("Plan id=%d period=%d/%d qty=%.0f outputs=%s%n".formatted(
-                plan.getId(), period.getYear(), period.getMonthValue(), PLAN_QTY,
+        PlanResponse plan = findCurrentMonthPlan(storageId, product.getId(), period);
+        append("Plan id=%d period=%d/%d outputs=%s%n".formatted(
+                plan.getId(), period.getYear(), period.getMonthValue(),
                 plan.getOutput() == null ? "[]" : plan.getOutput().stream()
                         .map(o -> o.getResource().getName() + "=" + o.getAmount())
                         .toList()));
@@ -94,7 +94,7 @@ public class FabergeMalutkaPlanProbeTest extends BaseFunctionalTest {
         append("Needed rows=%d%n".formatted(body.getNeededResources().size()));
 
         body.getNeededResources().stream()
-                .filter(row -> touchesFaberge(row) || isPetg(row))
+                .filter(row -> touchesProduct(row, product.getName()))
                 .forEach(this::appendRowWithDuplicateCheck);
 
         Path out = Path.of("target", "faberge-malutka-report.txt");
@@ -107,19 +107,19 @@ public class FabergeMalutkaPlanProbeTest extends BaseFunctionalTest {
         log.info(line.strip());
     }
 
-    private List<StorageResponse> findMalutkaCandidates() {
-        List<StorageResponse> matches = storageFixture.getNames(UserRole.ADMIN, true, STORAGE_QUERY);
+    private List<StorageResponse> findStorageCandidates() {
+        List<StorageResponse> matches = storageFixture.getNames(UserRole.ADMIN, true, storageQuery);
         if (matches.isEmpty()) {
             return List.of();
         }
         List<StorageResponse> exact = matches.stream()
-                .filter(s -> s.getName() != null && s.getName().equalsIgnoreCase(STORAGE_QUERY))
+                .filter(s -> s.getName() != null && s.getName().equalsIgnoreCase(storageQuery))
                 .toList();
         if (!exact.isEmpty()) {
             return exact;
         }
         return matches.stream()
-                .filter(s -> s.getName() != null && s.getName().toLowerCase().contains(STORAGE_QUERY.toLowerCase()))
+                .filter(s -> s.getName() != null && s.getName().toLowerCase().contains(storageQuery.toLowerCase()))
                 .toList();
     }
 
@@ -157,41 +157,30 @@ public class FabergeMalutkaPlanProbeTest extends BaseFunctionalTest {
 
     private ResourceResponse findProduct() {
         Map<String, Object> params = new HashMap<>();
-        params.put("search", "Фаберже 1.5");
+        params.put("search", resourceName);
         params.put("size", 20);
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.RESOURCE_AUTOCOMPLETE, UserRole.ADMIN, params);
         List<ResourceResponse> list = DatabaseIntegrityValidator.extractList(response, ResourceResponse.class);
         return list.stream()
-                .filter(r -> r.getId() != null && r.getId().equals(PRODUCT_ID))
+                .filter(r -> resourceName.equalsIgnoreCase(r.getName()))
                 .findFirst()
-                .orElseThrow(() -> new AssertionError("Product id=" + PRODUCT_ID + " not found"));
+                .orElseThrow(() -> new SkipException("Requested resource " + resourceName + " not found"));
     }
 
-    private PlanResponse ensureCurrentMonthPlan(Long storageId, Long resourceId, YearMonth period, double qty) {
-        List<PlanResponse> existing = fixture.techMaps().getLocationPlans(storageId).stream()
+    private PlanResponse findCurrentMonthPlan(Long storageId, Long resourceId, YearMonth period) {
+        return fixture.techMaps().getLocationPlans(storageId).stream()
                 .filter(p -> p.getMonth() == period.getMonthValue() && p.getYear() == period.getYear())
-                .toList();
-        if (!existing.isEmpty()) {
-            PlanResponse plan = existing.getFirst();
-            boolean hasProduct = plan.getOutput() != null && plan.getOutput().stream()
-                    .anyMatch(o -> o.getResource() != null && resourceId.equals(o.getResource().getId()));
-            if (hasProduct) {
-                append("Reusing plan id=%d%n".formatted(plan.getId()));
-                return plan;
-            }
-        }
-        return fixture.createPlan(storageId, resourceId, period, qty);
+                .filter(p -> p.getOutput() != null && p.getOutput().stream()
+                        .anyMatch(o -> o.getResource() != null && resourceId.equals(o.getResource().getId())))
+                .findFirst()
+                .orElseThrow(() -> new SkipException("No existing " + period + " plan for resource "
+                        + resourceId + " on location " + storageId));
     }
 
-    private boolean touchesFaberge(NeededResourceResponse row) {
+    private boolean touchesProduct(NeededResourceResponse row, String productName) {
         return row.getSources() != null && row.getSources().stream()
-                .anyMatch(s -> pathNames(s).stream().anyMatch(n -> n.toLowerCase().contains("фаберже")));
-    }
-
-    private boolean isPetg(NeededResourceResponse row) {
-        return row.getResource() != null && row.getResource().getName() != null
-                && row.getResource().getName().toLowerCase().contains("petg");
+                .anyMatch(s -> pathNames(s).stream().anyMatch(productName::equalsIgnoreCase));
     }
 
     private void appendRowWithDuplicateCheck(NeededResourceResponse row) {

@@ -69,7 +69,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
         techMapFixture = productionFixture.getTechMapFixture();
         techMapFixture.prepareContext();
         storageFixture = new StorageFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
 
         techMapFixture.setMode(storageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
         techMap = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
@@ -104,7 +104,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
     @Step("Деактивувати техкарту та відновити READ_ONLY")
     public void cleanup() {
         if (techMap != null && techMapFixture != null && storageId != null) {
-            techMapFixture.deactivateTechMap(UserRole.OWNER_1, techMap.getId(), storageId);
+            techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, techMap.getId(), storageId);
             techMapFixture.setMode(storageId, StorageTechnologicalMapMode.READ_ONLY);
         }
         if (storageFixture != null) {
@@ -115,22 +115,22 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
     @Test(priority = 10)
     @TestCaseId("TC-PROD-ALT-001")
     @Story("Create production with default alternative")
-    @Description("OWNER_1 POST productions з alternativeInputs = default → 200; stock − на default alt і fixed input; product +")
+    @Description("PRIMARY_LOCATION_OWNER POST productions з alternativeInputs = default → 200; stock − на default alt і fixed input; product +")
     @Severity(SeverityLevel.CRITICAL)
     public void testCreateProductionWithDefaultAlternative() {
         Set<Long> resourceIds = Set.of(fixedInputId, defaultAltId, otherAltId, outputId);
         ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "before default alt production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "before default alt production");
 
-        ManufacturingItemResponse created = Allure.step("OWNER_1: create with default alternativeInputs", () ->
+        ManufacturingItemResponse created = Allure.step("PRIMARY_LOCATION_OWNER: create with default alternativeInputs", () ->
                 productionFixture.createAs(
-                        UserRole.OWNER_1, storageId, techMap, PRODUCE_AMOUNT,
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, PRODUCE_AMOUNT,
                         ProductionDataFactory.uniqueBatchNumber()));
 
         assertThat(created.getId()).isNotNull();
 
         ProductionStockAssertions.StockSnapshot after = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "after default alt production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "after default alt production");
 
         Map<Long, Double> expectedDelta = Map.of(
                 fixedInputId, -(PRODUCE_AMOUNT * fixedInputAmount),
@@ -144,24 +144,24 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
     @Test(priority = 11)
     @TestCaseId("TC-PROD-ALT-002")
     @Story("Create production with non-default alternative")
-    @Description("OWNER_1 POST з вибором non-default ресурсу → stock − на B, A (default) без змін від alt")
+    @Description("PRIMARY_LOCATION_OWNER POST з вибором non-default ресурсу → stock − на B, A (default) без змін від alt")
     @Severity(SeverityLevel.CRITICAL)
     public void testCreateProductionWithNonDefaultAlternative() {
         Set<Long> resourceIds = Set.of(fixedInputId, defaultAltId, otherAltId, outputId);
         ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "before non-default alt production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "before non-default alt production");
 
         List<AlternativeInputRequest> choice = ProductionDataFactory.alternativeInputsChoosing(
                 techMap, groupId, otherAltId);
 
-        ManufacturingItemResponse created = Allure.step("OWNER_1: create with non-default alternative", () ->
+        ManufacturingItemResponse created = Allure.step("PRIMARY_LOCATION_OWNER: create with non-default alternative", () ->
                 productionFixture.createAsWithAlternatives(
-                        UserRole.OWNER_1, storageId, techMap, PRODUCE_AMOUNT, choice));
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, PRODUCE_AMOUNT, choice));
 
         assertThat(created.getId()).isNotNull();
 
         ProductionStockAssertions.StockSnapshot after = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "after non-default alt production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "after non-default alt production");
 
         Map<Long, Double> expectedDelta = Map.of(
                 fixedInputId, -(PRODUCE_AMOUNT * fixedInputAmount),
@@ -182,8 +182,8 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
                 techMap, PRODUCE_AMOUNT, java.time.LocalDate.now(),
                 ProductionDataFactory.uniqueBatchNumber(), new ArrayList<>());
 
-        Response response = Allure.step("OWNER_1: create without alternativeInputs", () ->
-                productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request));
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: create without alternativeInputs", () ->
+                productionFixture.tryCreateAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, request));
 
         assertThat(response.statusCode()).isEqualTo(400);
         assertThat(response.jsonPath().getString("errors[0].field")).contains("alternativeInputs");
@@ -206,7 +206,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
             ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
                     techMap, PRODUCE_AMOUNT, java.time.LocalDate.now(),
                     ProductionDataFactory.uniqueBatchNumber(), alts);
-            Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request);
+            Response response = productionFixture.tryCreateAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, request);
             assertThat(response.statusCode()).isEqualTo(400);
             String body = response.asString();
             assertThat(body)
@@ -223,7 +223,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
             ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
                     techMap, PRODUCE_AMOUNT, java.time.LocalDate.now(),
                     ProductionDataFactory.uniqueBatchNumber(), alts);
-            Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request);
+            Response response = productionFixture.tryCreateAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, request);
             assertThat(response.statusCode()).isEqualTo(400);
             assertThat(response.asString()).contains("не належить");
         });
@@ -237,7 +237,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
             ManufacturingListRequest request = ProductionDataFactory.buildCreateRequest(
                     techMap, PRODUCE_AMOUNT, java.time.LocalDate.now(),
                     ProductionDataFactory.uniqueBatchNumber(), alts);
-            Response response = productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request);
+            Response response = productionFixture.tryCreateAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, request);
             assertThat(response.statusCode()).isEqualTo(400);
             assertThat(response.asString()).contains("не збігається");
         });
@@ -260,8 +260,8 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
                 techMap, PRODUCE_AMOUNT, java.time.LocalDate.now(),
                 ProductionDataFactory.uniqueBatchNumber(), duplicated);
 
-        Response response = Allure.step("OWNER_1: create with duplicated groupId", () ->
-                productionFixture.tryCreateAs(UserRole.OWNER_1, storageId, request));
+        Response response = Allure.step("PRIMARY_LOCATION_OWNER: create with duplicated groupId", () ->
+                productionFixture.tryCreateAs(UserRole.PRIMARY_LOCATION_OWNER, storageId, request));
 
         assertThat(response.statusCode()).isEqualTo(400);
         assertThat(response.jsonPath().getString("errors[0].messages[0]"))
@@ -299,17 +299,17 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
         productionFixture.ensureStockForTechMapInputs(storageId, twoGroupMap, MIN_STOCK);
         Set<Long> resourceIds = Set.of(fixedId, glueDefaultId, fuelDefaultId, outputId);
         ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "before two-group production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "before two-group production");
 
-        ManufacturingItemResponse created = Allure.step("OWNER_1: create with defaults for both groups", () ->
+        ManufacturingItemResponse created = Allure.step("PRIMARY_LOCATION_OWNER: create with defaults for both groups", () ->
                 productionFixture.createAs(
-                        UserRole.OWNER_1, storageId, twoGroupMap, PRODUCE_AMOUNT,
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, twoGroupMap, PRODUCE_AMOUNT,
                         ProductionDataFactory.uniqueBatchNumber()));
 
         assertThat(created.getId()).isNotNull();
 
         ProductionStockAssertions.StockSnapshot after = ProductionStockAssertions.capture(
-                apiExecutor, storageId, UserRole.OWNER_1, resourceIds, "after two-group production");
+                apiExecutor, storageId, UserRole.PRIMARY_LOCATION_OWNER, resourceIds, "after two-group production");
 
         Map<Long, Double> expectedDelta = Map.of(
                 fixedId, -(PRODUCE_AMOUNT * fixedAmount),
@@ -319,7 +319,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
         );
         ProductionStockAssertions.assertDelta(before, after, expectedDelta, outputId);
 
-        techMapFixture.deactivateTechMap(UserRole.OWNER_1, twoGroupMap.getId(), storageId);
+        techMapFixture.deactivateTechMap(UserRole.PRIMARY_LOCATION_OWNER, twoGroupMap.getId(), storageId);
     }
 
     @Test(priority = 31)
@@ -331,12 +331,12 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
         List<AlternativeInputRequest> choice = ProductionDataFactory.alternativeInputsChoosing(
                 techMap, groupId, otherAltId);
 
-        ManufacturingItemResponse created = Allure.step("OWNER_1: create with non-default alt", () ->
+        ManufacturingItemResponse created = Allure.step("PRIMARY_LOCATION_OWNER: create with non-default alt", () ->
                 productionFixture.createAsWithAlternatives(
-                        UserRole.OWNER_1, storageId, techMap, PRODUCE_AMOUNT, choice));
+                        UserRole.PRIMARY_LOCATION_OWNER, storageId, techMap, PRODUCE_AMOUNT, choice));
 
         ManufacturingItemResponse fetched = Allure.step("GET production by id", () ->
-                productionFixture.getById(UserRole.OWNER_1, created.getId(), storageId));
+                productionFixture.getById(UserRole.PRIMARY_LOCATION_OWNER, created.getId(), storageId));
 
         Allure.step("Assert input contains chosen alternative resource", () -> {
             assertThat(fetched.getInput()).isNotNull();

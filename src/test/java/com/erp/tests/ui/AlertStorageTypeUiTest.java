@@ -12,6 +12,9 @@ import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.response.StorageResponse;
+import com.erp.models.response.StorageAlertResponse;
+import com.erp.models.request.InventoryRequest;
+import com.erp.models.request.ResourceUsageRequest;
 import com.erp.pages.StorageAlertsPage;
 import com.erp.pages.UnitManagementPage;
 import com.erp.utils.config.ConfigProvider;
@@ -62,7 +65,7 @@ public class AlertStorageTypeUiTest extends BaseUITest {
         userFixture = new UserFixture(testContext, apiExecutor);
         resourceFixture.prepareContext();
 
-        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        StorageResponse member = storageFixture.getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         parentId = member.getParent() != null ? member.getParent().getId() : member.getId();
     }
 
@@ -104,6 +107,8 @@ public class AlertStorageTypeUiTest extends BaseUITest {
             На /inventory: спочатку рядки з налаштованим алертом, потім решта
             (zzz-alert вище aaa-plain попри алфавіт); бейдж «відсутній» + «(мін. 10)».
             Далі /alerts/{id} показує збережений поріг.
+            Для CREW/FLY_POINT заголовок відповідає дочірньому ID; пороги батьківської
+            UNIT ізольовані. Зміна порогу через UI зберігається лише на дочірній локації.
             """)
     public void alertsPageShowsThresholdForEveryStorageType(UnitType type) {
         Allure.parameter("storageType", type.name());
@@ -115,6 +120,10 @@ public class AlertStorageTypeUiTest extends BaseUITest {
         StorageResponse workspace = detachedLocation
                 ? storageFixture.getById(UserRole.ADMIN, seed.storage().getParent().getId())
                 : seed.storage();
+        StorageAlertResponse parentAlert = detachedLocation
+                ? alertFixture.createOrUpdateStockAlert(
+                        UserRole.ADMIN, workspace.getId(), seed.plain().getId(), 37.5)
+                : null;
         UserFixture.BusinessActor owner = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(),
                 detachedLocation ? BusinessRole.UNIT_KOMIRNIK : BusinessRole.BUSINESS_UNIT_OWNER,
@@ -171,7 +180,42 @@ public class AlertStorageTypeUiTest extends BaseUITest {
                 .as("поріг %s на type=%s", (int) AlertFixture.DEFAULT_LIMIT, type)
                 .isTrue();
 
+        assertThat(alerts.headingText())
+                .as("заголовок /alerts/{id} відповідає локації у URL, type=%s", type)
+                .isEqualTo("Сповіщення по залишках — " + seed.storage().getName());
+
         alerts.attachScreenshot("TC-UI-ALERT-003 alerts — " + type.name());
+        if (detachedLocation) {
+            assertThat(page.getByText(seed.plain().getName()).count())
+                    .as("поріг батьківської UNIT відсутній на дочірній локації").isZero();
+            var saved = alerts.setThreshold(seed.alerted().getName(), 12.5).saveRaw();
+            Allure.addAttachment("Child alert UI save — " + type, "application/json",
+                    saved.request().postData());
+            assertThat(saved.status()).as("збереження порогу дочірньої локації").isBetween(200, 299);
+            assertThat(io.restassured.path.json.JsonPath.from(saved.request().postData()).getLong("storageId"))
+                    .as("UI надсилає дочірній storageId").isEqualTo(seed.storage().getId());
+            StorageAlertResponse childAfter = alertFixture.getByStorageId(seed.storage().getId(), UserRole.ADMIN);
+            assertThat(childAfter.getStorage().getId()).isEqualTo(seed.storage().getId());
+            assertThat(childAfter.getResourceAlerts()).singleElement().satisfies(row -> {
+                assertThat(row.getResource().getId()).isEqualTo(seed.alerted().getId());
+                assertThat(row.getValue()).isEqualByComparingTo("12.5");
+            });
+            assertThat(alertFixture.getByStorageId(workspace.getId(), UserRole.ADMIN))
+                    .as("збереження дочірнього порогу не змінює сповіщення UNIT")
+                    .usingRecursiveComparison()
+                    .withComparatorForType(java.math.BigDecimal::compareTo, java.math.BigDecimal.class)
+                    .isEqualTo(parentAlert);
+            alerts.open(seed.storage().getId());
+            assertThat(alerts.showsThreshold(seed.alerted().getName(), 12.5)).isTrue();
+            assertThat(alerts.headingText()).contains(seed.storage().getName());
+            alerts.attachScreenshot("TC-UI-ALERT-003 child saved — " + type.name());
+            StorageAlertsPage parentPage = alerts.open(workspace.getId());
+            assertThat(parentPage.showsResource(seed.plain().getName())).isTrue();
+            assertThat(parentPage.headingText()).contains(workspace.getName());
+            assertThat(parentPage.showsThreshold(seed.plain().getName(), 37.5)).isTrue();
+            assertThat(page.getByText(seed.alerted().getName()).count()).isZero();
+            parentPage.attachScreenshot("TC-UI-ALERT-003 parent isolated — " + type.name());
+        }
     }
 
     private UnitManagementPage openInventory(long storageId) {
@@ -187,6 +231,34 @@ public class AlertStorageTypeUiTest extends BaseUITest {
             return;
         }
         for (AlertFixture.TypedAlertSeed seed : createdSeeds) {
+            if (seed.type() == UnitType.CREW || seed.type() == UnitType.FLY_POINT) {
+                long parentStorageId = seed.storage().getParent().getId();
+                alertFixture.removeResourceFromAlerts(
+                        parentStorageId, seed.plain().getId(), UserRole.ADMIN);
+                // Creating a parent alert persists a zero-stock row; remove it explicitly,
+                // otherwise resource archiving is blocked even after the UNIT is archived.
+                var parentItems = inventoryFixture.listItems(parentStorageId, UserRole.ADMIN,
+                        Map.of("showZeroStock", true, "size", 1000));
+                var parentRow = parentItems.stream()
+                        .filter(item -> seed.plain().getId().equals(item.getResource().getId()))
+                        .findFirst();
+                if (parentRow.isPresent()) {
+                    inventoryFixture.ensureClosed(parentStorageId);
+                    inventoryFixture.openSession(parentStorageId);
+                    try {
+                        inventoryFixture.conductInventory(parentStorageId, UserRole.ADMIN,
+                                InventoryRequest.builder()
+                                        .knownResourceIds(List.of(seed.plain().getId()))
+                                        .resources(List.of(ResourceUsageRequest.builder()
+                                                .resourceId(seed.plain().getId())
+                                                .version(parentRow.get().getVersion())
+                                                .amount(java.math.BigDecimal.ZERO).removed(true).build()))
+                                        .comment("Alert parent zero-stock cleanup").build());
+                    } finally {
+                        inventoryFixture.closeSession(parentStorageId);
+                    }
+                }
+            }
             try {
                 alertFixture.removeResourceFromAlerts(
                         seed.storage().getId(), seed.alerted().getId(), UserRole.ADMIN);

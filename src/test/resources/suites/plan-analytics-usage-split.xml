@@ -1,0 +1,21 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Plan analytics usage split" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+    </listeners>
+    <test name="Read-only usage split and adjacent export regression">
+        <classes>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest"/>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest"/>
+            <class name="com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest"/>
+            <class name="com.erp.tests.ui.PlanAnalyticsUiTest">
+                <methods><include name="totalsDoNotAddDifferentMeasurementUnits"/></methods>
+            </class>
+            <class name="com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest"/>
+            <class name="com.erp.tests.ui.PlanAnalyticsExcelExportUiTest"/>
+        </classes>
+    </test>
+</suite>

@@ -20,6 +20,8 @@ import java.util.UUID;
 public class ResourceUsageRequest {
     private Long resourceId;
     private BigDecimal amount;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private WeightSpec weightSpec;
     private UUID batchUuid;
     private Long version;
     /** Inventory row explicitly removed by the user; retain its snapshot version for conflict detection. */

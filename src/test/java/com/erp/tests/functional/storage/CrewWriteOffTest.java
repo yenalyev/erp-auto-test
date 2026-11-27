@@ -66,7 +66,7 @@ public class CrewWriteOffTest extends CrewApiTestBase {
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
         resourceName = resource.getName();
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -74,18 +74,18 @@ public class CrewWriteOffTest extends CrewApiTestBase {
         if (resourceId == null) {
             return;
         }
-        relocationFixture.ensureStock(owner1StorageId, resourceId, 100.0);
-        refreshRoleSessions(UserRole.OWNER_1);
+        relocationFixture.ensureStock(primaryTestLocationId, resourceId, 100.0);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
     @Test(priority = 5)
     @TestCaseId("TC-CREW-WO-PROBE")
-    @Description("GET /write-off/short-stats — contract probe для OWNER_1 з inventory-write-off read")
+    @Description("GET /write-off/short-stats — contract probe для PRIMARY_LOCATION_OWNER з inventory-write-off read")
     @Severity(SeverityLevel.MINOR)
     public void testWriteOffShortStatsContract() {
         Response owner1 = apiExecutor.execute(
                 ApiEndpointDefinition.INVENTORY_WRITE_OFF_GET_SHORT_STATS,
-                UserRole.OWNER_1);
+                UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(owner1.statusCode()).isIn(200, 403);
     }
 
@@ -100,7 +100,7 @@ public class CrewWriteOffTest extends CrewApiTestBase {
         com.erp.utils.helpers.IntegrationPrerequisites.probe(true, "Fight",
                 () -> apiExecutor.execute(ApiEndpointDefinition.INVENTORY_WRITE_OFF_GET_SHORT_STATS, UserRole.ADMIN));
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("fight-wo-");
-        // OWNER_1 often has no inventory-write-off on staging (403); ADMIN is the Fight reader.
+        // PRIMARY_LOCATION_OWNER often has no inventory-write-off on staging (403); ADMIN is the Fight reader.
         Response page = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.INVENTORY_WRITE_OFF_GET_PAGE,
                 UserRole.ADMIN,
@@ -121,11 +121,11 @@ public class CrewWriteOffTest extends CrewApiTestBase {
         }
 
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("fight-wo-c-");
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
 
         Long crewId = scenario.crew().getId();
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,
@@ -162,13 +162,13 @@ public class CrewWriteOffTest extends CrewApiTestBase {
         }
 
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario("fly-wo-");
-        refreshRoleSessions(UserRole.OWNER_1, UserRole.ADMIN);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.ADMIN);
 
         Long crewId = scenario.crew().getId();
         Long flyPointId = scenario.flyPoint().getId();
 
         relocationFixture.createSendAndFinishBySender(
-                UserRole.OWNER_1,
+                UserRole.ADMIN,
                 scenario.memberStorageId(),
                 crewId,
                 resourceId,

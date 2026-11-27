@@ -3,6 +3,7 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -36,8 +37,26 @@ public class StorageAlertsPage extends BasePage {
     }
 
     public boolean isOnAlertsPath(long storageId) {
-        String url = page.url();
-        return url.contains(PATH_PREFIX + storageId);
+        return java.net.URI.create(page.url()).getPath().equals(PATH_PREFIX + storageId);
+    }
+
+    public String headingText() {
+        return page.getByRole(AriaRole.HEADING,
+                new Page.GetByRoleOptions().setLevel(1)).innerText();
+    }
+
+    public StorageAlertsPage setThreshold(String resourceName, double limit) {
+        resourceBlock(resourceName).locator("input[type='number']").fill(stripTrailingZero(limit));
+        return this;
+    }
+
+    public Response saveRaw() {
+        return page.waitForResponse(
+                response -> response.url().contains("/api/v1/alerts")
+                        && ("POST".equals(response.request().method())
+                        || "PUT".equals(response.request().method())),
+                () -> page.getByRole(AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName("Зберегти").setExact(true)).click());
     }
 
     /**
@@ -95,6 +114,10 @@ public class StorageAlertsPage extends BasePage {
         Locator row = page.locator("tr").filter(new Locator.FilterOptions().setHasText(needle));
         if (row.count() > 0) {
             return row.first();
+        }
+        Locator label = page.locator("p").filter(new Locator.FilterOptions().setHasText(resourceName));
+        if (label.count() > 0) {
+            return label.first().locator("..");
         }
         return page.locator("body").filter(new Locator.FilterOptions().setHasText(needle));
     }

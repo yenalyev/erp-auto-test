@@ -49,7 +49,7 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
         users = new UserFixture(testContext, apiExecutor);
         plans.getResourceFixture().fetchSharedUnit(1);
         plans.getResourceFixture().fetchSharedResourceCategory();
-        storageId = ConfigProvider.getOwner1StorageId();
+        storageId = ConfigProvider.getPrimaryTestLocationId();
         var response = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_MODE_GET,
                 UserRole.ADMIN, storageId.toString());
         assertThat(response.statusCode()).isEqualTo(200);
@@ -116,10 +116,10 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-GP-HINT-UI-002")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1 може редагувати техкарти на власній локації, але /users/me не містить global-plan::update. Warning про live GP відсутній навіть за прямим URL update.")
+    @Description("Керівник створеної локації може редагувати техкарти на власній локації, але /users/me не містить global-plan::update. Warning про live GP відсутній навіть за прямим URL update.")
     public void nonUpdaterDoesNotSeeEditWarning() {
         var context = arrange("Hint-owner-warning", true);
-        login(UserRole.OWNER_1, false);
+        login(UserRole.PRIMARY_LOCATION_OWNER, false);
         var form = open(context.map());
         form.attachScreenshot("TC-GP-HINT-UI-002 — owner edit form");
         assertThat(form.isLiveGlobalPlanWarningVisible()).isFalse();
@@ -128,10 +128,10 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-GP-HINT-UI-003")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("OWNER_1 без global-plan::update змінює input amount повним UI PUT без confirmation. Нова версія активна; GP лишається на попередній версії. Відомий ризик: стара реалізація відкриває модалку всім редакторам.")
+    @Description("Керівник створеної локації без global-plan::update змінює input amount повним UI PUT без confirmation. Нова версія активна; GP лишається на попередній версії. Відомий ризик: стара реалізація відкриває модалку всім редакторам.")
     public void nonUpdaterSavesStructuralEditWithoutModal() {
         var context = arrange("Hint-owner-save", true);
-        login(UserRole.OWNER_1, false);
+        login(UserRole.PRIMARY_LOCATION_OWNER, false);
         var form = open(context.map()).fillInputAmount(0, amount(context.map()));
         form.saveAndWaitForConfirmationOrUpdate();
         form.attachScreenshot("TC-GP-HINT-UI-003 — save outcome");
@@ -164,11 +164,11 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-GP-HINT-UI-005")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Та сама invalid decomposition; OWNER_1 без global-plan::update не бачить ! у Виробничих планах. Форма техкарти і sidebar завантажені справжньою сесією.")
+    @Description("Та сама invalid decomposition; Керівник створеної локації без global-plan::update не бачить ! у Виробничих планах. Форма техкарти і sidebar завантажені справжньою сесією.")
     public void nonUpdaterDoesNotSeeExclamation() {
         var context = arrange("Hint-owner-badge", true);
         var updated = mutate(context.map());
-        login(UserRole.OWNER_1, false);
+        login(UserRole.PRIMARY_LOCATION_OWNER, false);
         open(updated);
         new AppSidebarPage(page).waitForSidebarLoaded();
         var hints = new GlobalPlanHintsPage(page);

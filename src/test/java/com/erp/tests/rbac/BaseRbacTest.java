@@ -19,10 +19,8 @@ import io.restassured.specification.RequestSpecification;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 public class BaseRbacTest extends BaseTest {
@@ -46,44 +44,13 @@ public class BaseRbacTest extends BaseTest {
         this.rbacFixture = new RbacFixture(testContext, apiExecutor);
     }
 
-    // Кеш сесій для кожної ролі (щоб не логінитись кожен раз)
-    protected Map<UserRole, Map<String, String>> roleSessionCache = new ConcurrentHashMap<>();
-
     /**
-     * Отримує session cookies для вказаної ролі (з кешу або логінитись)
+     * Use the executor's session for the generated actor bound to the role.
      */
     @Step("Get session for role: {role}")
     protected Map<String, String> getSessionForRole(UserRole role) {
-        if (role == UserRole.ANONYMOUS) {
-            return new HashMap<>(); // Повертаємо порожню мапу кук
-        }
-
-
-        return roleSessionCache.computeIfAbsent(role, r -> {
-            log.info("🔐 Getting session for role: {}", role);
-            try {
-                Map<String, String> cookies = authService.getSessionForUser(
-                        role.getUsername(),
-                        role.getPassword()
-                );
-                log.debug("✅ Session obtained for role: {}", role);
-                return cookies;
-            } catch (Exception e) {
-                log.error("❌ Failed to get session for role: {}", role, e);
-                throw new RuntimeException("Failed to authenticate as " + role, e);
-            }
-        });
+        return apiExecutor.sessionCookies(role);
     }
-
-    /**
-     * Отримує тільки JSESSIONID для вказаної ролі
-     */
-    protected String getJSessionIdForRole(UserRole role) {
-        Map<String, String> cookies = getSessionForRole(role);
-        return cookies.get("JSESSIONID");
-    }
-
-    // У класі BaseRbacTest
 
     /**
      * Виконує HTTP запит з певною роллю, автоматично підставляючи ID з контексту
@@ -113,9 +80,9 @@ public class BaseRbacTest extends BaseTest {
             }
 
             if (definition.getPathVariablesCount() > 1) {
-                Object storageId = testContext.get(ContextKey.OWNER_1_STORAGE_ID);
+                Object storageId = testContext.get(ContextKey.PRIMARY_TEST_LOCATION_ID);
                 if (storageId == null) {
-                    storageId = com.erp.utils.config.ConfigProvider.getOwner1StorageId();
+                    storageId = com.erp.utils.config.ConfigProvider.getPrimaryTestLocationId();
                 }
                 finalPath = definition.getPath(id, storageId);
             } else {
@@ -131,7 +98,7 @@ public class BaseRbacTest extends BaseTest {
         Response response = executeRbacRequest(definition, finalPath, role, requestBody);
         if (SessionUnauthorizedRetry.shouldRelogin(role, response.statusCode())) {
             log.warn("⚠️ RBAC {} returned 401 — re-login and retry once", role);
-            evictRoleSession(role);
+            apiExecutor.evictSessionForRole(role);
             response = executeRbacRequest(definition, finalPath, role, requestBody);
         }
 
@@ -153,16 +120,6 @@ public class BaseRbacTest extends BaseTest {
             requestSpec.body(requestBody);
         }
         return requestSpec.request(definition.getHttpMethod(), finalPath);
-    }
-
-    private void evictRoleSession(UserRole role) {
-        roleSessionCache.remove(role);
-        if (role != UserRole.ANONYMOUS) {
-            authService.invalidateSession(role.getUsername(), role.getPassword());
-        }
-        if (apiExecutor != null) {
-            apiExecutor.evictSessionForRole(role);
-        }
     }
 
     private Response executeMultipartJsonRequest(ApiEndpointDefinition definition,
@@ -190,38 +147,4 @@ public class BaseRbacTest extends BaseTest {
         }
     }
 
-    /**
-     * Очищує кеш сесій (використовувати після logout тестів)
-     */
-    @Step("Clear session cache")
-    protected void clearSessionCache() {
-        log.info("🗑️ Clearing role session cache");
-        roleSessionCache.clear();
-        authService.clearSessionCache();
-    }
-
-    /**
-     * Перевіряє, чи сесія для ролі ще активна
-     */
-    protected boolean isSessionValidForRole(UserRole role) {
-        Map<String, String> cookies = roleSessionCache.get(role);
-        if (cookies == null) {
-            return false;
-        }
-        return authService.isSessionValid(cookies);
-    }
-
-    /**
-     * Логує інформацію про всі закешовані сесії
-     */
-    protected void logSessionCacheInfo() {
-        log.info("📊 Session Cache Info:");
-        roleSessionCache.forEach((role, cookies) -> {
-            String jsessionId = cookies.get("JSESSIONID");
-            log.info("   {}: {} (valid: {})",
-                    role,
-                    jsessionId,
-                    authService.isSessionValid(cookies));
-        });
-    }
 }

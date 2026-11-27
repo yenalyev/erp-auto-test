@@ -32,14 +32,15 @@ public enum ContextKey {
     ORDER_GATHERING_STORAGE_ID("orderGatheringStorageId", Long.class),
     ORDER_BOOKING_ID("orderBookingId", Long.class),
     NOTIFICATION_RECIPIENT_ID("notificationRecipientId", Integer.class),
+    NOTIFICATION_RECIPIENT_USER_ID("notificationRecipientUserId", String.class),
     SHARED_RESOURCE("sharedResource", ResourceResponse.class),
     SHARED_MEASUREMENT_UNIT_LIST("sharedAvailableMeasurementUnits", List.class),
     SHARED_AVAILABLE_RESOURCES("sharedAvailableResources", List.class),
     DYNAMIC_TECH_MAP ("dynamicTechnologicalMap", TechnologicalMapResponse.class),
     DYNAMIC_TECH_MAP_NEW_NAME ("dynamicTechnologicalMapNewName", String.class),
     DYNAMIC_TECH_MAP_ID("dynamicTechnologicalMapId", Long.class),
-    OWNER_1_STORAGE_ID("owner_1_storageId", Long.class),
-    OWNER_2_STORAGE_ID("owner_2_storageId", Long.class),
+    PRIMARY_TEST_LOCATION_ID("owner_1_storageId", Long.class),
+    SECONDARY_TEST_LOCATION_ID("owner_2_storageId", Long.class),
     OWNER_INCORRECT_STORAGE_ID("owner_incorrect_storageId", Long.class),
     DYNAMIC_PRODUCTIONS("dynamic_productions", List.class),
     PRODUCTION_TECH_MAP("productionTechMap", TechnologicalMapResponse.class),
@@ -81,7 +82,7 @@ public enum ContextKey {
     DEFECT_RESOURCE_ID("defectResourceId", Long.class),
     DEFECT_PRODUCTION_PROCESS_ID("defectProductionProcessId", Long.class),
     DEFECT_RELOCATION_ID("defectRelocationId", Long.class),
-    /** Екіпаж (CREW storage) у області видимості CREWS для OWNER_1. */
+    /** Екіпаж (CREW storage) у області видимості CREWS для PRIMARY_LOCATION_OWNER. */
     CREW_STORAGE_ID("crewStorageId", Long.class),
     /** Батьківський UNIT екіпажу (для crew-names RBAC / fixtures). */
     CREW_PARENT_UNIT_ID("crewParentUnitId", Long.class),

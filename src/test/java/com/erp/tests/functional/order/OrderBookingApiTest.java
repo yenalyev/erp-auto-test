@@ -60,8 +60,8 @@ public class OrderBookingApiTest extends OrderApiTestBase {
     @Description("Для ресурсу з дробовими залишками на двох складах після бронювання "
             + "аркуш «По складах» показує загальний залишок, суму броні та залишок кожного складу числами.")
     public void inventoryExportShowsFractionalStockAndBookingByStorage() throws IOException {
-        pinGatheringOnHand(7.5);
         OrderResponse order = prepareManagedInProgress(1.25);
+        resetGatheringOnHandKeepingOrders(7.5);
         inventoryFixture.resetResourceStock(requesterStorageId, resourceId, 2.5, MANAGER);
         BookingResponse booking = orderFixture.book(
                 MANAGER, order.getId(), requesterStorageId, resourceId, 1.25);
@@ -126,7 +126,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
     @Description("""
             Admin POST /relocations/send + orderId: A рівно qty лінії. \
             Заявка Виконано вже на send; relocation CREATED; зі збору списано. \
-            3bat PUT /relocations/{id}/resolve FINISHED («Прийняти») — залишок на підрозділі.""")
+            requester PUT /relocations/{id}/resolve FINISHED («Прийняти») — залишок на підрозділі.""")
     public void testHappyPathBookingAndShip() {
         double qty = DEFAULT_ORDER_QTY;
         Set<Long> tracked = trackedResource();
@@ -142,7 +142,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringBefore = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО send");
         ProductionStockAssertions.StockSnapshot requesterBefore = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ДО send");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ДО send");
 
         RelocationResponse shipment = orderFixture.shipOrder(
                 MANAGER, order.getId(), gatheringStorageId, requesterStorageId, resourceId, qty);
@@ -156,12 +156,12 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringAfterSend = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ send");
         ProductionStockAssertions.StockSnapshot requesterAfterSend = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ send до Прийняти");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ send до Прийняти");
         RelocationStockAssertions.assertDebitedFromSender(
                 gatheringBefore, gatheringAfterSend, gatheringStorageId, resourceId, qty, "send: збір");
         RelocationStockAssertions.assertUnchanged(
                 requesterBefore, requesterAfterSend, requesterStorageId, resourceId,
-                "send: на 3bat ще немає — чекаємо Прийняти");
+                "send: на requester ще немає — чекаємо Прийняти");
 
         RelocationResponse received = relocationFixture.resolve(
                 REQUESTER, shipment.getId(), requesterStorageId, RelocationState.FINISHED);
@@ -169,7 +169,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         assertThat(orderFixture.getById(REQUESTER, order.getId()).getState()).isEqualTo(OrderState.DONE);
 
         ProductionStockAssertions.StockSnapshot requesterAfterReceive = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ Прийняти");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ Прийняти");
         RelocationStockAssertions.assertStockDelta(
                 requesterBefore, requesterAfterReceive, requesterStorageId,
                 Map.of(resourceId, qty),
@@ -505,7 +505,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringBefore = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО partial send");
         ProductionStockAssertions.StockSnapshot requesterBefore = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ДО partial send");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ДО partial send");
 
         RelocationOutputRequest partialSend = OrderDataFactory.buildShipRequest(
                 order.getId(), gatheringStorageId, requesterStorageId, resourceId, partialQty);
@@ -528,7 +528,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringAfter = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ partial send");
         ProductionStockAssertions.StockSnapshot requesterAfter = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ partial send");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ partial send");
         Map<Long, Double> gatheringDelta = new LinkedHashMap<>();
         gatheringDelta.put(resourceId, -partialQty);
         Map<Long, Double> requesterDelta = new LinkedHashMap<>();
@@ -542,7 +542,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
                 "partial send: списання фактично відправленої кількості");
         RelocationStockAssertions.assertStockDelta(
                 requesterBefore, requesterAfter, requesterStorageId, requesterDelta,
-                "partial send: на 3bat ще немає — чекаємо Прийняти");
+                "partial send: на requester ще немає — чекаємо Прийняти");
     }
 
     @Test(priority = 42)
@@ -552,9 +552,9 @@ public class OrderBookingApiTest extends OrderApiTestBase {
     @Description("""
             Admin POST /relocations/send + orderId з підставленими локаціями. \
             UI на видачі за заявкою блокує from/to; цей тест б’є API: \
-            з 3bat на 3bat і з tyolki на tyolki. Очікування: 400 з текстами \
+            з requester на requester і з gatherer на gatherer. Очікування: 400 з текстами \
             «локації збору» / «локації-замовнику», заявка «Готово до доставки», бронь ACTIVE, \
-            залишки на зборі й на 3bat без змін.""")
+            залишки на зборі й на requester без змін.""")
     public void testShipWrongSenderOrRecipientReturns400() {
         Set<Long> tracked = trackedResource();
         OrderResponse order = prepareManagedInProgress();
@@ -563,7 +563,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringBefore = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО wrong from/to");
         ProductionStockAssertions.StockSnapshot requesterBefore = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ДО wrong from/to");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ДО wrong from/to");
 
         RelocationOutputRequest wrongSender = OrderDataFactory.buildShipRequest(
                 order.getId(), requesterStorageId, requesterStorageId, resourceId, DEFAULT_ORDER_QTY);
@@ -597,13 +597,13 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringAfter = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ wrong from/to");
         ProductionStockAssertions.StockSnapshot requesterAfter = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ wrong from/to");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ wrong from/to");
         RelocationStockAssertions.assertUnchanged(
                 gatheringBefore, gatheringAfter, gatheringStorageId, resourceId,
                 "wrong from/to: збір без змін");
         RelocationStockAssertions.assertUnchanged(
                 requesterBefore, requesterAfter, requesterStorageId, resourceId,
-                "wrong from/to: 3bat без змін");
+                "wrong from/to: requester без змін");
     }
 
     @Test(priority = 43)
@@ -613,7 +613,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
     @Description("""
             Admin POST /relocations/send + orderId: A більше qty лінії + extra B. \
             Заявка Виконано вже на send; relocation CREATED; зі збору списано. \
-            3bat PUT /relocations/{id}/resolve FINISHED («Прийняти» на /relocations) — \
+            requester PUT /relocations/{id}/resolve FINISHED («Прийняти» на /relocations) — \
             залишок з’являється на підрозділі. Сусідній C без дельти.""")
     public void testShipOvershipAndExtraResourceAllowed() {
         if (sharedResources == null || sharedResources.size() < 3) {
@@ -634,7 +634,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringBefore = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО send");
         ProductionStockAssertions.StockSnapshot requesterBefore = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ДО send");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ДО send");
 
         Map<Long, Double> shipItems = new LinkedHashMap<>();
         shipItems.put(resourceId, overshipQty);
@@ -654,7 +654,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringAfterSend = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ send");
         ProductionStockAssertions.StockSnapshot requesterAfterSend = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ send до Прийняти");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ send до Прийняти");
         RelocationStockAssertions.assertStockDelta(
                 gatheringBefore, gatheringAfterSend, gatheringStorageId,
                 Map.of(resourceId, -overshipQty, extraResourceId, -extraQty, siblingResourceId, 0.0),
@@ -662,7 +662,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         RelocationStockAssertions.assertStockDelta(
                 requesterBefore, requesterAfterSend, requesterStorageId,
                 Map.of(resourceId, 0.0, extraResourceId, 0.0, siblingResourceId, 0.0),
-                "send: на 3bat ще немає — чекаємо Прийняти");
+                "send: на requester ще немає — чекаємо Прийняти");
 
         RelocationResponse received = relocationFixture.resolve(
                 REQUESTER, shipment.getId(), requesterStorageId, RelocationState.FINISHED);
@@ -670,7 +670,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         assertThat(orderFixture.getById(REQUESTER, order.getId()).getState()).isEqualTo(OrderState.DONE);
 
         ProductionStockAssertions.StockSnapshot requesterAfterReceive = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ Прийняти");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ Прийняти");
         RelocationStockAssertions.assertStockDelta(
                 requesterBefore, requesterAfterReceive, requesterStorageId,
                 Map.of(resourceId, overshipQty, extraResourceId, extraQty, siblingResourceId, 0.0),
@@ -685,7 +685,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
             Admin POST /relocations/send + orderId: A покриває заявку + extra B без залишку на зборі. \
             UI B без стоку в списку немає; цей тест б’є API без batches. \
             fulfill() встигає DONE, apply() падає, транзакція відкочує. \
-            Очікування: 400, заявка «Готово до доставки», бронь ACTIVE, збір і 3bat без змін.""")
+            Очікування: 400, заявка «Готово до доставки», бронь ACTIVE, збір і requester без змін.""")
     public void testShipFailsAfterFulfillLeavesOrderOpen() {
         if (sharedResources == null || sharedResources.size() < 2) {
             throw new SkipException(
@@ -702,7 +702,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringBefore = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО failed ship");
         ProductionStockAssertions.StockSnapshot requesterBefore = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ДО failed ship");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ДО failed ship");
 
         Map<Long, Double> shipItems = new LinkedHashMap<>();
         shipItems.put(resourceId, DEFAULT_ORDER_QTY);
@@ -716,7 +716,7 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         ProductionStockAssertions.StockSnapshot gatheringAfter = RelocationStockAssertions.capture(
                 apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ failed ship");
         ProductionStockAssertions.StockSnapshot requesterAfter = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ failed ship");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ failed ship");
         RelocationStockAssertions.assertUnchanged(
                 gatheringBefore, gatheringAfter, gatheringStorageId, resourceId,
                 "rollback: замовлений ресурс на зборі");
@@ -725,10 +725,10 @@ public class OrderBookingApiTest extends OrderApiTestBase {
                 "rollback: зайвий ресурс на зборі");
         RelocationStockAssertions.assertUnchanged(
                 requesterBefore, requesterAfter, requesterStorageId, resourceId,
-                "rollback: 3bat A без змін");
+                "rollback: requester A без змін");
         RelocationStockAssertions.assertUnchanged(
                 requesterBefore, requesterAfter, requesterStorageId, extraResourceId,
-                "rollback: 3bat B без змін");
+                "rollback: requester B без змін");
     }
 
     @Test(priority = 45)
@@ -736,9 +736,9 @@ public class OrderBookingApiTest extends OrderApiTestBase {
     @Story("Fulfill RBAC")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            alkatras GET заявки 3bat → 403/404. 3bat POST send+orderId без relocation::create \
+            alkatras GET заявки requester → 403/404. requester POST send+orderId без relocation::create \
             на локації збору → 403: \
-            заявка «Готово до доставки», бронь ACTIVE, збір і 3bat без дельти. \
+            заявка «Готово до доставки», бронь ACTIVE, збір і requester без дельти. \
             Admin send → Виконано, relocation.orderId проставлений.""")
     public void testFulfillDeniedForUnitOwnerAllowedForAdmin() {
         Set<Long> tracked = trackedResource();
@@ -750,9 +750,9 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         assertThat(outsiderGet.statusCode()).isIn(403, 404);
 
         ProductionStockAssertions.StockSnapshot gatheringBefore = RelocationStockAssertions.capture(
-                apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО 3bat ship");
+                apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ДО requester ship");
         ProductionStockAssertions.StockSnapshot requesterBefore = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ДО 3bat ship");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ДО requester ship");
 
         RelocationOutputRequest ship = OrderDataFactory.buildShipRequest(
                 order.getId(), gatheringStorageId, requesterStorageId, resourceId, DEFAULT_ORDER_QTY);
@@ -762,15 +762,15 @@ public class OrderBookingApiTest extends OrderApiTestBase {
         assertOrderStillOpenWithActiveBooking(order.getId());
 
         ProductionStockAssertions.StockSnapshot afterDeniedGathering = RelocationStockAssertions.capture(
-                apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ 3bat 403");
+                apiExecutor, gatheringStorageId, MANAGER, tracked, "gathering ПІСЛЯ requester 403");
         ProductionStockAssertions.StockSnapshot afterDeniedRequester = RelocationStockAssertions.capture(
-                apiExecutor, requesterStorageId, MANAGER, tracked, "3bat ПІСЛЯ 3bat 403");
+                apiExecutor, requesterStorageId, MANAGER, tracked, "requester ПІСЛЯ requester 403");
         RelocationStockAssertions.assertUnchanged(
                 gatheringBefore, afterDeniedGathering, gatheringStorageId, resourceId,
-                "3bat без manage не списав збір");
+                "requester без manage не списав збір");
         RelocationStockAssertions.assertUnchanged(
                 requesterBefore, afterDeniedRequester, requesterStorageId, resourceId,
-                "3bat без manage не зарахував собі");
+                "requester без manage не зарахував собі");
 
         RelocationResponse shipment = orderFixture.shipOrder(
                 MANAGER, order.getId(), gatheringStorageId, requesterStorageId, resourceId, DEFAULT_ORDER_QTY);

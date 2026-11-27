@@ -126,7 +126,7 @@ public class ProductionHashtagUITest extends ProductionHashtagUITestBase {
                 production.getBatchNumber());
 
         ManufacturingItemResponse apiItem = productionFixture.getById(
-                UserRole.OWNER_1, production.getId(), storageId);
+                UserRole.PRIMARY_LOCATION_OWNER, production.getId(), storageId);
         ProductionHashtagUiVerification.assertNotesMatchApi(journal, apiItem);
 
         log.info("TC-UI-PROD-TAG-004 PASSED — batch={}, tag={}", production.getBatchNumber(), manualTag);

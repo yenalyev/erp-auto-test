@@ -11,6 +11,7 @@ import com.erp.enums.ProjectProductionState;
 import com.erp.enums.ProjectProductionType;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.ProductionFixture;
+import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ProjectProductionFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.ShiftFixture;
@@ -20,9 +21,7 @@ import com.erp.models.request.DefectRequest;
 import com.erp.models.request.ProjectProductionRequest;
 import com.erp.models.request.ProjectProductionStageRequest;
 import com.erp.models.request.RelocationInputRequest;
-import com.erp.models.request.RelocationItemBatchRequest;
 import com.erp.models.request.ResourceBatchSelectionRequest;
-import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.response.EquipmentCategoryResponse;
 import com.erp.models.response.DefectResponse;
 import com.erp.models.response.ResourceResponse;
@@ -30,6 +29,7 @@ import com.erp.models.response.ResourceUsageResponse;
 import com.erp.models.response.StorageItemBatchResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.pages.DefectFormPage;
+import com.erp.pages.NonSeriesOutputPage;
 import com.erp.pages.NonSeriesProductionFormPage;
 import com.erp.pages.ProductionCreateFormPage;
 import com.erp.pages.ProjectProductionFormPage;
@@ -80,11 +80,11 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    public void baseTestClassSetup() {
       super.baseTestClassSetup();
       this.storages = new StorageFixture(this.testContext, this.apiExecutor);
-      var storage = this.storages.createProductionStorage(ConfigProvider.getOwner1StorageId(), "ui-manual-batch-");
+      var storage = this.storages.createProductionStorage(ConfigProvider.getPrimaryTestLocationId(), "ui-manual-batch-");
       this.storageId = storage.getId();
       this.users = new UserFixture(this.testContext, this.apiExecutor);
       this.locationOwner = this.users.createBusinessActor(getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
-      this.apiExecutor.setSessionForRole(UserRole.OWNER_1, this.locationOwner.username(), this.locationOwner.password());
+      this.apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, this.locationOwner.username(), this.locationOwner.password());
       this.production = new ProductionFixture(this.testContext, this.apiExecutor);
       this.production.prepareContext(this.storageId);
       this.resources = new ResourceFixture(this.testContext, this.apiExecutor);
@@ -133,7 +133,7 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
          LoggerFactory.getLogger(this.getClass()).warn("Manual batch UI cleanup failed", e);
       } finally {
          if (this.apiExecutor != null) {
-            this.apiExecutor.evictSessionForRole(UserRole.OWNER_1);
+            this.apiExecutor.restoreDefaultSessionForRole(UserRole.PRIMARY_LOCATION_OWNER);
          }
          if (this.users != null) {
             this.users.deactivateTrackedUsers();
@@ -189,7 +189,7 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    @Story("Pick a raw batch in serial production UI")
    public void serialProductionPicksYoungerBatchInUiHappyPath() {
       String batchName = "ui-raw-" + String.valueOf(UUID.randomUUID());
-      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), this.storageId, this.inputId, (double)20.0F, batchName);
+      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), this.storageId, this.inputId, (double)20.0F, batchName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
       StorageItemBatchResponse batch = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, batchName).stream().filter((b) -> batchName.equals(b.getBatchNumber())).findFirst().orElseThrow();
       double before = batch.getAmount();
@@ -216,12 +216,12 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    @Story("Pick a raw batch in relocation UI")
    public void relocationPicksYoungerBatchInUiHappyPath() {
       String batchName = "ui-transfer-" + String.valueOf(UUID.randomUUID());
-      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), this.storageId, this.inputId, (double)20.0F, batchName);
+      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), this.storageId, this.inputId, (double)20.0F, batchName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
       StorageItemBatchResponse batch = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, batchName).stream().filter((b) -> batchName.equals(b.getBatchNumber())).findFirst().orElseThrow();
       double before = batch.getAmount();
       this.setSelection(this.inputId, true);
-      String recipientName = this.storages.getById(UserRole.ADMIN, ConfigProvider.getOwner1StorageId()).getName();
+      String recipientName = this.storages.getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId()).getName();
       this.page.navigate(ConfigProvider.getBaseUrl() + "/relocation/create-output");
       RelocationCreateOutputPage form = (new RelocationCreateOutputPage(this.page)).waitForLoaded();
       form.selectRecipientByLabel(recipientName).selectOutputResourceByName(this.inputName).fillOutputQuantity("3").waitForAvailableBatchChips(0).selectAvailableBatch(0, batchName).fillSelectedBatchAmount(batchName, "3").fillInvoiceIssuerDefaults().confirmSend();
@@ -237,7 +237,7 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    @Story("Pick a raw batch in warehouse defect UI")
    public void warehouseDefectPicksRawBatchInUiHappyPath() {
       String batchName = "ui-defect-" + String.valueOf(UUID.randomUUID());
-      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), this.storageId, this.inputId, (double)20.0F, batchName);
+      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), this.storageId, this.inputId, (double)20.0F, batchName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
       StorageItemBatchResponse batch = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, batchName).stream().filter((b) -> batchName.equals(b.getBatchNumber())).findFirst().orElseThrow();
       double before = batch.getAmount();
@@ -263,18 +263,33 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    @TestCaseId({"TC-MIB-UI-017"})
    @Story("Pick the existing unknown-origin batch in warehouse defect UI")
    public void warehouseDefectPicksUnknownBatchInUiHappyPath() {
-      BigDecimal amount = BigDecimal.TEN;
-      RelocationInputRequest receipt = ((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)((RelocationInputRequest.RelocationInputRequestBuilder)RelocationInputRequest.builder().senderId(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN))).recipientId(this.storageId)).date(LocalDate.now())).invoiceNumber("ui-unknown-" + String.valueOf(UUID.randomUUID())).items(List.of(ResourceUsageRequest.builder().resourceId(this.inputId).amount(amount).batches(List.of(RelocationItemBatchRequest.builder().amount(amount).isProduced(false).build())).build()))).build();
-      Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
-      StorageItemBatchResponse unknown = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, (String)null).stream().filter((batch) -> "Партія невідомого походження".equals(batch.getBatchNumber()) && batch.getAmount() > (double)0.0F).findFirst().orElseThrow();
+      StorageItemBatchResponse unknown = new RelocationFixture(this.testContext, this.apiExecutor)
+              .seedUnknownOriginBatch(this.storageId, this.inputId, 10.0);
       double before = unknown.getAmount();
       this.setSelection(this.inputId, true);
-      this.assertWarehouseDefectRawBatchPreconditions(unknown);
-      DefectFormPage form = (new DefectFormPage(this.page)).open().selectType("Склад").selectResourceByName(this.inputName).fillStorageBatchAmount(unknown.getBatchNumber(), "3");
-      form.attachScreenshot("TC-MIB-UI-017 — unknown storage batch selected");
-      form.submitAndWaitForList();
-      double after = ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, (String)null).stream().filter((batch) -> unknown.getBatchUuid().equals(batch.getBatchUuid())).findFirst().orElseThrow()).getAmount();
-      Assertions.assertThat(after).isCloseTo(before - (double)3.0F, Assertions.within(0.01));
+      Long defectId = null;
+      try {
+         this.assertWarehouseDefectRawBatchPreconditions(unknown);
+         DefectFormPage form = new DefectFormPage(this.page).open().selectType("Склад")
+                 .selectResourceByName(this.inputName).fillStorageBatchAmount(unknown.getBatchNumber(), "3");
+         form.attachScreenshot("TC-MIB-UI-017 — unknown storage batch selected");
+         var saved = form.createAndCapture();
+         Assertions.assertThat(saved.ok()).as(saved.text()).isTrue();
+         defectId = io.restassured.path.json.JsonPath.from(saved.text()).getLong("id");
+         this.page.waitForURL(url -> url.contains("/defects") && !url.contains("/create"));
+         Assertions.assertThat(this.inputBatchAmounts().get(unknown.getBatchUuid())).isEqualTo(before - 3.0);
+      } finally {
+         try {
+            if (defectId != null) {
+               var deleted = this.apiExecutor.execute(ApiEndpointDefinition.DEFECT_DELETE, UserRole.ADMIN,
+                       (Object) null, defectId, this.storageId);
+               Assertions.assertThat(deleted.statusCode()).as(deleted.asString()).isIn(200, 204);
+               Assertions.assertThat(this.inputBatchAmounts().get(unknown.getBatchUuid())).isEqualTo(before);
+            }
+         } finally {
+            this.setSelection(this.inputId, false);
+         }
+      }
    }
 
    @Test(
@@ -328,12 +343,15 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    @Story("Pick a raw batch in non-series production UI")
    public void nonSeriesProductionPicksRawBatchInUiHappyPath() {
       String batchName = "ui-nsp-" + String.valueOf(UUID.randomUUID());
-      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), this.storageId, this.inputId, (double)20.0F, batchName);
+      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), this.storageId, this.inputId, (double)20.0F, batchName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
       StorageItemBatchResponse batch = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, batchName).stream().filter((b) -> batchName.equals(b.getBatchNumber())).findFirst().orElseThrow();
       double before = batch.getAmount();
       this.setSelection(this.inputId, true);
-      NonSeriesProductionFormPage form = (new NonSeriesProductionFormPage(this.page)).openCreate().fillProductName("ui-nsp-product-" + String.valueOf(UUID.randomUUID())).setProductAmount(1).setWorkerQty(2).selectStatusInProgress().addResourceUsage(this.inputName, (double)2.0F).selectRawBatch(batch.getBatchUuid());
+      NonSeriesProductionFormPage form = new NonSeriesProductionFormPage(this.page).openCreate();
+      new NonSeriesOutputPage(this.page).select(com.erp.enums.NonSeriesProductKind.NONE);
+      form.fillProductName("ui-nsp-product-" + UUID.randomUUID()).setProductAmount(1).setWorkerQty(2)
+            .addResourceUsage(this.inputName, 2.0).selectRawBatch(batch.getBatchUuid());
       form.attachScreenshot("TC-MIB-UI-005 — nonseries raw batch selected");
       form.saveProduct();
       double after = ((StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, batchName).stream().filter((b) -> batch.getBatchUuid().equals(b.getBatchUuid())).findFirst().orElseThrow()).getAmount();
@@ -347,7 +365,7 @@ public class ManualInputBatchAccountingUiTest extends BaseUITest {
    @Story("Pick a raw batch for actual project stage usage in UI")
    public void projectStagePicksRawBatchInUiHappyPath() {
       String batchName = "ui-project-" + String.valueOf(UUID.randomUUID());
-      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(this.apiExecutor, UserRole.ADMIN), this.storageId, this.inputId, (double)20.0F, batchName);
+      RelocationInputRequest receipt = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(), this.storageId, this.inputId, (double)20.0F, batchName);
       Assertions.assertThat(this.apiExecutor.executeRelocationReceive(receipt, UserRole.ADMIN).statusCode()).isBetween(200, 299);
       StorageItemBatchResponse batch = (StorageItemBatchResponse)ProductionStockAssertions.queryBatches(this.apiExecutor, this.storageId, UserRole.ADMIN, this.inputId, false, batchName).stream().filter((b) -> batchName.equals(b.getBatchNumber())).findFirst().orElseThrow();
       double before = batch.getAmount();

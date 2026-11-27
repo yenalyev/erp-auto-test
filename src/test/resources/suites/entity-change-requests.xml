@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Entity change requests" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Resource and tech map request API">
+        <classes><class name="com.erp.tests.functional.change_request.EntityChangeRequestApiTest"/></classes>
+    </test>
+    <test name="Request comparison and decisions UI">
+        <classes>
+            <class name="com.erp.tests.ui.EntityChangeRequestUiTest"/>
+            <class name="com.erp.tests.ui.ResourceRequestRowUiTest"/>
+        </classes>
+    </test>
+</suite>

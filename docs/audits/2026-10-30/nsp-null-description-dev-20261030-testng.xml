@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="16" passed="16" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-30T13:09:18 EET" name="Non-Series Excel Export" finished-at="2026-10-30T13:15:33 EET" duration-ms="374374">
+    <groups>
+    </groups>
+    <test started-at="2026-10-30T13:09:18 EET" name="Excel API and UI" finished-at="2026-10-30T13:15:33 EET" duration-ms="374374">
+      <class name="com.erp.tests.ui.NonSeriesExcelExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:11:46 EET" name="baseTestClassSetup" finished-at="2026-10-30T13:11:46 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:11:46 EET" name="prepareExportData" finished-at="2026-10-30T13:12:00 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="13610" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:00 EET" name="testSetup" finished-at="2026-10-30T13:12:00 EET" duration-ms="139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCombinedChangedAndClearedFilters()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:00 EET" name="exportsCombinedChangedAndClearedFilters" finished-at="2026-10-30T13:12:09 EET" duration-ms="9480" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCombinedChangedAndClearedFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:09 EET" name="uiTestTeardown" finished-at="2026-10-30T13:12:09 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:09 EET" name="testTeardown" finished-at="2026-10-30T13:12:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:09 EET" name="testSetup" finished-at="2026-10-30T13:12:10 EET" duration-ms="132" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEachActiveFilter()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:10 EET" name="exportsEachActiveFilter" finished-at="2026-10-30T13:12:18 EET" duration-ms="8375" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEachActiveFilter -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:18 EET" name="testTeardown" finished-at="2026-10-30T13:12:18 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:18 EET" name="uiTestTeardown" finished-at="2026-10-30T13:12:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:18 EET" name="testSetup" finished-at="2026-10-30T13:12:18 EET" duration-ms="115" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEmptySelection()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:18 EET" name="exportsEmptySelection" finished-at="2026-10-30T13:12:23 EET" duration-ms="4850" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEmptySelection -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:23 EET" name="uiTestTeardown" finished-at="2026-10-30T13:12:23 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:23 EET" name="testTeardown" finished-at="2026-10-30T13:12:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:23 EET" name="testSetup" finished-at="2026-10-30T13:12:23 EET" duration-ms="116" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="downloadsQuantityAndDescriptionColumns()[pri:90, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:23 EET" name="downloadsQuantityAndDescriptionColumns" finished-at="2026-10-30T13:12:28 EET" duration-ms="4795" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- downloadsQuantityAndDescriptionColumns -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:28 EET" name="uiTestTeardown" finished-at="2026-10-30T13:12:28 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:28 EET" name="testTeardown" finished-at="2026-10-30T13:12:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:28 EET" name="testSetup" finished-at="2026-10-30T13:12:28 EET" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEveryPageFromSecondUiPage()[pri:100, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:28 EET" name="exportsEveryPageFromSecondUiPage" finished-at="2026-10-30T13:12:56 EET" duration-ms="27526" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEveryPageFromSecondUiPage -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:56 EET" name="uiTestTeardown" finished-at="2026-10-30T13:12:56 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:56 EET" name="testTeardown" finished-at="2026-10-30T13:12:56 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:12:56 EET" name="cleanupExportData" finished-at="2026-10-30T13:15:33 EET" duration-ms="156507" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@3c770db4]" started-at="2026-10-30T13:15:33 EET" name="classTeardown" finished-at="2026-10-30T13:15:33 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesExcelExportUiTest -->
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:13 EET" name="globalSetup" finished-at="2026-10-30T13:09:18 EET" duration-ms="5487" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:18 EET" name="baseTestClassSetup" finished-at="2026-10-30T13:09:18 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:18 EET" name="setupFunctionalContext" finished-at="2026-10-30T13:09:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:18 EET" name="prepareExportData" finished-at="2026-10-30T13:09:43 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="25133" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:43 EET" name="testSetup" finished-at="2026-10-30T13:09:43 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsAllPagesAndScopesLocationsWithoutMutations()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:44 EET" name="exportsAllPagesAndScopesLocationsWithoutMutations" finished-at="2026-10-30T13:09:57 EET" duration-ms="13765" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsAllPagesAndScopesLocationsWithoutMutations -->
+        <test-method signature="exportsDescriptionsIncludingEmptyValues()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:57 EET" name="exportsDescriptionsIncludingEmptyValues" finished-at="2026-10-30T13:09:58 EET" duration-ms="759" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsDescriptionsIncludingEmptyValues -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:57 EET" name="testTeardown" finished-at="2026-10-30T13:09:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:57 EET" name="testSetup" finished-at="2026-10-30T13:09:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:58 EET" name="testTeardown" finished-at="2026-10-30T13:09:58 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="exportsPerUnitQuantityColumn()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:58 EET" name="exportsPerUnitQuantityColumn" finished-at="2026-10-30T13:09:59 EET" duration-ms="644" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsPerUnitQuantityColumn -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:58 EET" name="testSetup" finished-at="2026-10-30T13:09:58 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:59 EET" name="testTeardown" finished-at="2026-10-30T13:09:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="exportsRecordsWithoutLegacyStatus()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:59 EET" name="exportsRecordsWithoutLegacyStatus" finished-at="2026-10-30T13:10:00 EET" duration-ms="1151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsRecordsWithoutLegacyStatus -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:09:59 EET" name="testSetup" finished-at="2026-10-30T13:09:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:00 EET" name="testTeardown" finished-at="2026-10-30T13:10:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="exportsUnfilteredSelectionAndWorkbookFields()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:00 EET" name="exportsUnfilteredSelectionAndWorkbookFields" finished-at="2026-10-30T13:10:01 EET" duration-ms="983" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsUnfilteredSelectionAndWorkbookFields -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:00 EET" name="testSetup" finished-at="2026-10-30T13:10:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:01 EET" name="testTeardown" finished-at="2026-10-30T13:10:01 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:01 EET" name="testSetup" finished-at="2026-10-30T13:10:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filtersByInclusiveDateRange()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:01 EET" name="filtersByInclusiveDateRange" finished-at="2026-10-30T13:10:06 EET" duration-ms="5387" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersByInclusiveDateRange -->
+        <test-method signature="filtersByProduct()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:06 EET" name="filtersByProduct" finished-at="2026-10-30T13:10:09 EET" duration-ms="3000" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersByProduct -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:06 EET" name="testTeardown" finished-at="2026-10-30T13:10:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:06 EET" name="testSetup" finished-at="2026-10-30T13:10:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="handlesNoMatchesAndChangedFilters()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:09 EET" name="handlesNoMatchesAndChangedFilters" finished-at="2026-10-30T13:10:14 EET" duration-ms="4962" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- handlesNoMatchesAndChangedFilters -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:09 EET" name="testSetup" finished-at="2026-10-30T13:10:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:09 EET" name="testTeardown" finished-at="2026-10-30T13:10:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:14 EET" name="testTeardown" finished-at="2026-10-30T13:10:14 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="intersectsAllFiltersAndKeepsAllMaterials()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:14 EET" name="intersectsAllFiltersAndKeepsAllMaterials" finished-at="2026-10-30T13:10:17 EET" duration-ms="3190" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- intersectsAllFiltersAndKeepsAllMaterials -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:14 EET" name="testSetup" finished-at="2026-10-30T13:10:14 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCalculatedTotalQuantity()[pri:50, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:17 EET" name="exportsCalculatedTotalQuantity" finished-at="2026-10-30T13:10:21 EET" duration-ms="3996" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCalculatedTotalQuantity -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:17 EET" name="testTeardown" finished-at="2026-10-30T13:10:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:17 EET" name="testSetup" finished-at="2026-10-30T13:10:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:21 EET" name="testTeardown" finished-at="2026-10-30T13:10:21 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:21 EET" name="testSetup" finished-at="2026-10-30T13:10:21 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="createsNullDescriptionAndExportsBlank()[pri:60, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:21 EET" name="createsNullDescriptionAndExportsBlank" finished-at="2026-10-30T13:10:27 EET" duration-ms="5143" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createsNullDescriptionAndExportsBlank -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:27 EET" name="testTeardown" finished-at="2026-10-30T13:10:27 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:10:27 EET" name="cleanupExportData" finished-at="2026-10-30T13:11:46 EET" duration-ms="79400" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:11:46 EET" name="classTeardown" finished-at="2026-10-30T13:11:46 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@1376883]" started-at="2026-10-30T13:15:33 EET" name="globalTeardown" finished-at="2026-10-30T13:15:33 EET" duration-ms="187" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest -->
+    </test> <!-- Excel API and UI -->
+  </suite> <!-- Non-Series Excel Export -->
+</testng-results>

@@ -70,7 +70,7 @@ public class TechnologicalMapHierarchyApiTest extends StorageApiTestBase {
             Arrange: isolated REGIONS owner bound to STORAGE parent P (not UNIT);
             sibling PRODUCTION parent P; each with A (grant), B (no grant) → C (grant); sibling X (grant).
             Maps on P/A/B/C/X.
-            Act: GET /technological-maps?storageIds=P as OWNER_2 for STORAGE and PRODUCTION; then leaf A.
+            Act: GET /technological-maps?storageIds=P as SECONDARY_LOCATION_OWNER for STORAGE and PRODUCTION; then leaf A.
             Assert: P → TM-P, TM-A, TM-B, TM-C (усе піддерево, включно з B без доступу), без TM-X
             і без карт іншої гілки. A → лише TM-A.
             """)
@@ -86,7 +86,7 @@ public class TechnologicalMapHierarchyApiTest extends StorageApiTestBase {
             TechnologicalMapHierarchyFixture.Branch branch,
             TechnologicalMapHierarchyFixture.Branch other) {
         Response parentList = hierarchyFixture.techMaps().listRaw(
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 TechnologicalMapListQuery.forStorage(branch.getParent().getId()).toBuilder()
                         .isActive(true)
                         .pageSize(100)
@@ -118,7 +118,7 @@ public class TechnologicalMapHierarchyApiTest extends StorageApiTestBase {
 
     private void assertLeafDoesNotExpand(TechnologicalMapHierarchyFixture.Branch branch) {
         Response leafList = hierarchyFixture.techMaps().listRaw(
-                UserRole.OWNER_2,
+                UserRole.SECONDARY_LOCATION_OWNER,
                 TechnologicalMapListQuery.forStorage(branch.getStorageA().getId()).toBuilder()
                         .isActive(true)
                         .pageSize(100)

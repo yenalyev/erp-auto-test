@@ -25,7 +25,7 @@ public class FaitaCrewSyncPositionUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Test
     public void writeOffJournalShowsJournalPositionColumn() {
-        injectRoleSession(UserRole.ADMIN, ConfigProvider.getOwner1StorageId());
+        injectRoleSession(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         page.navigate(ConfigProvider.getBaseUrl() + "/inventory-write-off");
         page.waitForTimeout(1000);
         assertThat(page.url()).as("write-off journal route must remain open")

@@ -35,10 +35,10 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
     private EquipmentFixture equipmentFixture;
     private RelocationFixture relocationFixture;
     private StorageFixture storageFixture;
-    private long owner1StorageId;
-    private long owner2StorageId;
-    private String owner1StorageName;
-    private String owner2StorageName;
+    private long primaryTestLocationId;
+    private long secondaryTestLocationId;
+    private String primaryTestLocationName;
+    private String secondaryTestLocationName;
     private String categoryName;
     private String supplierName;
 
@@ -52,14 +52,14 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
         equipmentFixture = new EquipmentFixture(testContext, apiExecutor);
         storageFixture = new StorageFixture(testContext, apiExecutor);
         equipmentFixture.prepareCategoryContext();
-        owner1StorageId = ConfigProvider.getOwner1StorageId();
-        owner2StorageId = ConfigProvider.getOwner2StorageId();
+        primaryTestLocationId = ConfigProvider.getPrimaryTestLocationId();
+        secondaryTestLocationId = ConfigProvider.getSecondaryTestLocationId();
         Long categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
         Long supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
         categoryName = equipmentFixture.resolveCategoryName(categoryId);
         supplierName = equipmentFixture.resolveSupplierName(supplierId);
-        owner1StorageName = storageFixture.getById(UserRole.ADMIN, owner1StorageId).getName();
-        owner2StorageName = storageFixture.getById(UserRole.ADMIN, owner2StorageId).getName();
+        primaryTestLocationName = storageFixture.getById(UserRole.ADMIN, primaryTestLocationId).getName();
+        secondaryTestLocationName = storageFixture.getById(UserRole.ADMIN, secondaryTestLocationId).getName();
     }
 
     @Test
@@ -72,7 +72,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
             """)
     public void unitHistoryShowsAddedOrReceivedAfterCreate() {
         String name = uniqueEquipmentName();
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
         EquipmentListPage list = Allure.step("UI: створити обладнання з постачальником", () ->
@@ -105,24 +105,24 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
             """)
     public void unitHistoryShowsSentAndReceivedAfterRelocation() {
         String name = uniqueEquipmentName();
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
-        Allure.step("UI: створити обладнання і передати Owner1→Owner2", () -> {
+        Allure.step("UI: створити обладнання і передати між створеними локаціями", () -> {
             createEquipmentViaUi(name);
             sendToOwner2(name);
         });
 
         Allure.parameter("equipmentName", name);
 
-        reopenWithSession(UserRole.OWNER_2, owner2StorageId);
+        reopenWithSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         Allure.step("UI: отримувач приймає видачу на «В дорозі»", () ->
                 new RelocationPage(page).open().openInTransitTab()
                         .acceptInTransitAsRecipient(name));
 
         EquipmentDetailDialog dialog = Allure.step("Відкрити діалог одиниці на складі отримувача", () ->
                 new EquipmentListPage(page)
-                        .openForStorage(owner2StorageId)
+                        .openForStorage(secondaryTestLocationId)
                         .openUnitDialog(name));
 
         Allure.step("Перевірити типи операцій у «Історія»", () -> {
@@ -150,13 +150,13 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
         String callSign = "ui-eq-hist-emp-" + (System.currentTimeMillis() % 1_000_000);
         String name = uniqueEquipmentName();
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
         Allure.step("UI: створити співробітника", () ->
                 new EmployeeListPage(page)
-                        .openForStorage(owner1StorageId)
-                        .createEmployee(callSign, owner1StorageName));
+                        .openForStorage(primaryTestLocationId)
+                        .createEmployee(callSign, primaryTestLocationName));
 
         Allure.step("UI: створити обладнання", () -> createEquipmentViaUi(name));
 
@@ -165,7 +165,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
         EquipmentDetailDialog dialog = Allure.step("Відкрити діалог і закріпити за співробітником", () -> {
             EquipmentDetailDialog opened = new EquipmentListPage(page)
-                    .openForStorage(owner1StorageId)
+                    .openForStorage(primaryTestLocationId)
                     .openUnitDialog(name);
             opened.assignTo(callSign);
             return opened;
@@ -195,13 +195,13 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
         String note = "ui-eq-hist-004-return";
         String name = uniqueEquipmentName();
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
         Allure.step("UI: створити співробітника і обладнання", () -> {
             new EmployeeListPage(page)
-                    .openForStorage(owner1StorageId)
-                    .createEmployee(callSign, owner1StorageName);
+                    .openForStorage(primaryTestLocationId)
+                    .createEmployee(callSign, primaryTestLocationName);
             createEquipmentViaUi(name);
         });
 
@@ -210,7 +210,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
         EquipmentDetailDialog dialog = Allure.step("UI: закріпити за співробітником і повернути", () -> {
             EquipmentDetailDialog opened = new EquipmentListPage(page)
-                    .openForStorage(owner1StorageId)
+                    .openForStorage(primaryTestLocationId)
                     .openUnitDialog(name);
             opened.assignTo(callSign);
             return opened.returnFromAssignee(note);
@@ -247,10 +247,10 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
         String marker = "ui-eq-unit-edit-" + (System.currentTimeMillis() % 1_000_000);
         String name = uniqueEquipmentName();
 
-        injectRoleSession(UserRole.OWNER_1, owner1StorageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
-        Allure.step("UI: створити обладнання і передати Owner1→Owner2", () -> {
+        Allure.step("UI: створити обладнання і передати між створеними локаціями", () -> {
             createEquipmentViaUi(name);
             sendToOwner2(name);
         });
@@ -260,7 +260,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
         Allure.step("UI: редагувати видачу на «В дорозі» — примітки з актуальним version", () -> {
             relocationFixture.waitUntilInTransitReadyForEditByEquipment(
-                    UserRole.OWNER_1, owner1StorageId, name);
+                    UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, name);
             RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
             RelocationUpdateOutputPage form = journal.clickEditSendInRow(name);
             form.attachScreenshot("TC-UI-EQ-HIST-005 — edit send form");
@@ -269,7 +269,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
         EquipmentDetailDialog dialog = Allure.step("Відкрити діалог одиниці (статус «В дорозі»)", () ->
                 new EquipmentListPage(page)
-                        .openForStorage(owner1StorageId)
+                        .openForStorage(primaryTestLocationId)
                         .includeStatus("В дорозі")
                         .openUnitDialog(name));
 
@@ -294,22 +294,22 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
             """)
     public void cancelledSendRemovesSentFromUnitHistory() {
         var equipment = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1StorageId, testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID));
+                UserRole.ADMIN, primaryTestLocationId, testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID));
         String name = equipment.getName();
         var relocation = equipmentFixture.sendEquipment(
-                UserRole.ADMIN, owner1StorageId, owner2StorageId, equipment.getId());
+                UserRole.ADMIN, primaryTestLocationId, secondaryTestLocationId, equipment.getId());
 
-        injectRoleSession(UserRole.ADMIN, owner1StorageId);
+        injectRoleSession(UserRole.ADMIN, primaryTestLocationId);
         page = browserContext.newPage();
 
         Allure.parameter("equipmentName", name);
 
         equipmentFixture.resolveEquipment(
-                UserRole.ADMIN, relocation.getId(), owner1StorageId, RelocationState.RETURNED);
+                UserRole.ADMIN, relocation.getId(), primaryTestLocationId, RelocationState.RETURNED);
 
         EquipmentDetailDialog dialog = Allure.step("Відкрити діалог одиниці на /equipment", () ->
                 new EquipmentListPage(page)
-                        .openForStorage(owner1StorageId)
+                        .openForStorage(primaryTestLocationId)
                         .openUnitDialog(name));
 
         Allure.step("Перевірити, що «Відправлено» немає, «Додано» є", () -> {
@@ -336,23 +336,23 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
             """)
     public void editSendDoesNotDuplicateSentInUnitHistory() {
         var equipment = equipmentFixture.createEquipmentOnStorage(
-                UserRole.ADMIN, owner1StorageId, testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID));
+                UserRole.ADMIN, primaryTestLocationId, testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID));
         String name = equipment.getName();
         var relocation = equipmentFixture.sendEquipment(
-                UserRole.ADMIN, owner1StorageId, owner2StorageId, equipment.getId());
+                UserRole.ADMIN, primaryTestLocationId, secondaryTestLocationId, equipment.getId());
 
-        injectRoleSession(UserRole.ADMIN, owner1StorageId);
+        injectRoleSession(UserRole.ADMIN, primaryTestLocationId);
         page = browserContext.newPage();
 
         Allure.parameter("equipmentName", name);
 
         EquipmentRelocationSendEditRequest edit = EquipmentRelocationSendEditRequest.builder()
-                .toStorageId(owner2StorageId)
+                .toStorageId(secondaryTestLocationId)
                 .equipmentIds(List.of(equipment.getId()))
                 .date(LocalDate.now())
                 .description("Змінений опис передавання")
                 .build();
-        equipmentFixture.editEquipmentSend(UserRole.ADMIN, relocation.getId(), owner1StorageId, edit);
+        equipmentFixture.editEquipmentSend(UserRole.ADMIN, relocation.getId(), primaryTestLocationId, edit);
         List<EquipmentHistoryResponse> beforeCancel = apiExecutor.execute(
                 ApiEndpointDefinition.EQUIPMENT_GET_UNIT_HISTORY, UserRole.ADMIN, null, equipment.getId())
                 .jsonPath().getList("$", EquipmentHistoryResponse.class);
@@ -360,11 +360,11 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
                 .as("Редагування не дублює відправлення в історії")
                 .isEqualTo(1);
         equipmentFixture.resolveEquipment(
-                UserRole.ADMIN, relocation.getId(), owner1StorageId, RelocationState.RETURNED);
+                UserRole.ADMIN, relocation.getId(), primaryTestLocationId, RelocationState.RETURNED);
 
         EquipmentDetailDialog dialog = Allure.step("Відкрити діалог одиниці на /equipment", () ->
                 new EquipmentListPage(page)
-                        .openForStorage(owner1StorageId)
+                        .openForStorage(primaryTestLocationId)
                         .openUnitDialog(name));
 
         Allure.step("Перевірити, що «Відправлено» не задубльоване", () -> {
@@ -382,7 +382,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
     private EquipmentListPage createEquipmentViaUi(String name) {
         return new EquipmentCreatePage(page)
-                .openForStorage(owner1StorageId)
+                .openForStorage(primaryTestLocationId)
                 .ensureSupplier(supplierName)
                 .fillItem(0, name, categoryName)
                 .submitAll(1);
@@ -390,9 +390,9 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
     private void sendToOwner2(String equipmentName) {
         new EquipmentListPage(page)
-                .openForStorage(owner1StorageId)
+                .openForStorage(primaryTestLocationId)
                 .selectGroupByName(equipmentName)
-                .sendSelectedTo(owner2StorageName);
+                .sendSelectedTo(secondaryTestLocationName);
     }
 
     private void reopenWithSession(UserRole role, long selectedStorageId) {

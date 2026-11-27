@@ -6,47 +6,47 @@ rules:
 
   # GET all resources
   - endpointName: "RESOURCE_GET_ALL"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати список всіх ресурсів: ADMIN, OWNER_1 - можуть, ANONYMOUS - ні"
+    description: "Отримати список всіх ресурсів: ADMIN, PRIMARY_LOCATION_OWNER - можуть, ANONYMOUS - ні"
 
   # POST create resource
   - endpointName: "RESOURCE_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE"
 
   # PUT update resource name
   - endpointName: "RESOURCE_UPDATE_NAME"
     contextKey: "SHARED_RESOURCE_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_NAME"
 
   # PUT update resource unit
   - endpointName: "RESOURCE_UPDATE_UNIT"
     contextKey: "SHARED_RESOURCE_ID"
     allowedRoles: [ ]
-    deniedRoles: [ ADMIN, OWNER_1, ANONYMOUS ]
+    deniedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_UNIT"
 
   # ========================================
   # MEASUREMENT UNIT ENDPOINTS
   # ========================================
   - endpointName: "MEASUREMENT_UNIT_GET_ALL"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати список всіх MEASUREMENT UNIT: ADMIN та OWNER_1 мають право, ANONYMOUS - ні"
+    description: "Отримати список всіх MEASUREMENT UNIT: ADMIN та PRIMARY_LOCATION_OWNER мають право, ANONYMOUS - ні"
 
 
   # POST create measurement unit
   - endpointName: "MEASUREMENT_UNIT_POST_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_MEASUREMENT_UNIT"
-    description: "Створити новий MEASUREMENT UNIT: тільки ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Створити новий MEASUREMENT UNIT: тільки ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
 
   # ========================================
@@ -54,225 +54,225 @@ rules:
   # ========================================
 
   - endpointName: "TECH_MAP_GET_ALL"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
 
   - endpointName: "TECH_MAP_GET_LIVE_GLOBAL_PLANS"
     contextKey: "DYNAMIC_TECH_MAP_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Актуальні глобальні плани техкарти: ADMIN та OWNER_1 з tech-map-list::read — так, ANONYMOUS — ні"
+    description: "Актуальні глобальні плани техкарти: ADMIN та PRIMARY_LOCATION_OWNER з tech-map-list::read — так, ANONYMOUS — ні"
 
   - endpointName: "TECH_MAP_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_TECH_MAP"
-    description: "Створити нову TECH_MAP: тільки ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Створити нову TECH_MAP: тільки ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "TECH_MAP_UPDATE_NAME"
     contextKey: "DYNAMIC_TECH_MAP_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_TECH_MAP_NAME"
-    description: "Змінити назву (name) TECH_MAP: тільки ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Змінити назву (name) TECH_MAP: тільки ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   # ========================================
   # STORAGE ENDPOINTS
   # ========================================
 
   - endpointName: "STORAGE_GET_ALL"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати всі Бізнес Юніти (STORAGES): ADMIN та OWNER_1 мають право, ANONYMOUS - ні"
+    description: "Отримати всі Бізнес Юніти (STORAGES): ADMIN та PRIMARY_LOCATION_OWNER мають право, ANONYMOUS - ні"
 
   - endpointName: "STORAGE_POST_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_STORAGE"
-    description: "Створити новий Бізнес Юніт (STORAGE): тільки ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Створити новий Бізнес Юніт (STORAGE): тільки ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "STORAGE_PUT_UPDATE"
     contextKey: "DYNAMIC_STORAGE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_STORAGE"
-    description: "Змінити NAME існучого Бізнес Юніта (STORAGE): тільки ADMIN має право. OWNER_1 (власник STORAGE_1), OWNER_2 та ANONYMOUS - ні"
+    description: "Змінити NAME існучого Бізнес Юніта (STORAGE): тільки ADMIN має право. PRIMARY_LOCATION_OWNER (власник STORAGE_1), SECONDARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "STORAGE_GET_BY_ID"
     contextKey: "DYNAMIC_STORAGE"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати локацію за id: ADMIN та OWNER_1 мають право, ANONYMOUS - ні"
+    description: "Отримати локацію за id: ADMIN та PRIMARY_LOCATION_OWNER мають право, ANONYMOUS - ні"
 
   - endpointName: "STORAGE_DELETE_DEACTIVATE"
     contextKey: "DYNAMIC_STORAGE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Архівувати (soft delete) локацію: тільки ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Архівувати (soft delete) локацію: тільки ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "STORAGE_PUT_UNARCHIVE"
     contextKey: "DYNAMIC_STORAGE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Розархівувати локацію: тільки ADMIN має право (глобальний business-unit::delete), OWNER_1 та ANONYMOUS - ні"
+    description: "Розархівувати локацію: тільки ADMIN має право (глобальний business-unit::delete), PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "STORAGE_REGION_GET_ALL"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Список областей видимості: ADMIN та OWNER_1 (business-unit-list::read)"
+    description: "Список областей видимості: ADMIN та PRIMARY_LOCATION_OWNER (business-unit-list::read)"
 
   - endpointName: "STORAGE_REGION_GET_BY_ID"
     contextKey: "STORAGE_REGION_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Деталі області видимості: ADMIN та OWNER_1"
+    description: "Деталі області видимості: ADMIN та PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_REGION_POST_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_REGION"
     description: "Створити область видимості: тільки ADMIN (business-unit::create)"
 
   - endpointName: "STORAGE_REGION_PUT_UPDATE"
     contextKey: "STORAGE_REGION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_REGION"
     description: "Оновити область видимості: тільки ADMIN"
 
   - endpointName: "STORAGE_REGION_PUT_ADD_LOCATIONS"
     contextKey: "STORAGE_REGION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Додати локації до області видимості: тільки ADMIN"
 
   - endpointName: "STORAGE_REGION_GET_RESOURCES"
     contextKey: "STORAGE_REGION_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Список ресурсів області видимості: ADMIN та OWNER_1"
+    description: "Список ресурсів області видимості: ADMIN та PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_REGION_PUT_ADD_RESOURCES"
     contextKey: "STORAGE_REGION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Додати ресурси до області видимості: тільки ADMIN"
 
   - endpointName: "STORAGE_REGION_DELETE_RESOURCES"
     contextKey: "STORAGE_REGION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Прибрати ресурси з області видимості: тільки ADMIN"
 
   - endpointName: "STORAGE_REGION_DELETE"
     contextKey: "STORAGE_REGION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Видалити область видимості: тільки ADMIN"
 
   - endpointName: "STORAGE_GET_LOCATION_LINKS"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Перегляд links видимості для підрозділу: ADMIN та OWNER_1"
+    description: "Перегляд links видимості для підрозділу: ADMIN та PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_PUT_ADD_LOCATION_LINKS"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Ручний grant видимості локацій: тільки ADMIN"
 
   - endpointName: "STORAGE_GET_LOCATION_SUGGEST"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Підказки для прив'язки областей видимості: ADMIN та OWNER_1"
+    description: "Підказки для прив'язки областей видимості: ADMIN та PRIMARY_LOCATION_OWNER"
 
   # ========================================
   # STATISTIC ENDPOINTS
   # ========================================
 
   - endpointName: "STATISTIC_GET_PLAN"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати статистику плану по Бізнес Юніту який належить OWNER_1 (STORAGES): 
-    ADMIN та OWNER_1 мають право, ANONYMOUS - ні"
+    description: "Отримати статистику плану по Бізнес Юніту який належить PRIMARY_LOCATION_OWNER (STORAGES):
+    ADMIN та PRIMARY_LOCATION_OWNER мають право, ANONYMOUS - ні"
 
   - endpointName: "STATISTIC_GET_PLAN"
-    contextKey: "OWNER_2_STORAGE_ID"
+    contextKey: "SECONDARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Отримати статистику плану по Бізнес Юніту який належить OWNER_2 (STORAGES): 
-    ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Отримати статистику плану по Бізнес Юніту який належить SECONDARY_LOCATION_OWNER (STORAGES):
+    ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "STATISTIC_GET_PLAN"
     contextKey: "OWNER_INCORRECT_STORAGE_ID"
     allowedRoles: [ ]
-    deniedRoles: [ ADMIN, OWNER_1, ANONYMOUS ]
+    deniedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Отримати статистику плану по Бізнес Юніту з невалідним ід (немає такого бізнес юніту)
-     (STORAGES): ніхто не отримує доступ ні ADMIN ні OWNER_1 ні ANONYMOUS"
+     (STORAGES): ніхто не отримує доступ ні ADMIN ні PRIMARY_LOCATION_OWNER ні ANONYMOUS"
 
   # ========================================
   # PLAN ENDPOINTS
   # ========================================
 
   - endpointName: "PLAN_GET_ALL"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Подивитися всі плани по виробництву Бізнес Юніту який належить OWNER_1: 
-    ADMIN та OWNER_1 мають право, OWNER_2 та ANONYMOUS - ні"
+    description: "Подивитися всі плани по виробництву Бізнес Юніту який належить PRIMARY_LOCATION_OWNER:
+    ADMIN та PRIMARY_LOCATION_OWNER мають право, SECONDARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "PLAN_GET_ALL_ADMIN"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Подивитися всі плани по всіх локаціях (режим «Всі локації» на /plans): тільки ADMIN"
 
   - endpointName: "PLAN_POST_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_PLAN"
-    description: "Створити новий план виробництва по Бізнес Юніту який належить OWNER_1: 
-    ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Створити новий план виробництва по Бізнес Юніту який належить PRIMARY_LOCATION_OWNER:
+    ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "PLAN_PUT_UPDATE"
-    contextKey: "OWNER_1_STORAGE_ID"
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_PLAN"
-    description: "Змінити дату плану виробництва по Бізнес Юніту який належить OWNER_1 (STORAGES): 
-    ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Змінити дату плану виробництва по Бізнес Юніту який належить PRIMARY_LOCATION_OWNER (STORAGES):
+    ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "PLAN_GET_BY_ID"
     contextKey: "DYNAMIC_PLAN_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Отримати план виробництва за id для OWNER_1 storage: ADMIN та OWNER_1 — так, OWNER_2 та ANONYMOUS — ні"
+    description: "Отримати план виробництва за id для PRIMARY_LOCATION_OWNER storage: ADMIN та PRIMARY_LOCATION_OWNER — так, SECONDARY_LOCATION_OWNER та ANONYMOUS — ні"
 
   - endpointName: "PLAN_DELETE"
     contextKey: "DYNAMIC_PLAN_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Видалити план виробництва: лише ADMIN"
 
@@ -282,54 +282,54 @@ rules:
 
   - endpointName: "GLOBAL_PLAN_GET_ALL"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Список глобальних планів: ADMIN — так, OWNER_* та ANONYMOUS — ні"
 
   - endpointName: "GLOBAL_PLAN_GET_BY_ID"
     contextKey: "GLOBAL_PLAN_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Отримати глобальний план за id: ADMIN — так"
 
   - endpointName: "GLOBAL_PLAN_POST_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_GLOBAL_PLAN"
     description: "Створити глобальний план: ADMIN — так"
 
   - endpointName: "GLOBAL_PLAN_PUT_UPDATE"
     contextKey: "GLOBAL_PLAN_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_GLOBAL_PLAN"
     description: "Оновити глобальний план: ADMIN — так"
 
   - endpointName: "GLOBAL_PLAN_DELETE"
     contextKey: "GLOBAL_PLAN_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Видалити глобальний план: ADMIN — так"
 
   - endpointName: "GLOBAL_PLAN_DECOMPOSE"
     contextKey: "GLOBAL_PLAN_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Декомпозиція глобального плану: ADMIN — так"
 
   - endpointName: "GLOBAL_PLAN_GENERATE"
     contextKey: "GLOBAL_PLAN_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Генерація планів по локаціях: ADMIN — так"
 
   - endpointName: "GLOBAL_PLAN_REQUIREMENTS_EXPORT"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Експорт потреб ресурсів: ADMIN — так"
 
@@ -339,92 +339,92 @@ rules:
   # ========================================
 
   - endpointName: "PRODUCTION_GET_ALL_BY_STORE_ID"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати весь журнал виробництва Бізнес Юніту який належить OWNER_1 (STORAGES): 
-    ADMIN та OWNER_1 мають право, ANONYMOUS - ні"
+    description: "Отримати весь журнал виробництва Бізнес Юніту який належить PRIMARY_LOCATION_OWNER (STORAGES):
+    ADMIN та PRIMARY_LOCATION_OWNER мають право, ANONYMOUS - ні"
 
   - endpointName: "PRODUCTION_GET_ALL_BY_STORE_ID"
-    contextKey: "OWNER_2_STORAGE_ID"
+    contextKey: "SECONDARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Отримати статистику плану по Бізнес Юніту який належить OWNER_2 (STORAGES): 
-    ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Отримати статистику плану по Бізнес Юніту який належить SECONDARY_LOCATION_OWNER (STORAGES):
+    ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "PRODUCTION_GET_ALL_BY_STORE_ID"
     contextKey: "OWNER_INCORRECT_STORAGE_ID"
     allowedRoles: [  ]
-    deniedRoles: [ ADMIN, OWNER_1, ANONYMOUS ]
+    deniedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Отримати статистику плану по Бізнес Юніту з невалідним ід (немає такого бізнес юніту)
-     (STORAGES): ніхто не отримує доступ ні ADMIN ні OWNER_1 ні ANONYMOUS"
+     (STORAGES): ніхто не отримує доступ ні ADMIN ні PRIMARY_LOCATION_OWNER ні ANONYMOUS"
 
   - endpointName: "PRODUCTION_POST_CREATE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_SIMPLE_PRODUCTION"
-    description: "Додати запис в журнал виробництва по Бізнес Юніту який належить OWNER_1 (STORAGES): 
-    має право тільки OWNER_1. ADMIN, OWNER_2, ANONYMOUS - не мають права"
+    description: "Додати запис в журнал виробництва по Бізнес Юніту який належить PRIMARY_LOCATION_OWNER (STORAGES):
+    має право тільки PRIMARY_LOCATION_OWNER. ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS - не мають права"
 
   - endpointName: "ASSEMBLY_READINESS_GET_BY_STORAGE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Готово до комплектації для storage OWNER_1: ADMIN та OWNER_1 — так, ANONYMOUS — ні"
+    description: "Готово до комплектації для storage PRIMARY_LOCATION_OWNER: ADMIN та PRIMARY_LOCATION_OWNER — так, ANONYMOUS — ні"
 
   - endpointName: "ASSEMBLY_READINESS_GET_BY_STORAGE"
-    contextKey: "OWNER_2_STORAGE_ID"
+    contextKey: "SECONDARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Готово до комплектації для storage OWNER_2: ADMIN — так, OWNER_1 — ні"
+    description: "Готово до комплектації для storage SECONDARY_LOCATION_OWNER: ADMIN — так, PRIMARY_LOCATION_OWNER — ні"
 
   - endpointName: "ASSEMBLY_READINESS_GET_BY_STORAGE"
     contextKey: "OWNER_INCORRECT_STORAGE_ID"
     allowedRoles: [  ]
-    deniedRoles: [ ADMIN, OWNER_1, ANONYMOUS ]
+    deniedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Готово до комплектації для невалідного storageId — доступ заборонено"
 
   - endpointName: "NON_SERIES_PRODUCTION_GET_ALL"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати журнал несерійного виробництва OWNER_1"
+    description: "Отримати журнал несерійного виробництва PRIMARY_LOCATION_OWNER"
 
   - endpointName: "NON_SERIES_PRODUCTION_GET_TOTAL"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
     description: "Отримати загальний об'єм несерійного виробництва з урахуванням фільтрів"
 
   - endpointName: "NON_SERIES_PRODUCTION_GET_BY_ID"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
     description: "Отримати запис несерійного виробництва за id з storageId query param"
 
   - endpointName: "NON_SERIES_PRODUCTION_POST_CREATE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_NON_SERIES_PRODUCTION"
-    description: "Створити запис несерійного виробництва OWNER_1 — тільки OWNER_1"
+    description: "Створити запис несерійного виробництва PRIMARY_LOCATION_OWNER — тільки PRIMARY_LOCATION_OWNER"
 
   - endpointName: "NON_SERIES_PRODUCTION_PUT_UPDATE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_NON_SERIES_PRODUCTION"
-    description: "Оновити запис несерійного виробництва OWNER_1 — тільки OWNER_1"
+    description: "Оновити запис несерійного виробництва PRIMARY_LOCATION_OWNER — тільки PRIMARY_LOCATION_OWNER"
 
   # ========================================
   # PROJECT PRODUCTION ENDPOINTS
@@ -434,131 +434,131 @@ rules:
   # ========================================
 
   - endpointName: "PROJECT_PRODUCTION_GET_PAGE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Журнал проєктного виробництва OWNER_1: ADMIN та OWNER_1 — так, ANONYMOUS — ні"
+    description: "Журнал проєктного виробництва PRIMARY_LOCATION_OWNER: ADMIN та PRIMARY_LOCATION_OWNER — так, ANONYMOUS — ні"
 
   - endpointName: "PROJECT_PRODUCTION_GET_BY_ID"
     contextKey: "PROJECT_PRODUCTION_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Проєктне виробництво за id (storageId OWNER_1): ADMIN та OWNER_1 — так, ANONYMOUS — ні"
+    description: "Проєктне виробництво за id (storageId PRIMARY_LOCATION_OWNER): ADMIN та PRIMARY_LOCATION_OWNER — так, ANONYMOUS — ні"
 
   - endpointName: "PROJECT_PRODUCTION_POST_CREATE"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_PROJECT_PRODUCTION"
-    description: "Створити проєктне виробництво OWNER_1 (multipart) — тільки OWNER_1"
+    description: "Створити проєктне виробництво PRIMARY_LOCATION_OWNER (multipart) — тільки PRIMARY_LOCATION_OWNER"
 
   - endpointName: "PROJECT_PRODUCTION_PUT_UPDATE"
     contextKey: "PROJECT_PRODUCTION_ID"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "UPDATE_PROJECT_PRODUCTION"
-    description: "Оновити проєктне виробництво OWNER_1 — тільки OWNER_1"
+    description: "Оновити проєктне виробництво PRIMARY_LOCATION_OWNER — тільки PRIMARY_LOCATION_OWNER"
 
   - endpointName: "PROJECT_PRODUCTION_TEMPLATE_GET_PAGE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Список шаблонів проєктного виробництва OWNER_1: ADMIN та OWNER_1 — так, ANONYMOUS — ні"
+    description: "Список шаблонів проєктного виробництва PRIMARY_LOCATION_OWNER: ADMIN та PRIMARY_LOCATION_OWNER — так, ANONYMOUS — ні"
 
   - endpointName: "PROJECT_PRODUCTION_TEMPLATE_POST_CREATE"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_PROJECT_PRODUCTION_TEMPLATE"
-    description: "Створити шаблон проєктного виробництва OWNER_1 — тільки OWNER_1"
+    description: "Створити шаблон проєктного виробництва PRIMARY_LOCATION_OWNER — тільки PRIMARY_LOCATION_OWNER"
 
   - endpointName: "PROJECT_PRODUCTION_EQUIPMENT_CATEGORIES_GET"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
     description: "Категорії обладнання для проєктного виробництва"
 
   - endpointName: "PROJECT_PRODUCTION_EQUIPMENT_MODELS_GET"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
     description: "Моделі обладнання для проєктного виробництва"
 
   - endpointName: "STORAGE_INVENTORY_GET"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Читання залишків складу OWNER_1"
+    description: "Читання залишків складу PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_INVENTORY_PUT"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ ANONYMOUS, OWNER_2 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ANONYMOUS, SECONDARY_LOCATION_OWNER ]
     bodyType: null
-    description: "Інвентаризація (оновлення залишків) складу OWNER_1"
+    description: "Інвентаризація (оновлення залишків) складу PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_INVENTORY_STATUS_PUT"
-    contextKey: "OWNER_1_STORAGE_ID"
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "OPEN_INVENTORY_SESSION"
     description: "Відкрити/закрити сесію інвентаризації — тільки ADMIN"
 
   - endpointName: "STORAGE_INVENTORY_STATUS_GET"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Читання статусу сесії інвентаризації складу OWNER_1"
+    description: "Читання статусу сесії інвентаризації складу PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_EQUIPMENT_INVENTORY_STATUS_PUT"
-    contextKey: "OWNER_1_STORAGE_ID"
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "OPEN_EQUIPMENT_INVENTORY_SESSION"
     description: "Відкрити/закрити сесію інвентаризації обладнання — тільки ADMIN"
 
   - endpointName: "STORAGE_EQUIPMENT_INVENTORY_STATUS_GET"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Читання статусу сесії інвентаризації обладнання складу OWNER_1"
+    description: "Читання статусу сесії інвентаризації обладнання складу PRIMARY_LOCATION_OWNER"
 
   - endpointName: "STORAGE_INVENTORY_GET"
     contextKey: "CREW_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "OWNER_1 читає inventory екіпажу зі своєї області CREWS"
+    description: "PRIMARY_LOCATION_OWNER читає inventory екіпажу зі своєї області CREWS"
 
   - endpointName: "STORAGE_GET_CREW_INVENTORY"
     contextKey: null
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Звіт залишків екіпажів — member області CREWS"
 
   - endpointName: "STORAGE_GET_CREW_UNITS"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Ієрархія підрозділів з екіпажами для member CREWS region"
 
   - endpointName: "STORAGE_GET_CREW_NAMES"
     contextKey: "CREW_PARENT_UNIT_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Список екіпажів під UNIT у CREWS region"
 
   - endpointName: "RELOCATION_GET_CREATION_OPTIONS"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "creation-options hasCrews для member / outsider storage"
 
@@ -567,79 +567,79 @@ rules:
   # ========================================
 
   - endpointName: "RELOCATION_GET_ALL_BY_STORE_ID"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Отримати переміщення по Бізнес Юніту який належить OWNER_1 (STORAGES): 
-    ADMIN та OWNER_1 мають право, ANONYMOUS - ні"
+    description: "Отримати переміщення по Бізнес Юніту який належить PRIMARY_LOCATION_OWNER (STORAGES):
+    ADMIN та PRIMARY_LOCATION_OWNER мають право, ANONYMOUS - ні"
 
   - endpointName: "RELOCATION_GET_ALL_BY_STORE_ID"
-    contextKey: "OWNER_2_STORAGE_ID"
+    contextKey: "SECONDARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Отримати переміщення по Бізнес Юніту який належить OWNER_2 (STORAGES): 
-    ADMIN має право, OWNER_1 та ANONYMOUS - ні"
+    description: "Отримати переміщення по Бізнес Юніту який належить SECONDARY_LOCATION_OWNER (STORAGES):
+    ADMIN має право, PRIMARY_LOCATION_OWNER та ANONYMOUS - ні"
 
   - endpointName: "RELOCATION_GET_ALL_BY_STORE_ID"
     contextKey: "OWNER_INCORRECT_STORAGE_ID"
     allowedRoles: [  ]
-    deniedRoles: [ ADMIN, OWNER_1, ANONYMOUS ]
+    deniedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Отримати переміщення по Бізнес Юніту з невалідним ід (немає такого бізнес юніту)
-     (STORAGES): ніхто не отримує доступ ні ADMIN ні OWNER_1 ні ANONYMOUS"
+     (STORAGES): ніхто не отримує доступ ні ADMIN ні PRIMARY_LOCATION_OWNER ні ANONYMOUS"
 
   - endpointName: "RELOCATION_POST_CREATE_BY_STORE_ID"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ ADMIN, OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_SIMPLE_RELOCATION"
     description: "Зробити переміщення з Бізнес Юніта 1 на Бізнес Юніт 2
-     (STORAGES): OWNER_1 має можлиівість створити. ADMIN, OWNER_2, ANONYMOUS - не можуть створити таке переміщення"
+     (STORAGES): PRIMARY_LOCATION_OWNER має можлиівість створити. ADMIN, SECONDARY_LOCATION_OWNER, ANONYMOUS - не можуть створити таке переміщення"
 
   - endpointName: "RELOCATION_GET_PAGE"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
-    description: "Список переміщень (paged) для OWNER_1 storage"
+    description: "Список переміщень (paged) для PRIMARY_LOCATION_OWNER storage"
 
   - endpointName: "RELOCATION_GET_PAGE"
-    contextKey: "OWNER_2_STORAGE_ID"
+    contextKey: "SECONDARY_TEST_LOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Список переміщень для OWNER_2 — лише ADMIN"
+    description: "Список переміщень для SECONDARY_LOCATION_OWNER — лише ADMIN"
 
   - endpointName: "RELOCATION_POST_SEND"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_SIMPLE_RELOCATION"
-    description: "POST /relocations/send від OWNER_1"
+    description: "POST /relocations/send від PRIMARY_LOCATION_OWNER"
 
   - endpointName: "RELOCATION_POST_RECEIVE"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "POST /relocations/receive (зовнішнє отримання)"
 
   - endpointName: "RELOCATION_PUT_UPDATE_RECEIVE"
     contextKey: "RELOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Редагування зовнішнього receive — лише ADMIN"
 
   - endpointName: "RELOCATION_PUT_UPDATE_SEND"
     contextKey: "RELOCATION_AUTO_FINISHED_SEND_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Редагування AUTO_FINISHED send — лише ADMIN"
 
   - endpointName: "RELOCATION_PUT_RESOLVE"
     contextKey: "RELOCATION_CREATED_ID"
-    allowedRoles: [ OWNER_1, OWNER_2, ADMIN ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ADMIN ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
     description: "Resolve CREATED relocation — recipient/sender owner або ADMIN"
@@ -647,22 +647,22 @@ rules:
   - endpointName: "RELOCATION_DELETE"
     contextKey: "RELOCATION_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Видалення relocation — лише ADMIN"
 
   - endpointName: "RELOCATION_GET_EXPORT"
-    contextKey: "OWNER_1_STORAGE_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    contextKey: "PRIMARY_TEST_LOCATION_ID"
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Експорт журналу переміщень у Excel"
 
   - endpointName: "EQUIPMENT_RELOCATION_POST_SEND"
-    allowedRoles: [ OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "POST /relocations/equipment/send від OWNER_1"
+    description: "POST /relocations/equipment/send від PRIMARY_LOCATION_OWNER"
 
   # ========================================
   # INCIDENT ENDPOINTS (надзвичайна подія) — BC-INC-40..42
@@ -671,21 +671,21 @@ rules:
 
   - endpointName: "INCIDENT_POST_CREATE"
     allowedRoles: [ ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "BC-INC-40: POST /incidents/relocations без incident::create / доступу — 403/401"
 
   - endpointName: "INCIDENT_GET_BY_RELOCATION"
     contextKey: "RELOCATION_WITH_INCIDENT_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "BC-INC-41: GET /incidents/relocations/{id} — view дозволено ADMIN/OWNER_1"
+    description: "BC-INC-41: GET /incidents/relocations/{id} — view дозволено ADMIN/PRIMARY_LOCATION_OWNER"
 
   - endpointName: "INCIDENT_DELETE_BY_RELOCATION"
     contextKey: "RELOCATION_WITH_INCIDENT_ID"
     allowedRoles: [ ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "BC-INC-42: DELETE /incidents/relocations/{id} без incident::delete — 403/401"
 
@@ -695,31 +695,37 @@ rules:
   # ========================================
 
   - endpointName: "DEFECT_POST_CREATE"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE_DEFECT"
-    description: "Створити запис про брак на складі OWNER_1: ADMIN та OWNER_1 — можуть, OWNER_2 і ANONYMOUS - ні"
+    description: "Створити запис про брак на складі PRIMARY_LOCATION_OWNER: ADMIN та PRIMARY_LOCATION_OWNER — можуть, SECONDARY_LOCATION_OWNER і ANONYMOUS - ні"
 
   - endpointName: "DEFECT_GET_BY_ID"
     contextKey: "DEFECT_ID"
-    allowedRoles: [ ADMIN, OWNER_1 ]
-    deniedRoles: [ OWNER_2, ANONYMOUS ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER ]
+    deniedRoles: [ SECONDARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Отримати запис про брак за id (storageId OWNER_1): ADMIN та OWNER_1 — можуть, OWNER_2 і ANONYMOUS - ні"
+    description: "Отримати запис про брак за id (storageId PRIMARY_LOCATION_OWNER): ADMIN та PRIMARY_LOCATION_OWNER — можуть, SECONDARY_LOCATION_OWNER і ANONYMOUS - ні"
 
   # ========================================
   # RESOURCE VIEWER ENDPOINTS
   # ========================================
 
+  - endpointName: "RESOURCE_VIEWER_RECEIVERS_GET"
+    allowedRoles: [ ADMIN, RESOURCE_VIEWER ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, ANONYMOUS ]
+    bodyType: null
+    description: "Дерево отримувачів: ADMIN і RESOURCE_VIEWER"
+
   - endpointName: "RESOURCE_VIEWER_RELOCATIONS_GET"
     allowedRoles: [ ADMIN, RESOURCE_VIEWER ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, ANONYMOUS ]
     bodyType: null
     description: "Журнал+sums resource-viewer: тільки ADMIN і глобальний RESOURCE_VIEWER"
 
   - endpointName: "RESOURCE_VIEWER_EXPORT"
     allowedRoles: [ ADMIN, RESOURCE_VIEWER ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, ANONYMOUS ]
     bodyType: null
     description: "Excel-експорт resource-viewer: тільки ADMIN і глобальний RESOURCE_VIEWER"
 
@@ -728,60 +734,60 @@ rules:
   # ========================================
 
   - endpointName: "USER_GET_ME"
-    allowedRoles: [ ADMIN, OWNER_1, OWNER_2, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER ]
+    allowedRoles: [ ADMIN, PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER ]
     deniedRoles: [ ANONYMOUS ]
     bodyType: null
     description: "Профіль поточного користувача — будь-який автентифікований; ANONYMOUS — 401"
 
   - endpointName: "USER_GET_PAGE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: null
     description: "Список користувачів Keycloak — лише ADMIN"
 
   - endpointName: "USER_GET_BY_ID"
     contextKey: "SHARED_USER_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: null
     description: "Отримати користувача за id — лише ADMIN"
 
   - endpointName: "USER_POST_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: "CREATE"
     description: "Створити користувача Keycloak — лише ADMIN"
 
   - endpointName: "USER_PUT_UPDATE"
     contextKey: "SHARED_USER_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: "UPDATE"
     description: "Оновити користувача Keycloak — лише ADMIN"
 
   - endpointName: "ACCESS_GET_CATALOG"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: null
     description: "Каталог canonical permissions — access manager або user viewer"
 
   - endpointName: "ACCESS_GET_ROLES"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: null
     description: "DB-backed access roles — access manager або user viewer"
 
   - endpointName: "ACCESS_GET_USER_GRANTS"
     contextKey: "SHARED_USER_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: null
     description: "Активні access grants користувача"
 
   - endpointName: "ACCESS_GET_USER_EFFECTIVE"
     contextKey: "SHARED_USER_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, OWNER_2, OWNER_3, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: null
     description: "Ефективні права користувача"
 
@@ -791,25 +797,25 @@ rules:
 
   - endpointName: "FAITA_RESOURCES_GET"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
-    description: "Список FAITA ресурсів (resource-reconciliation::read) — ADMIN; OWNER_1 та ANONYMOUS — ні"
+    description: "Список FAITA ресурсів (resource-reconciliation::read) — ADMIN; PRIMARY_LOCATION_OWNER та ANONYMOUS — ні"
 
   - endpointName: "FAITA_IMPLICIT_RESOURCES_PUT"
     contextKey: "FAITA_EXTERNAL_ID"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Збереження додаткових (implicit) ресурсів виробу (resource-reconciliation::create) — лише ADMIN"
 
   - endpointName: "RESOURCE_RECONCILIATION_GET_PAGE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: null
     description: "Сторінка зіставлень FLIGHT↔ERP (resource-reconciliation::read) — лише ADMIN"
 
   - endpointName: "RESOURCE_RECONCILIATION_CREATE"
     allowedRoles: [ ADMIN ]
-    deniedRoles: [ OWNER_1, ANONYMOUS ]
+    deniedRoles: [ PRIMARY_LOCATION_OWNER, ANONYMOUS ]
     bodyType: "CREATE"
     description: "Створення FLIGHT reconciliation (resource-reconciliation::create) — лише ADMIN"

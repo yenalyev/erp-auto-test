@@ -7,9 +7,11 @@ import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.fixtures.StorageFixture;
 import com.erp.models.request.ResourcePropertyRequest;
 import com.erp.models.request.ResourceRequest;
 import com.erp.models.response.ResourceResponse;
+import com.erp.models.response.StorageResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.config.ConfigProvider;
@@ -47,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class PlanAnalyticApiTest extends BaseFunctionalTest {
 
     private static final String[] METRIC_KEYS = {
-            "produced", "relocated", "used", "stockTotal", "stockInRoot"};
+            "produced", "relocated", "used", "usedPm", "usedSbs", "stockTotal", "stockInRoot"};
     private static final String SUPPLIER_MOU = "МОУ";
     private static final String SUPPLIER_OTHER = "Інші";
 
@@ -94,9 +96,9 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
         noSupplierResource = resourceFixture.createUniqueResource("PLAN-ANL-SUP-C-");
 
         supplierRelocationFixture = new RelocationFixture(testContext, apiExecutor);
-        long supplierStorageId = RelocationStockSeeder.resolveSupplierStorageId(apiExecutor, UserRole.ADMIN);
+        long supplierStorageId = RelocationStockSeeder.resolveSupplierStorageId();
         testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, supplierStorageId);
-        supplierStockStorageId = ConfigProvider.getOwner1StorageId();
+        supplierStockStorageId = ConfigProvider.getPrimaryTestLocationId();
         for (ResourceResponse resource : supplierResources()) {
             supplierRelocationFixture.createExternalReceive(
                     UserRole.ADMIN,
@@ -159,7 +161,7 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
             REQ-PLAN-ANL / AC-01.
             Клієнт шле resourceIds + fromDate/toDate.
             produced — виготовлення в дереві Цукрарні; relocated — видача з кореня назовні;
-            used — WRITE_OFF; stockTotal — скрізь по ПМ; stockInRoot — дерево Цукрарні.
+            used — FAITA PM + SBS, з окремими usedPm/usedSbs; stockTotal — скрізь по ПМ; stockInRoot — дерево Цукрарні.
 
             «Місяць» = попередній повний місяць; «3 місяці» = три повні місяці до нього включно.
             Накопичувані метрики за 3 місяці ≥ за 1 місяць; stockInRoot ≤ stockTotal.
@@ -257,46 +259,56 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
             REQ-PLAN-ANL / AC-02.
             Розгортання рядка на «Для плану» → GET /analytics/plan/stock/{resourceId}.
             insideRoot=true — склади дерева Цукрарні; false — інші локації ПМ.
-            Сума insideRoot = stockInRoot рядка; сума всіх amount = stockTotal (якщо рядок є).
+            Власний ресурс із залишками 3 в дереві та 5 за його межами.
+            Точні локації та мітки збігаються з даними підготовки. Рядок показує stockInRoot=3 і stockTotal=8.
             """)
     public void stockLocationsSplitTsukrarniaFromOtherPmStorages() {
-        Response stock = apiExecutor.execute(
-                ApiEndpointDefinition.PLAN_ANALYTIC_STOCK_GET, UserRole.ADMIN, String.valueOf(resourceId));
-        assertThat(stock.statusCode()).as("stock: %s", stock.asString()).isEqualTo(200);
-        SchemaRegistry.validateIfSuccess(stock, ApiEndpointDefinition.PLAN_ANALYTIC_STOCK_GET);
+        var storages = new StorageFixture(testContext, apiExecutor);
+        var resource = resourceFixture.createUniqueResource("plan-anl-stock-scope-");
+        List<StorageResponse> owned = new java.util.ArrayList<>();
+        try {
+            long rootId = ConfigProvider.getOrderAvailabilityRootStorageId();
+            assertThat(rootId).as("Корінь налаштованого дерева запасів").isPositive();
+            var inside = storages.createChildStorage(rootId, "plan-anl-stock-inside-");
+            owned.add(inside);
+            var outside = storages.createChildStorage(storages.resolveSupplierParent().getId(), "plan-anl-stock-outside-");
+            owned.add(outside);
+            supplierRelocationFixture.seedExactStock(inside.getId(), resource.getId(), 3.0, UserRole.ADMIN);
+            supplierRelocationFixture.seedExactStock(outside.getId(), resource.getId(), 5.0, UserRole.ADMIN);
 
-        List<Map<String, Object>> locations = stock.jsonPath().getList("$");
-        assertThat(locations).as("stock response is a list").isNotNull();
-        BigDecimal inRoot = BigDecimal.ZERO;
-        BigDecimal total = BigDecimal.ZERO;
-        for (Map<String, Object> location : locations) {
-            assertThat(location.get("storageId")).as("storageId").isNotNull();
-            assertThat(location.get("storageName")).as("storageName").isNotNull();
-            assertThat(location.get("insideRoot")).as("insideRoot").isInstanceOf(Boolean.class);
-            BigDecimal amount = toDecimal(location.get("amount"));
-            assertThat(amount).as("amount ≥ 0").isGreaterThanOrEqualTo(BigDecimal.ZERO);
-            total = total.add(amount);
-            if (Boolean.TRUE.equals(location.get("insideRoot"))) {
-                inRoot = inRoot.add(amount);
+            Response stock = apiExecutor.execute(
+                    ApiEndpointDefinition.PLAN_ANALYTIC_STOCK_GET, UserRole.ADMIN, String.valueOf(resource.getId()));
+            assertThat(stock.statusCode()).as("stock: %s", stock.asString()).isEqualTo(200);
+            SchemaRegistry.validateIfSuccess(stock, ApiEndpointDefinition.PLAN_ANALYTIC_STOCK_GET);
+            List<Map<String, Object>> locations = stock.jsonPath().getList("$");
+            assertThat(locations).hasSize(2);
+            assertPlanStockLocation(locations, inside, true, "3");
+            assertPlanStockLocation(locations, outside, false, "5");
+
+            Response rows = requestRows(resource.getId(), lastMonthFrom, lastMonthTo);
+            assertThat(rows.statusCode()).isEqualTo(200);
+            List<Map<String, Object>> content = rows.jsonPath().getList("content");
+            assertThat(content).singleElement().satisfies(row -> {
+                assertThat(toDecimal(row.get("stockInRoot"))).as("У дереві").isEqualByComparingTo("3");
+                assertThat(toDecimal(row.get("stockTotal"))).as("В усіх локаціях").isEqualByComparingTo("8");
+            });
+        } finally {
+            storages.deactivateTrackedStorages(UserRole.ADMIN);
+            for (var storage : owned) {
+                assertThat(storages.getById(UserRole.ADMIN, storage.getId()).getActive()).isFalse();
             }
+            assertThat(resourceFixture.deactivate(UserRole.ADMIN, resource.getId()).statusCode()).isIn(200, 204);
         }
+    }
 
-        Response rows = requestRows(resourceId, lastMonthFrom, lastMonthTo);
-        assertThat(rows.statusCode()).isEqualTo(200);
-        List<Map<String, Object>> content = rows.jsonPath().getList("content");
-        if (content == null || content.isEmpty()) {
-            assertThat(total)
-                    .as("без рядка rows залишок на складах теж 0 (фільтр amount<>0)")
-                    .isEqualByComparingTo(BigDecimal.ZERO);
-            return;
-        }
-        Map<String, Object> row = content.getFirst();
-        assertThat(inRoot)
-                .as("сума insideRoot = stockInRoot")
-                .isEqualByComparingTo(toDecimal(row.get("stockInRoot")));
-        assertThat(total)
-                .as("сума всіх amount = stockTotal")
-                .isEqualByComparingTo(toDecimal(row.get("stockTotal")));
+    private static void assertPlanStockLocation(List<Map<String, Object>> locations, StorageResponse expected,
+                                                boolean insideRoot, String amount) {
+        assertThat(locations).filteredOn(row -> ((Number) row.get("storageId")).longValue() == expected.getId())
+                .singleElement().satisfies(row -> {
+                    assertThat(row.get("storageName")).isEqualTo(expected.getName());
+                    assertThat(row.get("insideRoot")).isEqualTo(insideRoot);
+                    assertThat(toDecimal(row.get("amount"))).isEqualByComparingTo(amount);
+                });
     }
 
     @Test(priority = 40)

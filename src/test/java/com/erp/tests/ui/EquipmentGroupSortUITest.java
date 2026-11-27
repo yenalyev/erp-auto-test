@@ -41,7 +41,7 @@ public class EquipmentGroupSortUITest extends BaseUITest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         regionFixture = new StorageRegionFixture(testContext, apiExecutor);
         equipmentFixture.prepareCategoryContext();
-        long owner1Home = ConfigProvider.getOwner1StorageId();
+        long owner1Home = ConfigProvider.getPrimaryTestLocationId();
         storageId = storageFixture.createChildStorage(owner1Home, "ui-eq-sort-").getId();
         categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
     }
@@ -92,7 +92,7 @@ public class EquipmentGroupSortUITest extends BaseUITest {
 
         List<String> apiInventoryOrder = equipmentFixture.extractInventoryNumbers(apiGroup);
 
-        injectRoleSession(UserRole.OWNER_1, storageId);
+        injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
         page = browserContext.newPage();
 
         EquipmentListPage equipmentPage = Allure.step("Відкрити /equipment і знайти групу", () -> {
