@@ -118,7 +118,7 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
         });
 
-        TechnologicalMapRequest request = techMapFixture.buildOwner1CreateRequest();
+        TechnologicalMapRequest request = techMapFixture.buildPrimaryLocationCreateRequest();
 
         Response response = Allure.step("PRIMARY_LOCATION_OWNER: POST create technological map", () ->
 
@@ -206,7 +206,7 @@ public class TechnologicalMapTest extends BaseFunctionalTest {
 
 
 
-        TechnologicalMapRequest request = techMapFixture.buildOwner1CreateRequest();
+        TechnologicalMapRequest request = techMapFixture.buildPrimaryLocationCreateRequest();
 
         String uniqueName = request.getName();
 

@@ -1,8 +1,15 @@
 package com.erp.tests.framework;
 
+import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.enums.StorageTechnologicalMapMode;
+import com.erp.enums.UserRole;
 import com.erp.fixtures.TechMapCukrarniaEditFixture;
+import com.erp.fixtures.TechnologicalMapFixture;
 import com.erp.models.request.*;
+import com.erp.models.response.ResourceResponse;
+import com.erp.test_context.ContextKey;
+import com.erp.test_context.GlobalTestContext;
 import com.erp.validators.SchemaRegistry;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -11,6 +18,7 @@ import io.restassured.response.Response;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -79,6 +87,89 @@ public class TechMapUpdateContractTest {
         assertThat(body.at("/groups/0/alternativeResources/0/isDefault").asBoolean()).isTrue();
         assertThat(body.at("/input/0").size()).isEqualTo(2);
         assertThat(body.at("/storageIds/0").asLong()).isEqualTo(7);
+    }
+
+    @Test
+    public void mapRequestsSerializeUsageWithoutInventoryFields() {
+        var ingredient = new ResourceUsageRequest(1L, 1.0);
+        ingredient.setVersion(6L);
+        ingredient.setWeightSpec(WeightSpec.builder().weight(java.math.BigDecimal.TEN).build());
+        var product = new ResourceUsageRequest(2L, 1.0);
+        product.setRemoved(true);
+        var request = TechnologicalMapRequest.builder().input(List.of(ingredient)).output(List.of(product)).build();
+
+        var body = mapper.valueToTree(request);
+
+        for (String pointer : List.of("/input/0", "/output/0")) {
+            var row = body.at(pointer);
+            assertThat(row.has("batchUuid")).isFalse();
+            assertThat(row.has("batches")).isFalse();
+            assertThat(row.has("version")).isFalse();
+            assertThat(row.get("amount").decimalValue()).isEqualByComparingTo("1");
+            assertThat(row.get("adjustableAmount").asBoolean()).isFalse();
+        }
+        assertThat(body.at("/input/0/resourceId").asLong()).isEqualTo(1L);
+        assertThat(body.at("/input/0/weightSpec/weight").asInt()).isEqualTo(10);
+        assertThat(body.at("/input/0/removed").isNull()).isTrue();
+        assertThat(body.at("/output/0/weightSpec").isNull()).isTrue();
+        assertThat(body.at("/output/0/removed").asBoolean()).isTrue();
+        assertThat(mapper.valueToTree(ingredient).get("version").asLong()).isEqualTo(6L);
+    }
+
+    @Test
+    public void createForExplicitLocationEnablesAndBindsOnlyThatLocation() {
+        var context = new GlobalTestContext();
+        context.set(ContextKey.SHARED_AVAILABLE_RESOURCES, List.of(
+                ResourceResponse.builder().id(1L).build(),
+                ResourceResponse.builder().id(2L).build(),
+                ResourceResponse.builder().id(3L).build()));
+        var requests = new CreateRequests();
+
+        fixture(context, requests).createTechMapAs(UserRole.ADMIN, 19L);
+
+        assertThat(requests.editLocations).containsExactly(19L);
+        assertThat(requests.createRequest.getStorageIds()).containsExactly(19L);
+    }
+
+    @Test
+    public void createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest() {
+        var requests = new CreateRequests();
+        var request = TechnologicalMapRequest.builder().storageIds(Set.of()).build();
+
+        fixture(new GlobalTestContext(), requests).createTechMapWithRequest(UserRole.ADMIN, request);
+
+        assertThat(requests.editLocations).containsExactly(7L);
+        assertThat(requests.createRequest.getStorageIds()).containsExactly(7L);
+        assertThat(request.getStorageIds()).isEmpty();
+    }
+
+    private TechnologicalMapFixture fixture(GlobalTestContext context, ApiExecutor executor) {
+        return new TechnologicalMapFixture(context, executor) {
+            @Override public Long getPrimaryTestLocationId() { return 7L; }
+        };
+    }
+
+    private class CreateRequests extends ApiExecutor {
+        private final List<Long> editLocations = new ArrayList<>();
+        private TechnologicalMapRequest createRequest;
+
+        private CreateRequests() {
+            super(null, null);
+        }
+
+        @Override
+        public Response execute(ApiEndpointDefinition endpoint, UserRole role, Object body) {
+            if (endpoint == ApiEndpointDefinition.TECH_MAP_MODE_UPDATE) {
+                var mode = (StorageTechnologicalMapModeRequest) body;
+                assertThat(mode.getMode()).isEqualTo(StorageTechnologicalMapMode.EDIT_ALLOWED);
+                editLocations.add(mode.getStorageId());
+                return response("{}");
+            }
+            assertThat(endpoint).isEqualTo(ApiEndpointDefinition.TECH_MAP_CREATE);
+            createRequest = (TechnologicalMapRequest) body;
+            assertThat(editLocations).containsExactlyInAnyOrderElementsOf(createRequest.getStorageIds());
+            return response("{\"id\":9}");
+        }
     }
 
     private Response response(String body) {

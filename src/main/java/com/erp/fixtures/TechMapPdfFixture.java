@@ -49,7 +49,7 @@ public class TechMapPdfFixture {
         }
         maps.prepareContext();
         var map = maps.createTechMapWithRequest(UserRole.ADMIN,
-                maps.buildOwner1CreateRequest().toBuilder()
+                maps.buildPrimaryLocationCreateRequest().toBuilder()
                         .name("PDF-" + UUID.randomUUID()).build());
         trackMap(map);
         return map;
