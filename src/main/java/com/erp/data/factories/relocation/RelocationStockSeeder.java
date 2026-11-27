@@ -72,6 +72,9 @@ public class RelocationStockSeeder {
             throw new IllegalStateException(
                     "Relocation receive failed (status=" + status + "): " + response.getBody().asString());
         }
+        if (response.asString().isBlank()) {
+            return;
+        }
         String reconciliation = response.jsonPath().getString("reconciliation.status");
         if ("NOT_RECONCILED".equals(reconciliation) || "PARTIALLY_RECONCILED".equals(reconciliation)) {
             reconcileSeededReceipt(apiExecutor, response.jsonPath().getLong("id"), recipientStorageId,
