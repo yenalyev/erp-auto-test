@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class RemainderExportFixture {
     private final StorageFixture storages;
     private final ResourceFixture resources;
-    private final RelocationFixture relocations;
     private final InventoryFixture inventory;
     private final StorageRegionFixture regions;
     private final List<StorageResponse> locations = new ArrayList<>();
@@ -30,7 +29,6 @@ public class RemainderExportFixture {
     public RemainderExportFixture(TestContext context, ApiExecutor executor) {
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
-        relocations = new RelocationFixture(context, executor);
         inventory = new InventoryFixture(context, executor);
         regions = new StorageRegionFixture(context, executor);
     }
@@ -50,7 +48,7 @@ public class RemainderExportFixture {
                             : java.util.Set.of()).build());
             locations.add(location); // Track before seeding so partial setup is also cleaned.
             BigDecimal amount = new BigDecimal("2.25").add(BigDecimal.valueOf(expected.size()));
-            relocations.seedExactStock(location.getId(), resource.getId(), amount.doubleValue());
+            inventory.resetResourceStock(location.getId(), resource.getId(), amount.doubleValue(), UserRole.ADMIN);
             expected.add(new ExpectedRow(location.getName(), resource.getName(), switch (kind) {
                 case LOCATION -> "Локація";
                 case FLY_POINT -> "Точка вильоту";

@@ -3,7 +3,6 @@ package com.erp.data.factories.relocation;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.enums.UserRole;
 import com.erp.models.request.RelocationInputRequest;
-import com.erp.models.request.RelocationItemBatchRequest;
 import com.erp.models.request.ResourceUsageRequest;
 import com.erp.utils.config.RuntimeTestData;
 import io.qameta.allure.Step;
@@ -11,7 +10,6 @@ import io.restassured.response.Response;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
@@ -43,7 +41,8 @@ public class RelocationStockSeeder {
                                            Map<Long, Double> amountsByResourceId) {
 
         List<ResourceUsageRequest> items = amountsByResourceId.entrySet().stream()
-                .map(e -> toUsageRequest(e.getKey(), e.getValue()))
+                .map(entry -> RelocationDataFactory.usageForExternalBatch(
+                        entry.getKey(), entry.getValue(), RelocationDataFactory.uniqueBatchNumber(), false))
                 .toList();
 
         RelocationInputRequest request = RelocationInputRequest.builder()
@@ -63,20 +62,6 @@ public class RelocationStockSeeder {
             throw new IllegalStateException(
                     "Relocation receive failed (status=" + status + "): " + response.getBody().asString());
         }
-    }
-
-    private static ResourceUsageRequest toUsageRequest(Long resourceId, Double amount) {
-        BigDecimal qty = BigDecimal.valueOf(amount);
-        String batchNumber = "seed-" + resourceId;
-        return ResourceUsageRequest.builder()
-                .resourceId(resourceId)
-                .amount(qty)
-                .batches(List.of(RelocationItemBatchRequest.builder()
-                        .batchNumber(batchNumber)
-                        .amount(qty)
-                        .isProduced(false)
-                        .build()))
-                .build();
     }
 
     @Step("Отримати ID створеного для прогону постачальника")

@@ -3,7 +3,6 @@ package com.erp.tests.functional.resource;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.inventory.InventoryDataFactory;
-import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
 import com.erp.enums.RelocationState;
 import com.erp.enums.StorageTechnologicalMapMode;
@@ -262,51 +261,61 @@ public class ResourceDeactivationTest extends BaseFunctionalTest {
     public void testCannotDeactivateResourceInTransitRelocation() {
         ResourceResponse resource = resourceFixture.createUniqueResource("deact-reloc-");
         Long resourceId = resource.getId();
-        String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         double seedAmount = 50.0;
         double sendAmount = 10.0;
-        boolean[] useNamedBatch = {true};
+        RelocationResponse relocation = null;
+        Throwable testFailure = null;
+        try {
+            Allure.step("Arrange: створити залишок тестового ресурсу інвентаризацією", () ->
+                    inventoryFixture.resetResourceStock(primaryTestLocationId, resourceId, seedAmount, UserRole.ADMIN));
 
-        Allure.step("Arrange: seed залишку (receive → fallback inventory)", () -> {
-            relocationFixture.prepareContext();
+            relocation = Allure.step("Arrange: видати ресурс на другу тестову локацію", () ->
+                    relocationFixture.createSend(UserRole.PRIMARY_LOCATION_OWNER,
+                            primaryTestLocationId, secondaryTestLocationId, resourceId, sendAmount));
+            assertThat(relocation.getState()).isEqualTo(RelocationState.CREATED);
+
+            Response response = Allure.step("Act: спроба деактивації", () ->
+                    resourceFixture.deactivate(UserRole.ADMIN, resourceId));
+
+            Allure.step("Assert: 400 + error message про переміщення", () -> {
+                ResourceFixture.assertDeactivationRejected(response, DEACTIVATION_ERROR_FRAGMENT);
+                ResourceFixture.assertAnyErrorMessageContains(response, "переміщеннях");
+                ResourceFixture.assertResourceStillActive(resourceFixture.getById(UserRole.ADMIN, resourceId));
+            });
+        } catch (RuntimeException | AssertionError failure) {
+            testFailure = failure;
+            throw failure;
+        } finally {
+            RelocationResponse testRelocation = relocation;
             try {
-                relocationFixture.seedBatchOnStorage(primaryTestLocationId, resourceId, seedAmount, batchNumber);
-            } catch (RuntimeException receiveFailed) {
-                log.warn("Receive seed failed, trying inventory conduct: {}", receiveFailed.getMessage());
-                try {
-                    seedStockViaInventory(primaryTestLocationId, resourceId, seedAmount);
-                    useNamedBatch[0] = false;
-                } catch (RuntimeException inventoryFailed) {
-                    throw new AssertionError(
-                            "Не вдалось seed залишку на dev (receive та inventory): " + receiveFailed.getMessage(), inventoryFailed);
-                }
+                Allure.step("Cleanup: повернути переміщення і прибрати тестовий ресурс", () ->
+                        cleanupInTransitResource(testRelocation, resourceId));
+            } catch (RuntimeException | AssertionError cleanupFailure) {
+                if (testFailure == null) throw cleanupFailure;
+                testFailure.addSuppressed(cleanupFailure);
             }
-        });
+        }
+    }
 
-        Allure.step("Arrange: видача storage→storage (статус CREATED / «В дорозі»)", () -> {
-            try {
-                RelocationResponse relocation = useNamedBatch[0]
-                        ? relocationFixture.createSendWithBatch(
-                                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId,
-                                resourceId, sendAmount, batchNumber, false)
-                        : relocationFixture.createSend(
-                                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId,
-                                resourceId, sendAmount);
-                assertThat(relocation.getState()).isEqualTo(RelocationState.CREATED);
-            } catch (RuntimeException e) {
-                throw new AssertionError("Не вдалось створити переміщення на dev: " + e.getMessage(), e);
-            }
-        });
-
-        Response response = Allure.step("Act: спроба деактивації", () ->
-                resourceFixture.deactivate(UserRole.ADMIN, resourceId));
-
-        Allure.step("Assert: 400 + error message про переміщення", () -> {
-            ResourceFixture.assertDeactivationRejected(response, DEACTIVATION_ERROR_FRAGMENT);
-            ResourceFixture.assertAnyErrorMessageContains(response, "переміщеннях");
-            ResourceFixture.assertResourceStillActive(
-                    resourceFixture.getById(UserRole.ADMIN, resourceId));
-        });
+    private void cleanupInTransitResource(RelocationResponse relocation, long resourceId) {
+        if (relocation != null && relocation.getState() == RelocationState.CREATED) {
+            relocation = relocationFixture.resolve(UserRole.ADMIN, relocation.getId(), secondaryTestLocationId,
+                    RelocationState.CANCELLED);
+            assertThat(relocation.getState()).isEqualTo(RelocationState.CANCELLED);
+        }
+        if (relocation != null && relocation.getState() == RelocationState.CANCELLED) {
+            RelocationResponse returned = relocationFixture.resolve(UserRole.ADMIN, relocation.getId(),
+                    primaryTestLocationId, RelocationState.RETURNED);
+            assertThat(returned.getState()).isEqualTo(RelocationState.RETURNED);
+        }
+        inventoryFixture.removeResourceFromStorage(primaryTestLocationId, resourceId, UserRole.ADMIN);
+        inventoryFixture.removeResourceFromStorage(secondaryTestLocationId, resourceId, UserRole.ADMIN);
+        if (!Boolean.FALSE.equals(resourceFixture.getById(UserRole.ADMIN, resourceId).getActive())) {
+            Response deactivate = resourceFixture.deactivate(UserRole.ADMIN, resourceId);
+            assertThat(deactivate.statusCode())
+                    .as("Деактивація тестового ресурсу %s після прибирання: %s", resourceId, deactivate.asString())
+                    .isEqualTo(200);
+        }
     }
 
     @Test(priority = 23)

@@ -114,8 +114,8 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
         trackStorageResourceForCleanup(plus.getId());
         trackStorageResourceForCleanup(zero.getId());
 
-        relocationFixture.ensureStock(primaryTestLocationId, plus.getId(), 7.0);
-        relocationFixture.ensureStock(primaryTestLocationId, zero.getId(), 3.0);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, plus.getId(), 7.0, UserRole.ADMIN);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, zero.getId(), 3.0, UserRole.ADMIN);
         inventoryFixture.requireItemForResourceWithRetry(
                 primaryTestLocationId, plus.getId(), UserRole.ADMIN, 15_000);
         inventoryFixture.depleteToZero(primaryTestLocationId, zero.getId());
@@ -201,10 +201,10 @@ public class InventoryStockApiTest extends InventoryApiTestBase {
                 .filter(id -> !id.equals(selectedCategory)).findFirst().orElseThrow();
         ResourceResponse other = resources.createUniqueResource("inv-excel-other-category-", otherCategory);
         trackStorageResourceForCleanup(other.getId());
-        relocationFixture.seedExactStock(primaryTestLocationId, other.getId(), 5.0);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, other.getId(), 5.0, UserRole.ADMIN);
         ResourceResponse depleted = resources.createUniqueResource("inv-excel-zero-");
         trackStorageResourceForCleanup(depleted.getId());
-        relocationFixture.seedExactStock(primaryTestLocationId, depleted.getId(), 3.0);
+        inventoryFixture.resetResourceStock(primaryTestLocationId, depleted.getId(), 3.0, UserRole.ADMIN);
         inventoryFixture.depleteToZero(primaryTestLocationId, depleted.getId());
 
         assertWorkbookResourceSelection(

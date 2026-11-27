@@ -1,6 +1,8 @@
 package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
+import com.erp.data.factories.relocation.RelocationDataFactory;
+import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.models.request.InventoryRequest;
@@ -24,6 +26,7 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
     private final ResourceFixture resources;
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
     private final List<Long> issuedIds = new ArrayList<>();
+    private final List<Long> receiptIds = new ArrayList<>();
     public StorageResponse source, recipient;
     public ResourceResponse edited, partial, exhausted;
     public InventoryProcessResponse process;
@@ -58,6 +61,7 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
     public void reset() {
         settleIssues();
         inventory.ensureClosed(source.getId());
+        rollbackReceipts();
         inventory.openSession(source.getId());
         inventory.conductInventory(source.getId(), UserRole.ADMIN,
                 com.erp.data.factories.inventory.InventoryDataFactory.seedAmounts(Map.of(
@@ -99,8 +103,13 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
 
     @Step("Паралельно отримати ще {amount} одиниць наявного ресурсу B")
     public void receivePartial(double amount) {
-        com.erp.data.factories.relocation.RelocationStockSeeder.receiveFromSupplier(
-                apiExecutor, UserRole.ADMIN, source.getId(), Map.of(partial.getId(), amount));
+        var request = RelocationDataFactory.buildReceiveRequest(RelocationStockSeeder.resolveSupplierStorageId(),
+                source.getId(), partial.getId(), amount, RelocationDataFactory.uniqueBatchNumber());
+        var response = apiExecutor.executeRelocationReceive(request, UserRole.ADMIN);
+        validateSuccess(response, "Receive own concurrent inventory stock");
+        Long receiptId = response.jsonPath().getLong("id");
+        assertThat(receiptId).as("Owned external receipt ID").isNotNull();
+        receiptIds.add(receiptId);
     }
 
     public void trackIssue(long id) { issuedIds.add(id); }
@@ -152,9 +161,21 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
         }
     }
 
+    @Step("Відкотити власні зовнішні надходження до очищення залишків")
+    private void rollbackReceipts() {
+        for (Long id : List.copyOf(receiptIds).reversed()) {
+            relocations.deleteRelocation(UserRole.ADMIN, id, source.getId());
+            receiptIds.remove(id);
+        }
+    }
+
     public void cleanup() {
         List<Throwable> errors = new ArrayList<>();
         attempt(errors, this::settleIssues);
+        if (!receiptIds.isEmpty()) attempt(errors, () -> {
+            inventory.ensureClosed(source.getId());
+            rollbackReceipts();
+        });
         for (StorageResponse storage : Arrays.asList(source, recipient)) {
             if (storage != null) attempt(errors, () -> {
                 inventory.ensureClosed(storage.getId());
