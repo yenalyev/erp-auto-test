@@ -12,11 +12,12 @@ public final class NotificationRequestBodyFactory {
 
     public static void registerStrategies() {
         register(ApiEndpointDefinition.NOTIFICATION_RECIPIENT_CREATE, context ->
-                NotificationDataFactory.newActiveRecipient());
+                NotificationDataFactory.newActiveRecipient(context.get(ContextKey.NOTIFICATION_RECIPIENT_USER_ID)));
 
         register(ApiEndpointDefinition.NOTIFICATION_RECIPIENT_UPDATE, context -> {
             Integer id = context.get(ContextKey.NOTIFICATION_RECIPIENT_ID);
             return NotificationDataFactory.recipient(
+                    context.get(ContextKey.NOTIFICATION_RECIPIENT_USER_ID),
                     NotificationDataFactory.uniqueCaption(),
                     NotificationDataFactory.randomPhone(),
                     NotificationDataFactory.STATE_ACTIVE).toBuilder()

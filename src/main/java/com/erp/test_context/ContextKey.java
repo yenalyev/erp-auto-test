@@ -32,6 +32,7 @@ public enum ContextKey {
     ORDER_GATHERING_STORAGE_ID("orderGatheringStorageId", Long.class),
     ORDER_BOOKING_ID("orderBookingId", Long.class),
     NOTIFICATION_RECIPIENT_ID("notificationRecipientId", Integer.class),
+    NOTIFICATION_RECIPIENT_USER_ID("notificationRecipientUserId", String.class),
     SHARED_RESOURCE("sharedResource", ResourceResponse.class),
     SHARED_MEASUREMENT_UNIT_LIST("sharedAvailableMeasurementUnits", List.class),
     SHARED_AVAILABLE_RESOURCES("sharedAvailableResources", List.class),

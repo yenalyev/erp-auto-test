@@ -15,6 +15,7 @@ public class NotificationRecipientResponse {
     private Integer id;
     /** WHATSAPP | WEB_PUSH */
     private String type;
+    private String userId;
     private String caption;
     /** Masked on read (e.g. 380****33). */
     private String addressInfo;
