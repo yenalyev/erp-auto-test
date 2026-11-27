@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Local parallel measurement units without Chromium" parallel="none">
+    <listeners>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+    </listeners>
+    <test name="API measurement units">
+        <classes>
+            <class name="com.erp.tests.functional.measurement_unit.MeasurementUnitTest"/>
+        </classes>
+    </test>
+</suite>

@@ -65,10 +65,10 @@ public class ResourceViewerPm414ApiTest extends BaseFunctionalTest {
 
     @TestCaseId("TC-WOLF-001")
     @Test
-    @Story("ПМ 414 та конкретний отримувач")
+    @Story("ПМ 414 і поєднання вибору групи з отримувачем")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Отримувач у ПМ 414 залишається в перетині фільтрів і не потрапляє до групи Інші.")
-    public void fixedPm414ReceiverIntersection() {
+    @Description("ПМ 414 включає контрольну передачу. Інші виключають її, якщо отримувача не вибрано явно.")
+    public void pm414GroupAndExplicitReceiverAreCombined() {
         List<StorageResponse> locations = DatabaseIntegrityValidator.extractList(
                 apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_ALL, UserRole.ADMIN),
                 StorageResponse.class);
@@ -103,14 +103,19 @@ public class ResourceViewerPm414ApiTest extends BaseFunctionalTest {
         assertThat(journalIds(params)).as("передачу видно за конкретним отримувачем")
                 .contains(sent.getId());
 
+        params.remove("receiverIds");
         params.put("unit414Pm", FILTER_PM_414);
-        assertThat(journalIds(params)).as("ПМ 414 та його отримувач показують передачу")
+        assertThat(journalIds(params)).as("ПМ 414 окремо показує передачу")
                 .contains(sent.getId());
 
         params.remove("unit414Pm");
         params.put("unitsOther", FILTER_OTHER);
-        assertThat(journalIds(params)).as("Інші не показують передачу отримувачу ПМ 414")
+        assertThat(journalIds(params)).as("Інші окремо виключають передачу отримувачу ПМ 414")
                 .doesNotContain(sent.getId());
+
+        params.put("receiverIds", receiver.getId());
+        assertThat(journalIds(params)).as("група Інші або явно вибраний отримувач показують передачу один раз")
+                .containsExactly(sent.getId());
     }
 
     private static boolean isInTree(StorageResponse location, Long rootId,

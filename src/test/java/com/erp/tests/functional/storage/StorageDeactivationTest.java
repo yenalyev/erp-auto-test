@@ -35,6 +35,7 @@ public class StorageDeactivationTest extends StorageApiTestBase {
     public void testDeactivateStorageHidesFromActiveNames() {
         StorageResponse storage = Allure.step("Arrange: створити ізольовану локацію", () ->
                 storageFixture.createUniqueStorage("deact-"));
+        storageFixture.awaitHierarchyRegistration(UserRole.ADMIN, storage.getId());
 
         String searchTerm = storage.getName();
 
@@ -64,6 +65,7 @@ public class StorageDeactivationTest extends StorageApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void testUnarchiveStorageRestoresActiveNames() {
         StorageResponse storage = storageFixture.createUniqueStorage("unarc-");
+        storageFixture.awaitHierarchyRegistration(UserRole.ADMIN, storage.getId());
         String searchTerm = storage.getName();
 
         Response deactivateResponse = storageFixture.deactivate(UserRole.ADMIN, storage.getId());
@@ -89,6 +91,7 @@ public class StorageDeactivationTest extends StorageApiTestBase {
     @Severity(SeverityLevel.NORMAL)
     public void testDeactivatedNameCanBeReusedForNewStorage() {
         StorageResponse original = storageFixture.createUniqueStorage("reuse-");
+        storageFixture.awaitHierarchyRegistration(UserRole.ADMIN, original.getId());
         String reusedName = original.getName();
 
         Response deactivateResponse = storageFixture.deactivate(UserRole.ADMIN, original.getId());

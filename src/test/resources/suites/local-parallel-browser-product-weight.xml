@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Local parallel product weight with browser" parallel="none">
+    <listeners>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+    </listeners>
+    <test name="API and UI product weight" preserve-order="true">
+        <classes>
+            <class name="com.erp.tests.functional.resource.ProductWeightApiTest"/>
+            <class name="com.erp.tests.ui.ProductWeightUiTest"/>
+        </classes>
+    </test>
+</suite>

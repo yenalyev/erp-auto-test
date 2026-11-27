@@ -62,7 +62,9 @@ public final class TestArtifactRegistry {
         int status = response.statusCode();
         if (endpoint == ApiEndpointDefinition.STORAGE_PUT_UNARCHIVE) {
             if (status >= 200 && status < 300) pending(kind).add(id);
-        } else if ((status >= 200 && status < 300) || status == 404) {
+        } else if ((status >= 200 && status < 300) || (status == 404 && kind == Kind.REGION)) {
+            // Storage DELETE can return 404 while the asynchronous hierarchy is stale.
+            // StorageFixture checks the actual state before clearing the pending cleanup.
             cleaned(kind, id);
         }
     }

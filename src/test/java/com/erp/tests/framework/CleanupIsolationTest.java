@@ -78,6 +78,55 @@ public class CleanupIsolationTest {
     }
 
     @Test
+    public void ownedStorageArchiveWaitsForTheChildHierarchyRefresh() {
+        MemoryClient client = respondingWith(response(200, "{\"id\":71}"),
+                response(400, "{\"errors\":[{\"field\":\"storage\"}]}"), response(204, ""));
+        ApiExecutor api = executor(client);
+        api.execute(STORAGE_POST_CREATE, UserRole.ADMIN, Map.of());
+        assertThat(new StorageFixture(new GlobalTestContext(), api).archiveStorage(UserRole.ADMIN, 71L)).isTrue();
+        assertThat(client.calls).containsExactly("POST " + STORAGE_POST_CREATE.getPath(),
+                "DELETE " + STORAGE_DELETE_DEACTIVATE.getPath(71L),
+                "DELETE " + STORAGE_DELETE_DEACTIVATE.getPath(71L));
+        assertThat(api.getArtifactRegistry().isPending(STORAGE, 71L)).isFalse();
+    }
+
+    @Test
+    public void storageDelete404WithAnActiveReadDoesNotLoseOwnershipOrSkipArchive() {
+        MemoryClient client = respondingWith(response(200, "{\"id\":71}"), response(404, "{}"),
+                response(404, "{}"), response(200, "{\"active\":true}"), response(200, "{}"));
+        ApiExecutor api = executor(client);
+        api.execute(STORAGE_POST_CREATE, UserRole.ADMIN, Map.of());
+        api.execute(STORAGE_DELETE_DEACTIVATE, UserRole.ADMIN, "71");
+        assertThat(api.getArtifactRegistry().isPending(STORAGE, 71L)).isTrue();
+        assertThat(new StorageFixture(new GlobalTestContext(), api).archiveStorage(UserRole.ADMIN, 71L)).isTrue();
+        assertThat(client.calls).containsExactly("POST " + STORAGE_POST_CREATE.getPath(),
+                "DELETE " + STORAGE_DELETE_DEACTIVATE.getPath(71L), "DELETE " + STORAGE_DELETE_DEACTIVATE.getPath(71L),
+                "GET " + STORAGE_GET_BY_ID.getPath(71L), "DELETE " + STORAGE_DELETE_DEACTIVATE.getPath(71L));
+        assertThat(api.getArtifactRegistry().isPending(STORAGE, 71L)).isFalse();
+    }
+
+    @Test
+    public void archiveDoesNotRetryUnexpectedValidationErrorsOrModifyStock() {
+        MemoryClient client = respondingWith(response(200, "{\"id\":71}"),
+                response(400, "{\"errors\":[{\"field\":\"other\"}]}"));
+        ApiExecutor api = executor(client);
+        api.execute(STORAGE_POST_CREATE, UserRole.ADMIN, Map.of());
+        assertThat(new StorageFixture(new GlobalTestContext(), api).archiveStorage(UserRole.ADMIN, 71L)).isFalse();
+        assertThat(client.calls).containsExactly("POST " + STORAGE_POST_CREATE.getPath(),
+                "DELETE " + STORAGE_DELETE_DEACTIVATE.getPath(71L));
+        assertThat(api.getArtifactRegistry().isPending(STORAGE, 71L)).isTrue();
+    }
+
+    @Test
+    public void readinessWaitObservesTheHierarchyWithoutChangingStorage() {
+        MemoryClient client = respondingWith(response(200, "{\"id\":71,\"milInfo\":null}"),
+                response(200, "{\"id\":71,\"milInfo\":{\"id\":71}}"));
+        new StorageFixture(new GlobalTestContext(), executor(client)).awaitHierarchyRegistration(UserRole.ADMIN, 71L);
+        assertThat(client.calls).containsExactly("GET " + STORAGE_GET_BY_ID.getPath(71L),
+                "GET " + STORAGE_GET_BY_ID.getPath(71L));
+    }
+
+    @Test
     public void regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch() {
         MemoryClient client = new MemoryClient();
         ApiExecutor api = executor(client);
@@ -248,6 +297,16 @@ public class CleanupIsolationTest {
 
     private static Response response(int status, String body) {
         return new ResponseBuilder().setStatusCode(status).setContentType("application/json").setBody(body).build();
+    }
+
+    private static MemoryClient respondingWith(Response... responses) {
+        var pending = new java.util.ArrayDeque<>(List.of(responses));
+        return new MemoryClient() {
+            @Override public Response executeWithCookies(Method method, String path, Object body, Map<String, String> cookies) {
+                calls.add(method + " " + path);
+                return pending.removeFirst();
+            }
+        };
     }
 
     private static class MemoryClient extends SessionClient {

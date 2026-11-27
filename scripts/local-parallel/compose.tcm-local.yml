@@ -1,0 +1,40 @@
+# Add after TCM's docker-compose.local.yml in the tcm-local project.
+services:
+  tcm:
+    image: ${ERP_LOCAL_PARALLEL_TCM_IMAGE:-tcm-local-tcm:parallel-pilot}
+    environment:
+      TCM_AUTOTEST_LOCAL_PARALLEL_ENABLED: "true"
+
+  test-runner:
+    image: ${ERP_LOCAL_PARALLEL_RUNNER_IMAGE:-tcm-local-runner:parallel-pilot}
+    environment:
+      RUNNER_LOCAL_PARALLEL_ENABLED: "true"
+      RUNNER_LOCAL_PARALLEL_SCRIPT: /workspace/erp-auto-test-source/scripts/run_local_parallel.py
+      RUNNER_LOCAL_PARALLEL_MANIFEST: /workspace/local-parallel-inputs/manifest.json
+      RUNNER_LOCAL_PARALLEL_DUMP: /workspace/local-parallel-seed/dev.dump
+      RUNNER_LOCAL_PARALLEL_REALM: /workspace/local-parallel-seed/tk-realm.json
+    volumes:
+      - type: bind
+        source: ${ERP_LOCAL_PARALLEL_SOURCE:-../erp-auto-test}
+        target: /workspace/erp-auto-test-source
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${ERP_LOCAL_PARALLEL_INPUTS:-../erp-auto-test/target/local-parallel-inputs}
+        target: /workspace/local-parallel-inputs
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${ERP_LOCAL_PARALLEL_DUMP:-../tk/build/local-runtime/dev-refresh-20261123/dev.dump}
+        target: /workspace/local-parallel-seed/dev.dump
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${ERP_LOCAL_PARALLEL_REALM:-../tk/build/local-runtime/tk-realm.json}
+        target: /workspace/local-parallel-seed/tk-realm.json
+        read_only: true
+        bind:
+          create_host_path: false

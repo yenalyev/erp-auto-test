@@ -332,15 +332,15 @@ public class TechMapMultiOutputFixture {
                     .noneMatch(value -> value.getId().equals(map.getId()));
         });
         receives.forEach((id, storage) -> attempt(failures, () -> relocations.deleteRelocation(UserRole.ADMIN, id, storage)));
+        for (var storage : locations.reversed()) attempt(failures, () -> {
+            assertThat(storages.archiveStorage(UserRole.ADMIN, storage.getId()))
+                    .as("Archive owned location %s", storage.getId()).isTrue();
+            assertThat(storages.getById(UserRole.ADMIN, storage.getId()).getActive()).isFalse();
+            storages.untrackForCleanup(storage.getId());
+        });
         for (Long id : resourceIds) attempt(failures, () -> {
             assertThat(resources.deactivate(UserRole.ADMIN, id).statusCode()).isIn(200, 204);
             assertThat(resources.getById(UserRole.ADMIN, id).getActive()).isFalse();
-        });
-        Collections.reverse(locations);
-        for (var storage : locations) attempt(failures, () -> {
-            assertThat(storages.deactivate(UserRole.ADMIN, storage.getId()).statusCode()).isIn(200, 204);
-            assertThat(storages.getById(UserRole.ADMIN, storage.getId()).getActive()).isFalse();
-            storages.untrackForCleanup(storage.getId());
         });
         attempt(failures, users::deactivateTrackedUsers);
         if (actorBound) attempt(failures, () -> api.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER));

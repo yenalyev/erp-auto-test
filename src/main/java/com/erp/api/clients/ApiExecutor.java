@@ -209,6 +209,19 @@ public class ApiExecutor {
         ));
     }
 
+    public Response addReceiptReconciliationDocument(long relocationId, long storageId, Object request,
+                                                       byte[] attachment) {
+        String path = "/api/v1/relocations/" + relocationId + "/reconciliation/documents?storageId=" + storageId;
+        return executeWithSessionRetry(UserRole.ADMIN, cookies -> apiClient.executeMultipartJsonFilePost(
+                path, cookies, request, "files", attachment, "test-stock-receipt.png", "image/png"));
+    }
+
+    public Response updateReceiptReconciliationLines(long relocationId, long storageId, Object request) {
+        String path = "/api/v1/relocations/" + relocationId + "/reconciliation/lines";
+        return executeWithSessionRetry(UserRole.ADMIN, cookies -> apiClient.executeWithCookies(
+                io.restassured.http.Method.PUT, path, request, cookies, Map.of("storageId", storageId)));
+    }
+
     @Step("API Request: PUT /relocations/{id}/receive as {role}")
     public Response executeRelocationUpdateReceive(Long relocationId,
                                                    Long storageId,

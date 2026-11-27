@@ -1,5 +1,6 @@
 package com.erp.data.factories.relocation;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.enums.UserRole;
 import com.erp.models.request.RelocationInputRequest;
@@ -10,8 +11,10 @@ import io.restassured.response.Response;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +25,13 @@ import java.util.Map;
 @UtilityClass
 @Slf4j
 public class RelocationStockSeeder {
+
+    private static final byte[] TEST_DOCUMENT = Base64.getDecoder().decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=");
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    private record ReceiptLine(String batchId, BigDecimal acceptedAmount, long version) {
+    }
 
     @Step("Receive resources from SUPPLIER into storage {recipientStorageId}")
     public static void receiveFromSupplier(ApiExecutor apiExecutor,
@@ -61,6 +71,41 @@ public class RelocationStockSeeder {
         if (status < 200 || status >= 300) {
             throw new IllegalStateException(
                     "Relocation receive failed (status=" + status + "): " + response.getBody().asString());
+        }
+        String reconciliation = response.jsonPath().getString("reconciliation.status");
+        if ("NOT_RECONCILED".equals(reconciliation) || "PARTIALLY_RECONCILED".equals(reconciliation)) {
+            reconcileSeededReceipt(apiExecutor, response.jsonPath().getLong("id"), recipientStorageId,
+                    request.getDate());
+        }
+    }
+
+    private void reconcileSeededReceipt(ApiExecutor apiExecutor, long relocationId, long storageId, LocalDate date) {
+        Response document = apiExecutor.addReceiptReconciliationDocument(relocationId, storageId,
+                Map.of("number", "erp-auto-test-seed-" + relocationId, "documentDate", date.toString()),
+                TEST_DOCUMENT);
+        requireSuccess(document, "Attach test receipt document", relocationId);
+        List<Long> documents = document.jsonPath().getList("documents.id", Long.class);
+        List<ReceiptLine> lines = document.jsonPath().getList("lines", ReceiptLine.class);
+        if (documents.size() != 1 || lines.isEmpty()) {
+            throw new IllegalStateException("Unexpected reconciliation data for seed receipt " + relocationId);
+        }
+
+        List<Map<String, Object>> updates = lines.stream()
+                .map(line -> Map.<String, Object>of("batchId", line.batchId(), "documentId", documents.getFirst(),
+                        "documentAmount", line.acceptedAmount(), "version", line.version()))
+                .toList();
+        Response reconciled = apiExecutor.updateReceiptReconciliationLines(relocationId, storageId,
+                Map.of("lines", updates));
+        requireSuccess(reconciled, "Reconcile seed receipt", relocationId);
+        if (!"RECONCILED".equals(reconciled.jsonPath().getString("status"))) {
+            throw new IllegalStateException("Seed receipt remains unreconciled: " + relocationId);
+        }
+    }
+
+    private void requireSuccess(Response response, String action, long relocationId) {
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new IllegalStateException(action + " failed for seed receipt " + relocationId + " (status="
+                    + response.statusCode() + "): " + response.getBody().asString());
         }
     }
 

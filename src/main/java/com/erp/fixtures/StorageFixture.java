@@ -16,6 +16,7 @@ import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.config.RuntimeTestData;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
+import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
@@ -40,6 +41,7 @@ public class StorageFixture extends BaseFixture {
      * A fixture {@code size=500} dropped newly created test storages on populated envs (sort=name).
      */
     private static final int NAMES_PAGE_SIZE = 999_999_999;
+    private static final long HIERARCHY_TIMEOUT_MS = 5_000;
 
     public StorageFixture(TestContext testContext, ApiExecutor apiExecutor) {
         super(testContext, apiExecutor);
@@ -286,6 +288,17 @@ public class StorageFixture extends BaseFixture {
         return response.as(StorageResponse.class);
     }
 
+    @Step("API: дочекатися появи локації id={storageId} в ієрархії")
+    public void awaitHierarchyRegistration(UserRole role, Long storageId) {
+        PollUtils.waitUntilTrue(() -> {
+            Response response = apiExecutor.execute(
+                    ApiEndpointDefinition.STORAGE_GET_BY_ID, role, null, String.valueOf(storageId));
+            validateSuccess(response, "Get storage hierarchy metadata for " + storageId);
+            Map<String, Object> view = response.jsonPath().getMap("milInfo");
+            return view != null && view.get("id") instanceof Number id && id.longValue() == storageId;
+        }, HIERARCHY_TIMEOUT_MS, "Storage hierarchy registration for " + storageId);
+    }
+
     @Step("API: PUT оновити локацію id={storageId}")
     public Response update(UserRole role, Long storageId, StorageRequest body) {
         return apiExecutor.execute(
@@ -359,11 +372,8 @@ public class StorageFixture extends BaseFixture {
                 ApiEndpointDefinition.STORAGE_DELETE_DEACTIVATE, role, null, String.valueOf(storageId));
     }
 
-    /**
-     * Clears non-zero stock via inventory session, then soft-deletes the storage.
-     * Required because {@code StorageValidator.validateDelete} rejects archive when stock remains.
-     */
-    @Step("API: інвентаризація (zero stock) + архівація локації id={storageId}")
+    /** Archive a location created by this suite, clearing only its own stock if required. */
+    @Step("API: архівація власної локації id={storageId}")
     public boolean archiveStorage(UserRole role, Long storageId) {
         if (!apiExecutor.getArtifactRegistry().owns(TestArtifactRegistry.Kind.STORAGE, storageId)) {
             log.warn("Refusing cleanup of storage {}: not created by this suite", storageId);
@@ -373,24 +383,41 @@ public class StorageFixture extends BaseFixture {
             return true;
         }
         try {
-            new InventoryFixture(testContext, apiExecutor).clearStock(storageId);
-        } catch (Exception e) {
-            log.warn("Archive storage id={}: failed to clear stock: {}", storageId, e.getMessage());
-            return false;
-        }
-        try {
-            Response response = deactivate(role, storageId);
-            if (response.statusCode() == 200) {
+            Response response = archiveAfterHierarchyUpdate(role, storageId);
+            if (response.statusCode() == 400 && hasArchiveError(response, "items")) {
+                new InventoryFixture(testContext, apiExecutor).clearStock(storageId);
+                response = archiveAfterHierarchyUpdate(role, storageId);
+            }
+            if (response.statusCode() / 100 == 2 || response.statusCode() == 404) {
                 log.debug("Archived storage id={}", storageId);
                 apiExecutor.getArtifactRegistry().cleaned(TestArtifactRegistry.Kind.STORAGE, storageId);
                 return true;
             }
             log.warn("Archive storage id={}: deactivate returned HTTP {}", storageId, response.statusCode());
             return false;
-        } catch (Exception e) {
-            log.warn("Archive storage id={}: deactivate failed: {}", storageId, e.getMessage());
+        } catch (RuntimeException | AssertionError e) {
+            log.warn("Archive storage id={}: cleanup failed: {}", storageId, e.getMessage());
             return false;
         }
+    }
+
+    private Response archiveAfterHierarchyUpdate(UserRole role, Long storageId) {
+        // ERP validates descendants against a hierarchy refreshed asynchronously after writes.
+        return PollUtils.waitUntil(() -> deactivate(role, storageId), response -> {
+            if (response.statusCode() == 404) {
+                Response current = apiExecutor.execute(
+                        ApiEndpointDefinition.STORAGE_GET_BY_ID, role, null, String.valueOf(storageId));
+                if (current.statusCode() == 404) return true;
+                validateSuccess(current, "Read storage after archive 404 for " + storageId);
+                return Boolean.FALSE.equals(current.jsonPath().getBoolean("active"));
+            }
+            return response.statusCode() != 400 || !hasArchiveError(response, "storage");
+        }, HIERARCHY_TIMEOUT_MS, "Archive storage after hierarchy refresh for " + storageId);
+    }
+
+    private static boolean hasArchiveError(Response response, String field) {
+        List<String> fields = response.jsonPath().getList("errors.field", String.class);
+        return fields != null && fields.contains(field);
     }
 
     @Step("API: PUT розархівувати локацію id={storageId}")

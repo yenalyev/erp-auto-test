@@ -8,9 +8,13 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.http.conn.ConnectTimeoutException;
 import org.springframework.security.core.Authentication;
 
+import java.net.SocketTimeoutException;
+import java.net.URI;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @Slf4j
 public class AuthService {
@@ -19,6 +23,8 @@ public class AuthService {
     private static final long SESSION_CACHE_TTL_MS = 900_000;
     /** Skip /users/me probe right after Playwright login. */
     private static final long SESSION_LIVENESS_GRACE_MS = 30_000;
+    private static final long LOCAL_CALLBACK_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(5);
+    private static final long LOCAL_OAUTH_RETRY_DELAY_MS = 500;
 
     private final String baseUrl;
     private final String keycloakUrl;
@@ -576,6 +582,106 @@ public class AuthService {
             return playwrightSessionProvider.getSession(username, password);
         }
 
+        if (!localOAuthRecoveryEnabled()) {
+            return loginWithRedirectUriOnce(username, password, targetUrl, false);
+        }
+
+        try {
+            return loginWithRedirectUriOnce(username, password, targetUrl, true);
+        } catch (Exception failure) {
+            boolean callbackTimedOut = failure instanceof LocalCallbackTimeout;
+            if ((!callbackTimedOut && !isTransportTimeout(failure)) || !awaitLocalOAuthRetry()) {
+                if (failure instanceof LocalCallbackTimeout callback) {
+                    throw callback.original;
+                }
+                throw failure;
+            }
+            log.warn("Local OAuth login timed out or returned a slow callback error; retrying once with a fresh session");
+            return loginWithRedirectUriOnce(username, password, targetUrl, false);
+        }
+    }
+
+    private boolean localOAuthRecoveryEnabled() {
+        String keycloakHost = httpHost(keycloakUrl);
+        return "local-parallel".equals(System.getProperty("env"))
+                && isLoopback(httpHost(baseUrl))
+                && ("keycloak".equals(keycloakHost) || isLoopback(keycloakHost));
+    }
+
+    private static String httpHost(String url) {
+        try {
+            URI uri = URI.create(url);
+            if (("http".equals(uri.getScheme()) || "https".equals(uri.getScheme())) && uri.getHost() != null) {
+                return uri.getHost().toLowerCase(Locale.ROOT);
+            }
+        } catch (IllegalArgumentException | NullPointerException ignored) {
+            // An invalid or unknown host cannot opt in to local recovery.
+        }
+        return "";
+    }
+
+    private static boolean isLoopback(String host) {
+        return "localhost".equals(host) || "127.0.0.1".equals(host) || "[::1]".equals(host);
+    }
+
+    private static boolean isTransportTimeout(Throwable failure) {
+        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+            if (cause instanceof SocketTimeoutException || cause instanceof ConnectTimeoutException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean awaitLocalOAuthRetry() {
+        try {
+            Thread.sleep(LOCAL_OAUTH_RETRY_DELAY_MS);
+            return true;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+    }
+
+    private boolean isSlowLocalCallbackError(String callbackUrl, Response response, String redirect, long started) {
+        if (response.statusCode() != 302 || System.nanoTime() - started < LOCAL_CALLBACK_TIMEOUT_NANOS) {
+            return false;
+        }
+        try {
+            URI backend = URI.create(baseUrl);
+            URI callback = backend.resolve(callbackUrl);
+            URI rejected = backend.resolve(redirect);
+            if (!sameOrigin(backend, callback) || !sameOrigin(backend, rejected)
+                    || !"/login/oauth2/code/keycloak".equals(callback.getPath())
+                    || !"/login".equals(rejected.getPath()) || !"error".equals(rejected.getRawQuery())
+                    || callback.getRawQuery() == null) {
+                return false;
+            }
+            List<String> parameters = Arrays.asList(callback.getRawQuery().split("&"));
+            return parameters.stream().anyMatch(p -> p.startsWith("code=") && p.length() > "code=".length())
+                    && parameters.stream().anyMatch(p -> p.startsWith("state=") && p.length() > "state=".length())
+                    && parameters.stream().noneMatch(p -> p.equals("error") || p.startsWith("error="));
+        } catch (IllegalArgumentException ignored) {
+            return false;
+        }
+    }
+
+    private static boolean sameOrigin(URI left, URI right) {
+        return left.getScheme().equals(right.getScheme()) && left.getHost().equalsIgnoreCase(right.getHost())
+                && left.getPort() == right.getPort();
+    }
+
+    private static final class LocalCallbackTimeout extends RuntimeException {
+        private final RuntimeException original;
+
+        private LocalCallbackTimeout(RuntimeException original) {
+            super(original);
+            this.original = original;
+        }
+    }
+
+    private Map<String, String> loginWithRedirectUriOnce(
+            String username, String password, String targetUrl, boolean detectLocalCallbackTimeout) {
         log.info("🚀 Starting NEW browser login flow with redirectUri");
         log.info("   Username: {}", username);
         log.info("   Target URL: {}", targetUrl);
@@ -685,7 +791,7 @@ public class AuthService {
             throw new RuntimeException("❌ Keycloak login failed (check credentials). No redirect Location found.");
         }
 
-        log.info("   ✅ Received callback URL: {}", callbackUrl);
+        log.info("   ✅ Received OAuth callback");
 
         // Збираємо всі Keycloak cookies
         Map<String, String> keycloakCookies = postLoginResponse.getCookies();
@@ -695,6 +801,7 @@ public class AuthService {
         log.info("📍 Step 6: Executing OAuth callback to backend");
         log.info("   Using JSESSIONID: {}", springSessionId.substring(0, 8) + "..."); // 👈 Логуємо яку сесію використовуємо
 
+        long callbackStarted = System.nanoTime();
         Response callbackResponse = RestAssured.given()
                 .urlEncodingEnabled(false)
                 .redirects().follow(false)
@@ -711,7 +818,13 @@ public class AuthService {
         if (finalRedirect != null && finalRedirect.contains("error")) {
             log.error("❌ Backend rejected the OAuth code");
             log.error("   Redirect URL: {}", finalRedirect);
-            throw new RuntimeException("❌ Login failed: Backend returned redirect to " + finalRedirect);
+            RuntimeException failure = new RuntimeException("❌ Login failed: Backend returned redirect to " + finalRedirect);
+            // Spring hides ID-token/JWKS fetch failures behind the same generic redirect.
+            // Retry only a slow, valid authorization-code callback on the disposable local stack.
+            if (detectLocalCallbackTimeout && isSlowLocalCallbackError(callbackUrl, callbackResponse, finalRedirect, callbackStarted)) {
+                throw new LocalCallbackTimeout(failure);
+            }
+            throw failure;
         }
 
         // 9. Можливо треба ще один редірект на targetUrl
