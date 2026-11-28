@@ -318,38 +318,36 @@ public class ProductionFixture extends BaseFixture {
     }
 
     /**
-     * Creates a production record while overriding the recorded per-unit usage of selected fixed inputs.
-     * The technological map and alternative selections stay unchanged, so several records may legally
-     * report into the same product batch while retaining different factual expenses.
+     * Records the actual totals consumed by adjustable inputs without changing the map recipe.
      */
     @Step("API: створити виробництво з фактичними витратами input, партія «{batchNumber}»")
-    public ManufacturingItemResponse createAsWithInputAmounts(
+    public ManufacturingItemResponse createAsWithInputTotals(
             UserRole role,
             Long storageId,
             TechnologicalMapResponse techMap,
             double amount,
             String batchNumber,
-            Map<Long, Double> inputAmounts) {
+            Map<Long, Double> inputTotals) {
         var request = ProductionDataFactory.buildCreateRequest(
                 techMap, amount, java.time.LocalDate.now(), batchNumber);
         var item = request.getItems().getFirst();
-        Map<Long, Double> unmatched = new LinkedHashMap<>(inputAmounts);
+        Map<Long, Double> unmatched = new LinkedHashMap<>(inputTotals);
         for (var input : item.getInputs()) {
             Double override = unmatched.remove(input.getResourceId());
             if (override != null) {
-                input.setAmount(BigDecimal.valueOf(override));
+                input.setTotalAmount(BigDecimal.valueOf(override));
             }
         }
         if (!unmatched.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Input overrides are not fixed inputs of tech map " + techMap.getId() + ": " + unmatched.keySet());
+                    "Input totals refer to resources outside tech map " + techMap.getId() + ": " + unmatched.keySet());
         }
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.PRODUCTION_POST_CREATE,
                 role,
                 request,
                 String.valueOf(storageId));
-        validateSuccess(response, "Create production with input overrides, batch=" + batchNumber);
+        validateSuccess(response, "Create production with adjustable input totals, batch=" + batchNumber);
         List<ManufacturingItemResponse> created = response.jsonPath()
                 .getList("", ManufacturingItemResponse.class);
         if (created == null || created.isEmpty()) {

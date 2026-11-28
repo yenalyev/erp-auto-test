@@ -22,14 +22,27 @@ public class RelocationResponsivePage extends BasePage {
 
     @Step("UI: журнал {tab} на ширині {width} з власними фільтрами")
     public RelocationResponsivePage open(String tab,int width) {
+        return open(tab, width, false);
+    }
+
+    @Step("UI: журнал {tab} на ширині {width} з точними локаціями відправника й отримувача")
+    public RelocationResponsivePage openWithExactLocations(String tab, int width) {
+        return open(tab, width, true);
+    }
+
+    private RelocationResponsivePage open(String tab, int width, boolean exactLocations) {
         page.setViewportSize(width,1000);
         var filters=new RelocationFiltersPage(page).open(tab);
-        // The workspace already prefills one or both pickers. Clicking a selected
-        // multi-select option would deselect it rather than preserving the scope.
-        if(!filters.field("Від кого").innerText().contains(data.sender.getName()))
-            filters.location("Від кого",data.sender.getName(),data.sender.getId());
-        if(!filters.field("Кому").innerText().contains(data.recipient.getName()))
-            filters.location("Кому",data.recipient.getName(),data.recipient.getId());
+        if (exactLocations) {
+            filters.replaceLocation("Від кого", data.sender.getName(), data.sender.getId());
+            filters.replaceLocation("Кому", data.recipient.getName(), data.recipient.getId());
+        } else {
+            // Clicking a workspace-prefilled option on its own would deselect it.
+            if(!filters.field("Від кого").innerText().contains(data.sender.getName()))
+                filters.location("Від кого",data.sender.getName(),data.sender.getId());
+            if(!filters.field("Кому").innerText().contains(data.recipient.getName()))
+                filters.location("Кому",data.recipient.getName(),data.recipient.getId());
+        }
         // The desktop sidebar must stay expanded at all specified table breakpoints.
         var sidebar=page.locator("[data-slot='sidebar'][data-state='collapsed']");
         if(width>=1024 && sidebar.count()>0) page.getByRole(AriaRole.BUTTON,new Page.GetByRoleOptions().setName("Toggle Sidebar")).click();

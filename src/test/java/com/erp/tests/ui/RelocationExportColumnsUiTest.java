@@ -9,11 +9,14 @@ import com.erp.pages.RelocationPage;
 import com.erp.pages.components.DateRangePickerComponent;
 import com.erp.utils.assertions.RelocationExportColumnsAssertions;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.*;
 import org.testng.annotations.*;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -48,34 +51,27 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
     @TestCaseId("TC-REL-COL-UI-002")
     public void sentAndReceivedScreensMatchExportedResourceAmounts() throws Exception {
         // Two identical transfers appear as two journal entries and four Excel resource positions.
-        var transfer = data.transfers().getFirst();
+        var transfers = data.transfers();
+        var transfer = transfers.getFirst();
         var sentFilters = new RelocationFiltersPage(page).open("sent");
-        sentFilters.location("Від кого", transfer.sender().getName(), transfer.sender().getId());
+        sentFilters.replaceLocation("Від кого", transfer.sender().getName(), transfer.sender().getId());
         var sent = new RelocationPage(page);
         new DateRangePickerComponent(page, ConfigProvider.getUiTimeoutSeconds() * 1000)
                 .selectPreset(DateRangePickerComponent.PRESET_1_DAY);
         sent.waitForJournalDataSettled();
-        page.waitForCondition(() -> sent.getDisplayedJournalRows().size() == 4);
-        assertThat(sent.getDisplayedJournalRows()).hasSize(4)
-                .allSatisfy(row -> assertThat(row.getSenderName()).isEqualTo(transfer.sender().getName()));
-        for (var product : data.products()) {
-            double expected = product.getId().equals(data.products().getFirst().getId()) ? 3.75 : 4.75;
-            assertThat(sent.getResourceAmountInRow(transfer.recipient().getName(), product.getName())).isEqualTo(expected);
-        }
+        assertThat(transfers).hasSize(4);
+        assertVisibleTransfers(sent, transfers);
         sent.attachScreenshot("Видано — чотири окремі переміщення");
         var receivedFilters = new RelocationFiltersPage(page).open("received");
-        receivedFilters.location("Кому", transfer.recipient().getName(), transfer.recipient().getId());
+        receivedFilters.replaceLocation("Кому", transfer.recipient().getName(), transfer.recipient().getId());
         var received = new RelocationPage(page);
         new DateRangePickerComponent(page, ConfigProvider.getUiTimeoutSeconds() * 1000)
                 .selectPreset(DateRangePickerComponent.PRESET_1_DAY);
         received.waitForJournalDataSettled();
-        page.waitForCondition(() -> received.getDisplayedJournalRows().size() == 2);
-        assertThat(received.getDisplayedJournalRows()).hasSize(2)
-                .allSatisfy(row -> assertThat(row.getRecipientName()).isEqualTo(transfer.recipient().getName()));
-        for (var product : data.products()) {
-            double expected = product.getId().equals(data.products().getFirst().getId()) ? 3.75 : 4.75;
-            assertThat(received.getResourceAmountInRow(transfer.sender().getName(), product.getName())).isEqualTo(expected);
-        }
+        var receivedTransfers = transfers.stream()
+                .filter(entry -> entry.recipient().getId().equals(transfer.recipient().getId())).toList();
+        assertThat(receivedTransfers).hasSize(2);
+        assertVisibleTransfers(received, receivedTransfers);
         received.attachScreenshot("Отримано — два переміщення з однаковими позиціями");
         var exportPage = new ExportAnalyticsPage(page).open().selectRelocationsExport();
         new DateRangePickerComponent(page, ConfigProvider.getUiTimeoutSeconds() * 1000)
@@ -83,6 +79,21 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
         var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
         RelocationExportColumnsAssertions.assertJournalMatches(exportPage.downloadRelocationsWorkbook(today, today),
                 data, data.journalOracle());
+    }
+
+    private void assertVisibleTransfers(RelocationPage journal, List<RelocationExportColumnsFixture.Transfer> transfers) {
+        var rows = page.getByRole(AriaRole.TABPANEL).locator("tbody tr[data-testid^='relocation-row-']");
+        page.waitForCondition(() -> rows.count() == transfers.size());
+        for (var transfer : transfers) {
+            long id = transfer.relocation().getId();
+            var row = rows.and(page.getByTestId("relocation-row-" + id));
+            PlaywrightAssertions.assertThat(row).containsText(transfer.sender().getName());
+            PlaywrightAssertions.assertThat(row).containsText(transfer.recipient().getName());
+            for (var product : data.products()) {
+                double expected = product.getId().equals(data.products().getFirst().getId()) ? 3.75 : 4.75;
+                assertThat(journal.getResourceAmountInRow(id, product.getName())).isEqualTo(expected);
+            }
+        }
     }
 
     @Test(priority = 3)

@@ -12,6 +12,7 @@ import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.net.URL;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -29,7 +30,7 @@ public class BotInternalApiClient {
         int readMs = ConfigProvider.getBotApiReadTimeoutMs();
         long maxBytes = ConfigProvider.getBotApiMaxResponseBytes();
 
-        long t0 = System.currentTimeMillis();
+        long started = System.nanoTime();
         HttpURLConnection conn = null;
         try {
             conn = openConnection(requestUrl, connectMs, readMs);
@@ -42,16 +43,10 @@ public class BotInternalApiClient {
             conn.connect();
 
             int code = conn.getResponseCode();
-            if (code < 200 || code >= 300) {
-                byte[] err = readLimited(errorStream(conn), maxBytes, conn);
-                long elapsedMs = System.currentTimeMillis() - t0;
-                log.info("GET {} completed in {} ms (HTTP {})", requestUrl, elapsedMs, code);
-                return new TimedResponse(elapsedMs, code, err);
-            }
-
-            byte[] body = readLimited(conn.getInputStream(), maxBytes, conn);
-            long elapsedMs = System.currentTimeMillis() - t0;
-            log.info("GET {} completed in {} ms (HTTP {})", requestUrl, elapsedMs, code);
+            InputStream response = code >= 200 && code < 300 ? conn.getInputStream() : errorStream(conn);
+            byte[] body = readLimited(response, maxBytes, conn);
+            long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started);
+            log.info("GET {} completed in {} ms (HTTP {}, {} decoded bytes)", requestUrl, elapsedMs, code, body.length);
             return new TimedResponse(elapsedMs, code, body);
         } catch (SocketTimeoutException e) {
             throw new RuntimeException("Bot internal API timeout: " + e.getMessage(), e);
@@ -92,7 +87,8 @@ public class BotInternalApiClient {
             while ((n = in.read(buf)) != -1) {
                 total += n;
                 if (total > maxBytes) {
-                    throw new RuntimeException("API response exceeds max allowed bytes (" + maxBytes + ")");
+                    throw new IllegalStateException("API response exceeds max allowed bytes (" + maxBytes
+                            + ") after decoding " + total + " bytes from " + conn.getURL());
                 }
                 out.write(buf, 0, n);
             }

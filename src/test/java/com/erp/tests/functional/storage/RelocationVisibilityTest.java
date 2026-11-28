@@ -9,7 +9,6 @@ import com.erp.enums.RelocationState;
 import com.erp.enums.StorageAccessMode;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.AccessFixture;
-import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.IsolatedRestrictedOwnerScope;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
@@ -30,7 +29,6 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.util.List;
@@ -79,18 +77,10 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
         resourceId = testContext.get(com.erp.test_context.ContextKey.RELOCATION_RESOURCE_ID);
 
         SchemaRegistry.logSchemaCoverage();
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
-        regionFixture.purgeRegionsByNamePrefixes(UserRole.ADMIN, PREFIX);
-    }
-
-    @BeforeMethod(alwaysRun = true)
-    public void purgeOwner2VisibilityBeforeTest() {
-        regionFixture.purgeViewerVisibilityScope(UserRole.ADMIN, secondaryTestLocationId, storageFixture);
-        regionFixture.purgeRegionsByNamePrefixes(UserRole.ADMIN, PREFIX);
     }
 
     @AfterClass(alwaysRun = true)
-    public void restoreOwner2AndIsolatedUnit() {
+    public void releaseIsolatedOwnerScope() {
         if (isolatedOwnerScope != null) {
             isolatedOwnerScope.release();
         }
@@ -262,20 +252,27 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     public void testExplicitGrantAllowsSendToGrantedLocation() {
         StorageResponse visible = storageFixture.createUniqueStorage(PREFIX + "grant-vis-");
         regionFixture.addExplicitLocations(visible.getId(), secondaryTestLocationId);
-        seedStockOnStorage(secondaryTestLocationId, resourceId);
+        try {
+            seedStockOnStorage(secondaryTestLocationId, resourceId);
 
-        List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
-        assertThat(names.stream().filter(s -> visible.getId().equals(s.getId())).findFirst())
-                .as("explicit grant — реальне ім'я у /names")
-                .isPresent()
-                .get()
-                .extracting(StorageResponse::getName)
-                .isEqualTo(visible.getName());
+            List<StorageResponse> names = storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null);
+            assertThat(names.stream().filter(s -> visible.getId().equals(s.getId())).findFirst())
+                    .as("explicit grant — реальне ім'я у /names")
+                    .isPresent()
+                    .get()
+                    .extracting(StorageResponse::getName)
+                    .isEqualTo(visible.getName());
 
-        RelocationResponse sent = relocationFixture.createSend(
-                UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, visible.getId(), resourceId, SEND_AMOUNT);
-
-        assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
+            RelocationResponse sent = relocationFixture.createSend(
+                    UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, visible.getId(), resourceId, SEND_AMOUNT);
+            assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
+        } finally {
+            try {
+                regionFixture.removeExplicitLocations(visible.getId(), secondaryTestLocationId);
+            } catch (RuntimeException cleanupFailure) {
+                log.warn("TC-REL-VIS-007: could not revoke visibility for storage {}", visible.getId(), cleanupFailure);
+            }
+        }
     }
 
     @Test(priority = 70)
@@ -285,10 +282,19 @@ public class RelocationVisibilityTest extends StorageApiTestBase {
     public void testRevokeVisibilityGrantPreservesSeparateSendPermission() {
         StorageResponse visible = storageFixture.createUniqueStorage(PREFIX + "revoke-vis-");
         regionFixture.addExplicitLocations(visible.getId(), secondaryTestLocationId);
-        seedStockOnStorage(secondaryTestLocationId, resourceId);
-        assertThat(storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null)).extracting(StorageResponse::getId)
-                .contains(visible.getId());
-        assertAuthorizedSend(visible.getId(), resourceId);
+        try {
+            seedStockOnStorage(secondaryTestLocationId, resourceId);
+            assertThat(storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null)).extracting(StorageResponse::getId)
+                    .contains(visible.getId());
+            assertAuthorizedSend(visible.getId(), resourceId);
+        } catch (RuntimeException | AssertionError failure) {
+            try {
+                regionFixture.removeExplicitLocations(visible.getId(), secondaryTestLocationId);
+            } catch (RuntimeException cleanupFailure) {
+                failure.addSuppressed(cleanupFailure);
+            }
+            throw failure;
+        }
 
         regionFixture.removeExplicitLocations(visible.getId(), secondaryTestLocationId);
         assertThat(storageFixture.getNames(UserRole.SECONDARY_LOCATION_OWNER, true, null)).extracting(StorageResponse::getId)

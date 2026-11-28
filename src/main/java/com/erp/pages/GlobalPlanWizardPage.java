@@ -171,22 +171,15 @@ public class GlobalPlanWizardPage extends BasePage {
         return this;
     }
 
-    @Step("Tab 1: обрати перший доступний виріб (без збереження плану)")
-    public GlobalPlanWizardPage selectFirstPlannableProduct() {
-        selectFirstPlannableProductWithoutWaiting();
-        waitForStockSummary();
-        return this;
-    }
-
-    /** Useful when a test deliberately holds or fails the insights request. */
-    public GlobalPlanWizardPage selectFirstPlannableProductWithoutWaiting() {
+    @Step("Tab 1: обрати виріб «{resourceName}»")
+    public GlobalPlanWizardPage selectOutputProduct(String resourceName) {
+        String name = resourceName.trim();
         Locator row = outputProductRows().last();
         Locator combo = row.getByPlaceholder(RESOURCE_COMBO_PLACEHOLDER);
-        combo.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(uiTimeoutMs()));
         combo.click();
-        Locator option = page.locator("[data-slot='combobox-item']").first();
+        combo.fill(name);
+        Locator option = page.locator("[data-slot='combobox-item']").and(
+                page.getByText(name, new Page.GetByTextOptions().setExact(true)));
         option.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -251,7 +244,7 @@ public class GlobalPlanWizardPage extends BasePage {
         return page.getByText(label, new Page.GetByTextOptions().setExact(true));
     }
 
-    private GlobalPlanWizardPage waitForStockSummary() {
+    public GlobalPlanWizardPage waitForStockSummary() {
         stockSummaryLabel(STOCK_TOTAL_LABEL).first().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -403,23 +396,10 @@ public class GlobalPlanWizardPage extends BasePage {
     }
 
     private void fillOutputProductAtLastRow(String resourceName, String amount) {
-        String trimmed = resourceName.trim();
-        log.info("Global plan wizard — output row: {} x {}", trimmed, amount);
+        log.info("Global plan wizard — output row: {} x {}", resourceName, amount);
+        selectOutputProduct(resourceName);
         Locator row = outputProductRows().last();
-        Locator combo = row.getByPlaceholder(RESOURCE_COMBO_PLACEHOLDER);
-        combo.click();
-        combo.fill(trimmed);
-
-        Locator option = page.locator("[data-slot='combobox-item']")
-                .filter(new Locator.FilterOptions().setHasText(trimmed))
-                .first();
-        option.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(uiTimeoutMs()));
-        option.click();
-
-        row.locator("input[type='number']")
-                .or(row.getByPlaceholder(AMOUNT_PLACEHOLDER))
+        row.locator("input[type='number']").or(row.getByPlaceholder(AMOUNT_PLACEHOLDER))
                 .fill(amount);
     }
 

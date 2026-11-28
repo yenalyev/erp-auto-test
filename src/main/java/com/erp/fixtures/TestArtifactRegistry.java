@@ -70,8 +70,14 @@ public final class TestArtifactRegistry {
     }
 
     public List<Long> pendingIds(Kind kind) {
+        return pendingIds(kind, pending(kind));
+    }
+
+    List<Long> pendingIds(Kind kind, Set<Long> candidates) {
+        Set<Long> pendingIds = pending(kind);
         // Children tend to be created later; try them before their parents.
-        return pending(kind).stream().sorted(java.util.Comparator.reverseOrder()).toList();
+        return candidates.stream().filter(pendingIds::contains)
+                .sorted(java.util.Comparator.reverseOrder()).toList();
     }
 
     public boolean isPending(Kind kind, Long id) {

@@ -31,7 +31,7 @@ public class FaitaResourceDetailPage extends BasePage {
 
     public FaitaResourceDetailPage open(String externalId) {
         String encoded = URLEncoder.encode(externalId, StandardCharsets.UTF_8);
-        String url = ConfigProvider.getBaseUrl() + FaitaResourceListPage.PATH + "/" + encoded;
+        String url = ConfigProvider.getBaseUrl() + "/faita-resources/" + encoded;
         waitForResponseTolerant(
                 this::isFaitaResourcesGet,
                 () -> {

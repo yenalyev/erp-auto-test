@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -99,7 +100,7 @@ public class ForBossReportPage extends BasePage {
             }
             assertThat(response.status()).as("UI Excel export HTTP status: %s", response.url()).isEqualTo(200);
         });
-        assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         assertThat(download.failure()).isNull();
         return Files.readAllBytes(download.path());
     }

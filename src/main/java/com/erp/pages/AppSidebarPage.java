@@ -37,6 +37,7 @@ public class AppSidebarPage extends BasePage {
     public static final String GROUP_AUDIT = "Аудит";
     public static final String GROUP_CREW = "Екіпажі";
     public static final String GROUP_ANALYTICS = "Аналітика";
+    public static final String GROUP_ACCESS = "Доступ";
     public static final String NAV_PLAN_ANALYTICS = "Для плану";
 
     public static final String TAB_NON_SERIES = "Несерійне виробництво";
@@ -117,17 +118,39 @@ public class AppSidebarPage extends BasePage {
 
     /** Open a collapsible child by route when its label also names another sidebar entry. */
     public AppSidebarPage openCollapsiblePath(String groupLabel, String path) {
-        Locator child = page.locator(SIDEBAR_SELECTOR).locator("a[href='" + path + "']").first();
-        if (child.count() == 0 || !child.isVisible()) {
-            Locator trigger = page.locator(SIDEBAR_SELECTOR)
-                    .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(groupLabel));
-            trigger.first().click();
-        }
+        Locator group = collapsibleGroup(groupLabel);
+        expandCollapsibleGroup(group, groupLabel);
+        Locator child = group.locator("a[href='" + path + "']");
         child.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         child.click();
         return this;
+    }
+
+    /** Reveal the permitted children before checking whether the route is visible anywhere in the sidebar. */
+    public boolean isNavPathVisibleAfterExpandingGroup(String groupLabel, String path) {
+        Locator group = collapsibleGroup(groupLabel);
+        if (group.count() > 0) {
+            expandCollapsibleGroup(group, groupLabel);
+        }
+        return page.locator(SIDEBAR_SELECTOR).locator("a[href='" + path + "']:visible").count() > 0;
+    }
+
+    private Locator collapsibleGroup(String label) {
+        Locator trigger = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(label).setExact(true));
+        return page.locator(SIDEBAR_SELECTOR).locator("[data-sidebar='menu-item']")
+                .filter(new Locator.FilterOptions().setHas(trigger));
+    }
+
+    private void expandCollapsibleGroup(Locator group, String label) {
+        Locator trigger = group.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(label).setExact(true));
+        var visible = new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(uiTimeoutMs());
+        trigger.waitFor(visible);
+        if (!"true".equals(trigger.getAttribute("aria-expanded"))) {
+            trigger.click();
+        }
+        group.locator("[data-sidebar='menu-sub']").waitFor(visible);
     }
 
     /** Click an in-page {@code PageTabs} trigger by label. */

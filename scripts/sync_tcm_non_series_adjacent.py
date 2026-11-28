@@ -45,7 +45,7 @@ def payload():
  for m in re.finditer(r'@TestCaseId\("(TC-NSP-ADJ-UI-\d+)"\)\s*@Description\("(.*?)"\)\s*public void (\w+)\(',ui,re.S):
   tid,description,method=m.groups()
   ac='AC-15' if tid.endswith('001') else 'AC-14' if tid.endswith('002') else 'AC-17'
-  title={'001':'UI: правка NSP видачі та перемикач типу','002':'UI: брак отриманого NSP з партією','003':'UI: інспектор несерійного виробництва'}[tid[-3:]]
+  title={'001':'UI: редагування видачі зі збереженням партії несерійного виробу','002':'UI: брак отриманого NSP з партією','003':'UI: інспектор несерійного виробництва'}[tid[-3:]]
   cases.append(dict(testId=tid,featureId='REQ-NON-SER-MAN',acKey=ac,title=title,
    description='src/test/java/com/erp/tests/ui/NonSeriesTransferUiTest.java#'+method+'\n'+description,
    expectedResult=description,preconditions='ERP dev, ADMIN, власні A/B/C, справжній NSP10. API готує дані, предмет перевірки виконано UI.',

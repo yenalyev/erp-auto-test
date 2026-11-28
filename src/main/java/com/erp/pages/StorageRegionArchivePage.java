@@ -4,7 +4,10 @@ import com.erp.fixtures.StorageRegionArchiveFixture.Scenario;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
 import io.qameta.allure.Step;
+
+import java.net.URI;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -45,7 +48,9 @@ public class StorageRegionArchivePage extends BasePage {
     @Step("UI: клік назви регіону {region} відкриває його картку")
     public void openRegion(long region, String name) {
         card().getByTestId("storage-regions-row-" + region + "-link").click();
-        page.waitForURL("**/storage-regions/" + region);
+        String regionPath = "/storage-regions/" + region;
+        page.waitForURL(url -> regionPath.equals(URI.create(url).getPath()),
+                new Page.WaitForURLOptions().setWaitUntil(WaitUntilState.COMMIT));
         assertThat(page.locator("h1")).containsText(name);
     }
 
@@ -58,9 +63,22 @@ public class StorageRegionArchivePage extends BasePage {
                 navigateTo(ConfigProvider.getBaseUrl() + "/storage?name="
                         + java.net.URLEncoder.encode(s.target().getName(), java.nio.charset.StandardCharsets.UTF_8)
                         + "&view=" + entry, "Список локацій " + entry);
-                String prefix = entry.equals("list") ? "storage-row-" : "storage-hierarchy-";
-                page.getByTestId(prefix + id + "-menu").click();
-                page.getByTestId(prefix + id + "-archive").click();
+                boolean fromList = entry.equals("list");
+                String rowId = (fromList ? "storage-row-" : "storage-hierarchy-") + id;
+                Locator menu = page.getByTestId(rowId + "-menu");
+                if (fromList) {
+                    Locator row = page.getByTestId(rowId);
+                    row.waitFor();
+                    assertThat(row).containsText(s.target().getName());
+                    // Radix handles ArrowDown as an explicit open action on the table row trigger.
+                    menu.press("ArrowDown");
+                } else {
+                    menu.click();
+                }
+                assertThat(menu).hasAttribute("aria-expanded", "true");
+                Locator archive = page.getByTestId(rowId + "-archive");
+                assertThat(archive).isVisible();
+                archive.click();
             }
             case "fly" -> {
                 navigateTo(ConfigProvider.getBaseUrl() + "/fly-points/close/" + id, "Закриття точки");

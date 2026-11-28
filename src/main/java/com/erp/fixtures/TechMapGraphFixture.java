@@ -136,13 +136,9 @@ public class TechMapGraphFixture {
             assertThat(resources.deactivate(UserRole.ADMIN, id).statusCode()).isIn(200, 204);
             assertThat(resources.getById(UserRole.ADMIN, id).getActive()).isFalse();
         });
-        for (var storage : new StorageResponse[]{control, location, parent}) {
-            if (storage == null) continue;
-            attempt(failures, () -> {
-                assertThat(storages.deactivate(UserRole.ADMIN, storage.getId()).statusCode()).isIn(200, 204);
-                assertThat(storages.getById(UserRole.ADMIN, storage.getId()).getActive()).isFalse();
-                storages.untrackForCleanup(storage.getId());
-            });
+        var ownedStorages = java.util.stream.Stream.of(control, location, parent).filter(Objects::nonNull).toList();
+        for (var storage : ownedStorages) {
+            attempt(failures, () -> storages.archiveOwnedEmptyStorage(storage, ownedStorages));
         }
         for (String id : actors) attempt(failures, () -> {
             access.revokeAll(id);

@@ -2,8 +2,8 @@ package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.data.factories.relocation.RelocationDataFactory;
-import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.enums.RelocationState;
 import com.erp.enums.EquipmentStatus;
 import com.erp.enums.UserRole;
@@ -26,6 +26,7 @@ public class RelocationFiltersFixture extends BaseFixture {
     public final StorageFixture storages;
     public final ResourceFixture resources;
     public final RelocationFixture relocations;
+    protected final InventoryFixture inventory;
     private final IncidentFixture incidents;
     private final EquipmentFixture equipment;
     private final List<RelocationResponse> owned = new ArrayList<>();
@@ -50,6 +51,7 @@ public class RelocationFiltersFixture extends BaseFixture {
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
         relocations = new RelocationFixture(context, executor);
+        inventory = new InventoryFixture(context, executor);
         incidents = new IncidentFixture(context, executor);
         equipment = new EquipmentFixture(context, executor);
     }
@@ -70,15 +72,7 @@ public class RelocationFiltersFixture extends BaseFixture {
         first = resource("first", categoryA);
         sameCategory = resource("same", categoryA);
         otherCategory = resource("other", categoryB);
-        Long supplier = RelocationStockSeeder.resolveSupplierStorageId();
-        List<ResourceUsageRequest> seedItems = ownedResources.stream().map(r ->
-                RelocationDataFactory.usageForExternalBatch(r.getId(), 100,
-                        marker + "-batch-" + r.getId(), false)).toList();
-        Response received = apiExecutor.executeRelocationReceive(RelocationDataFactory.buildReceiveRequest(
-                supplier, source.getId(), seedItems, marker + "-seed").toBuilder()
-                .date(today.minusDays(3)).build(), UserRole.ADMIN);
-        validateSuccess(received, "Seed owned resource stock");
-        owned.add(received.as(RelocationResponse.class));
+        seedOwnedStock();
         for (RelocationState state : List.of(RelocationState.CREATED, RelocationState.CANCELLED,
                 RelocationState.FINISHED, RelocationState.RETURNED, RelocationState.LOST)) {
             RelocationResponse sent = sendMixed(destination.getId(), today, state.name());
@@ -101,6 +95,18 @@ public class RelocationFiltersFixture extends BaseFixture {
         RelocationResponse old = sendMixed(destination.getId(), today.minusDays(2), "old");
         oldRelocationId = old.getId();
         resolve(old, RelocationState.FINISHED);
+    }
+
+    @Step("Поповнити запас тестового складу інвентаризацією")
+    private void seedOwnedStock() {
+        Map<Long, Double> amounts = new LinkedHashMap<>();
+        ownedResources.forEach(resource -> amounts.put(resource.getId(), 100.0));
+        inventory.openSession(source.getId());
+        try {
+            inventory.conductInventory(source.getId(), UserRole.ADMIN, InventoryDataFactory.seedAmounts(amounts));
+        } finally {
+            inventory.closeSession(source.getId());
+        }
     }
 
     @Step("Arrange: переміщення двох моделей обладнання")
@@ -238,21 +244,20 @@ public class RelocationFiltersFixture extends BaseFixture {
     @Step("Cleanup: завершити власні операції, обнулити запаси та архівувати довідники")
     public void cleanup() {
         List<Throwable> errors = new ArrayList<>();
-        for (Long id : lost) attempt(errors, () -> {
+        for (Long id : lost) attemptCleanup(errors, () -> {
             incidents.deleteIncident(UserRole.ADMIN, id);
             owned.stream().filter(r -> id.equals(r.getId())).forEach(r -> r.setState(RelocationState.CREATED));
         });
         // validateForDelete accepts only AUTO_FINISHED. Settled internal history is immutable;
         // complete active sends so they cannot block resources or leave equipment IN_TRANSIT.
-        for (RelocationResponse row : owned) attempt(errors, () -> {
+        for (RelocationResponse row : owned) attemptCleanup(errors, () -> {
             if (row.getState() == RelocationState.CREATED) resolve(row, RelocationState.FINISHED);
             else if (row.getState() == RelocationState.CANCELLED) resolve(row, RelocationState.RETURNED);
         });
-        for (EquipmentResponse item : ownedEquipment) attempt(errors, () ->
+        for (EquipmentResponse item : ownedEquipment) attemptCleanup(errors, () ->
                 equipment.changeEquipmentStatus(UserRole.ADMIN, item.getId(), EquipmentStatus.RETIRED));
-        InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);
         for (StorageResponse storage : Arrays.asList(source, destination, sibling)) {
-            if (storage != null) attempt(errors, () -> {
+            if (storage != null) attemptCleanup(errors, () -> {
                 inventory.ensureClosed(storage.getId());
                 inventory.openSession(storage.getId());
                 try {
@@ -275,20 +280,20 @@ public class RelocationFiltersFixture extends BaseFixture {
                         Map.of("size", 1000, "page", 0, "showZeroStock", true))).isEmpty();
             });
         }
-        for (ResourceResponse resource : ownedResources) attempt(errors, () -> {
+        for (ResourceResponse resource : ownedResources) attemptCleanup(errors, () -> {
             resources.update(UserRole.ADMIN, resource.getId(), ResourceRequest.builder().name(resource.getName())
                     .measurementUnitId(resource.getUnit().getId()).categoryId(cleanupCategory).build());
             Response response = resources.deactivate(UserRole.ADMIN, resource.getId());
             validateSuccess(response, "Deactivate owned resource");
         });
-        for (Long category : categories) attempt(errors, () -> validateSuccess(apiExecutor.execute(
+        for (Long category : categories) attemptCleanup(errors, () -> validateSuccess(apiExecutor.execute(
                 ApiEndpointDefinition.RESOURCE_CATEGORY_DELETE, UserRole.ADMIN, null, category), "Delete owned category"));
         for (StorageResponse storage : Arrays.asList(sibling, destination, source, alternateParent, toParent, fromParent)) {
-            if (storage != null) attempt(errors, () -> assertThat(storages.archiveStorage(UserRole.ADMIN, storage.getId()))
+            if (storage != null) attemptCleanup(errors, () -> assertThat(storages.archiveStorage(UserRole.ADMIN, storage.getId()))
                     .as("Archive owned location %s", storage.getId()).isTrue());
         }
         io.qameta.allure.Allure.addAttachment("Retained immutable filter-test history",
-                "Internal FINISHED/RETURNED history and consumed stock receipts cannot be deleted through the API. IDs: "
+                "Internal FINISHED/RETURNED history cannot be deleted through the API. IDs: "
                         + owned.stream().map(RelocationResponse::getId).toList() + "; equipment receipt anchors: "
                         + equipmentReceipts + "; owned locations archived; equipment retired; resources archived.");
         if (!errors.isEmpty()) {
@@ -298,7 +303,7 @@ public class RelocationFiltersFixture extends BaseFixture {
         }
     }
 
-    private void attempt(List<Throwable> errors, Runnable action) {
+    protected final void attemptCleanup(List<Throwable> errors, Runnable action) {
         try { action.run(); } catch (RuntimeException | AssertionError e) { errors.add(e); }
     }
 }

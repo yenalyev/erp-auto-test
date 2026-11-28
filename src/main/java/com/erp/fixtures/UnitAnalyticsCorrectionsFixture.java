@@ -2,14 +2,12 @@ package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
-import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.*;
 import com.erp.models.request.StorageRequest;
 import com.erp.models.request.InventoryRequest;
 import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.response.StorageResponse;
-import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,6 +36,8 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
     private Long categoryId;
     private Long cukSource;
     private Long foreignSource;
+    private Long scopeOwnerId;
+    private Long scopeOutsiderId;
     private JsonNode historicalSnapshot;
     private JsonNode historicalState;
 
@@ -143,21 +143,12 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
     @Step("Arrange: 7 од. від Цукрарні та 5 од. від стороннього джерела")
     public void prepareMovements() {
         prepareBattalions();
-        JsonNode config = json(apiExecutor.execute(ApiEndpointDefinition.APP_CONFIG_GET_ALL, UserRole.ADMIN));
-        List<Long> cukRoots = configValues(config, "cukrarnia_storage", null);
-        assertThat(cukRoots).as("Налаштовано корінь Цукрарні; конфігурацію тест не змінює").isNotEmpty();
-        categoryId = configValues(config, "unit_analytics_categories", "resource").stream()
-                .findFirst().orElseThrow(() -> new AssertionError("No resource categories for unit analytics"));
-        cukSource = storages.createStorage(location(marker + "-cuk", cukRoots.getFirst()).build()).getId();
+        prepareCukrarniaSourceAndResource();
         foreignSource = storages.createStorage(location(marker + "-foreign", null).build()).getId();
-        JsonNode units = json(apiExecutor.execute(ApiEndpointDefinition.MEASUREMENT_UNIT_GET_ALL, UserRole.ADMIN));
-        long unitId = units.get(0).path("id").asLong();
-        resourceId = resources.createUniqueResource(marker, unitId, categoryId).getId();
-        testContext.set(ContextKey.RELOCATION_SUPPLIER_ID,
-                RelocationStockSeeder.resolveSupplierStorageId());
-        seedAndSend(cukSource, 7);
-        seedAndSend(foreignSource, 5);
-        assertThat(relocations.getResourceStock(orderedBattalions().getFirst().getId(), resourceId, UserRole.ADMIN))
+        long recipientId = orderedBattalions().getFirst().getId();
+        seedAndSend(cukSource, recipientId, 7);
+        seedAndSend(foreignSource, recipientId, 5);
+        assertThat(relocations.getResourceStock(recipientId, resourceId, UserRole.ADMIN))
                 .as("Фізично отримано обидва переміщення").isEqualTo(12);
         assertThat(relocations.getResourceStock(cukSource, resourceId, UserRole.ADMIN)).isZero();
         assertThat(relocations.getResourceStock(foreignSource, resourceId, UserRole.ADMIN)).isZero();
@@ -166,13 +157,41 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
                 + movements.stream().map(Arrays::toString).toList());
     }
 
-    private void seedAndSend(long sourceId, int amount) {
-        var seed = relocations.createExternalReceive(UserRole.ADMIN, sourceId, resourceId, amount, marker + sourceId);
-        movements.add(new long[]{seed.getId(), sourceId});
-        var sent = relocations.createSend(UserRole.ADMIN, sourceId, orderedBattalions().getFirst().getId(), resourceId, amount);
+    @Step("Підготувати обороти одного ресурсу у власному та сторонньому батальйонах")
+    public StorageResponse prepareScopeControls(long ownerBattalionId) {
+        scopeOwnerId = ownerBattalionId;
+        StorageResponse outsider = storages.createStorage(location(marker + "-outside", null)
+                .milUnitType(MilUnitType.BATALION).build());
+        scopeOutsiderId = outsider.getId();
+        prepareCukrarniaSourceAndResource();
+        seedAndSend(cukSource, ownerBattalionId, 7);
+        seedAndSend(cukSource, outsider.getId(), 5);
+        assertThat(relocations.getResourceStock(ownerBattalionId, resourceId, UserRole.ADMIN)).isEqualTo(7);
+        assertThat(relocations.getResourceStock(outsider.getId(), resourceId, UserRole.ADMIN)).isEqualTo(5);
+        Allure.addAttachment("Scope controls", "owner=" + ownerBattalionId + "; outsider=" + outsider.getId()
+                + "; resource=" + resourceId + "; movements="
+                + movements.stream().map(Arrays::toString).toList());
+        return outsider;
+    }
+
+    private void prepareCukrarniaSourceAndResource() {
+        JsonNode config = json(apiExecutor.execute(ApiEndpointDefinition.APP_CONFIG_GET_ALL, UserRole.ADMIN));
+        List<Long> cukRoots = configValues(config, "cukrarnia_storage", null);
+        assertThat(cukRoots).as("Налаштовано корінь Цукрарні; конфігурацію тест не змінює").isNotEmpty();
+        categoryId = configValues(config, "unit_analytics_categories", "resource").stream()
+                .findFirst().orElseThrow(() -> new AssertionError("No resource categories for unit analytics"));
+        cukSource = storages.createStorage(location(marker + "-cuk", cukRoots.getFirst()).build()).getId();
+        JsonNode units = json(apiExecutor.execute(ApiEndpointDefinition.MEASUREMENT_UNIT_GET_ALL, UserRole.ADMIN));
+        long unitId = units.get(0).path("id").asLong();
+        resourceId = resources.createUniqueResource(marker, unitId, categoryId).getId();
+    }
+
+    private void seedAndSend(long sourceId, long recipientId, int amount) {
+        new InventoryFixture(testContext, apiExecutor).resetResourceStock(sourceId, resourceId, amount, UserRole.ADMIN);
+        var sent = relocations.createSend(UserRole.ADMIN, sourceId, recipientId, resourceId, amount);
         movements.add(new long[]{sent.getId(), sourceId});
-        var finished = relocations.resolve(UserRole.ADMIN, sent.getId(),
-                orderedBattalions().getFirst().getId(), RelocationState.FINISHED);
+        var finished = sent.getState() == RelocationState.FINISHED ? sent
+                : relocations.resolve(UserRole.ADMIN, sent.getId(), recipientId, RelocationState.FINISHED);
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
     }
 
@@ -189,7 +208,12 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
 
     @Step("Read unit analytics {endpoint}")
     public JsonNode analytics(ApiEndpointDefinition endpoint) {
-        Map<String, Object> query = filters();
+        JsonNode body = readAnalytics(endpoint, filters());
+        Allure.addAttachment(endpoint.name(), "application/json", body.toPrettyString(), ".json");
+        return body;
+    }
+
+    private JsonNode readAnalytics(ApiEndpointDefinition endpoint, Map<String, Object> query) {
         if (endpoint == ApiEndpointDefinition.UNIT_ANALYTICS_BY_RESOURCE_GET) {
             query.put("resourceCategoryId", query.remove("resourceCategoryIds"));
             query.put("fromDate", query.remove("startDate"));
@@ -197,9 +221,50 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
             query.put("resourceName", marker);
             query.put("size", 100);
         }
-        JsonNode body = json(apiExecutor.executeWithQueryParams(endpoint, UserRole.ADMIN, query));
-        Allure.addAttachment(endpoint.name(), "application/json", body.toPrettyString(), ".json");
-        return body;
+        return json(apiExecutor.executeWithQueryParams(endpoint, UserRole.ADMIN, query));
+    }
+
+    public Set<Long> publishedScopeControls() {
+        JsonNode rows = readAnalytics(ApiEndpointDefinition.UNIT_ANALYTICS_GET, scopeFilters()).required("units");
+        Set<Long> published = new LinkedHashSet<>();
+        for (JsonNode row : rows) {
+            if (row.required("receivedAmount").decimalValue().signum() > 0) {
+                published.add(row.required("storageId").asLong());
+            }
+        }
+        return published;
+    }
+
+    @Step("ADMIN бачить обидва контрольні батальйони в {endpoint}")
+    public void assertScopeControlsInView(ApiEndpointDefinition endpoint) {
+        JsonNode body = readAnalytics(endpoint, scopeFilters());
+        Allure.addAttachment("Control rows for " + endpoint.name(), "application/json", body.toPrettyString(), ".json");
+        Set<Long> visible = new LinkedHashSet<>();
+        if (endpoint == ApiEndpointDefinition.UNIT_ANALYTICS_BY_MONTH_GET) {
+            for (JsonNode month : body) {
+                for (JsonNode unit : month.required("units")) {
+                    if (unit.required("totalIncome").decimalValue().signum() > 0) {
+                        visible.add(unit.required("unit").required("id").asLong());
+                    }
+                }
+            }
+        } else if (endpoint == ApiEndpointDefinition.UNIT_ANALYTICS_BY_RESOURCE_GET) {
+            for (JsonNode unit : body.required("content")) {
+                if (unit.required("resourceId").asLong() == resourceId
+                        && unit.required("totalIngress").decimalValue().signum() > 0) {
+                    visible.add(unit.required("batalionId").asLong());
+                }
+            }
+        } else {
+            throw new IllegalArgumentException("Unsupported scope view: " + endpoint);
+        }
+        assertThat(visible).containsExactlyInAnyOrder(scopeOwnerId, scopeOutsiderId);
+    }
+
+    private Map<String, Object> scopeFilters() {
+        Map<String, Object> query = filters();
+        query.put("storageIds", List.of(scopeOwnerId, scopeOutsiderId));
+        return query;
     }
 
     public BigDecimal periodReceived() {
@@ -239,10 +304,12 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
             }
             return;
         }
-        // FINISHED internal relocations and their consumed receipt anchors are immutable.
+        // FINISHED internal relocations remain in the immutable history.
         // Zero stock rows also block resource deactivation: remove versioned rows explicitly.
         InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);
         List<Long> ownLocations = new ArrayList<>(battalions.stream().map(StorageResponse::getId).toList());
+        if (scopeOwnerId != null) ownLocations.add(scopeOwnerId);
+        if (scopeOutsiderId != null) ownLocations.add(scopeOutsiderId);
         if (cukSource != null) ownLocations.add(cukSource);
         if (foreignSource != null) ownLocations.add(foreignSource);
         for (Long own : ownLocations) {
@@ -266,8 +333,8 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
         for (StorageResponse own : battalions) {
             assertThat(storages.getById(UserRole.ADMIN, own.getId()).getActive()).as("Archived own battalion").isFalse();
         }
-        for (Long own : Arrays.asList(cukSource, foreignSource)) if (own != null) {
-            assertThat(storages.getById(UserRole.ADMIN, own).getActive()).as("Archived own source").isFalse();
+        for (Long own : Arrays.asList(cukSource, foreignSource, scopeOutsiderId)) if (own != null) {
+            assertThat(storages.getById(UserRole.ADMIN, own).getActive()).as("Archived own control location").isFalse();
         }
         if (resourceId != null) {
             assertThat(resources.deactivate(UserRole.ADMIN, resourceId).statusCode()).isBetween(200, 299);

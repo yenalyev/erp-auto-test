@@ -187,9 +187,9 @@ mvn test -Denv=dev -Dsuite=crew-fly-inventory
 
 **Fixture:** `CrewRegionFixture` — `prepareSingleCrewScenario`, `prepareAttachedCrewScenario`, `prepareFlyPointScenario`, `prepareHierarchyScenario`.
 
-**Crew-Manager UI/API:** `UserRole.CREW_MANAGER` — користувач та підрозділ створюються `RuntimeIdentityFixture` через адміна з правами обліку екіпажів для direct crew inventory (`TC-UI-CREW-004`, `TC-CREW-INV-007b`).
+**Crew-Manager для інвентаризації.** `CrewInventoryTest` прив’язує `UserRole.CREW_MANAGER` до тимчасового користувача з роллю «Екіпажі: облік» на ID екіпажу, створеного в поточному сценарії (`TC-CREW-INV-006`, `007b`, `015`). Для відкриття сесії `015` також вимагає `inventory.status` на цьому екіпажі.
 
-**Cleanup:** API crew-тести extends `CrewApiTestBase` → `StorageApiTestBase` (`@AfterMethod`/`@AfterClass`). UI — `TestArtifactCleanup` (див. `CrewIssuanceUITest`).
+**Cleanup.** Після методу `StorageApiTestBase` архівує нові тестові локації від дочірніх до батьківських. Невдалі спроби повторюються після класу. Власні локації, що лишилися, потрапляють у фінальне очищення всього прогону. `CrewInventoryTest` повторює деактивацію власних ресурсів після повторної архівації локацій.
 
 ### Пов’язані тести (інші suite)
 

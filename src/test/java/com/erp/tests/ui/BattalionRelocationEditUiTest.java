@@ -497,14 +497,7 @@ public class BattalionRelocationEditUiTest extends BaseUITest {
         long workspaceId = sender.getId().equals(pointA1.getId()) ? warehouseA.getId() : sender.getId();
         openJournal(role, actor, workspaceId);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
-        journal.rowContainingText(initial).waitFor(new com.microsoft.playwright.Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE));
-        assertThat(journal.isEditButtonVisibleInRow(initial)).as("олівець для " + form).isTrue();
-        journal.rowContainingText(initial)
-                .getByRole(AriaRole.BUTTON,
-                        new com.microsoft.playwright.Locator.GetByRoleOptions().setName("Редагувати"))
-                .click();
-        page.waitForURL("**/relocation/update-output/" + sent.getId());
+        journal.clickEditSendInRow(sent.getId(), initial);
         page.locator("#description").waitFor();
         assertCorrectForm(form);
         assertThat(page.locator("#description").inputValue()).isEqualTo(initial);

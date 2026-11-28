@@ -13,6 +13,7 @@ services:
       RUNNER_LOCAL_PARALLEL_MANIFEST: /workspace/local-parallel-inputs/manifest.json
       RUNNER_LOCAL_PARALLEL_DUMP: /workspace/local-parallel-seed/dev.dump
       RUNNER_LOCAL_PARALLEL_REALM: /workspace/local-parallel-seed/tk-realm.json
+      ERP_LOCAL_PARALLEL_STARTUP_WORKERS: "${ERP_LOCAL_PARALLEL_STARTUP_WORKERS:-2}"
     volumes:
       - type: bind
         source: ${ERP_LOCAL_PARALLEL_SOURCE:-../erp-auto-test}

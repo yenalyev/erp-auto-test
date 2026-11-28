@@ -13,7 +13,7 @@ import org.testng.annotations.BeforeClass;
 /**
  * Базовий клас API-тестів локацій.
  * <p>Усі локації, створені через {@link StorageFixture#createStorage} та похідні методи,
- * потрапляють у cleanup-чергу і архівуються (DELETE deactivate) після кожного тесту та після класу.
+ * потрапляють у cleanup-чергу. Після тесту архівуються нові локації. Після класу повторюється очищення невдалих.
  */
 @Slf4j
 public abstract class StorageApiTestBase extends BaseFunctionalTest {
@@ -33,16 +33,12 @@ public abstract class StorageApiTestBase extends BaseFunctionalTest {
     @AfterMethod(alwaysRun = true)
     @Step("Cleanup: архівація тестових локацій після методу")
     public void cleanupCreatedStoragesAfterTest() {
-        cleanupTestArtifacts();
+        TestArtifactCleanup.cleanupRegionsAndStoragesAfterTest(regionFixture, storageFixture);
     }
 
     @AfterClass(alwaysRun = true)
     @Step("Cleanup: архівація тестових локацій після класу")
     public void cleanupCreatedStoragesAfterClass() {
-        cleanupTestArtifacts();
-    }
-
-    private void cleanupTestArtifacts() {
         TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
     }
 }

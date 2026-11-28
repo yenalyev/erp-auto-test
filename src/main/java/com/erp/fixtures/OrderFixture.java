@@ -3,7 +3,9 @@ package com.erp.fixtures;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.order.OrderDataFactory;
+import com.erp.data.factories.user.UserDataFactory;
 import com.erp.enums.BookingState;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.UserRole;
 import com.erp.models.request.BookingRequest;
@@ -13,6 +15,7 @@ import com.erp.models.request.OrderRequest;
 import com.erp.models.request.PreparedRequest;
 import com.erp.models.request.RelocationOutputRequest;
 import com.erp.models.response.BookingResponse;
+import com.erp.models.response.EffectivePermissionResponse;
 import com.erp.models.response.OrderAvailabilityResponse;
 import com.erp.models.response.OrderCommentResponse;
 import com.erp.models.response.OrderResponse;
@@ -24,6 +27,7 @@ import com.erp.models.response.StorageResponse;
 import com.erp.models.response.UserMeResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
+import com.erp.utils.auth.PlaywrightSessionProvider;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.DatabaseHelper;
@@ -41,6 +45,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
 public class OrderFixture extends BaseFixture {
@@ -62,6 +68,43 @@ public class OrderFixture extends BaseFixture {
 
     public RelocationFixture relocation() {
         return relocationFixture;
+    }
+
+    @Step("Перевірити права автора замовлення на локації {storageId}")
+    public void assertAuthorAccess(String userId, long storageId) {
+        var granted = new AccessFixture(testContext, apiExecutor).effective(userId, storageId).stream()
+                .filter(EffectivePermissionResponse::isGranted)
+                .map(EffectivePermissionResponse::getKey)
+                .toList();
+        assertThat(granted)
+                .as("Права керівника локації як автора замовлення")
+                .contains("order.create", "order.update")
+                .doesNotContain("order.manage");
+    }
+
+    public void withUsernameOnlyCommentAuthor(PlaywrightSessionProvider playwright, UserRole role, long storageId,
+                                              Consumer<String> scenario) {
+        UserFixture users = new UserFixture(testContext, apiExecutor);
+        try {
+            var storage = new StorageFixture(testContext, apiExecutor).getById(UserRole.ADMIN, storageId);
+            var actor = users.createBusinessActor(playwright, BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
+            // Establish the session before changing the profile so this case does not test fresh login.
+            apiExecutor.setSessionForRole(role, actor.username(), actor.password());
+            var profile = users.getUser(UserRole.ADMIN, actor.userId());
+            var updated = users.updateUser(UserRole.ADMIN, actor.userId(),
+                    UserDataFactory.fromExisting(profile).toBuilder().firstName(null).lastName(null).build());
+            assertThat(updated.getFirstName() == null || updated.getFirstName().isBlank()).isTrue();
+            assertThat(updated.getLastName() == null || updated.getLastName().isBlank()).isTrue();
+            var sessionUser = users.getMe(role);
+            assertThat(sessionUser.getUsername()).isEqualTo(actor.username());
+            assertThat(sessionUser.getName() == null || sessionUser.getName().isBlank())
+                    .as("Session must expose the missing name before testing the comment fallback")
+                    .isTrue();
+            scenario.accept(actor.username());
+        } finally {
+            apiExecutor.restoreDefaultSessionForRole(role);
+            users.deactivateTrackedUsers();
+        }
     }
 
     @Step("FIXTURE: Підготовка середовища для тестів замовлень")

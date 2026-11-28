@@ -2,9 +2,12 @@
 
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 import datetime as dt
 import hashlib
+import ipaddress
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -28,12 +31,6 @@ FRONTEND = "http://localhost:5173"
 KEYCLOAK = "http://keycloak:8090"
 STATES = ("total", "completed", "passed", "failed", "skipped")
 FRAMEWORK_FINGERPRINT_LABEL = "com.erp.test.framework.source-sha256"
-PROGRESS_INTERVAL_SECONDS = 4
-CONTAINER_STATS_INTERVAL_SECONDS = 90
-CONTAINER_STATS_MIN_AVAILABLE_BYTES = 2 * 1024**3
-MEMINFO = Path("/proc/meminfo")
-REGRESSION_JAVA_OPTIONS = "-Xms128m -Xmx768m -XX:ActiveProcessorCount=2"
-REGRESSION_MAVEN_OPTIONS = "-Dfile.encoding=UTF-8 -Xms64m -Xmx256m"
 WORKER_SERVICES = ("postgres", "keycloak", "tests", "backend", "frontend")
 WORKER_VOLUME_MOUNTS = {
     "postgres": ("pg", "/var/lib/postgresql/data"),
@@ -59,10 +56,45 @@ WORKER_ASSIGNMENTS = {
 }
 REPOSITORY = Path(__file__).resolve().parents[1]
 REGRESSION_SUITE = Path("src/test/resources/suites/regression.xml")
+POSTGRES_INITDB_ARGS = "--locale-provider=icu --icu-locale=uk-UA"
+REGRESSION_JAVA_OPTIONS = "-Xms128m -Xmx768m -XX:ActiveProcessorCount=2"
+REGRESSION_MAVEN_OPTIONS = "-Dfile.encoding=UTF-8 -Xms64m -Xmx256m"
+PROGRESS_INTERVAL_SECONDS = 4
+MEMINFO = Path("/proc/meminfo")
+CONTAINER_STATS_INTERVAL_SECONDS = 90
+CONTAINER_STATS_MIN_AVAILABLE_BYTES = 2 * 1024**3
+REGRESSION_COUNTS = (*STATES, "ignored", "configurationFailures")
+# These UI groups use their own class fixtures and have no cross-class TestNG dependencies.
+RELOCATION_JOB_BOUNDARIES = (
+    "RelocationBatchTechMapExportUiTest", "RelocationJournalFilterSortUITest",
+    "CommercialDocumentRequiredFieldsUiTest", "CrewIssuanceUITest",
+)
 
 
-def historical_class_durations(root):
+def historical_class_durations(root, run_history=None):
     reports = sorted(root.glob("target/regression-dev-*/surefire-reports/testng-results.xml"), reverse=True)[:3]
+    if run_history is not None:
+        summaries = sorted(run_history.glob("*/summary.json"), key=lambda path: path.stat().st_mtime, reverse=True)
+        for path in summaries[:10]:
+            try:
+                summary = read_json(path)
+                if summary.get("suite") != "regression":
+                    continue
+                if summary.get("dynamicDispatch"):
+                    for job in summary.get("jobs", []):
+                        index = job.get("invocation")
+                        name = job.get("worker") or ""
+                        if (job.get("state") in ("COMPLETED", "FAILED") and job.get("reportAvailable")
+                                and isinstance(index, int) and index > 0 and re.fullmatch(r"worker-[1-5]", name)):
+                            reports.append(path.parent / name / f"surefire-{index}" / "testng-results.xml")
+                    continue
+                for worker in summary["workers"]:
+                    if (re.fullmatch(r"worker-[1-5]", worker["name"])
+                            and worker["state"] in ("COMPLETED", "FAILED")
+                            and worker.get("completed", 0) and not worker.get("configurationFailures")):
+                        reports.append(path.parent / worker["name"] / "surefire-1" / "testng-results.xml")
+            except (KeyError, OSError, ValueError, TypeError):
+                continue
     samples = defaultdict(list)
     for report in reports:
         durations = Counter()
@@ -79,18 +111,93 @@ def historical_class_durations(root):
     return {name: round(statistics.median(durations)) for name, durations in samples.items()}
 
 
-def plan_regression(root, worker_count):
+def regression_suite_xml(master, blocks):
+    shard = etree.Element(master.tag, master.attrib)
+    shard.extend(deepcopy(node) for node in master if node.tag != "test")
+    shard.extend(deepcopy(block) for block in blocks)
+    etree.indent(shard, space="    ")
+    return '<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">\n' + etree.tostring(shard, encoding="unicode") + "\n"
+
+
+def split_relocation_test(block):
+    classes = block.find("classes")
+    if classes is None or any(node.tag != "class" for node in classes):
+        return [block]
+    names = [node.attrib["name"] for node in classes]
+    boundaries = [f"com.erp.tests.ui.{name}" for name in RELOCATION_JOB_BOUNDARIES]
+    if not all(names.count(name) == 1 for name in boundaries):
+        return [block]
+    positions = [0, *(names.index(name) for name in boundaries), len(names)]
+    if positions != sorted(set(positions)):
+        return [block]
+    groups = [names[start:end] for start, end in zip(positions, positions[1:])]
+    if sum(len(set(group)) for group in groups) != len(set(names)):
+        return [block]  # A repeated class declaration belongs in the same TestNG context.
+    parts = []
+    for start, end in zip(positions, positions[1:]):
+        part = deepcopy(block)
+        part.find("classes")[:] = list(classes)[start:end]
+        parts.append(part)
+    return parts
+
+
+def dynamic_regression_jobs(master, blocks, durations, fallback, worker_count):
+    units = []
+    for block in blocks:
+        name = block.attrib["name"]
+        # Preserve the documented dictionary/inventory setup order even if a worker takes both.
+        stage = name if name == "Dictionary API" else ("inventory" if name in ("Inventory API", "UI Inventory") else "")
+        parts = split_relocation_test(block) if name == "UI Relocation" else [block]
+        for part in parts:
+            names = [node.attrib["name"] for node in part.findall("./classes/class")]
+            units.append({"block": part, "duration": sum(durations.get(name, fallback) for name in names) or fallback,
+                          "classes": len(names), "stage": stage, "separate": len(parts) > 1 or stage == "Dictionary API"})
+
+    # Group adjacent short blocks to amortize Maven and @BeforeSuite startup.
+    target = sum(unit["duration"] for unit in units) / (3 * worker_count)
+    batches = []
+    for unit in units:
+        batch = batches[-1] if batches else []
+        if (batch and not unit["separate"] and not batch[0]["separate"] and batch[0]["stage"] == unit["stage"]
+                and sum(item["duration"] for item in batch) + unit["duration"] <= target):
+            batch.append(unit)
+        else:
+            batches.append([unit])
+    if len(batches) < worker_count:
+        batches = [[unit] for unit in units]
+
+    jobs = [{"id": index, "testBlocks": [unit["block"].attrib["name"] for unit in batch],
+             "classDeclarations": sum(unit["classes"] for unit in batch),
+             "estimatedDurationMs": sum(unit["duration"] for unit in batch),
+             "suiteXml": regression_suite_xml(master, [unit["block"] for unit in batch]),
+             "stage": batch[0]["stage"]} for index, batch in enumerate(batches, 1)]
+    prerequisite = next((job["id"] for job in jobs if job["stage"] == "Dictionary API"), None)
+    jobs.sort(key=lambda job: (job["id"] != prerequisite, -job["estimatedDurationMs"], job["id"]))
+    for job in jobs:
+        job["afterJob"] = prerequisite if job.pop("stage") == "inventory" else None
+    return jobs
+
+
+def plan_regression(root, worker_count, run_history=None, dynamic=False):
     source = (root / REGRESSION_SUITE).read_bytes()
     master = etree.fromstring(source)
     if master.tag != "suite" or master.find("suite-files") is not None or master.find("packages") is not None:
         raise ValueError("Parallel regression requires a single suite with explicit test blocks")
-    durations = historical_class_durations(root)
+    durations = historical_class_durations(root, run_history)
     fallback = round(statistics.median(durations.values())) if durations else 30000
     blocks = master.findall("test")
     if len(blocks) < worker_count:
         raise ValueError("Regression has fewer test blocks than configured workers")
     classes = [tuple(node.attrib["name"] for node in block.findall("./classes/class")) for block in blocks]
     estimated = [sum(durations.get(name, fallback) for name in names) or fallback for names in classes]
+    plan = {
+        "suite": str(REGRESSION_SUITE.as_posix()), "suiteSha256": hashlib.sha256(source).hexdigest(),
+        "testBlocks": len(blocks), "classDeclarations": sum(map(len, classes)),
+        "historicallyTimedClasses": len(set(name for group in classes for name in group) & durations.keys()),
+    }
+    if dynamic:
+        plan["jobs"] = dynamic_regression_jobs(master, blocks, durations, fallback, worker_count)
+        return [{"profile": "mixed", "suites": ("regression",)} for _ in range(worker_count)], plan
     # Keep complete TestNG blocks browser-capable. API tests can provision users
     # through RuntimeIdentityFixture, whose password setup requires Playwright.
     assigned = [[] for _ in range(worker_count)]
@@ -105,22 +212,13 @@ def plan_regression(root, worker_count):
     workers = []
     for indexes, load in zip(assigned, loads, strict=True):
         indexes.sort()
-        selected = {blocks[index] for index in indexes}
-        shard = etree.Element(master.tag, master.attrib)
-        shard.extend(deepcopy(node) for node in master if node.tag != "test" or node in selected)
-        etree.indent(shard, space="    ")
         workers.append({
             "profile": "mixed", "suites": ("regression",), "estimatedDurationMs": load,
             "testBlocks": [blocks[index].attrib["name"] for index in indexes],
             "classDeclarations": sum(len(classes[index]) for index in indexes),
-            "suiteXml": '<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">\n'
-                        + etree.tostring(shard, encoding="unicode") + "\n",
+            "suiteXml": regression_suite_xml(master, [blocks[index] for index in indexes]),
         })
-    return workers, {
-        "suite": str(REGRESSION_SUITE.as_posix()), "suiteSha256": hashlib.sha256(source).hexdigest(),
-        "testBlocks": len(blocks), "classDeclarations": sum(map(len, classes)),
-        "historicallyTimedClasses": len(set(name for group in classes for name in group) & durations.keys()),
-    }
+    return workers, plan
 
 
 def framework_fingerprint():
@@ -153,7 +251,14 @@ def read_json(path):
 def write_json(path, value):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-    temp.replace(path)
+    for attempt in range(6):
+        try:
+            temp.replace(path)
+            return
+        except PermissionError as failure:
+            if getattr(failure, "winerror", None) not in (5, 32, 33) or attempt == 5:
+                raise
+            time.sleep(0.05 * 2**attempt)
 
 
 def docker(*args, env=None, input_text=None, timeout=60):
@@ -176,12 +281,25 @@ class Cancelled(Exception):
     pass
 
 
+class PreparationAborted(Exception):
+    pass
+
+
 class Run:
     def __init__(self, args):
         self.args = args
         self.suite_name = getattr(args, "suite", "pilot")
+        self.dynamic_dispatch = getattr(args, "dynamic_dispatch", False)
         self.keep_workers_on_cancel = getattr(args, "keep_workers_on_cancel", False)
         self.reuse_workers_from = getattr(args, "reuse_workers_from", None)
+        self.startup_concurrency = min(args.workers, args.startup_workers)
+        self.restore_jobs = getattr(args, "restore_jobs", 1)
+        self.cache_database_seed = getattr(args, "cache_database_seed", False)
+        self.database_seed_volume = None
+        self.database_seed_state = None
+        self.database_seed_seconds = None
+        self.preparation_seconds = None
+        self.stop_preparation = threading.Event()
         self.retention_locks = []
         self.retained_count = 0
         self.output = args.output.resolve()
@@ -201,12 +319,18 @@ class Run:
         self.exit_code = None
         self.history, self.run_duration = self.load_history()
         if self.suite_name == "regression":
-            assignments, regression_plan = plan_regression(REPOSITORY, args.workers)
+            assignments, regression_plan = plan_regression(REPOSITORY, args.workers, self.output.parent,
+                                                          dynamic=self.dynamic_dispatch)
         else:
             assignments = [{"profile": profile, "suites": suites}
                            for profile, suites in WORKER_ASSIGNMENTS[args.workers]]
             regression_plan = None
         self.regression_plan = regression_plan
+        self.dynamic_jobs = regression_plan.pop("jobs", []) if self.dynamic_dispatch else []
+        for job in self.dynamic_jobs:
+            job["state"] = "QUEUED"
+        subnet_pool = getattr(args, "worker_subnet_pool", None)
+        subnets = list(islice(subnet_pool.subnets(new_prefix=28), args.workers)) if subnet_pool else []
         for index, assignment in enumerate(assignments, 1):
             name = f"worker-{index}"
             base = f"erp-pilot-{args.run_id}-{index}"
@@ -220,13 +344,25 @@ class Run:
             self.workers.append({
                 **assignment, "name": name, "state": "QUEUED", "folder": folder,
                 "base": base, "containers": {}, "volumes": [], "progress": {},
+                "subnet": str(subnets[index - 1]) if subnets else None,
             })
+            if self.dynamic_dispatch:
+                self.workers[-1].update(jobs=[], jobResults=Counter())
         if regression_plan is not None:
-            write_json(self.output / "regression-plan.json", {
+            plan = {
                 **regression_plan,
                 "workers": [{"name": worker["name"], **assignment}
                             for worker, assignment in zip(self.workers, assignments, strict=True)],
-            })
+            }
+            if self.dynamic_dispatch:
+                plan.update(dynamicDispatch=True, jobs=self.job_snapshots())
+            write_json(self.output / "regression-plan.json", plan)
+
+    def job_snapshots(self):
+        jobs = [job.copy() for job in self.dynamic_jobs]
+        for job in jobs:
+            job.pop("suiteXml")
+        return jobs
 
     def load_history(self):
         history = {}
@@ -238,14 +374,16 @@ class Run:
                 summary = read_json(candidate)
                 if (summary["exitCode"] != 0 or summary["requestedWorkers"] != self.args.workers
                         or summary.get("suite", "pilot") != self.suite_name
+                        or bool(summary.get("dynamicDispatch")) != self.dynamic_dispatch
                         or summary["aut"] != self.manifest["aut"]
                         or summary.get("framework") != self.manifest.get("framework")):
                     continue
                 durations.append(summary["elapsedSeconds"])
                 for worker in summary["workers"]:
                     key = tuple(worker.get("testBlocks", worker["suites"]))
-                    if len(history.setdefault(key, [])) < 5:
-                        history[key].append(worker["testSeconds"])
+                    elapsed = worker.get("testSeconds")
+                    if isinstance(elapsed, (float, int)) and len(history.setdefault(key, [])) < 5:
+                        history[key].append(elapsed)
             except (OSError, ValueError, KeyError, TypeError):
                 continue
         return ({key: statistics.median(values) for key, values in history.items() if values},
@@ -254,20 +392,28 @@ class Run:
     def check_cancel(self):
         if self.terminating or (self.output / "cancel.requested").exists():
             raise Cancelled("Run cancelled")
+        if self.stop_preparation.is_set():
+            raise PreparationAborted()
         if time.monotonic() - self.started > self.args.timeout:
             raise RuntimeError("Local run timed out")
 
     def snapshot(self, final=False):
         with self.snapshot_lock:
-            self.write_snapshot(final)
+            try:
+                self.write_snapshot(final)
+            except PermissionError as failure:
+                if final or getattr(failure, "winerror", None) not in (5, 32, 33):
+                    raise
+                print("Progress snapshot is locked; workers will continue", flush=True)
 
     def write_snapshot(self, final):
         workers = []
         eta = []
+        dynamic_dispatch = getattr(self, "dynamic_dispatch", False)
         for worker in self.workers:
             progress = worker["progress"]
             elapsed = time.monotonic() - worker["testStart"] if worker.get("testStart") else None
-            if worker["state"] == "TESTS":
+            if worker["state"] == "TESTS" and not dynamic_dispatch:
                 expected = self.history.get(tuple(worker.get("testBlocks", worker["suites"])))
                 if expected is None and worker.get("estimatedDurationMs"):
                     expected = worker["estimatedDurationMs"] / 1000
@@ -278,9 +424,18 @@ class Run:
                 **progress, "exitCode": worker.get("exitCode"), "error": worker.get("error"),
                 "autVerified": worker.get("autVerified", False),
                 "reusedFromRunId": worker.get("reusedFromRunId"),
+                "preparationSeconds": worker.get("preparationSeconds"),
+                "databaseSource": worker.get("databaseSource"),
+                "databasePreparationSeconds": worker.get("databasePreparationSeconds"),
                 "testSeconds": worker.get("testSeconds", round(elapsed, 1) if elapsed is not None else None),
             })
-            if "testBlocks" in worker:
+            if dynamic_dispatch:
+                jobs = worker["jobs"][:]
+                active = worker.get("activeJob")
+                workers[-1].update(jobIds=[job["id"] for job in jobs], activeJob=active["id"] if active else None,
+                                   testBlocks=[block for job in jobs for block in job["testBlocks"]],
+                                   classDeclarations=sum(job["classDeclarations"] for job in jobs))
+            elif "testBlocks" in worker:
                 workers[-1].update({key: worker[key] for key in
                                     ("testBlocks", "classDeclarations", "estimatedDurationMs", "suiteFile")})
         executed = [w for w in workers if self.suite_name == "regression"
@@ -303,12 +458,18 @@ class Run:
             "keepWorkersOnCancel": self.keep_workers_on_cancel,
             "reuseWorkersFrom": self.reuse_workers_from, "retainedWorkers": self.retained_count,
             "requestedWorkers": len(workers),
+            "startupConcurrency": self.startup_concurrency, "preparationSeconds": self.preparation_seconds,
+            "restoreJobs": self.restore_jobs, "databaseSeedState": self.database_seed_state,
+            "databaseSeedSeconds": self.database_seed_seconds,
             "activeWorkers": sum(w["state"] == "TESTS" for w in workers),
             "etaSeconds": eta_seconds,
             "aut": self.manifest["aut"], "framework": self.manifest.get("framework"),
             "workers": workers, "metrics": metrics,
             "error": self.error, "exitCode": self.exit_code, **counts,
         }
+        if dynamic_dispatch:
+            snapshot.update(dynamicDispatch=True, jobs=self.job_snapshots(),
+                            queuedJobs=sum(job["state"] == "QUEUED" for job in self.dynamic_jobs))
         write_json(self.output / ("summary.json" if final else "progress.json"), snapshot)
 
     def validate_inputs(self):
@@ -424,22 +585,28 @@ class Run:
                            and mount["Destination"] == destination and mount["RW"] for mount in data["mounts"]):
                     raise ValueError(f"Retained {name} {service} is missing its data volume")
 
-    def create(self, worker, service, *options, env=None, command=(), start=True):
+    def create(self, worker, service, *options, env=None, command=(), start=True, network=None):
+        self.check_cancel()
         container = f"{worker['base']}-{service}"
-        network = options[0] if options and options[0].startswith("container:") else worker["base"]
-        flags = options[1:] if network.startswith("container:") else ("--network-alias", service, *options)
+        if options and options[0].startswith("container:"):
+            network, *flags = options
+        else:
+            network = network or worker["base"]
+            flags = options if network == "none" else ("--network-alias", service, *options)
         docker("create", "--pull=never", "--name", container, "--network", network,
                "--label", f"erp.local.run={self.args.run_id}", *flags,
                *[item for key in (env or {}) for item in ("--env", key)],
                self.images[service], *command, env=env)
         worker["containers"][service] = container
         if start:
+            self.check_cancel()
             docker("start", container)
         return container
 
-    def volume(self, worker, kind):
+    def volume(self, worker, kind, *options):
+        self.check_cancel()
         name = f"{worker['base']}-{kind}"
-        docker("volume", "create", "--label", f"erp.local.run={self.args.run_id}", name)
+        docker("volume", "create", "--label", f"erp.local.run={self.args.run_id}", *options, name)
         worker["volumes"].append(name)
         return name
 
@@ -454,7 +621,10 @@ class Run:
         raise RuntimeError(f"Readiness timeout: {description}")
 
     def restore(self, worker, postgres):
+        self.check_cancel()
         docker("cp", str(self.args.dump), f"{postgres}:/tmp/seed.dump", timeout=120)
+        self.check_cancel()
+        restore_mode = "--single-transaction" if self.restore_jobs == 1 else f"--jobs={self.restore_jobs}"
         restore = (
             "pg_restore -l /tmp/seed.dump | sed '/ USER MAPPING /s/^/; /' > /tmp/seed.list\n"
             "options=$(pg_restore --create --schema-only --no-owner --no-acl -f - /tmp/seed.dump "
@@ -462,21 +632,23 @@ class Run:
             'test -n "$options"\n'
             'psql -X -v ON_ERROR_STOP=1 -U tk_local -d postgres -c "CREATE DATABASE tkdb WITH $options"\n'
             "pg_restore -U tk_local -d tkdb --no-owner --no-acl --exit-on-error "
-            "--single-transaction --use-list=/tmp/seed.list /tmp/seed.dump\n"
+            f"{restore_mode} --use-list=/tmp/seed.list /tmp/seed.dump\n"
             "rm /tmp/seed.dump /tmp/seed.list"
         )
-        with (worker["folder"] / "restore.log").open("wb") as log:
-            process = subprocess.Popen(["docker", "exec", postgres, "sh", "-ec", restore],
-                                       stdout=log, stderr=subprocess.STDOUT)
+        self.run_database_command(worker, "restore.log", "PostgreSQL restore", "exec", postgres, "sh", "-ec", restore)
+
+    def run_database_command(self, worker, log_name, description, *command):
+        with (worker["folder"] / log_name).open("wb") as log:
+            process = subprocess.Popen(["docker", *command], stdout=log, stderr=subprocess.STDOUT)
         self.children.append(process)
         deadline = time.monotonic() + 600
         while process.poll() is None:
             self.check_cancel()
             if time.monotonic() > deadline:
-                raise RuntimeError(f"PostgreSQL restore timed out for {worker['name']}")
+                raise RuntimeError(f"{description} timed out for {worker['name']}")
             time.sleep(1)
         if process.returncode:
-            raise RuntimeError(f"PostgreSQL restore failed for {worker['name']}, see restore.log")
+            raise RuntimeError(f"{description} failed for {worker['name']}, see {log_name}")
 
     @staticmethod
     def sql(worker, query):
@@ -489,6 +661,106 @@ class Run:
         if schema != str(self.manifest["schemaVersion"]):
             raise RuntimeError(f"Schema V{schema} differs from the manifest")
 
+    def start_postgres(self, worker, volume, password, network=None):
+        postgres = self.create(
+            worker, "postgres", "-v", f"{volume}:/var/lib/postgresql/data", network=network,
+            env={"POSTGRES_DB": "postgres", "POSTGRES_USER": "tk_local",
+                 "POSTGRES_PASSWORD": password, "POSTGRES_INITDB_ARGS": POSTGRES_INITDB_ARGS},
+        )
+        self.wait("PostgreSQL", lambda: docker(
+            "exec", postgres, "pg_isready", "-h", "127.0.0.1", "-U", "tk_local", "-d", "postgres"))
+        return postgres
+
+    @staticmethod
+    def set_database_password(postgres, password):
+        # Passwords passed here come from token_urlsafe and only contain URL-safe characters.
+        value = "NULL" if password is None else f"'{password}'"
+        docker("exec", "-i", postgres, "psql", "-X", "-v", "ON_ERROR_STOP=1",
+               "-U", "tk_local", "-d", "postgres", input_text=f"ALTER ROLE tk_local PASSWORD {value};\n")
+
+    def prepare_database_seed(self):
+        started = time.monotonic()
+        key = hashlib.sha256(json.dumps([
+            1, self.manifest["seedSha256"], self.manifest["schemaVersion"], self.images["postgres"],
+            POSTGRES_INITDB_ARGS,
+        ]).encode()).hexdigest()
+        cache = self.output.parent / ".database-seeds"
+        cache.mkdir(exist_ok=True)
+        record = cache / f"{key}.json"
+        lock = cache / f"{key}.lock"
+        try:
+            lock.mkdir()
+        except FileExistsError as failure:
+            raise RuntimeError("This database seed is already being prepared in the artifact directory") from failure
+        try:
+            if record.exists():
+                owner = read_json(record)["resourceRunId"]
+                if not canonical_uuid(owner):
+                    raise ValueError("Invalid cached database seed owner")
+                volume = f"erp-pilot-{owner}-db-seed-pg"
+                candidates = docker("volume", "ls", "--filter", f"label=erp.local.seed={key}",
+                                    "--format", "{{.Name}}")
+                if volume in candidates.splitlines():
+                    self.database_seed_volume = volume
+                    self.database_seed_state = "CACHE_HIT"
+                    return
+            self.database_seed_state = "BUILDING"
+            self.snapshot()
+            self.database_seed_volume = self.build_database_seed(key, record)
+            self.database_seed_state = "CACHE_BUILT"
+        except Exception:
+            self.database_seed_state = "CACHE_ERROR"
+            raise
+        finally:
+            self.database_seed_seconds = round(time.monotonic() - started, 1)
+            lock.rmdir()
+
+    def build_database_seed(self, key, record):
+        folder = self.output / "database-seed"
+        folder.mkdir()
+        seed = {"name": "database-seed", "base": f"erp-pilot-{self.args.run_id}-db-seed", "folder": folder,
+                "containers": {}, "volumes": []}
+        try:
+            volume = self.volume(seed, "pg", "--label", f"erp.local.seed={key}")
+            postgres = self.start_postgres(seed, volume, secrets.token_urlsafe(24), network="none")
+            self.restore(seed, postgres)
+            self.verify_database_schema(seed)
+            self.check_cancel()
+            self.set_database_password(postgres, None)
+            docker("stop", "--time", "30", postgres)
+            if docker("inspect", "--format", "{{.State.ExitCode}}", postgres) != "0":
+                raise RuntimeError("The database seed did not shut down cleanly")
+            docker("rm", "-v", postgres)
+            seed["containers"].clear()
+            write_json(record, {"resourceRunId": self.args.run_id})
+            return volume
+        except Exception:
+            resources = [("rm", "-fv", name) for name in seed["containers"].values()]
+            resources.extend(("volume", "rm", name) for name in seed["volumes"])
+            for command in resources:
+                try:
+                    docker(*command, timeout=30)
+                except (RuntimeError, OSError, subprocess.TimeoutExpired) as failure:
+                    print(f"Database seed cleanup failed: {failure}", flush=True)
+            raise
+
+    def copy_database_seed(self, worker, volume):
+        self.check_cancel()
+        container = f"{worker['base']}-pg-copy"
+        docker("create", "--pull=never", "--name", container, "--network", "none",
+               "--label", f"erp.local.run={self.args.run_id}",
+               "--mount", f"type=volume,src={self.database_seed_volume},dst=/seed,readonly,volume-nocopy",
+               "--mount", f"type=volume,src={volume},dst=/var/lib/postgresql/data,volume-nocopy",
+               "--entrypoint", "sh", self.images["postgres"], "-ec",
+               "test -s /seed/PG_VERSION && cp -a --reflink=auto /seed/. /var/lib/postgresql/data/")
+        worker["containers"]["pg-copy"] = container
+        self.check_cancel()
+        self.run_database_command(worker, "database-copy.log", "PostgreSQL seed copy", "start", "--attach", container)
+        if docker("inspect", "--format", "{{.State.ExitCode}}", container) != "0":
+            raise RuntimeError(f"Database seed copy failed for {worker['name']}")
+        docker("rm", "-v", container)
+        del worker["containers"]["pg-copy"]
+
     def create_test_container(self, worker, anchor=None):
         mount = (f"type=volume,source={self.args.volume},target=/artifacts,"
                  f"volume-subpath={self.args.run_id}/{worker['name']}"
@@ -498,21 +770,27 @@ class Run:
                            "--entrypoint", "sleep", command=("infinity",))
 
     def prepare(self, worker):
-        worker["state"] = "RESTORE_DATABASE"
+        use_seed = self.database_seed_volume is not None
+        worker["state"] = "COPY_DATABASE" if use_seed else "RESTORE_DATABASE"
+        worker["databaseSource"] = "CACHE" if use_seed else "DUMP"
         self.snapshot()
         self.check_cancel()
-        docker("network", "create", "--internal", "--label", f"erp.local.run={self.args.run_id}", worker["base"])
+        subnet = ("--subnet", worker["subnet"]) if worker["subnet"] else ()
+        docker("network", "create", "--internal", *subnet, "--label", f"erp.local.run={self.args.run_id}", worker["base"])
         worker["network"] = True
         db_password, admin_password, client_secret = (secrets.token_urlsafe(24) for _ in range(3))
-        postgres = self.create(
-            worker, "postgres", "-v", f"{self.volume(worker, 'pg')}:/var/lib/postgresql/data",
-            env={"POSTGRES_DB": "postgres", "POSTGRES_USER": "tk_local",
-                 "POSTGRES_PASSWORD": db_password, "POSTGRES_INITDB_ARGS": "--locale-provider=icu --icu-locale=uk-UA"},
-        )
-        self.wait("PostgreSQL", lambda: docker(
-            "exec", postgres, "pg_isready", "-h", "127.0.0.1", "-U", "tk_local", "-d", "postgres"))
-        self.restore(worker, postgres)
+        database_started = time.monotonic()
+        volume = self.volume(worker, "pg")
+        if use_seed:
+            self.copy_database_seed(worker, volume)
+        postgres = self.start_postgres(worker, volume, db_password)
+        if use_seed:
+            self.set_database_password(postgres, db_password)
+        else:
+            self.restore(worker, postgres)
+        self.check_cancel()
         self.verify_database_schema(worker)
+        worker["databasePreparationSeconds"] = round(time.monotonic() - database_started, 1)
         worker["state"] = "START_ERP"
         self.snapshot()
         realm = read_json(self.args.realm)
@@ -541,6 +819,7 @@ class Run:
             realm_file.write_text(json.dumps(realm), encoding="utf-8")
             realm_file.chmod(0o644)
             docker("cp", str(import_dir), f"{keycloak}:/opt/keycloak/data/")
+        self.check_cancel()
         docker("start", keycloak)
         test_container = self.create_test_container(worker)
         self.verify_issuer(worker)
@@ -567,6 +846,7 @@ class Run:
 
     def attach(self, worker, retained):
         worker["state"] = "REUSING_STACK"
+        worker["databaseSource"] = "RETAINED"
         worker["retained"] = retained
         worker["startedRetained"] = []
         self.snapshot()
@@ -660,13 +940,15 @@ class Run:
     def verify_isolation(self):
         if len(self.workers) < 2:
             return
-        # Database restore and application startup on the next worker can outlast this worker's first token.
         for worker in self.workers:
+            self.check_cancel()
+            # The first token can expire while other stacks finish preparing.
             self.refresh_token(worker)
         marker = "qa" + secrets.token_hex(5)
         endpoint = f"{BACKEND}/api/v1/measurement-unit"
 
         def check(worker, expected):
+            self.check_cancel()
             rows = self.http(worker, endpoint, authenticate=True)
             api_values = [row["shortName"] for row in rows if row["name"] == marker]
             db_values = self.sql(worker, f"SELECT short_name FROM measurement_unit WHERE name = '{marker}'").splitlines()
@@ -681,19 +963,15 @@ class Run:
                 check(peer, [f"{marker}-{peer_index}"] if peer_index <= index else [])
         print(f"Isolation verified through ERP API and PostgreSQL for all {len(self.workers)} workers", flush=True)
 
-    def launch(self, worker, suite, index):
+    def launch(self, worker, suite, index, suite_file=None):
         self.check_cancel()
         destination = "/artifacts"
-        worker["state"] = "TESTS"
         worker.setdefault("testStart", time.monotonic())
+        worker["state"] = "TESTS"
         exec_options = []
         if self.suite_name == "regression":
-            # Maven sets its launcher heap via command-line options. Its Surefire fork
-            # only picks up JAVA_TOOL_OPTIONS, leaving the POM's argLine intact.
-            exec_options = [
-                "--env", f"JAVA_TOOL_OPTIONS={REGRESSION_JAVA_OPTIONS}",
-                "--env", f"MAVEN_OPTS={REGRESSION_MAVEN_OPTIONS}",
-            ]
+            exec_options = ["--env", f"JAVA_TOOL_OPTIONS={REGRESSION_JAVA_OPTIONS}",
+                            "--env", f"MAVEN_OPTS={REGRESSION_MAVEN_OPTIONS}"]
         args = [
             "docker", "exec", *exec_options, worker["containers"]["tests"], "sh", "-c",
             'echo "$$" > /tmp/erp-local-maven.pid && exec "$@"', "local-test-maven",
@@ -712,8 +990,9 @@ class Run:
         ]
         if worker["profile"] == "api-only":
             args.append("-Dauth.browser.disabled=true")
-        if "suiteFile" in worker:
-            args.append(f"-Dtest.suite.xmlFile={destination}/{Path(worker['suiteFile']).name}")
+        suite_file = suite_file or worker.get("suiteFile")
+        if suite_file:
+            args.append(f"-Dtest.suite.xmlFile={destination}/{Path(suite_file).name}")
         with (worker["folder"] / "maven.log").open("ab") as log:
             process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT)
         self.children.append(process)
@@ -721,6 +1000,19 @@ class Run:
         return process
 
     def refresh(self, worker):
+        if "jobResults" in worker:
+            active = worker.get("activeJob")
+            live = {}
+            if active:
+                try:
+                    worker["liveJobProgress"] = read_json(worker["folder"] / f"progress-{active['invocation']}.json")
+                except (OSError, ValueError):
+                    pass  # Keep the last readable progress while the listener replaces its file.
+                live = worker.get("liveJobProgress", {})
+            progress = {key: worker["jobResults"][key] + live.get(key, 0) for key in REGRESSION_COUNTS}
+            progress.update({key: live.get(key) for key in ("currentTest", "currentTestCaseId")})
+            worker["progress"] = progress
+            return
         snapshots = [read_json(file) for file in sorted(worker["folder"].glob("progress-*.json"))]
         if snapshots:
             progress = {key: sum(item.get(key, 0) for item in snapshots) for key in STATES}
@@ -731,13 +1023,20 @@ class Run:
 
     def metrics(self):
         try:
-            memory = MEMINFO.read_text(encoding="ascii")
+            if MEMINFO.is_file():
+                memory = MEMINFO.read_text(encoding="ascii")
+            else:
+                postgres = next((worker["containers"].get("postgres") for worker in self.workers
+                                 if "postgres" in worker["containers"]), None)
+                if postgres is None:
+                    return None
+                memory = docker("exec", postgres, "cat", "/proc/meminfo", timeout=5)
             mem = {key: int(value) * 1024 for key, value in re.findall(
                 r"^(MemAvailable|SwapTotal|SwapFree):\s*(\d+)\s*kB$", memory, re.MULTILINE)}
             self.samples.append({"at": now(), "availableBytes": mem["MemAvailable"],
                                  "usedSwapBytes": mem["SwapTotal"] - mem["SwapFree"], "containers": []})
             del self.samples[:-120]
-        except (OSError, KeyError, ValueError):
+        except (OSError, RuntimeError, subprocess.TimeoutExpired, KeyError, ValueError):
             return None
         return mem
 
@@ -771,6 +1070,9 @@ class Run:
 
     def tests(self):
         self.phase = "TESTS"
+        if self.dynamic_dispatch:
+            self.dynamic_tests()
+            return
         pending = {w["name"]: iter(enumerate(w["suites"], 1)) for w in self.workers}
         processes = {w["name"]: self.launch(w, next(pending[w["name"]])[1], 1) for w in self.workers}
         while processes:
@@ -822,9 +1124,116 @@ class Run:
             if processes:
                 time.sleep(2)
 
+    def launch_dynamic_job(self, worker, job):
+        self.check_cancel()
+        index = len(worker["jobs"]) + 1
+        suite_file = worker["folder"] / f"regression-job-{job['id']}.xml"
+        suite_file.write_text(job["suiteXml"], encoding="utf-8")
+        job.update(state="TESTS", worker=worker["name"], invocation=index,
+                   suiteFile=suite_file.relative_to(self.output).as_posix())
+        worker["jobs"].append(job)
+        worker["activeJob"] = job
+        return self.launch(worker, "regression", index, suite_file)
+
+    def save_dynamic_result(self, worker, job):
+        try:
+            report = self.read_regression_results(worker, job["invocation"])
+        except (KeyError, OSError, ValueError, etree.ParseError):
+            job.update(reportAvailable=False, partialProgress={key: value for key, value in
+                        worker.get("liveJobProgress", {}).items() if key in STATES})
+            return None
+        worker["jobResults"].update(report)
+        job.update(reportAvailable=True, **report)
+        return report
+
+    def finish_dynamic_job(self, worker, process_code):
+        job = worker.pop("activeJob")
+        report = self.save_dynamic_result(worker, job)
+        if report is None or not report["completed"] or (process_code and not
+                (report["failed"] or report["configurationFailures"])):
+            job.update(state="INFRA_ERROR", exitCode=process_code or 1,
+                       error="Maven exited without a valid result; see maven.log")
+            worker["retired"] = True
+        elif report["configurationFailures"]:
+            job.update(state="INFRA_ERROR", exitCode=process_code or 1,
+                       error="TestNG setup or teardown failed; see the Surefire report")
+        elif report["failed"]:
+            job.update(state="FAILED", exitCode=process_code or 1)
+        else:
+            job.update(state="COMPLETED", exitCode=0)
+        worker.pop("liveJobProgress", None)
+        worker["state"] = "READY"
+        self.refresh(worker)
+
+    def dynamic_tests(self):
+        processes = {}
+        finished = {None}
+        while True:
+            self.check_cancel()
+            for worker in self.workers:
+                if worker["name"] in processes or worker.get("retired"):
+                    continue
+                job = next((job for job in self.dynamic_jobs
+                            if job["state"] == "QUEUED" and job.get("afterJob") in finished), None)
+                if job is None:
+                    continue
+                try:
+                    processes[worker["name"]] = self.launch_dynamic_job(worker, job)
+                except OSError as failure:
+                    worker["error"] = str(failure)
+                    if job["state"] != "QUEUED":
+                        job.update(state="INFRA_ERROR", exitCode=1, error=worker["error"])
+                        finished.add(job["id"])
+                    worker.pop("activeJob", None)
+                    worker["retired"] = True
+            if not processes:
+                break
+            had_completion = False
+            for worker in self.workers:
+                process = processes.get(worker["name"])
+                if process is None:
+                    continue
+                self.refresh(worker)
+                code = process.poll()
+                if code is not None:
+                    finished.add(worker["activeJob"]["id"])
+                    self.finish_dynamic_job(worker, code)
+                    del processes[worker["name"]]
+                    had_completion = True
+            self.snapshot()
+            if not had_completion:
+                time.sleep(2)
+
+        for worker in self.workers:
+            broken = next((job for job in worker["jobs"] if job["state"] == "INFRA_ERROR"), None)
+            failed = any(job["state"] == "FAILED" for job in worker["jobs"])
+            infra = bool(broken) or worker.get("retired", False)
+            worker["exitCode"] = int(infra or failed)
+            worker["state"] = "INFRA_ERROR" if infra else ("FAILED" if failed else "COMPLETED")
+            if broken:
+                worker["error"] = broken["error"]
+            if "testStart" in worker:
+                worker["testSeconds"] = round(time.monotonic() - worker["testStart"], 1)
+        queued = sum(job["state"] == "QUEUED" for job in self.dynamic_jobs)
+        if queued:
+            raise RuntimeError(f"No healthy worker is available for {queued} regression jobs")
+
+    def finalize_dynamic_jobs(self):
+        state = "CANCELLED" if self.exit_code == 130 else "ABORTED"
+        for worker in self.workers:
+            if worker.get("activeJob"):
+                self.refresh(worker)
+                job = worker.pop("activeJob")
+                self.save_dynamic_result(worker, job)
+                worker.pop("liveJobProgress", None)
+                self.refresh(worker)
+        for job in self.dynamic_jobs:
+            if job["state"] in ("QUEUED", "TESTS"):
+                job["state"] = state
+
     @staticmethod
-    def read_regression_results(worker):
-        root = etree.parse(worker["folder"] / "surefire-1" / "testng-results.xml").getroot()
+    def read_regression_results(worker, index=1):
+        root = etree.parse(worker["folder"] / f"surefire-{index}" / "testng-results.xml").getroot()
         counts = {key: int(root.attrib[key]) for key in ("total", "passed", "failed", "skipped")}
         counts["completed"] = counts["passed"] + counts["failed"] + counts["skipped"]
         if counts["completed"] != counts["total"]:
@@ -946,6 +1355,38 @@ class Run:
         if errors:
             raise RuntimeError("Cleanup failed: " + ", ".join(errors))
 
+    def prepare_worker(self, worker):
+        started = time.monotonic()
+        try:
+            self.check_cancel()
+            if "retained" in worker:
+                self.attach(worker, worker["retained"])
+            else:
+                self.prepare(worker)
+        except PreparationAborted:
+            pass
+        except Cancelled:
+            self.stop_preparation.set()
+            raise
+        except Exception as failure:
+            worker["state"], worker["error"] = "INFRA_ERROR", str(failure)
+            self.stop_preparation.set()
+            raise
+        finally:
+            if worker["state"] != "QUEUED":
+                worker["preparationSeconds"] = round(time.monotonic() - started, 1)
+
+    def prepare_workers(self):
+        started = time.monotonic()
+        try:
+            # Leave the pool only after active tasks stop mutating their Docker resources.
+            with ThreadPoolExecutor(max_workers=self.startup_concurrency) as executor:
+                futures = [executor.submit(self.prepare_worker, worker) for worker in self.workers]
+                for future in as_completed(futures):
+                    future.result()
+        finally:
+            self.preparation_seconds = round(time.monotonic() - started, 1)
+
     def execute(self):
         write_json(self.output / "manifest.json", self.manifest)
         self.snapshot()
@@ -958,17 +1399,10 @@ class Run:
             for worker in self.workers:
                 if worker["name"] in retained:
                     worker["retained"] = retained[worker["name"]]
-            for worker in self.workers:
-                try:
-                    if "retained" in worker:
-                        self.attach(worker, worker["retained"])
-                    else:
-                        self.prepare(worker)
-                except Cancelled:
-                    raise
-                except Exception as failure:
-                    worker["state"], worker["error"] = "INFRA_ERROR", str(failure)
-                    raise
+            if self.cache_database_seed and len(retained) < len(self.workers):
+                self.prepare_database_seed()
+            self.prepare_workers()
+            self.check_cancel()
             self.verify_isolation()
             for worker in self.workers:
                 worker.pop("tokenGrant", None)
@@ -978,7 +1412,8 @@ class Run:
             self.exit_code = 0 if all(w["exitCode"] == 0 for w in self.workers) else 1
             broken = [w["name"] for w in self.workers if w["state"] == "INFRA_ERROR"]
             if broken:
-                self.error = "TestNG configuration failure in " + ", ".join(broken)
+                failure_kind = "Regression job failure" if self.dynamic_dispatch else "TestNG configuration failure"
+                self.error = failure_kind + " in " + ", ".join(broken)
                 if not any(w["progress"].get("passed") or w["progress"].get("failed") for w in self.workers):
                     self.exit_code = -1
         except Cancelled as failure:
@@ -987,7 +1422,10 @@ class Run:
             self.error, self.exit_code = str(failure), -1
         finally:
             self.phase = "COLLECT"
-            self.snapshot()
+            try:
+                self.snapshot()
+            except OSError as failure:
+                self.error = f"{self.error or 'Run finished'}. Could not update progress: {failure}"
             self.stop_metrics.set()
             sampler.join()
             try:
@@ -1008,6 +1446,8 @@ class Run:
                 if process.poll() is None:
                     process.terminate()
             try:
+                if self.dynamic_dispatch:
+                    self.finalize_dynamic_jobs()
                 self.collect()
             except Exception as failure:
                 self.error = f"{self.error or 'Run finished'}. {failure}"
@@ -1031,7 +1471,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", default=str(uuid.uuid4()))
     parser.add_argument("--workers", type=int, choices=sorted(WORKER_ASSIGNMENTS), default=2)
+    parser.add_argument("--startup-workers", type=int,
+                        default=os.environ.get("ERP_LOCAL_PARALLEL_STARTUP_WORKERS", "2"),
+                        help="Maximum number of stacks starting at once (1-5, default: 2)")
+    parser.add_argument("--cache-db-seed", dest="cache_database_seed", action="store_true",
+                        help="Restore the dump once and copy the resulting PostgreSQL data into each worker volume")
+    parser.add_argument("--restore-jobs", type=int, choices=(1, 2, 3, 4), default=1,
+                        help="Parallel pg_restore jobs for each logical restore (default: 1)")
+    parser.add_argument("--worker-subnet-pool", type=ipaddress.IPv4Network,
+                        help="Optional IPv4 network split into one /28 per new worker")
     parser.add_argument("--suite", choices=("pilot", "regression"), default="pilot")
+    parser.add_argument("--dynamic-dispatch", action="store_true",
+                        help="Give idle regression workers the next pending TestNG job")
     parser.add_argument("--keep-workers-on-cancel", action="store_true")
     parser.add_argument("--reuse-workers-from")
     parser.add_argument("--manifest", type=Path, required=True)
@@ -1042,10 +1493,16 @@ def main():
     parser.add_argument("--volume", help="Runner artifact volume, already mounted at --logs-root")
     parser.add_argument("--timeout", type=int)
     args = parser.parse_args()
+    if not 1 <= args.startup_workers <= max(WORKER_ASSIGNMENTS):
+        parser.error("--startup-workers must be between 1 and 5")
+    if args.worker_subnet_pool is not None and args.worker_subnet_pool.num_addresses < 16 * args.workers:
+        parser.error("--worker-subnet-pool needs an IPv4 range with one /28 per worker")
     if args.timeout is None:
         args.timeout = 14400 if args.suite == "regression" else 1800
     if not canonical_uuid(args.run_id):
         parser.error("--run-id must be a canonical UUID")
+    if args.dynamic_dispatch and args.suite != "regression":
+        parser.error("--dynamic-dispatch requires --suite regression")
     if args.keep_workers_on_cancel or args.reuse_workers_from is not None:
         if args.suite != "regression":
             parser.error("--keep-workers-on-cancel and --reuse-workers-from require --suite regression")

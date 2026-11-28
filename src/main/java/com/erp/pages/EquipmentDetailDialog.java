@@ -6,6 +6,8 @@ import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.regex.Pattern;
+
 /**
  * Detail dialog for a single equipment unit on {@code /equipment}:
  * sections «Історія» and «Історія закріплень».
@@ -26,6 +28,7 @@ public class EquipmentDetailDialog extends BasePage {
     private static final String RETURN_ACTION = "Повернути";
     private static final String RETURN_DIALOG_TITLE = "Повернути обладнання";
     private static final String CURRENT_ASSIGNMENT_BADGE = "Поточний";
+    private static final String ASSIGNEE_PICKER = "equipment-assign-person";
 
     public EquipmentDetailDialog(Page page) {
         super(page);
@@ -93,25 +96,13 @@ public class EquipmentDetailDialog extends BasePage {
         assignDialog.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
-        Locator picker = assignDialog.locator("[data-slot='input-group-control']")
-                .or(assignDialog.getByPlaceholder("Оберіть співробітника..."))
-                .or(page.getByPlaceholder("Оберіть співробітника..."))
-                .first();
-        picker.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(uiTimeoutMs()));
-        picker.click();
-        picker.fill(callSign);
-        waitForComboboxOptionsSettled();
-        Locator option = page.locator("[data-slot='combobox-item']")
-                .filter(new Locator.FilterOptions().setHasText(callSign));
-        if (option.count() > 0) {
-            option.first().click(new Locator.ClickOptions().setForce(true));
-        } else {
-            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(callSign))
-                    .first()
-                    .click(new Locator.ClickOptions().setForce(true));
-        }
+        assignDialog.getByTestId(ASSIGNEE_PICKER).click();
+        // The search input and existing employees are rendered in the PersonPicker portal.
+        page.getByTestId(ASSIGNEE_PICKER + "-search").fill(callSign);
+        page.getByTestId(Pattern.compile("^" + ASSIGNEE_PICKER + "-option-"))
+                .and(page.getByRole(AriaRole.OPTION,
+                        new Page.GetByRoleOptions().setName(callSign).setExact(true)))
+                .click();
         Locator confirm = assignDialog.getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Закріпити").setExact(true));
         page.waitForCondition(confirm::isEnabled, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
@@ -119,7 +110,7 @@ public class EquipmentDetailDialog extends BasePage {
                 r -> r.url().contains("/assignments")
                         && "POST".equals(r.request().method()),
                 new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
-                () -> confirm.click(new Locator.ClickOptions().setForce(true)));
+                confirm::click);
         if (response.status() < 200 || response.status() >= 300) {
             attachScreenshot("POST assign failed — status " + response.status());
             throw new IllegalStateException(

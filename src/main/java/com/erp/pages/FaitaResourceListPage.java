@@ -3,19 +3,21 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Список ресурсів Файти. URL: {@code /faita-resources}. Без h1 — PageTabs групи «Екіпажі».
+ * Список ресурсів Файти на вкладці сторінки «Точки вильоту».
  */
 @Slf4j
 public class FaitaResourceListPage extends BasePage {
 
-    public static final String PATH = "/faita-resources";
-    public static final String SEARCH_PLACEHOLDER = "Пошук за назвою...";
+    private static final String FLY_POINTS_PATH = "/fly-points";
+    public static final String PATH = FLY_POINTS_PATH + "?view=faita-resources";
+    public static final String SEARCH_PLACEHOLDER = "Пошук за назвою або ресурсами...";
 
     public FaitaResourceListPage(Page page) {
         super(page);
@@ -37,14 +39,21 @@ public class FaitaResourceListPage extends BasePage {
         ensureAppShell();
         waitForResponseTolerant(
                 this::isFaitaResourcesGet,
-                () -> new AppSidebarPage(page)
-                        .waitForSidebarLoaded()
-                        .navigateToGroupedPage(AppSidebarPage.GROUP_CREW, AppSidebarPage.TAB_FAITA_RESOURCES),
+                () -> {
+                    Locator entry = page.locator("[data-sidebar='sidebar']").getByRole(
+                            AriaRole.LINK, new Locator.GetByRoleOptions()
+                                    .setName(AppSidebarPage.TAB_FLY_POINTS).setExact(true));
+                    PlaywrightAssertions.assertThat(entry).hasAttribute("href", FLY_POINTS_PATH);
+                    entry.click();
+                    resourceTab().click();
+                },
                 "GET /integrations/faita/resources (sidebar)");
         return waitForLoaded();
     }
 
     public FaitaResourceListPage waitForLoaded() {
+        page.waitForURL(ConfigProvider.getBaseUrl() + PATH);
+        PlaywrightAssertions.assertThat(resourceTab()).hasAttribute("aria-selected", "true");
         page.getByPlaceholder(SEARCH_PLACEHOLDER).first().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -67,9 +76,7 @@ public class FaitaResourceListPage extends BasePage {
     }
 
     public Locator rowByExternalId(String externalId) {
-        return page.locator("table").locator("tr").filter(
-                new Locator.FilterOptions().setHas(
-                        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(externalId))));
+        return page.getByTestId("faita-resource-row-" + externalId);
     }
 
     public FaitaResourceDetailPage openProduct(String externalId) {
@@ -87,6 +94,11 @@ public class FaitaResourceListPage extends BasePage {
             page.waitForLoadState(LoadState.DOMCONTENTLOADED);
             sidebar.waitForSidebarLoaded();
         }
+    }
+
+    private Locator resourceTab() {
+        return page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions()
+                .setName(AppSidebarPage.TAB_FAITA_RESOURCES).setExact(true));
     }
 
     private boolean isFaitaResourcesGet(com.microsoft.playwright.Response response) {

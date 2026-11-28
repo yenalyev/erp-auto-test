@@ -7,11 +7,11 @@ import com.erp.fixtures.NonSeriesAdjacentFixture;
 import com.erp.models.response.NonSeriesProductionResponse;
 import com.erp.pages.NonSeriesTransferPage;
 import com.erp.pages.RelocationPage;
-import com.erp.pages.RelocationCreateOutputPage;
 import com.erp.pages.DefectFormPage;
 import com.erp.pages.BatchInspectorPage;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.DefectResponse;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.*;
@@ -76,37 +76,45 @@ public class NonSeriesTransferUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-NSP-MOVE-UI-002")
-    @Description("API лише готує дані. Реальні UI checkbox Перемістити несерійні вироби, recipient B, resource, batch, quantity=4 і submit; GET залишків, незмінного виробництва та C.")
-    public void nonSeriesCheckboxOffersProductAndSendsItsBatch() {
+    @Description("Підготувати власні A/B/C. У спільному списку ресурсів тільки несерійний виріб має відповідну позначку. Видати 4 з його партії до B і звірити ID ресурсу, UUID партії, залишки та незмінність виробництва.")
+    public void commonResourcePickerDistinguishesAndSendsNonSeriesBatch() {
         prepare();
         var ui = new NonSeriesTransferPage(page);
-        var form = ui.openTransfer(data.main.getProduct(), data.b.getName(), data.main.getProductBatchName());
+        var form = ui.openTransfer(data.main.getProduct(), data.raw.getName(), data.b.getName(), data.main.getProductBatchName());
         ui.attachScreenshot("TC-NSP-MOVE-UI-002 — non-series batch selected for transfer");
         var response = page.waitForResponse(r -> r.url().contains("/api/v1/relocations/send") && "POST".equals(r.request().method()),
                 form::submitSendExpectSuccess);
         var actual = new ResponseBuilder().setStatusCode(response.status()).setContentType("application/json").setBody(response.body()).build();
         data.trackRelocation(actual);
         assertThat(response.status()).as(response.text()).isEqualTo(200);
+        var sent = actual.as(RelocationResponse.class);
+        var saved = data.current(sent);
+        assertThat(saved.getId()).isEqualTo(sent.getId());
+        assertPersistedNonSeriesBatch(saved);
         data.assertStock(6, 0);
+        data.assertMainBatch(data.a.getId(), 6);
         assertThat(data.read()).isEqualTo(data.main);
         ui.attachScreenshot("TC-NSP-MOVE-UI-002 — sent relocation");
     }
 
     @Test @TestCaseId("TC-NSP-ADJ-UI-001")
-    @Description("Журнал → олівець реальної NSP видачі6. Перемикач regular/nonSeries не губить вибраний продукт/партію; змінити batch amount на4 та submit без перехоплення payload. GET того самого id/UUID, A6/B0.")
-    public void editingNonSeriesSendKeepsSelectedRowAcrossKindToggle() {
+    @Description("Власну несерійну видачу 6 відкрити з журналу. Перегляд звичайної сировини у спільному списку не змінює вибраний виріб, партію чи кількість. Відредагувати партію до 4 та звірити той самий ID, UUID і залишки.")
+    public void editingNonSeriesSendKeepsSelectedBatchWhenBrowsingRegularResources() {
         prepare();
         var move = data.current(data.sendTo(data.a.getId(), data.b.getId(), data.main, 6));
         var journal = new RelocationPage(page).open().openInTransitTab();
         var form = journal.clickEditSendInRow(data.main.getProduct());
-        var controls = new RelocationCreateOutputPage(page);
-        assertThat(controls.getSelectedResourceValue(0)).contains(data.main.getProduct());
-        var toggle = page.getByLabel("Перемістити несерійні вироби");
-        toggle.check(); toggle.uncheck();
-        assertThat(controls.getSelectedResourceValue(0)).contains(data.main.getProduct());
-        controls.fillSelectedBatchAmount(data.main.getProductBatchName(), "4");
+        var ui = new NonSeriesTransferPage(page);
+        String selectedBefore = ui.selectedTransferLabel(data.main.getProduct());
+        var batch = ui.transferBatchAmount(data.main.getProductBatchName());
+        PlaywrightAssertions.assertThat(batch).hasValue("6");
+        ui.inspectNonSeriesTransferOption(data.main.getProduct());
+        ui.inspectRegularTransferOption(data.raw.getName());
+        assertThat(ui.selectedTransferLabel(data.main.getProduct())).isEqualTo(selectedBefore);
+        PlaywrightAssertions.assertThat(batch).hasValue("6");
+        batch.fill("4");
         form.ensureIssuerFilled().fillDescription(data.marker + " edited in UI");
-        form.attachScreenshot("TC-NSP-ADJ-UI-001 — selected NSP survives kind toggle");
+        form.attachScreenshot("TC-NSP-ADJ-UI-001 — selected non-series batch after browsing regular resources");
         var response = page.waitForResponse(r -> r.url().contains("/relocations/" + move.getId() + "/send")
                 && "PUT".equals(r.request().method()), form::submit);
         var actual = new ResponseBuilder().setStatusCode(response.status()).setContentType("application/json").setBody(response.body()).build();
@@ -114,9 +122,23 @@ public class NonSeriesTransferUiTest extends BaseUITest {
         assertThat(response.status()).as(response.text()).isEqualTo(200);
         var saved = data.current(move);
         assertThat(saved.getId()).isEqualTo(move.getId());
-        assertThat(saved.getItems().getFirst().getAmount()).isEqualByComparingTo("4");
-        assertThat(saved.getItems().getFirst().getBatches().getFirst().getBatchUuid()).isEqualTo(data.main.getProductBatchUuid());
+        assertPersistedNonSeriesBatch(saved);
         data.assertStock(6, 0); data.assertMainBatch(data.a.getId(), 6);
+        assertThat(data.read()).isEqualTo(data.main);
+    }
+
+    private void assertPersistedNonSeriesBatch(RelocationResponse saved) {
+        assertThat(saved.getSender().getId()).isEqualTo(data.a.getId());
+        assertThat(saved.getRecipient().getId()).isEqualTo(data.b.getId());
+        assertThat(saved.getItems()).singleElement().satisfies(item -> {
+            assertThat(item.getResource().getId()).isEqualTo(data.productId());
+            assertThat(item.getAmount()).isEqualByComparingTo("4");
+            assertThat(item.getBatches()).singleElement().satisfies(batch -> {
+                assertThat(batch.getBatchUuid()).isEqualTo(data.main.getProductBatchUuid());
+                assertThat(batch.getBatchNumber()).isEqualTo(data.main.getProductBatchName());
+                assertThat(batch.getAmount()).isEqualByComparingTo("4");
+            });
+        });
     }
 
     @Test @TestCaseId("TC-NSP-ADJ-UI-002")

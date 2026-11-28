@@ -4,6 +4,7 @@ import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.data.factories.storage.StorageDataFactory;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.RelocationState;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.StorageAccessMode;
@@ -12,6 +13,7 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.request.InventoryRequest;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceResponse;
@@ -284,16 +286,24 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
 
         RestrictedUnitResourceSetup.Setup setup = createRestrictedUnit("res-inv-");
         regionFixture.addRegionResources(setup.region().getId(), visible.getId());
-
-        assertThat(resourceFixture.isPresentInAutocompleteForStorage(
-                UserRole.ADMIN, setup.unit().getId(), hidden.getName(), hidden.getId(), false))
-                .as("Прихований ресурс не має бути в autocomplete до інвентаризації")
-                .isFalse();
-
-        inventoryFixture.ensureClosed(setup.unit().getId());
-        inventoryFixture.openSession(setup.unit().getId());
+        UserFixture users = new UserFixture(testContext, apiExecutor);
+        UserRole owner = UserRole.DYNAMIC_LOCATION_OWNER;
 
         try {
+            var actor = users.createBusinessActor(
+                    getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(setup.unit()));
+            apiExecutor.setSessionForRole(owner, actor.username(), actor.password());
+            assertThat(resourceFixture.isPresentInAutocompleteForStorage(
+                    owner, setup.unit().getId(), visible.getName(), visible.getId(), false))
+                    .as("Дозволений ресурс має бути видимим керівнику локації")
+                    .isTrue();
+            assertThat(resourceFixture.isPresentInAutocompleteForStorage(
+                    owner, setup.unit().getId(), hidden.getName(), hidden.getId(), false))
+                    .as("Прихований ресурс не має бути в autocomplete до інвентаризації")
+                    .isFalse();
+
+            inventoryFixture.ensureClosed(setup.unit().getId());
+            inventoryFixture.openSession(setup.unit().getId());
             assertThat(inventoryFixture.getResourceStock(
                     setup.unit().getId(), hidden.getId(), UserRole.ADMIN))
                     .as("На складі ще немає прихованого ресурсу")
@@ -301,7 +311,7 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
 
             InventoryRequest request = InventoryDataFactory.seedAmounts(Map.of(hidden.getId(), 3.0));
             Response inventoryResponse = inventoryFixture.conductInventoryRaw(
-                    setup.unit().getId(), UserRole.ADMIN, request);
+                    setup.unit().getId(), owner, request);
 
             AllureHelper.attachResponseDetails(inventoryResponse);
             if (inventoryResponse.statusCode() == 400) {
@@ -320,7 +330,12 @@ public class StorageResourceVisibilityTest extends StorageApiTestBase {
                     .as("Інвентаризація з ресурсом поза областю видимості має бути відхилена (400)")
                     .isEqualTo(400);
         } finally {
-            inventoryFixture.ensureClosed(setup.unit().getId());
+            try {
+                inventoryFixture.ensureClosed(setup.unit().getId());
+            } finally {
+                apiExecutor.restoreDefaultSessionForRole(owner);
+                users.deactivateTrackedUsers();
+            }
         }
     }
 

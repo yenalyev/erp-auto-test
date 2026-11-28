@@ -1,8 +1,15 @@
 package com.erp.pages;
 
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
+
+import java.net.URI;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /** Archive workflow at {@code /fly-points/close/{id}}. */
 public class FlyPointClosePage extends BasePage {
@@ -47,11 +54,22 @@ public class FlyPointClosePage extends BasePage {
         return this;
     }
 
-    public FlyPointClosePage confirmArchive() {
-        page.getByTestId("fly-point-close-confirm-archive").click();
+    public FlyPointClosePage confirmArchive(long pointId) {
+        openArchiveDialog();
+        requireSuccessfulArchive(pointId);
         page.waitForURL(url -> url.endsWith("/fly-points"),
                 new Page.WaitForURLOptions().setTimeout(uiTimeoutMs()));
         return this;
+    }
+
+    public FlyPointClosePage openArchiveDialog() {
+        page.getByTestId("fly-point-close-confirm-archive").click();
+        PlaywrightAssertions.assertThat(archiveDialog().getByTestId("storage-archive-submit")).isEnabled();
+        return this;
+    }
+
+    public Locator archiveDialog() {
+        return page.getByTestId("storage-archive-dialog");
     }
 
     public FlyPointClosePage openCrews() {
@@ -74,9 +92,25 @@ public class FlyPointClosePage extends BasePage {
 
     public FlyPointClosePage archiveCrew(long crewId) {
         page.getByTestId("fly-point-close-crew-" + crewId + "-archive").click();
+        requireSuccessfulArchive(crewId);
         page.getByTestId("fly-point-close-crew-" + crewId)
-                .getByText("Архівовано").waitFor();
+                .getByText("Архівовано", new Locator.GetByTextOptions().setExact(true)).waitFor();
         return this;
+    }
+
+    public Response submitArchiveDialogRaw(long storageId) {
+        Locator dialog = archiveDialog();
+        PlaywrightAssertions.assertThat(dialog).isVisible();
+        return page.waitForResponse(
+                response -> "DELETE".equals(response.request().method())
+                        && URI.create(response.url()).getPath().endsWith("/api/v1/storages/" + storageId),
+                () -> dialog.getByTestId("storage-archive-submit").click());
+    }
+
+    private void requireSuccessfulArchive(long storageId) {
+        Response archive = submitArchiveDialogRaw(storageId);
+        assertThat(archive.status()).as("Archive UI response for storage %s", storageId).isEqualTo(200);
+        PlaywrightAssertions.assertThat(archiveDialog()).isHidden();
     }
 
     public FlyPointClosePage doneWithCrews() {

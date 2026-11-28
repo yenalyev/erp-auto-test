@@ -1,20 +1,22 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.ProductionFixture;
+import com.erp.fixtures.ProductionLocationColumnFixture;
+import com.erp.fixtures.UserFixture;
 import com.erp.models.query.ProductionJournalQuery;
 import com.erp.models.response.ManufacturingItemResponse;
 import com.erp.pages.ProductionPage;
-import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionJournalUiVerification;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -29,31 +31,48 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("Production Journal UI")
 public class ProductionUITest extends BaseUITest {
 
+    private static final UserRole JOURNAL_OWNER = UserRole.DYNAMIC_LOCATION_OWNER;
+
     private ProductionFixture productionFixture;
+    private ProductionLocationColumnFixture journalData;
+    private UserFixture users;
+    private boolean ownerBound;
     private long storageId;
 
     @BeforeClass(alwaysRun = true)
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        productionFixture = new ProductionFixture(testContext, apiExecutor);
-        storageId = ConfigProvider.getPrimaryTestLocationId();
+        journalData = new ProductionLocationColumnFixture(testContext, apiExecutor);
+        journalData.prepareSingleLocation();
+        var location = journalData.getLocations().getFirst();
+        storageId = location.getId();
 
-        log.info("Injecting the generated location owner's session cookies into BrowserContext");
-
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
-
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-
-        injectSessionCookies(cookies, domain);
+        users = new UserFixture(testContext, apiExecutor);
+        var owner = users.createBusinessActor(getPlaywrightSessionProvider(),
+                BusinessRole.BUSINESS_UNIT_OWNER, List.of(location));
+        apiExecutor.setSessionForRole(JOURNAL_OWNER, owner.username(), owner.password());
+        ownerBound = true;
+        productionFixture = new ProductionFixture(testContext, apiExecutor, JOURNAL_OWNER);
+        injectSessionCookies(cachedSessionCookies(JOURNAL_OWNER), sessionCookieDomain());
+        injectWorkspaceView(JOURNAL_OWNER, storageId);
         browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');"
-                        + "localStorage.setItem('" + ProductionPage.pageSizeStorageKey() + "', '"
+                "localStorage.setItem('" + ProductionPage.pageSizeStorageKey() + "', '"
                         + ProductionJournalQuery.DEFAULT_UI_PAGE_SIZE + "');");
-        log.info("Generated location owner session injected — domain: {}, storageId: {}", domain, storageId);
+        log.info("Generated owner session injected for isolated production storage {}", storageId);
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanupJournal() {
+        try {
+            if (journalData != null) journalData.cleanup();
+        } finally {
+            try {
+                if (ownerBound) apiExecutor.restoreDefaultSessionForRole(JOURNAL_OWNER);
+            } finally {
+                if (users != null) users.deactivateTrackedUsers();
+            }
+        }
     }
 
     @Test
@@ -61,7 +80,8 @@ public class ProductionUITest extends BaseUITest {
     @Story("Production Journal — page structure and data smoke")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після логіну PRIMARY_LOCATION_OWNER відкриває сторінку журналу виробництва (/production).
+            Створений керівник відкриває журнал виробництва власної тестової локації (/production).
+            Підготовка створює один серійний запис через техкарту й штатний запуск виробництва.
             Перевіряється наявність:
             — кнопок «Виготовлення» та «Розбір»
             — фільтрів: поле «Продукт», «Період» (DateRangePicker), кнопка «Очистити»
@@ -125,9 +145,11 @@ public class ProductionUITest extends BaseUITest {
                     .build();
 
             List<ManufacturingItemResponse> apiPage = productionFixture.getJournalPage(query);
+            Long createdProductionId = journalData.getRecords().getFirst().getId();
             assertThat(apiPage)
-                    .as("API має повернути принаймні один запис виробництва для storageId=%s", storageId)
-                    .isNotEmpty();
+                    .as("API має повернути створений запис виробництва для storageId=%s", storageId)
+                    .extracting(ManufacturingItemResponse::getId)
+                    .containsExactly(createdProductionId);
 
             ManufacturingItemResponse anchor = apiPage.getFirst();
             ProductionJournalUiVerification.assertJournalMatchesApi(
@@ -148,7 +170,7 @@ public class ProductionUITest extends BaseUITest {
 
         productionPage.attachScreenshot("Production Journal — all assertions passed");
 
-        Allure.parameter("User", UserRole.PRIMARY_LOCATION_OWNER.getUsername());
+        Allure.parameter("User", apiExecutor.usernameForRole(JOURNAL_OWNER));
         Allure.parameter("URL", productionPage.currentUrl());
 
         log.info("TC-UI-PROD-001 PASSED — url: {}", productionPage.currentUrl());

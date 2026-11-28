@@ -45,8 +45,9 @@ public class RelocationCreateOutputCrewPage extends BasePage {
     }
 
     private Locator unitComboboxTrigger() {
-        return page.getByText("Підрозділ чи точка вильоту", new Page.GetByTextOptions().setExact(true))
-                .locator("xpath=following::button[@role='combobox'][1]");
+        return page.locator("label").filter(new Locator.FilterOptions()
+                        .setHas(page.getByTestId("relocation-output-crew-hint-unit")))
+                .locator("..").getByRole(AriaRole.COMBOBOX);
     }
 
     public boolean isLoaded() {

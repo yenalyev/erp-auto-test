@@ -12,11 +12,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Export controls and exact query checks, shared with the real journal Page Object. */
 public class NonSeriesExcelExportPage extends NonSeriesProductionListPage {
+    private static final String EXPECTED_FILENAME = "Несерійне виробництво.xlsx";
+    private static final Pattern ENCODED_FILENAME = Pattern.compile("filename\\*=UTF-8''([^;]+)", Pattern.CASE_INSENSITIVE);
     private final Page exportPage;
 
     public NonSeriesExcelExportPage(Page page) { super(page); exportPage = page; }
@@ -53,7 +56,15 @@ public class NonSeriesExcelExportPage extends NonSeriesProductionListPage {
         assertThat(businessQuery(response[0].url())).as("Export sends the current UI filters").isEqualTo(normalize(expected));
         assertThat(query(response[0].url()).keySet()).doesNotContain("page", "size");
         assertThat(download.failure()).isNull();
-        assertThat(download.suggestedFilename()).isEqualTo("Несерійне виробництво.xlsx");
+        if ("download".equals(download.suggestedFilename())) {
+            String disposition = response[0].headerValue("content-disposition");
+            assertThat(disposition).as("Non-series export Content-Disposition").isNotBlank();
+            var filename = ENCODED_FILENAME.matcher(disposition);
+            assertThat(filename.find()).as("UTF-8 filename in Content-Disposition").isTrue();
+            assertThat(URLDecoder.decode(filename.group(1).trim(), StandardCharsets.UTF_8)).isEqualTo(EXPECTED_FILENAME);
+        } else {
+            assertThat(download.suggestedFilename()).isEqualTo(EXPECTED_FILENAME);
+        }
         try {
             byte[] bytes = Files.readAllBytes(download.path());
             Allure.addAttachment(download.suggestedFilename(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

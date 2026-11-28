@@ -70,7 +70,7 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
         }
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureStock() {
         fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
         fixture.ensureStock(primaryTestLocation, secondResourceId, 100.0);
@@ -557,7 +557,7 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @Story("isProduced on send → FINISHED")
     public void testBatchIsProducedOnFinishedResolve() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
-        fixture.seedBatchOnStorage(primaryTestLocation, resourceId, 12.0, batchNumber);
+        fixture.createExternalReceive(UserRole.ADMIN, primaryTestLocation, resourceId, 12.0, batchNumber, true);
         double sendAmount = 6.0;
 
         RelocationResponse sent = fixture.createSendWithBatch(

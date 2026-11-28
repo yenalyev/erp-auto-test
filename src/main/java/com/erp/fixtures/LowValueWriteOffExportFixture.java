@@ -32,8 +32,13 @@ public class LowValueWriteOffExportFixture extends LowValueWriteOffFixture {
         recategorize(second, categoryId);
         recategorize(absent, controlCategoryId);
         var mixed = body(a.getId(), List.of(asset(second.getId(), 1.25), asset(low.getId(), .5)));
-        mixed.put("comment", marker + " тканина, коментар Україна");
+        String clothReason = marker + " зношена тканина";
+        mixed.put("reason", clothReason);
+        mixed.remove("comment");
         clothOperation = create(UserRole.ADMIN, mixed);
+        var persisted = record(clothOperation, a.getId());
+        assertThat(persisted).containsEntry("reason", clothReason);
+        assertThat(persisted.get("comment")).as("Mixed operation has no optional notes").isNull();
     }
 
     private long category(String suffix) {

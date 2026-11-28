@@ -1,6 +1,8 @@
 package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
+import com.erp.data.factories.inventory.InventoryDataFactory;
+import com.erp.data.factories.production.ProductionDataFactory;
 import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
 import com.erp.enums.UserRole;
@@ -10,11 +12,13 @@ import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import lombok.Getter;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Own parent, two production locations and one identifiable journal row at each location. */
+/** Owned production locations and one identifiable journal row per location. */
 @Getter
 public class ProductionLocationColumnFixture {
     private final ApiExecutor api;
@@ -39,19 +43,8 @@ public class ProductionLocationColumnFixture {
 
     @Step("Arrange: ізольовані parent/A/B, техкарта й два записи виробництва")
     public void prepare() {
-        parent = storages.createRootStorage(marker + "-parent-");
-        parent = storages.ensureProductionFeature(UserRole.ADMIN, parent.getId());
-        locations.add(storages.createProductionStorage(parent.getId(), marker + "-A-"));
-        locations.add(storages.createProductionStorage(parent.getId(), marker + "-B-"));
-        resources.fetchSharedUnit(1);
-        resources.fetchSharedResourceCategory();
-        for (String suffix : List.of("input1", "input2", "output")) {
-            catalog.add(resources.createUniqueResource(marker + "-" + suffix));
-        }
-        techMap = production.getTechMapFixture().createTechMapWithRequest(UserRole.ADMIN,
-                TechnologicalMapDataFactory.createProductionTechMap(catalog, locations.getFirst().getId())
-                        .name(marker + "-map")
-                        .storageIds(Set.of(locations.get(0).getId(), locations.get(1).getId())).build());
+        prepareLocations("A", "B");
+        prepareTechMap();
         for (int i = 0; i < locations.size(); i++) {
             var location = locations.get(i);
             RelocationStockSeeder.receiveFromSupplier(api, UserRole.ADMIN, location.getId(),
@@ -61,6 +54,43 @@ public class ProductionLocationColumnFixture {
         Allure.addAttachment("Production location fixture IDs", "parent=" + parent.getId()
                 + "; locations=" + locations.stream().map(StorageResponse::getId).toList()
                 + "; records=" + records.stream().map(ManufacturingItemResponse::getId).toList());
+    }
+
+    @Step("Підготувати один серійний запис для журналу виробництва")
+    public void prepareSingleLocation() {
+        prepareLocations("journal");
+        long storageId = locations.getFirst().getId();
+        prepareTechMap();
+        var inventory = new InventoryFixture(context, api);
+        inventory.openSession(storageId);
+        try {
+            var openingStock = Map.of(catalog.get(0).getId(), 30.0, catalog.get(1).getId(), 20.0);
+            inventory.conductInventory(storageId, UserRole.ADMIN, InventoryDataFactory.seedAmounts(openingStock));
+        } finally {
+            inventory.closeSession(storageId);
+        }
+        records.add(production.createAs(UserRole.ADMIN, storageId, techMap, 1,
+                ProductionDataFactory.uniqueBatchNumber(), LocalDate.now(ZoneId.of("Europe/Kyiv"))));
+    }
+
+    private void prepareLocations(String... suffixes) {
+        parent = storages.createRootStorage(marker + "-parent-");
+        parent = storages.ensureProductionFeature(UserRole.ADMIN, parent.getId());
+        for (String suffix : suffixes) {
+            locations.add(storages.createProductionStorage(parent.getId(), marker + "-" + suffix + "-"));
+        }
+    }
+
+    private void prepareTechMap() {
+        resources.fetchSharedUnit(1);
+        resources.fetchSharedResourceCategory();
+        for (String suffix : List.of("input1", "input2", "output")) {
+            catalog.add(resources.createUniqueResource(marker + "-" + suffix));
+        }
+        var locationIds = Set.copyOf(locations.stream().map(StorageResponse::getId).toList());
+        techMap = production.getTechMapFixture().createTechMapWithRequest(UserRole.ADMIN,
+                TechnologicalMapDataFactory.createProductionTechMap(catalog, locations.getFirst().getId())
+                        .name(marker + "-map").storageIds(locationIds).build());
     }
 
     @Step("Повторний GET: обидва записи та їх локації незмінні")

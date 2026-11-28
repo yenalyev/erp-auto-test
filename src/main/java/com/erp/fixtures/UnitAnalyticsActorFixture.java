@@ -1,10 +1,16 @@
 package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
+import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.BusinessRole;
+import com.erp.enums.LocationFeature;
+import com.erp.enums.MilUnitType;
+import com.erp.enums.StorageAccessMode;
 import com.erp.enums.StorageKind;
+import com.erp.enums.StorageRelation;
 import com.erp.enums.UserRole;
 import com.erp.models.access.GrantScopeKind;
+import com.erp.models.request.StorageRequest;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
 import com.erp.utils.auth.PlaywrightSessionProvider;
@@ -46,12 +52,13 @@ public class UnitAnalyticsActorFixture extends BaseFixture {
         var original = users.findUserByUsername(UserRole.UNIT_ANALYST.getUsername()).orElseThrow();
         sharedUserId = original.getId();
         sharedGrants = grantSnapshot(sharedUserId);
-        var originalMe = users.getMe(UserRole.UNIT_ANALYST);
-        StorageResponse root = originalMe.getGrants().stream().filter(grant -> grant.getStorage() != null)
-                .map(grant -> storage(grant.getStorage().getId()))
-                .filter(unit -> "BATALION".equals(unit.getMilUnitType()))
-                .findFirst().orElseThrow(() -> new AssertionError("No owner battalion in UNIT_ANALYST grants"));
+        StorageResponse root = storages.createStorage(StorageRequest.builder()
+                .name(StorageDataFactory.uniqueName("autotest-analytics-owner"))
+                .kind(StorageKind.LOCATION).milUnitType(MilUnitType.BATALION)
+                .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.ORDERS))
+                .relation(StorageRelation.INTERNAL).accessMode(StorageAccessMode.FULL_ACCESS).build());
         rootId = root.getId();
+        storages.createChildStorage(rootId, "autotest-analytics-child");
         actor = users.createBusinessActor(playwright, BusinessRole.BUSINESS_UNIT_OWNER, List.of(root));
         access.revokeAll(actor.userId());
         access.ensureGrants(actor.userId(), List.of("Керівник локації"), List.of(), GrantScopeKind.SUBTREE, rootId);
@@ -94,21 +101,9 @@ public class UnitAnalyticsActorFixture extends BaseFixture {
         return List.copyOf(allowedLocations.values());
     }
 
-    @Step("Find an unrelated battalion outside the actor scope")
-    public String outsiderBattalionName() {
-        var unit = storages.createStorage(com.erp.models.request.StorageRequest.builder()
-                .name(com.erp.data.factories.storage.StorageDataFactory.uniqueName("autotest-чужий-батальйон"))
-                .kind(StorageKind.LOCATION).milUnitType(com.erp.enums.MilUnitType.BATALION)
-                .features(Set.of(com.erp.enums.LocationFeature.RELOCATIONS, com.erp.enums.LocationFeature.ORDERS))
-                .relation(com.erp.enums.StorageRelation.INTERNAL)
-                .accessMode(com.erp.enums.StorageAccessMode.FULL_ACCESS).build());
-        assertThat(users.getMe(UserRole.UNIT_ANALYST).getAllowedStorageIds()).doesNotContain(unit.getId());
-        Allure.addAttachment("Outsider battalion", "id=" + unit.getId() + "; name=" + unit.getName());
-        return unit.getName();
-    }
-
     public UserFixture.BusinessActor actor() { prepare(); return actor; }
     public long rootId() { return rootId; }
+    public String rootName() { return allowedLocations.get(rootId); }
 
     private JsonNode grantSnapshot(String userId) {
         return JSON.valueToTree(access.grants(userId, false).stream()

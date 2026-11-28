@@ -71,7 +71,7 @@ public class ResourceBundleApplyUiTest extends BaseUITest {
         injectOwner1Session();
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureStock() {
         bundleFixture.relocation().ensureStock(storageId, resourceWithStock.getId(), 40.0);
     }

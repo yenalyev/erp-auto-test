@@ -280,14 +280,14 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_STR_CREW_011 = """
             Що перевіряємо: GET /storages/names/crew-units — ієрархія UNIT.
-            Тестові дані: CrewRegionScenario з member у області.
-            Очікуваний результат: HTTP 200; список містить очікувані unit nodes.
+            Тестові дані: нове дерево UNIT → UNIT → CREW. Керівник тестової локації отримує роль «Екіпажі: перегляд» на це піддерево.
+            Очікуваний результат: HTTP 200, дерево містить обидва тестові UNIT у правильній ієрархії та виключає вузли CREW.
             """ + ON_FAIL_API;
 
     public static final String TC_STR_CREW_012 = """
             Що перевіряємо: GET /storages/names/crews?parentId= — екіпажі під UNIT.
-            Тестові дані: ієрархія UNIT + CREW nodes.
-            Очікуваний результат: crew.id присутній для parent UNIT.
+            Тестові дані: два нові підрозділи з екіпажами. Керівник тестової локації отримує роль «Екіпажі: перегляд» на одне піддерево.
+            Очікуваний результат: доступний екіпаж є в результатах вибору його UNIT та предка. Для підрозділу поза областю гранту список порожній.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_REL_001 = """
@@ -488,9 +488,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_UI_FAITA_001 = """
-            Що перевіряємо: UI /faita-resources — sidebar Екіпажі → Ресурси Файти; пошук за назвою;
+            Що перевіряємо: «Точки вильоту» → «Ресурси Файти» (/fly-points?view=faita-resources); пошук за назвою;
             колонки ID / Назва / Зіставлення / Додаткові; фільтри типу.
-            Тестові дані: виріб з 1 ERP і 1 implicit; ADMIN session.
+            Тестові дані: виріб з 1 ERP і 1 implicit; створена локація з підтримкою екіпажів; ADMIN.
             Очікуваний результат: рядок знайдено, ERP та implicit назви видимі; implicit показано як «назва × count».
             """ + ON_FAIL_UI;
 
@@ -563,14 +563,14 @@ public final class StorageRegionsAllureDescriptions {
 
     public static final String TC_STR_CREW_013 = """
             Що перевіряємо: getCrewNames(UNIT-A) рекурсивно містить crew з дочірнього UNIT-AB.
-            Тестові дані: prepareHierarchyScenario.
+            Тестові дані: нове дерево UNIT-A → UNIT-AB → CREW. На піддерево UNIT-A видано роль «Екіпажі: перегляд».
             Очікуваний результат: crew.id у списку для батьківського UNIT.
             """ + ON_FAIL_API;
 
     public static final String TC_STR_CREW_014 = """
             Що перевіряємо: getCrewUnits повертає дерево з батьком UNIT-A (не лише leaf units).
-            Тестові дані: prepareHierarchyScenario.
-            Очікуваний результат: root містить unitA.id; child unitAB під ним.
+            Тестові дані: нове дерево UNIT-A → UNIT-AB → CREW. На піддерево UNIT-A видано роль «Екіпажі: перегляд».
+            Очікуваний результат: у дереві UNIT-AB є безпосереднім нащадком UNIT-A.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_001 = """
@@ -588,9 +588,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_007B = """
-            Що перевіряємо: Crew-Manager (argument, UNIT) читає GET /storages/{crewId}/inventory після видачі.
-            Тестові дані: CREWS member=unit.storage.id; crew.id після send від PRIMARY_LOCATION_OWNER.
-            Очікуваний результат: HTTP 200; stock≈ISSUE_AMOUNT (inventory-list::{crew}::read).
+            Що перевіряємо: Crew-Manager читає GET /storages/{crewId}/inventory після видачі.
+            Тестові дані: новий екіпаж із залишком, новий оператор із роллю «Екіпажі: облік» на ID цього екіпажу.
+            Очікуваний результат: HTTP 200 і залишок на рівні виданої кількості. Для актора підтверджено inventory.read на CREW.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_008 = """
@@ -607,9 +607,9 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_006 = """
-            Що перевіряємо: STOCK-звіт /crews/stocks = direct GET /storages/{crewId}/inventory (Crew-Manager).
-            Тестові дані: той самий crew/resource після видачі PRIMARY_LOCATION_OWNER.
-            Очікуваний результат: amount у звіті == direct stock (±0.01) під CREW_MANAGER.
+            Що перевіряємо: GET /crews/stocks, GET /storages/{crewId}/inventory і GET /storages/inventory?locations={crewId}.
+            Тестові дані: новий екіпаж із залишком. Читач звіту має доступ до підрозділу, оператор інвентаризації — до цього екіпажу.
+            Очікуваний результат: кількість виданого ресурсу збігається в трьох відповідях із допуском 0.01.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_002 = """
@@ -766,8 +766,8 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_FLY_INV_005 = """
-            Матриця FP-INV-04/05: додати новий ресурс і прибрати існуючий під час inventory на FLY_POINT.
-            Очікуваний результат: extra з’являється; після omit — stock 0.
+            Матриця FP-INV-04/05: додати новий ресурс і прибрати його в окремих сесіях інвентаризації на FLY_POINT.
+            Очікуваний результат: extra з’являється; після видалення — stock 0.
             """ + ON_FAIL_API;
 
     public static final String TC_FLY_INV_006 = """
@@ -794,7 +794,7 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_FLY_INV_NEG_04 = """
-            Матриця NEG-04: два послідовні PUT на відкриту сесію FP — last-write-wins.
+            Матриця NEG-04: два послідовні проведення в окремих сесіях FP. Залишок відповідає останньому проведенню.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_011 = """
@@ -819,7 +819,7 @@ public final class StorageRegionsAllureDescriptions {
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_INV_015 = """
-            Матриця CR-INV-03: Crew-Manager open + PUT inventory на CREW (CREWS region grants).
+            Матриця CR-INV-03: новий Crew-Manager із роллю «Екіпажі: облік» і правом inventory.status на тестовий CREW відкриває сесію та проводить інвентаризацію.
             """ + ON_FAIL_API;
 
     public static final String TC_CREW_OWN_001 = """
@@ -902,7 +902,8 @@ public final class StorageRegionsAllureDescriptions {
     public static final String TC_CREW_ANL_001 = """
             Що перевіряємо: аналітика екіпажів — залишки на екіпажах приховують архівні (деактивовані) CREW за замовчуванням.
             Клієнт: tk-ui StocksTab → GET /api/v1/crews/stocks з active=true (default «Активні»).
-            ADMIN створює підрозділ, область CREWS і два екіпажі. Після видачі обнуляє запас одного екіпажу та архівує його.
+            ADMIN створює склад, ресурс, підрозділ, область CREWS і два екіпажі. Склад поповнює інвентаризацією,
+            видає ресурс обом екіпажам, обнуляє запас одного екіпажу та архівує його.
             Очікуваний результат:
             — active=true: рядки лише активного екіпажу;
             — active=false: лише архівного;

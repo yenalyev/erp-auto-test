@@ -30,6 +30,20 @@ public final class TestArtifactCleanup {
     public static void cleanupRegionsAndStorages(
             StorageRegionFixture regionFixture,
             StorageFixture storageFixture) {
+        cleanupRegionsAndStorages(regionFixture, storageFixture, true);
+    }
+
+    /** Later tests must not retry failed storage archives. The class and suite can retry them. */
+    public static void cleanupRegionsAndStoragesAfterTest(
+            StorageRegionFixture regionFixture,
+            StorageFixture storageFixture) {
+        cleanupRegionsAndStorages(regionFixture, storageFixture, false);
+    }
+
+    private static void cleanupRegionsAndStorages(
+            StorageRegionFixture regionFixture,
+            StorageFixture storageFixture,
+            boolean retryDeferredStorages) {
         if (regionFixture == null || storageFixture == null) {
             return;
         }
@@ -40,7 +54,11 @@ public final class TestArtifactCleanup {
             return;
         }
         regionFixture.deleteTrackedRegions(UserRole.ADMIN);
-        storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
+        if (retryDeferredStorages) {
+            storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
+        } else {
+            storageFixture.deactivateNewTrackedStorages(UserRole.ADMIN);
+        }
     }
 
     /**

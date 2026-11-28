@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Shared filter bar deployed on all four relocation tabs. No intercepted or mocked responses. */
 public class RelocationFiltersPage extends BasePage {
     private final Map<String, String> expected = new LinkedHashMap<>();
+    private final Set<String> exactLocationParameters = new LinkedHashSet<>();
     private List<String> expectedStates = List.of();
 
     public RelocationFiltersPage(Page page) { super(page); }
@@ -34,11 +35,14 @@ public class RelocationFiltersPage extends BasePage {
             case "lost" -> "Втрачено";
             default -> throw new IllegalArgumentException(tab);
         };
-        Locator selectedTab = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(label).setExact(true));
+        Locator selectedTab = page.getByRole(AriaRole.TAB, tab.equals("active")
+                ? new Page.GetByRoleOptions().setName(Pattern.compile("^В дорозі(?:\\s*\\d+)?$"))
+                : new Page.GetByRoleOptions().setName(label).setExact(true));
         selectedTab.click();
         page.waitForCondition(() -> "true".equals(selectedTab.getAttribute("aria-selected")));
         page.getByRole(AriaRole.TABPANEL).waitFor();
         expected.clear();
+        exactLocationParameters.clear();
         expected.put("type", "RESOURCE");
         expectedStates = switch (tab) {
             case "active" -> List.of("CREATED", "CANCELLED");
@@ -83,12 +87,55 @@ public class RelocationFiltersPage extends BasePage {
     }
 
     public void location(String label, String name, Long id) {
+        chooseLocation(label, name, id, false);
+    }
+
+    /** Replace the administrator journal's workspace preselection with one specific location. */
+    public void replaceLocation(String label, String name, long id) {
+        chooseLocation(label, name, id, true);
+    }
+
+    private void chooseLocation(String label, String name, long id, boolean verifyListRequest) {
         Locator trigger = field(label).getByRole(AriaRole.COMBOBOX);
-        expected.put(label.equals("Від кого") ? "fromIds" : "toIds", id.toString());
+        String parameter = locationParameter(label);
+        expected.put(parameter, String.valueOf(id));
+        exactLocationParameters.add(parameter);
         if (name.equals(trigger.innerText().trim())) {
             return;
         }
         trigger.click();
+        Locator tree = popover();
+        tree.locator("input").waitFor();
+        Locator reset = tree.getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Скинути").setExact(true));
+        if (reset.isVisible()) {
+            reset.click();
+        }
+        Locator option = locationOption(name);
+        if (verifyListRequest) {
+            Response response = page.waitForResponse(result -> {
+                if (!"GET".equals(result.request().method())
+                        || !URI.create(result.url()).getPath().endsWith("/api/v1/relocations")) {
+                    return false;
+                }
+                Map<String, List<String>> query = parameters(result.url());
+                return query.getOrDefault("states", List.of()).containsAll(expectedStates)
+                        && matchesExactLocations(query);
+            }, option::click);
+            assertThat(response.status()).as("Journal query %s", response.url()).isEqualTo(200);
+            response.finished();
+        } else {
+            option.click();
+        }
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasText(name);
+        page.keyboard().press("Escape");
+    }
+
+    private static String locationParameter(String label) {
+        return label.equals("Від кого") ? "fromIds" : "toIds";
+    }
+
+    private Locator locationOption(String name) {
         Locator popover = popover();
         popover.locator("input").fill(name);
         Locator option = popover.getByRole(AriaRole.BUTTON,
@@ -101,10 +148,7 @@ public class RelocationFiltersPage extends BasePage {
             disclosure.waitFor();
             disclosure.click();
         }
-        // A previously loaded filter query can be served from the client cache.
-        option.click();
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).containsText(name);
-        page.keyboard().press("Escape");
+        return option;
     }
 
     public void category(String name, Long id) {
@@ -161,13 +205,10 @@ public class RelocationFiltersPage extends BasePage {
 
     public void type(String type) {
         expected.put("type", type);
-        if (type.equals("EQUIPMENT")) {
-            expected.remove("category");
-            expected.remove("productIds");
-        } else expected.remove("equipmentModelIds");
-        listAction(() -> field("Тип").locator("[data-slot='toggle-group-item']")
+        var response = listAction(() -> field("Тип").locator("[data-slot='toggle-group-item']")
                 .filter(new Locator.FilterOptions().setHasText(type.equals("RESOURCE") ? "Ресурси" : "Обладнання"))
                 .click());
+        io.qameta.allure.Allure.addAttachment("Запит журналу після вибору " + type, response.url());
     }
 
     public void dates(LocalDate from, LocalDate to) {
@@ -217,9 +258,12 @@ public class RelocationFiltersPage extends BasePage {
         Map<String, List<String>> params = parameters(observed[0].url());
         assertThat(params.get("states")).as("Active tab states in Excel")
                 .containsExactlyInAnyOrderElementsOf(expectedStates);
-        expected.forEach((key, value) -> assertThat(params.get(key)).as("XLSX active filter %s", key).contains(value));
-        if (expected.get("type").equals("EQUIPMENT")) assertThat(params).doesNotContainKeys("category", "productIds");
-        else assertThat(params).doesNotContainKey("equipmentModelIds");
+        activeExpectedFilters().forEach((key, value) -> {
+            var filter = assertThat(params.get(key)).as("XLSX active filter %s", key);
+            if (exactLocationParameters.contains(key)) filter.containsExactly(value);
+            else filter.contains(value);
+        });
+        assertThat(params).as("Inactive XLSX filters").doesNotContainKeys(inactiveTypeKeys());
         try {
             byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
             io.qameta.allure.Allure.addAttachment("UI relocation Excel",
@@ -239,17 +283,38 @@ public class RelocationFiltersPage extends BasePage {
         return page.locator("[data-radix-popper-content-wrapper] [data-state='open']").last();
     }
 
-    private void listAction(Runnable action) {
+    private Response listAction(Runnable action) {
+        Map<String, String> active = activeExpectedFilters();
         Response response = page.waitForResponse(result -> {
             if (!URI.create(result.url()).getPath().endsWith("/api/v1/relocations")) return false;
             Map<String, List<String>> query = parameters(result.url());
             return query.getOrDefault("states", List.of()).containsAll(expectedStates)
-                    && (expected.containsKey("category") || !query.containsKey("category"))
-                    && expected.entrySet().stream().allMatch(e ->
+                    && ("EQUIPMENT".equals(active.get("type")) || active.containsKey("category")
+                            || !query.containsKey("category"))
+                    && matchesExactLocations(query)
+                    && active.entrySet().stream().allMatch(e ->
                     query.getOrDefault(e.getKey(), List.of()).contains(e.getValue()));
         }, action);
         assertThat(response.status()).as("Filtered list response").isEqualTo(200);
+        assertThat(parameters(response.url())).as("Inactive journal filters").doesNotContainKeys(inactiveTypeKeys());
         response.finished();
+        return response;
+    }
+
+    private Map<String, String> activeExpectedFilters() {
+        Map<String, String> active = new LinkedHashMap<>(expected);
+        for (String inactive : inactiveTypeKeys()) active.remove(inactive);
+        return active;
+    }
+
+    private String[] inactiveTypeKeys() {
+        return "EQUIPMENT".equals(expected.get("type"))
+                ? new String[]{"category", "productIds"} : new String[]{"equipmentModelIds"};
+    }
+
+    private boolean matchesExactLocations(Map<String, List<String>> query) {
+        return exactLocationParameters.stream()
+                .allMatch(key -> List.of(expected.get(key)).equals(query.get(key)));
     }
 
     private static Map<String, List<String>> parameters(String url) {

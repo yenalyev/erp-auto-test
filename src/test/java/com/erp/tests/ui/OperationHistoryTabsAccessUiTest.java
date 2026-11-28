@@ -145,10 +145,8 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             assertResourceScope(network.latest("resources"), Set.of(0), false);
             switchWorkspace(history, network, "resources", 1);
             assertResources(history, Set.of(1));
-            assertResourceScope(network.latest("resources"), Set.of(1), false);
             switchWorkspace(history, network, "resources", null);
             assertResources(history, Set.of(0, 1, 2));
-            assertResourceScope(network.latest("resources"), Set.of(0, 1, 2), true);
             switchWorkspace(history, network, "resources", 0);
             assertResources(history, Set.of(0));
             history.attachScreenshot("TC-HIST-TABS-UI-012 — admin resources A→B→all→A");
@@ -164,10 +162,8 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             assertEquipmentScope(network.latest("equipment"), 0);
             switchWorkspace(history, network, "equipment", 1);
             assertEquipment(history, Set.of(1));
-            assertEquipmentScope(network.latest("equipment"), 1);
             switchWorkspace(history, network, "equipment", null);
             assertEquipment(history, Set.of(0, 1, 2));
-            assertEquipmentScope(network.latest("equipment"), null);
             switchWorkspace(history, network, "equipment", 0);
             assertEquipment(history, Set.of(0));
             history.attachScreenshot("TC-HIST-TABS-UI-013 — admin equipment A→B→all→A");
@@ -270,13 +266,19 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         var keys = new ArrayList<>(RESOURCE_KEYS); keys.add("equipment.read");
         var actor = users.createPermissionActor(getPlaywrightSessionProvider(), List.of(), keys);
         actors.add(actor); bind(actor);
-        org.assertj.core.api.Assertions.assertThat(users.getMe(SLOT).getIsAdmin()).isFalse();
-        var history = start(actor, id(0));
-        new AppSidebarPage(page).selectAllLocations();
-        verifyBoth(history, Set.of(0, 1, 2));
+        var me = users.getMe(SLOT);
+        org.assertj.core.api.Assertions.assertThat(me.getIsAdmin()).isFalse();
+        org.assertj.core.api.Assertions.assertThat(me.getAllowedStorageIds()).contains(id(0), id(1), id(2));
         directResources(Set.of(0, 1, 2), 200, Set.of(0, 1, 2));
-        directEquipment(null, 200, Set.of(0, 1, 2));
-        history.attachScreenshot("TC-HIST-TABS-UI-018 — ALL grants without admin");
+        try (Network network = new Network()) {
+            var history = start(actor, id(0));
+            assertResources(history, Set.of(0));
+            assertResourceScope(network.latest("resources"), Set.of(0), false);
+            switchWorkspace(history, network, "resources", null);
+            verifyBoth(history, Set.of(0, 1, 2));
+            directEquipment(null, 200, Set.of(0, 1, 2));
+            history.attachScreenshot("TC-HIST-TABS-UI-018 — ALL grants without admin");
+        }
     }
 
     @Test @TestCaseId("TC-HIST-TABS-UI-019")
@@ -578,8 +580,12 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
                 assertThat(row).hasCount(1);
                 assertThat(row.locator("td").nth(1)).hasText(storage);
                 assertThat(row.locator("td").nth(2)).hasText("Додано");
-                if (!item.path("message").asText().isBlank()) assertThat(row.locator("td").nth(3)).containsText(item.path("message").asText());
-                assertThat(row.locator("td").nth(4)).hasText(item.path("comment").asText(""));
+                var details = row.locator("td").nth(3);
+                if (!item.path("message").asText().isBlank()) assertThat(details).containsText(item.path("message").asText());
+                String comment = item.path("comment").asText("");
+                var commentBlock = details.locator(":scope > div");
+                if (comment.isBlank()) assertThat(commentBlock).hasCount(0);
+                else assertThat(commentBlock).hasText(comment);
             }
             org.assertj.core.api.Assertions.assertThat(actualLocations).isEqualTo(expectedLocations);
             assertThat(history.equipmentRow(data.units.get(2).getName())).hasCount(0);
@@ -617,7 +623,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             assertThat(page.getByTestId("operation-history-equipment-export")).isVisible();
             assertEquipmentWorkbook(exportEquipment(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
                     json, "subtree-equipment-api.xlsx");
-            assertEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1)),
+            assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1)),
                     json, "subtree-equipment-ui.xlsx");
         }
     }
@@ -639,7 +645,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         history.attachScreenshot("TC-HIST-TABS-UI-024 — LOCATION P excludes A/B/D/C");
         assertEquipmentWorkbook(exportEquipment(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
                 json, "location-equipment-api.xlsx");
-        assertEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1)),
+        assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1)),
                 json, "location-equipment-ui.xlsx");
     }
 
@@ -655,7 +661,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         assertThat(history.equipmentTable()).hasCount(0);
         history.attachScreenshot("TC-HIST-TABS-UI-025 — empty period equipment export");
         assertEquipmentWorkbook(exportEquipment(data.parent.getId(), from, to, 200).asByteArray(), json, "empty-equipment-api.xlsx");
-        assertEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), from, to), json, "empty-equipment-ui.xlsx");
+        assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), from, to), json, "empty-equipment-ui.xlsx");
     }
 
     @Test @TestCaseId("TC-HIST-TABS-UI-026")
@@ -778,7 +784,14 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             var invoices = new com.erp.fixtures.InvoiceFixture(testContext, apiExecutor);
             var generated = invoices.generateRaw(UserRole.ADMIN, allowed, first.getId(), invoiceRequest);
             org.assertj.core.api.Assertions.assertThat(generated.statusCode()).as("Create own invoice positive control").isEqualTo(200);
-            org.assertj.core.api.Assertions.assertThat(invoices.invoiceExists(UserRole.ADMIN, first.getId(), allowed)).isTrue();
+            byte[] pdf = generated.asByteArray();
+            org.assertj.core.api.Assertions.assertThat(pdf)
+                    .as("Generate invoice PDF for relocation %s, HTTP %s, content type=%s, bytes=%s",
+                            first.getId(), generated.statusCode(), generated.contentType(), pdf.length)
+                    .startsWith("%PDF-".getBytes(StandardCharsets.US_ASCII));
+            org.assertj.core.api.Assertions.assertThat(invoices.invoiceExists(UserRole.ADMIN, first.getId(), allowed))
+                    .as("Invoice exists for relocation %s after successful generation", first.getId())
+                    .isTrue();
             org.assertj.core.api.Assertions.assertThat(apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_GET_BY_ID, UserRole.ADMIN, null, outgoing.getId())
                     .as(com.erp.models.response.EquipmentResponse.class).getStorage().getId()).isEqualTo(foreign);
             org.assertj.core.api.Assertions.assertThat(apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_GET_BY_ID, UserRole.ADMIN, null, incoming.getId())
@@ -806,7 +819,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             history.attachScreenshot("TC-HIST-TABS-UI-028 — historical scope after opposite-direction moves");
             assertEquipmentWorkbook(exportEquipment(allowed, LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
                     json, "historical-location-equipment-api.xlsx");
-            assertEquipmentWorkbook(downloadEquipmentHistory(allowed, LocalDate.now(), LocalDate.now().plusDays(1)),
+            assertUiEquipmentWorkbook(downloadEquipmentHistory(allowed, LocalDate.now(), LocalDate.now().plusDays(1)),
                     json, "historical-location-equipment-ui.xlsx");
         } catch (RuntimeException | AssertionError error) {
             primaryFailure = error;
@@ -871,6 +884,16 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
 
     @Step("Звірити всі сім полів XLSX обладнання з JSON без пропусків та дублів")
     private void assertEquipmentWorkbook(byte[] bytes, com.fasterxml.jackson.databind.JsonNode json, String name) throws Exception {
+        assertEquipmentWorkbook(bytes, json, name, java.time.ZoneId.of("Europe/Kyiv"));
+    }
+
+    private void assertUiEquipmentWorkbook(byte[] bytes, com.fasterxml.jackson.databind.JsonNode json, String name) throws Exception {
+        String browserZone = (String) page.evaluate("() => Intl.DateTimeFormat().resolvedOptions().timeZone");
+        assertEquipmentWorkbook(bytes, json, name, java.time.ZoneId.of(browserZone));
+    }
+
+    private void assertEquipmentWorkbook(byte[] bytes, com.fasterxml.jackson.databind.JsonNode json, String name,
+                                         java.time.ZoneId exportZone) throws Exception {
         Path destination = Path.of(System.getProperty("allure.results.directory", "target/allure-results"))
                 .toAbsolutePath().getParent().resolve("history-export-evidence").resolve(name);
         Files.createDirectories(destination.getParent()); Files.write(destination, bytes);
@@ -884,7 +907,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(sheets.values().iterator().next().getFirst()).containsExactly(
                 "Дата", "Обладнання", "Склад/локація", "Тип операції", "Повідомлення", "Коментар", "Номер накладної");
         var labels = Map.of("ADDED", "Додано", "SENT", "Відправлено", "RECEIVED", "Отримано", "PRODUCED", "Вироблено", "WRITE_OFF", "Списано");
-        var formatter = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm").withZone(java.time.ZoneId.of("Europe/Kyiv"));
+        var formatter = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm").withZone(exportZone);
         List<List<String>> expected = new ArrayList<>();
         for (var row : json) expected.add(List.of(formatter.format(java.time.Instant.parse(row.path("dateTime").asText())),
                 row.path("equipment").path("name").asText(), row.path("storage").path("name").asText(),
@@ -1088,10 +1111,23 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
     private void switchWorkspace(OperationHistoryTabsPage history, Network network, String kind, Integer index) {
         int checkpoint = network.replies.size();
         var sidebar = new AppSidebarPage(page);
-        if (index == null) sidebar.selectAllLocations(); else sidebar.selectWorkspaceByName(data.locations.get(index).getName());
-        page.waitForCondition(() -> network.replies.subList(checkpoint, network.replies.size()).stream().anyMatch(r -> r.kind.equals(kind) && r.status == 200));
-        assertThat(history.tab(kind.equals("resources") ? RESOURCES : EQUIPMENT)).hasAttribute("aria-selected", "true");
-        assertPayload(network.latest(kind).body, kind, index == null ? Set.of(0, 1, 2) : Set.of(index));
+        String workspace = index == null ? "Всі локації" : data.locations.get(index).getName();
+        if (index == null) sidebar.selectAllLocations(); else sidebar.selectWorkspaceByName(workspace);
+        Reply reply = network.next(kind, checkpoint);
+        if (reply.status != 200) {
+            Allure.addAttachment("Failed " + kind + " history response for " + workspace, reply.body);
+        }
+        org.assertj.core.api.Assertions.assertThat(reply.status)
+                .as("%s history for workspace '%s' (request URL %s bytes)", kind, workspace,
+                        reply.url.getBytes(StandardCharsets.UTF_8).length)
+                .isEqualTo(200);
+
+        boolean resources = kind.equals("resources");
+        Set<Integer> expected = index == null ? Set.of(0, 1, 2) : Set.of(index);
+        if (resources) assertResourceScope(reply, expected, index == null);
+        else assertEquipmentScope(reply, index);
+        assertThat(history.tab(resources ? RESOURCES : EQUIPMENT)).hasAttribute("aria-selected", "true");
+        assertPayload(reply.body, kind, expected);
     }
     private Map<String, List<String>> params(String url) {
         Map<String, List<String>> values = new LinkedHashMap<>();
@@ -1129,6 +1165,10 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         Reply latest(String kind) {
             page.waitForCondition(() -> replies.stream().anyMatch(r -> r.kind.equals(kind) && r.status == 200));
             return replies.stream().filter(r -> r.kind.equals(kind) && r.status == 200).reduce((a, b) -> b).orElseThrow();
+        }
+        Reply next(String kind, int checkpoint) {
+            page.waitForCondition(() -> replies.subList(checkpoint, replies.size()).stream().anyMatch(r -> r.kind.equals(kind)));
+            return replies.subList(checkpoint, replies.size()).stream().filter(r -> r.kind.equals(kind)).findFirst().orElseThrow();
         }
         void assertNoSuccessfulEquipment() { org.assertj.core.api.Assertions.assertThat(replies).noneMatch(r -> r.kind.equals("equipment") && r.status == 200); }
         void assertNoProtectedSuccess() { org.assertj.core.api.Assertions.assertThat(replies).noneMatch(r -> r.status == 200); }

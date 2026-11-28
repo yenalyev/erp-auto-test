@@ -4,6 +4,7 @@ import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.LocationProfileCatalog;
 import com.erp.data.factories.ResourceDataFactory;
+import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.RelocationState;
@@ -38,6 +39,7 @@ public class ForBossReportFixture extends BaseFixture {
     private final StorageFixture storages;
     private final ResourceFixture resources;
     private final RelocationFixture relocations;
+    private final InventoryFixture inventory;
     private final IncidentFixture incidents;
     private final StorageRegionFixture regions;
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
@@ -54,6 +56,7 @@ public class ForBossReportFixture extends BaseFixture {
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
         relocations = new RelocationFixture(context, executor);
+        inventory = new InventoryFixture(context, executor);
         incidents = new IncidentFixture(context, executor);
         regions = new StorageRegionFixture(context, executor);
     }
@@ -83,12 +86,7 @@ public class ForBossReportFixture extends BaseFixture {
         stuffB = resource("stuff-b", categories.get(1), false);
         excludedMou = resource("stuff-mou", categories.get(0), false, "МОУ");
         excludedOther = resource("stuff-other", categories.get(1), false, "Інші");
-        Response seed = apiExecutor.executeRelocationReceive(RelocationDataFactory.buildReceiveRequest(
-                outsideParent.getId(), source.getId(), ownedResources.stream().map(r ->
-                        RelocationDataFactory.usageForExternalBatch(r.getId(), 1000, marker + r.getId(), false))
-                        .toList(), marker + "-seed").toBuilder()
-                .date(today.withDayOfMonth(1).minusMonths(1)).build(), UserRole.ADMIN);
-        validateSuccess(seed, "Seed only owned stock");
+        seedOwnedStock();
 
         for (boolean multiple : List.of(false, true)) {
             List<String> months = months(multiple);
@@ -106,6 +104,18 @@ public class ForBossReportFixture extends BaseFixture {
         send(destination, today, 5, LOST);
         send(destination, today.withDayOfMonth(1).minusMonths(1), 7, FINISHED);
         Allure.addAttachment("Owned boss-report relocation IDs and verified states", owned.toString());
+    }
+
+    @Step("Поповнити запас тестового складу інвентаризацією")
+    private void seedOwnedStock() {
+        Map<Long, Double> amounts = new LinkedHashMap<>();
+        ownedResources.forEach(resource -> amounts.put(resource.getId(), 1000.0));
+        inventory.openSession(source.getId());
+        try {
+            inventory.conductInventory(source.getId(), UserRole.ADMIN, InventoryDataFactory.seedAmounts(amounts));
+        } finally {
+            inventory.closeSession(source.getId());
+        }
     }
 
     private ResourceResponse resource(String suffix, Long category, boolean withKind) {
@@ -264,7 +274,6 @@ public class ForBossReportFixture extends BaseFixture {
             if (row.getState() == CREATED) resolve(row, FINISHED);
             else if (row.getState() == CANCELLED) resolve(row, RETURNED);
         });
-        InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);
         for (StorageResponse storage : Arrays.asList(source, destination, cancelledOnlyDestination)) {
             if (storage == null) continue;
             attempt(errors, () -> inventory.clearStock(storage.getId()));

@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.*;
 import java.net.*;
@@ -55,7 +56,7 @@ public class InventoryNameFilterPage extends BasePage {
     public byte[] download(String expectedSearch) throws java.io.IOException {
         var response = page.waitForResponse(r -> URI.create(r.url()).getPath().endsWith("/storages/inventory/processes/export"), () -> {
             Download download = page.waitForDownload(() -> page.getByTestId("inventory-processes-export").click());
-            org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+            UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
             download.saveAs(java.nio.file.Path.of(System.getProperty("test.output.directory", "target"), "downloads",
                     "inventory-name-" + UUID.randomUUID() + ".xlsx"));
             lastDownload = download;

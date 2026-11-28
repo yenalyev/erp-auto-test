@@ -54,7 +54,7 @@ public class AccountantRelocationFilterTest extends CrewApiTestBase {
         secondUnit = storageFixture.createUnitStorage(parentId, "acc-rel-u2-");
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureStock() {
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
         relocationFixture.ensureStock(scenario.unit().getId(), resourceId, 50.0);

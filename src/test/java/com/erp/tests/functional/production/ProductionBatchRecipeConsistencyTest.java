@@ -107,7 +107,7 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
                 TechnologicalMapDataFactory.createProductionMapWithTwoGroups(twoGroupResources, storageId)));
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureRecipeInputStock() {
         productionFixture.ensureStockForTechMapInputs(storageId, oneGroupMap, MIN_STOCK);
         productionFixture.ensureStockForTechMapInputs(storageId, alternateMap, MIN_STOCK);

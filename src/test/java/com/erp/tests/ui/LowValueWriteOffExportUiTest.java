@@ -24,7 +24,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class LowValueWriteOffExportUiTest extends BaseUITest {
     private static final UserRole SLOT = UserRole.DYNAMIC_GLOBAL_ACTOR;
     private static final String CONTRACT = "Реальні UI-фільтри: resourceName, categoryIds, storageIds, fromDate/toDate, parentStorageId workspace. "
-            + "Deployed dev контракт: GET low-value-resources/export, доступна кнопка та валідний XLSX. ";
+            + "GET low-value-resources/export повертає XLSX з окремими колонками «Причина списання» та «Примітки». ";
     private LowValueWriteOffExportFixture fixture;
     private UserFixture users;
     private UserFixture.BusinessActor accountant, denied;

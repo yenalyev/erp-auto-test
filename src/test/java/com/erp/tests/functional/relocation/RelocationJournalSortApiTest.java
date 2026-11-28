@@ -53,7 +53,7 @@ public class RelocationJournalSortApiTest extends BaseFunctionalTest {
         log.info("Relocation journal sort tests ready — storageId={}, categoryId={}", primaryTestLocation, categoryId);
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureStock() {
         fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
     }

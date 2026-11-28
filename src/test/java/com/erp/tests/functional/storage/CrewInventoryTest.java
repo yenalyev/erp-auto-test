@@ -5,20 +5,21 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.enums.UserRole;
 import com.erp.enums.BusinessRole;
+import com.erp.fixtures.AccessFixture;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
 import com.erp.fixtures.UserFixture;
-import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.models.request.InventoryRequest;
 import com.erp.models.response.CrewResourceCategoryStockResponse;
 import com.erp.models.response.CrewResourceStockItemResponse;
 import com.erp.models.response.ResourceResponse;
+import com.erp.models.response.StorageItemResponse;
 import com.erp.models.response.StorageResponse;
-import com.erp.utils.helpers.AllureHelper;
 import com.erp.utils.helpers.PollUtils;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
@@ -27,11 +28,15 @@ import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
@@ -53,6 +58,8 @@ public class CrewInventoryTest extends CrewApiTestBase {
     private CrewRegionScenario scenario;
     private Long resourceId;
     private UserFixture dynamicUserFixture;
+    private final Set<UserRole> scenarioRoles = EnumSet.noneOf(UserRole.class);
+    private final Set<Long> resourcesToCleanUp = new LinkedHashSet<>();
     private boolean classSetupReady;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
@@ -73,16 +80,18 @@ public class CrewInventoryTest extends CrewApiTestBase {
                 primaryTestLocationId, "crew-inv-source-");
         scenario = crewFixture.prepareSingleCrewScenario("crew-inv-", stockSource.getId());
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
-        resourceId = resource.getId();
+        resourceId = Objects.requireNonNull(resource.getId(), "Created crew resource did not return an ID");
+        resourcesToCleanUp.add(resourceId);
 
-        relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
+        // A supplier receipt would carry its pending reconciliation into the crew stock.
+        inventoryFixture.resetResourceStock(stockSource.getId(), resourceId, 100.0, UserRole.ADMIN);
         relocationFixture.createSendAndFinishBySender(
                 UserRole.ADMIN,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
                 ISSUE_AMOUNT);
-        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.CREW_MANAGER);
+        refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
         waitForCrewStock(ISSUE_AMOUNT);
     }
 
@@ -129,13 +138,14 @@ public class CrewInventoryTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_CREW_INV_007B)
     @Severity(SeverityLevel.CRITICAL)
     public void testCrewManagerCanReadCrewDirectInventory() {
+        configureDynamicCrewOperator(List.of());
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.STORAGE_INVENTORY_GET,
                 UserRole.CREW_MANAGER,
                 uiInventoryParams(),
                 String.valueOf(scenario.crew().getId()));
         assertThat(response.statusCode())
-                .as("Crew-Manager (argument) має inventory-list::{crew}::read")
+                .as("Оператор екіпажу має inventory.read на CREW %s", scenario.crew().getId())
                 .isEqualTo(200);
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.STORAGE_INVENTORY_GET);
 
@@ -181,14 +191,22 @@ public class CrewInventoryTest extends CrewApiTestBase {
 
     @Test(priority = 30)
     @TestCaseId("TC-CREW-INV-006")
-    @Description("GET /crews/stocks agrees with direct inventory on the same dynamic crew/resource.")
+    @Description(StorageRegionsAllureDescriptions.TC_CREW_INV_006)
     @Severity(SeverityLevel.CRITICAL)
     public void testCrewStockReportMatchesDirectInventory() {
         configureDynamicCrewReader();
-        double directStock = relocationFixture.getResourceStock(
-                scenario.crew().getId(), resourceId, UserRole.CREW_MANAGER);
+        configureDynamicCrewOperator(List.of());
+        long crewId = scenario.crew().getId();
+        double directStock = inventoryFixture.listItems(crewId, UserRole.CREW_MANAGER, uiInventoryParams()).stream()
+                .filter(item -> item.getResource() != null && Objects.equals(item.getResource().getId(), resourceId))
+                .map(StorageItemResponse::getAmount)
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("No inventory item for crew=" + crewId + " resource=" + resourceId));
+        double locationStock = relocationFixture.getResourceStock(crewId, resourceId, UserRole.CREW_MANAGER);
 
         assertThat(reportedCrewStock()).isCloseTo(directStock, within(0.01));
+        assertThat(locationStock).isCloseTo(directStock, within(0.01));
     }
 
     @Test(priority = 40)
@@ -284,11 +302,11 @@ public class CrewInventoryTest extends CrewApiTestBase {
     public void crewManagerCanOpenAndConductInventory() {
         long crewId = scenario.crew().getId();
         inventoryFixture.ensureClosed(crewId);
-        refreshRoleSessions(UserRole.CREW_MANAGER);
+        configureDynamicCrewOperator(List.of("inventory.status"));
 
         Response open = inventoryFixture.putStatus(crewId, UserRole.CREW_MANAGER, true);
         assertThat(open.statusCode())
-                .as("Crew-Manager може відкрити сесію на CREW у CREWS region")
+                .as("Оператор екіпажу має inventory.status на CREW %s", crewId)
                 .isBetween(200, 299);
         try {
             double target = ISSUE_AMOUNT + 2.0;
@@ -325,45 +343,77 @@ public class CrewInventoryTest extends CrewApiTestBase {
         }
     }
 
+    @Override
     @AfterMethod(alwaysRun = true)
-    public void closeCrewInventorySession() {
-        if (scenario != null && scenario.crew() != null) {
-            try {
-                inventoryFixture.ensureClosed(scenario.crew().getId());
-            } catch (Exception e) {
-                log.warn("Crew inventory session cleanup failed: {}", e.getMessage());
-            }
-        }
-        if (dynamicUserFixture != null) {
-            apiExecutor.restoreDefaultSessionForRole(UserRole.CREW_READ);
-            dynamicUserFixture.deactivateTrackedUsers();
-            dynamicUserFixture = null;
-        }
-        if (scenario != null && resourceId != null && inventoryFixture != null) {
-            for (Long storageId : List.of(scenario.crew().getId(), scenario.memberStorageId())) {
+    public void cleanupCreatedStoragesAfterTest() {
+        List<Throwable> failures = new ArrayList<>();
+        try {
+            if (scenario != null && scenario.crew() != null) {
                 try {
-                    inventoryFixture.removeResourceFromStorage(storageId, resourceId, UserRole.ADMIN);
-                } catch (RuntimeException cleanupError) {
-                    log.warn("Crew inventory stock cleanup failed for resource {} on storage {}",
-                            resourceId, storageId, cleanupError);
+                    inventoryFixture.ensureClosed(scenario.crew().getId());
+                } catch (Exception e) {
+                    log.warn("Crew inventory session cleanup failed: {}", e.getMessage());
+                } catch (AssertionError failure) {
+                    failures.add(failure);
                 }
             }
-        }
-        if (regionFixture != null && storageFixture != null) {
-            TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
-        }
-        if (resourceFixture != null && resourceId != null) {
-            try {
-                Response response = resourceFixture.deactivate(UserRole.ADMIN, resourceId);
-                if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                    log.warn("Crew inventory resource {} cleanup returned HTTP {}: {}",
-                            resourceId, response.statusCode(), response.asString());
-                }
-            } catch (RuntimeException cleanupError) {
-                log.warn("Crew inventory resource {} cleanup failed", resourceId, cleanupError);
-            } finally {
-                resourceId = null;
+            for (UserRole role : scenarioRoles) {
+                attemptCleanup(failures, () -> apiExecutor.restoreDefaultSessionForRole(role));
             }
+            if (dynamicUserFixture != null) {
+                attemptCleanup(failures, dynamicUserFixture::deactivateTrackedUsers);
+            }
+            attemptCleanup(failures, super::cleanupCreatedStoragesAfterTest);
+            if (resourceId != null) {
+                attemptCleanup(failures, () -> deactivateScenarioResource(resourceId));
+            }
+        } finally {
+            scenarioRoles.clear();
+            dynamicUserFixture = null;
+            resourceId = null;
+            scenario = null;
+        }
+        reportCleanupFailures(failures);
+    }
+
+    @Override
+    @AfterClass(alwaysRun = true)
+    public void cleanupCreatedStoragesAfterClass() {
+        List<Throwable> failures = new ArrayList<>();
+        attemptCleanup(failures, super::cleanupCreatedStoragesAfterClass);
+        for (Long id : List.copyOf(resourcesToCleanUp)) {
+            attemptCleanup(failures, () -> deactivateScenarioResource(id));
+        }
+        reportCleanupFailures(failures);
+    }
+
+    private static void attemptCleanup(List<Throwable> failures, Runnable action) {
+        try {
+            action.run();
+        } catch (RuntimeException | AssertionError failure) {
+            failures.add(failure);
+        }
+    }
+
+    private static void reportCleanupFailures(List<Throwable> failures) {
+        if (!failures.isEmpty()) {
+            AssertionError failure = new AssertionError("Crew inventory cleanup failed", failures.getFirst());
+            failures.stream().skip(1).forEach(failure::addSuppressed);
+            throw failure;
+        }
+    }
+
+    private void deactivateScenarioResource(Long id) {
+        try {
+            Response response = resourceFixture.deactivate(UserRole.ADMIN, id);
+            int status = response.statusCode();
+            if ((status >= 200 && status < 300) || status == 404) {
+                resourcesToCleanUp.remove(id);
+            } else {
+                log.warn("Crew inventory resource {} cleanup returned HTTP {}: {}", id, status, response.asString());
+            }
+        } catch (RuntimeException cleanupError) {
+            log.warn("Crew inventory resource {} cleanup failed", id, cleanupError);
         }
     }
 
@@ -406,9 +456,30 @@ public class CrewInventoryTest extends CrewApiTestBase {
     }
 
     private void configureDynamicCrewReader() {
-        dynamicUserFixture = new UserFixture(testContext, apiExecutor);
+        bindScenarioActor(UserRole.CREW_READ, BusinessRole.CREW_STOCK_READER, scenario.unit(), List.of());
+    }
+
+    @Step("Підготувати оператора інвентаризації для екіпажу сценарію")
+    private void configureDynamicCrewOperator(List<String> extraPermissionKeys) {
+        StorageResponse crew = scenario.crew();
+        UserFixture.BusinessActor actor = bindScenarioActor(
+                UserRole.CREW_MANAGER, BusinessRole.CREW_INVENTORY_OPERATOR, crew, extraPermissionKeys);
+        Allure.parameter("crewStorageId", crew.getId());
+        assertThat(new AccessFixture(testContext, apiExecutor)
+                .hasEffectivePermission(actor.userId(), "inventory.read", crew.getId()))
+                .as("Права актора для тестового CREW %s мають включати inventory.read", crew.getId())
+                .isTrue();
+    }
+
+    private UserFixture.BusinessActor bindScenarioActor(UserRole sessionRole, BusinessRole businessRole,
+                                                        StorageResponse scope, List<String> permissionKeys) {
+        if (dynamicUserFixture == null) {
+            dynamicUserFixture = new UserFixture(testContext, apiExecutor);
+        }
         UserFixture.BusinessActor actor = dynamicUserFixture.createBusinessActor(
-                getPlaywrightSessionProvider(), BusinessRole.CREW_STOCK_READER, List.of(scenario.unit()));
-        apiExecutor.setSessionForRole(UserRole.CREW_READ, actor.username(), actor.password());
+                getPlaywrightSessionProvider(), businessRole, List.of(scope), permissionKeys);
+        apiExecutor.setSessionForRole(sessionRole, actor.username(), actor.password());
+        scenarioRoles.add(sessionRole);
+        return actor;
     }
 }

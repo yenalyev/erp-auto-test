@@ -3,10 +3,17 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.extern.slf4j.Slf4j;
+
+import java.net.URI;
+import java.util.regex.Pattern;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Page Object for admin notifications hub: /notifications.
@@ -76,7 +83,12 @@ public class NotificationsPage extends BasePage {
     }
 
     public NotificationsPage openLogTab() {
-        return openTab(TAB_LOG);
+        Response log = page.waitForResponse(
+                response -> matchesEndpoint(response, "GET", "/api/v1/notifications"),
+                () -> page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions()
+                        .setName(TAB_LOG).setExact(true)).click());
+        assertThat(log.status()).as("Notification journal GET").isEqualTo(200);
+        return this;
     }
 
     public boolean isNewRecipientButtonVisible() {
@@ -85,46 +97,49 @@ public class NotificationsPage extends BasePage {
 
     public NotificationsPage openCreateRecipientDialog() {
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(NEW_RECIPIENT_BUTTON)).click();
-        page.getByRole(AriaRole.DIALOG).waitFor(new Locator.WaitForOptions()
+        recipientDialog().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         return this;
     }
 
     public NotificationsPage fillRecipientForm(String caption, String addressInfo) {
-        Locator dialog = page.getByRole(AriaRole.DIALOG);
-        dialog.locator("label")
-                .filter(new Locator.FilterOptions().setHasText("Назва"))
-                .locator("xpath=following::input[1]")
-                .fill(caption);
-        dialog.locator("label")
-                .filter(new Locator.FilterOptions().setHasText("Адреса"))
-                .locator("xpath=following::input[1]")
+        Locator dialog = recipientDialog();
+        dialog.getByTestId("notification-recipient-caption").fill(caption);
+        dialog.locator("label").filter(new Locator.FilterOptions().setHasText("Телефон"))
+                .locator("..").locator("input")
                 .fill(addressInfo);
         return this;
     }
 
-    public NotificationsPage saveRecipientDialog() {
-        Locator dialog = page.getByRole(AriaRole.DIALOG);
-        dialog.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(SAVE_BUTTON)).click();
-        dialog.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.HIDDEN)
-                .setTimeout(uiTimeoutMs()));
-        waitForLoadingFinished();
+    public NotificationsPage selectRecipientUser(String userId, String username) {
+        Locator form = recipientDialog();
+        PlaywrightAssertions.assertThat(form.getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName(SAVE_BUTTON).setExact(true))).isDisabled();
+        form.getByTestId("notification-recipient-user-select").click();
+        Locator picker = page.getByTestId("user-select-dialog");
+        picker.getByTestId("user-select-search").fill(username);
+        Locator row = picker.getByTestId("user-select-row-" + userId);
+        PlaywrightAssertions.assertThat(row.getByText(username,
+                new Locator.GetByTextOptions().setExact(true))).isVisible();
+        row.getByTestId("user-select-row-" + userId + "-pick").click();
+        PlaywrightAssertions.assertThat(form.getByTestId("notification-recipient-user")).hasText(username);
         return this;
     }
 
-    public boolean isCaptionVisibleInTable(String caption) {
-        Locator cell = page.getByText(caption, new Page.GetByTextOptions().setExact(true));
-        try {
-            cell.waitFor(new Locator.WaitForOptions()
-                    .setState(WaitForSelectorState.VISIBLE)
-                    .setTimeout(uiTimeoutMs()));
-            return true;
-        } catch (RuntimeException e) {
-            log.warn("Recipient caption «{}» not on page: {}", caption, e.getMessage());
-            return false;
-        }
+    public Response saveRecipientDialog() {
+        return page.waitForResponse(
+                response -> matchesEndpoint(response, "POST", "/api/v1/notifications/recipients"),
+                () -> recipientDialog().getByRole(AriaRole.BUTTON,
+                        new Locator.GetByRoleOptions().setName(SAVE_BUTTON).setExact(true)).click());
+    }
+
+    public void expectRecipientInTable(int recipientId, String caption) {
+        PlaywrightAssertions.assertThat(recipientDialog()).isHidden();
+        page.getByTestId("notification-recipients-filter-name").fill(caption);
+        Locator row = page.getByTestId("notification-recipient-row-" + recipientId);
+        PlaywrightAssertions.assertThat(row.getByText(caption,
+                new Locator.GetByTextOptions().setExact(true))).isVisible();
     }
 
     public boolean hasTemplateRows() {
@@ -132,14 +147,21 @@ public class NotificationsPage extends BasePage {
         return rows.count() > 0 && !page.getByText("Немає шаблонів").isVisible();
     }
 
-    public boolean isLogTableRendered() {
-        Locator table = page.locator("table");
-        if (table.count() == 0) {
-            return false;
-        }
-        Locator thead = table.first().locator("thead");
-        return thead.getByText("Статус", new Locator.GetByTextOptions().setExact(true)).isVisible()
-                && thead.getByText("Спроба", new Locator.GetByTextOptions().setExact(true)).isVisible();
+    public void expectLogColumns() {
+        Locator panel = page.locator("[role='tabpanel']:visible");
+        Locator headers = panel.locator("table thead th");
+        PlaywrightAssertions.assertThat(headers.filter(new Locator.FilterOptions()
+                .setHasText(Pattern.compile("^Статус$")))).isVisible();
+        PlaywrightAssertions.assertThat(headers.filter(new Locator.FilterOptions()
+                .setHasText(Pattern.compile("^Спроба$")))).isVisible();
+    }
+
+    private Locator recipientDialog() {
+        return page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName(DIALOG_TITLE).setExact(true));
+    }
+
+    private static boolean matchesEndpoint(Response response, String method, String path) {
+        return method.equals(response.request().method()) && URI.create(response.url()).getPath().endsWith(path);
     }
 
     private void waitForPageReady() {

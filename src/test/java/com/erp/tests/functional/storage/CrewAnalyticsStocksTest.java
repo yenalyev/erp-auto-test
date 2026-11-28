@@ -36,9 +36,6 @@ public class CrewAnalyticsStocksTest extends CrewApiTestBase {
     private static final String RESOURCE_PREFIX = "crew-anl-";
     private static final double ISSUE_AMOUNT = 11.0;
 
-    private CrewRegionScenario scenario;
-    private StorageResponse archivedCrew;
-    private Long resourceId;
     private String resourceName;
     private Long activeCrewId;
     private Long archivedCrewId;
@@ -47,27 +44,27 @@ public class CrewAnalyticsStocksTest extends CrewApiTestBase {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
     @Step("Підготовка: fixtures для crew analytics stocks")
     public void setupCrewAnalyticsStocksTests() {
-        storageFixture.prepareContext();
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
-        relocationFixture.prepareContext();
     }
 
     @BeforeMethod(alwaysRun = true)
     @Step("Підготовка: активний + архівний екіпаж зі stock")
     public void seedActiveAndArchivedCrewStocks() {
-        scenario = crewFixture.prepareSingleCrewScenario("crew-anl-");
+        StorageResponse stockSource = storageFixture.createChildStorage(
+                primaryTestLocationId, "crew-anl-source-");
+        CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-anl-", stockSource.getId());
         unitId = scenario.unit().getId();
         activeCrewId = scenario.crew().getId();
 
-        archivedCrew = storageFixture.createCrewStorage(unitId, "crew-anl-arch-");
-        archivedCrewId = archivedCrew.getId();
+        archivedCrewId = storageFixture.createCrewStorage(unitId, "crew-anl-arch-").getId();
 
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
-        resourceId = resource.getId();
+        Long resourceId = resource.getId();
         resourceName = resource.getName();
 
-        relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
+        // Stock from a supplier receipt retains pending invoice reconciliation on both crews.
+        inventoryFixture.resetResourceStock(stockSource.getId(), resourceId, 2 * ISSUE_AMOUNT, UserRole.ADMIN);
         relocationFixture.createSendAndFinishBySender(
                 UserRole.ADMIN, scenario.memberStorageId(), activeCrewId, resourceId, ISSUE_AMOUNT);
         relocationFixture.createSendAndFinishBySender(

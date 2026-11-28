@@ -2,7 +2,10 @@ package com.erp.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
+
+import java.net.URI;
 
 /** Детальна сторінка точки вильоту {@code /fly-points/{id}}. */
 public class FlyPointDetailPage extends BasePage {
@@ -48,13 +51,19 @@ public class FlyPointDetailPage extends BasePage {
     }
 
     public FlyPointDetailPage openTab(String label) {
-        tab(label).click();
+        Locator target = tab(label);
+        target.click();
+        PlaywrightAssertions.assertThat(target).hasAttribute("aria-selected", "true");
         return this;
     }
 
     public FlyPointDetailPage openStocks(long flyPointId) {
-        tab(STOCKS_TAB).click();
-        page.waitForURL(url -> url.contains("/inventory?storageId=" + flyPointId),
+        openTab(STOCKS_TAB);
+        page.waitForURL(url -> {
+                    URI current = URI.create(url);
+                    return current.getPath().equals("/fly-points/" + flyPointId)
+                            && "tab=stocks".equals(current.getQuery());
+                },
                 new Page.WaitForURLOptions().setTimeout(uiTimeoutMs()));
         return this;
     }

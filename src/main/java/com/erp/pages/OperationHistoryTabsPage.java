@@ -7,6 +7,7 @@ import com.microsoft.playwright.options.AriaRole;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /** Tab-specific contract; deliberately does not depend on the legacy two-table page. */
 public class OperationHistoryTabsPage extends BasePage {
@@ -45,9 +46,20 @@ public class OperationHistoryTabsPage extends BasePage {
     }
 
     public Locator equipmentTable() {
-        return page.locator("table:visible").filter(new Locator.FilterOptions()
-                .setHas(page.locator("thead th").filter(new Locator.FilterOptions()
-                        .setHasText(java.util.regex.Pattern.compile("^Обладнання$")))));
+        return activePanel().locator("table:visible")
+                .filter(new Locator.FilterOptions().setHas(tableHeader(Pattern.compile("^Обладнання$"))))
+                .filter(new Locator.FilterOptions().setHas(tableHeader(Pattern.compile("^Операція$"))));
+    }
+
+    private Locator tableHeader(Pattern text) {
+        return page.locator("thead th").filter(new Locator.FilterOptions().setHasText(text));
+    }
+
+    public OperationHistoryTabsPage waitForEquipmentHistory() {
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(tab(EQUIPMENT))
+                .hasAttribute("aria-selected", "true");
+        equipmentTable().or(emptyMessage().and(page.locator(":visible"))).first().waitFor();
+        return this;
     }
 
     public Locator resourceRow(String name) {

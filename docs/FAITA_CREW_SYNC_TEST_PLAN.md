@@ -246,7 +246,7 @@
 
 - Додати `FaitaCrewSyncUiTest`.
 - Додати page object для глобального журналу списань.
-- Перевіряти `/fly-points`, crew detail, fly-point detail та `/inventory-write-off`.
+- Перевіряти `/fly-points`, картки екіпажів і точок вильоту та вкладку «Журнал з Файти» (`/fly-points?view=write-off`).
 - У `tk-ui` залишити typecheck/lint/build, доки окремий component-test runner не буде свідомо додано.
 
 ## Рекомендований порядок
@@ -272,7 +272,7 @@
 
 ### Підтверджені розриви контракту
 
-- `tk` зараз імпортує `imp.ammo_agg_v2.position_name` у `crew.team_flight_log.fly_point_name`, але `InventoryWriteOffCreateRequest`, `StorageItemWriteOffEntry` та `InventoryWriteOffResponse` не мають окремого поля для сирої «Позиції з ЖБД». `tk-ui` тип `InventoryWriteOffResponse` і таблиця `/inventory-write-off` теж його не показують. Наявне `flyPointStorage` — це зіставлений склад точки; воно не гарантує збереження оригінального тексту ЖБД.
+- `tk` зараз імпортує `imp.ammo_agg_v2.position_name` у `crew.team_flight_log.fly_point_name`. В `InventoryWriteOffCreateRequest`, `StorageItemWriteOffEntry` та `InventoryWriteOffResponse` бракує окремого поля для сирої «Позиції з ЖБД», а в журналі `/fly-points?view=write-off` бракує відповідної колонки. `flyPointStorage` зберігає зіставлений склад точки.
 - Нинішній `StorageItemWriteOffStatus` має `PENDING`, `COMPLETED`, `FAILED`, `REJECTED_USER`. Автопроцес переводить успішний запис у `COMPLETED`, а запис без достатнього залишку — у `FAILED`. Вимога називає результати `autofinished` і `pending`; перед фіксацією assertion потрібно узгодити, чи це нові API/DB статуси, чи бізнес-назви наявних станів. Для відсутнього mapping запис залишається `PENDING`.
 - Вибір точки для екіпажа у `TeamRepository` зараз обмежений `watch_date = current_date`. Вимога не задає часової межі. Відсутність рядка після попереднього прикріплення теж потребує окремого acceptance-правила та тесту.
 

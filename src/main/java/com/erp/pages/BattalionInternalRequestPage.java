@@ -13,7 +13,15 @@ public class BattalionInternalRequestPage extends BasePage {
     public BattalionInternalRequestPage open(long storageId, boolean incoming) {
         navigateTo(ConfigProvider.getBaseUrl() + "/relocations?tab=requests&dir="
                 + (incoming ? "incoming" : "outgoing") + "&storageId=" + storageId, "Запити батальйону");
-        page.getByTestId(incoming ? "location-request-tab-incoming" : "location-request-tab-outgoing").waitFor();
+        Locator tab = page.getByTestId(incoming ? "location-request-tab-incoming" : "location-request-tab-outgoing");
+        Locator forbidden = page.getByRole(AriaRole.HEADING,
+                new Page.GetByRoleOptions().setName("403").setExact(true));
+        tab.or(forbidden).first().waitFor();
+        if (forbidden.isVisible()) {
+            attachScreenshot("403 — маршрут запитів батальйону");
+            throw new AssertionError("ERP UI denied the relocation requests route with 403 for storage "
+                    + storageId + " at " + page.url());
+        }
         return this;
     }
 

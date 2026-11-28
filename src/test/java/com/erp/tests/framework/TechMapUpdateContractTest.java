@@ -74,8 +74,10 @@ public class TechMapUpdateContractTest {
 
     @Test
     public void formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues() {
+        var input = new ResourceUsageRequest(1L, 1.0);
+        input.setAdjustableAmount(true);
         var request = TechnologicalMapRequest.builder().name("map").type("PRODUCTION").storageIds(Set.of(7L))
-                .input(List.of(new ResourceUsageRequest(1L, 1.0))).output(List.of(new ResourceUsageRequest(2L, 1.0)))
+                .input(List.of(input)).output(List.of(new ResourceUsageRequest(2L, 1.0)))
                 .groups(List.of(TechnologicalMapAlternativeGroupRequest.builder().id(99L).name("alternatives")
                         .alternativeResources(List.of(TechnologicalMapAlternativeGroupResourceRequest.builder()
                                 .id(98L).resourceId(3L).amount(2.0).isDefault(true).build())).build())).build();
@@ -85,7 +87,13 @@ public class TechMapUpdateContractTest {
         assertThat(body.at("/groups/0/alternativeResources/0/resourceId").asLong()).isEqualTo(3);
         assertThat(body.at("/groups/0/alternativeResources/0/amount").asDouble()).isEqualTo(2);
         assertThat(body.at("/groups/0/alternativeResources/0/isDefault").asBoolean()).isTrue();
-        assertThat(body.at("/input/0").size()).isEqualTo(2);
+        assertThat(body.at("/input/0").size()).isEqualTo(3);
+        assertThat(body.at("/input/0/resourceId").asLong()).isEqualTo(1L);
+        assertThat(body.at("/input/0/amount").asDouble()).isEqualTo(1.0);
+        assertThat(body.at("/input/0/adjustableAmount").isBoolean()).isTrue();
+        assertThat(body.at("/input/0/adjustableAmount").asBoolean()).isTrue();
+        assertThat(body.at("/output/0/adjustableAmount").isBoolean()).isTrue();
+        assertThat(body.at("/output/0/adjustableAmount").asBoolean()).isFalse();
         assertThat(body.at("/storageIds/0").asLong()).isEqualTo(7);
     }
 

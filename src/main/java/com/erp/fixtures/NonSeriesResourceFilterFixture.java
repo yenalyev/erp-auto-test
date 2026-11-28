@@ -33,6 +33,7 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(NonSeriesResourceFilterFixture.class);
     private final StorageFixture storages;
     private final ResourceFixture resources;
+    private final List<StorageResponse> ownedStorages = new ArrayList<>();
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
     private final List<NonSeriesProductionResponse> productions = new ArrayList<>();
     private final List<Long> exportProductIds = new ArrayList<>();
@@ -42,7 +43,6 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     public final LocalDate today = LocalDate.now();
     public Long storageId;
     public Long otherStorageId;
-    private Long exportParentId;
     private Long exportSupplierId;
     private boolean exportData;
     public ResourceResponse materialA;
@@ -66,17 +66,17 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
         fetchSharedUnit(1);
         fetchSharedResourceCategory();
         Long parentId = exportData
-                ? (exportParentId = storages.createStorage(StorageRequest.builder()
+                ? ownStorage(storages.createStorage(StorageRequest.builder()
                     .name(StorageDataFactory.uniqueName("nsp-excel-parent-"))
                     .kind(StorageKind.LOCATION).relation(StorageRelation.INTERNAL)
-                    .features(Set.of(LocationFeature.RELOCATIONS)).accessMode(StorageAccessMode.FULL_ACCESS).build()).getId())
+                    .features(Set.of(LocationFeature.RELOCATIONS)).accessMode(StorageAccessMode.FULL_ACCESS).build()))
                 : storages.resolveParentUnit().getId();
-        if (exportData) exportSupplierId = storages.createStorage(StorageRequest.builder()
+        if (exportData) exportSupplierId = ownStorage(storages.createStorage(StorageRequest.builder()
                 .name(StorageDataFactory.uniqueName("nsp-excel-supplier-"))
                 .kind(StorageKind.LOCATION).relation(StorageRelation.EXTERNAL)
-                .features(Set.of(LocationFeature.RELOCATIONS)).accessMode(StorageAccessMode.FULL_ACCESS).build()).getId();
-        storageId = storages.createProductionStorage(parentId, "nsp-filter-").getId();
-        otherStorageId = storages.createProductionStorage(parentId, "nsp-filter-other-").getId();
+                .features(Set.of(LocationFeature.RELOCATIONS)).accessMode(StorageAccessMode.FULL_ACCESS).build()));
+        storageId = ownStorage(storages.createProductionStorage(parentId, "nsp-filter-"));
+        otherStorageId = ownStorage(storages.createProductionStorage(parentId, "nsp-filter-other-"));
         materialA = resource(materialTerm + " дріт-");
         materialA2 = resource(materialTerm + " лист-");
         materialB = resource("Сталь-" + marker + "-");
@@ -103,6 +103,11 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
         prepare();
     }
 
+    private Long ownStorage(StorageResponse storage) {
+        ownedStorages.add(storage);
+        return storage.getId();
+    }
+
     private ResourceResponse resource(String prefix) {
         ResourceResponse result = resources.createUniqueResource(prefix);
         ownedResources.add(result);
@@ -115,10 +120,10 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
     }
 
     private void seed(Long location) {
-        var items = ownedResources.stream().map(resource -> ResourceUsageRequest.builder()
-                .resourceId(resource.getId()).amount(BigDecimal.valueOf(100))
-                .batches(List.of(RelocationItemBatchRequest.builder().batchNumber(marker + "-" + resource.getId())
-                        .amount(BigDecimal.valueOf(100)).isProduced(false).build())).build()).toList();
+        var items = ownedResources.stream()
+                .map(resource -> RelocationDataFactory.usageForExternalBatch(
+                        resource.getId(), 100, RelocationDataFactory.uniqueBatchNumber(), false))
+                .toList();
         var request = RelocationDataFactory.buildReceiveRequest(
                 exportData ? exportSupplierId : RelocationStockSeeder.resolveSupplierStorageId(),
                 location, items, marker);
@@ -255,14 +260,12 @@ public class NonSeriesResourceFilterFixture extends BaseFixture {
                 } catch (Exception | AssertionError e) { errors.add(e); }
             }
         }
-        try { storages.deactivateTrackedStorages(UserRole.ADMIN); }
-        catch (Exception | AssertionError e) { errors.add(e); }
-        for (Long location : Arrays.asList(storageId, otherStorageId, exportParentId, exportSupplierId)) {
-            if (location == null) continue;
+        var inventory = new InventoryFixture(testContext, apiExecutor);
+        for (var location : ownedStorages.reversed()) {
             try {
-                assertThat(storages.getById(UserRole.ADMIN, location).getActive())
-                        .as("Owned location %s archived, confirmed by GET", location).isFalse();
-                log.info("Cleanup verified: location {} active=false", location);
+                inventory.clearStock(location.getId());
+                storages.archiveOwnedEmptyStorage(location, ownedStorages);
+                log.info("Cleanup verified: location {} active=false", location.getId());
             } catch (Exception | AssertionError e) { errors.add(e); }
         }
         for (var resource : ownedResources) {

@@ -2,9 +2,14 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.ShiftFixture;
+import com.erp.fixtures.StorageFixture;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.ProductionCreateFormPage;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -15,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.net.URI;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -76,10 +82,40 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     @TestCaseId("TC-SHIFT-UI-002")
     @Story("Production form requires shift")
     @Severity(SeverityLevel.CRITICAL)
+    @Description("На створеній виробничій локації форма позначає зміну обов’язковою і автоматично вибирає єдину доступну зміну цієї локації.")
     public void productionCreateFormHasShiftField() {
-        ProductionCreateFormPage form = new ProductionCreateFormPage(page).open();
-        form.ensureShiftSelected();
-        assertThat(page.getByText("Зміна").count()).isGreaterThan(0);
+        var storages = new StorageFixture(testContext, apiExecutor);
+        var shifts = new ShiftFixture(testContext, apiExecutor);
+        var location = storages.createProductionStorage(storages.resolveParentUnit().getId(), "ui-shift-selection-");
+        long locationId = location.getId();
+        try {
+            var shift = shifts.create(UserRole.ADMIN, locationId, shifts.uniqueRequest("ui-shift-selection-"));
+            try {
+                var form = new ProductionCreateFormPage(page);
+                var response = page.waitForResponse(reply -> "GET".equals(reply.request().method())
+                                && URI.create(reply.url()).getPath().endsWith("/api/v1/shifts/" + locationId),
+                        () -> form.openForStorage(locationId));
+                assertThat(response.status()).as("HTTP GET %s", response.url()).isEqualTo(200);
+                PlaywrightAssertions.assertThat(page.locator("form label[aria-required='true']")
+                        .filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Зміна\\s*\\*$")))).isVisible();
+                PlaywrightAssertions.assertThat(form.selectedShift()).hasText(shift.getName());
+                attachScreenshot("TC-SHIFT-UI-002 — обов’язкова зміна створеної локації");
+            } finally {
+                var deleted = shifts.deleteRaw(UserRole.ADMIN, shift.getId(), locationId);
+                if (deleted.statusCode() == 400) {
+                    assertThat(deleted.jsonPath().getList("errors[0].messages", String.class))
+                            .containsExactly("Зміну не можна видалити якщо вона остання");
+                    Allure.addAttachment("Cleanup виробничої зміни",
+                            "ERP захищає останню зміну, shiftId=" + shift.getId() + ", locationId=" + locationId);
+                } else {
+                    assertThat(deleted.statusCode()).as(deleted.asString()).isBetween(200, 299);
+                }
+            }
+        } finally {
+            assertThat(storages.archiveStorage(UserRole.ADMIN, locationId))
+                    .as("Створену виробничу локацію %s архівовано", locationId)
+                    .isTrue();
+        }
     }
 
     @Test(priority = 40)

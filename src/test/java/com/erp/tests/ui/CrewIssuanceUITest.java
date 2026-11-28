@@ -85,7 +85,7 @@ public class CrewIssuanceUITest extends BaseUITest {
         TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void prepareUiSession() {
         relocationFixture.ensureStock(memberStorageId, resourceId, 100.0);
         injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, memberStorageId);

@@ -104,12 +104,11 @@ public class UnitResourceDictionaryUiTest extends BaseUITest {
         ResourcesListPage listPage = new ResourcesListPage(page).open(unit.getId());
 
         Allure.step("UI: обидва тестові ресурси доступні до застосування property-фільтра", () -> {
-            listPage.searchByName(resourcePrefix);
-            PollUtils.waitUntilTrue(
-                    () -> listPage.isResourceVisible(matchingName)
-                            && listPage.isResourceVisible(nonMatchingName),
-                    10_000,
-                    "Both supplier variants visible before property filtering");
+            listPage.searchAndWait(resourcePrefix, unit.getId());
+            page.waitForCondition(() -> {
+                var names = listPage.getVisibleResourceNames();
+                return names.contains(matchingName) && names.contains(nonMatchingName);
+            });
             assertThat(listPage.isPropertyFilterVisible())
                     .as("Кнопка додавання фільтра за властивістю має бути видимою")
                     .isTrue();
@@ -117,16 +116,14 @@ public class UnitResourceDictionaryUiTest extends BaseUITest {
 
         Allure.step("UI: Постачальник=Інші фільтрує словник", () -> {
             listPage.selectPropertyValue("Постачальник", "Інші");
-            PollUtils.waitUntilTrue(
-                    () -> listPage.isResourceVisible(matchingName),
-                    10_000,
-                    "Resource with matching supplier visible after property filtering");
-            assertThat(listPage.isResourceVisible(matchingName))
-                    .as("Ресурс із Постачальник=Інші має залишитися у таблиці")
-                    .isTrue();
-            assertThat(listPage.isResourceVisible(nonMatchingName))
-                    .as("Ресурс із Постачальник=МОУ має бути відфільтрований")
-                    .isFalse();
+            page.waitForCondition(() -> {
+                var names = listPage.getVisibleResourceNames();
+                return names.contains(matchingName) && !names.contains(nonMatchingName);
+            });
+            assertThat(listPage.getVisibleResourceNames())
+                    .as("Таблиця має показувати ресурс із Постачальник=Інші й відфільтрувати ресурс із Постачальник=МОУ")
+                    .contains(matchingName)
+                    .doesNotContain(nonMatchingName);
             listPage.attachScreenshot("TC-UI-RES-PROP-001 — property value filter");
         });
     }

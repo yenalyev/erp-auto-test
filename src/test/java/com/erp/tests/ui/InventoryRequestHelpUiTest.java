@@ -211,9 +211,7 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
             try {
                 inventory.ensureClosed(storage.getId());
                 assertThat(inventory.listItems(storage.getId(), UserRole.ADMIN)).isEmpty();
-                assertThat(storages.deactivate(UserRole.ADMIN, storage.getId()).statusCode()).isEqualTo(200);
-                softly.assertThat(storages.getById(UserRole.ADMIN, storage.getId()).getActive()).as("Archived %s", storage.getId()).isFalse();
-                storages.untrackForCleanup(storage.getId());
+                storages.archiveOwnedEmptyStorage(storage, owned);
             } catch (Exception | AssertionError error) { softly.fail("Cleanup " + storage.getId(), error); }
         }
         softly.assertAll();

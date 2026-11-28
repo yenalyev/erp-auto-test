@@ -5,6 +5,7 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.RelocationEditReturnFixture;
 import com.erp.models.response.RelocationResponse;
 import com.erp.pages.*;
+import com.fasterxml.jackson.databind.node.TextNode;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.*;
@@ -28,11 +29,14 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         data = new RelocationEditReturnFixture(testContext, apiExecutor);
         data.prepare();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
-        injectWorkspaceView(UserRole.ADMIN, data.source.getId());
     }
     @AfterClass(alwaysRun = true) public void cleanup() { if (data != null) data.cleanup(); }
-    @BeforeMethod(alwaysRun = true) public void observeLists() {
+    @BeforeMethod public void prepareJournalPage(Object[] arguments) {
         lists.clear();
+        long storageId = data.workspace((String) arguments[0]).getId();
+        TextNode userKey = TextNode.valueOf("selectedStorageId:" + apiExecutor.usernameForRole(UserRole.ADMIN));
+        page.addInitScript("localStorage.setItem('selectedStorageId', '" + storageId + "');"
+                + "localStorage.setItem(" + userKey + ", '" + storageId + "');");
         page.onResponse(r -> { if (URI.create(r.url()).getPath().endsWith("/api/v1/relocations")
                 && r.request().method().equals("GET")) lists.add(r); });
     }
@@ -98,7 +102,8 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
     public void equipmentModeAndModelSurviveSave(String tab) {
         var journal = new RelocationSupplierFiltersPage(page).open(tab);
         journal.type("EQUIPMENT");
-        journal.location(tab.equals("sent") ? "Від кого" : "Кому", data.source.getName(), data.source.getId());
+        var workspace = data.workspace(tab);
+        journal.location(tab.equals("sent") ? "Від кого" : "Кому", workspace.getName(), workspace.getId());
         journal.equipment(tab.equals("sent") ? data.modelNameB : data.modelNameA,
                 tab.equals("sent") ? data.modelB : data.modelA);
         editAndAssert(tab, tab.equals("sent") ? data.equipmentSend : data.equipmentReceipt, journal, false);
@@ -106,10 +111,11 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
 
     private RelocationSupplierFiltersPage scoped(String tab) {
         var journal = new RelocationSupplierFiltersPage(page).open(tab);
-        journal.location("Від кого", tab.equals("sent") ? data.source.getName() : data.external.getName(),
-                tab.equals("sent") ? data.source.getId() : data.external.getId());
-        journal.location("Кому", tab.equals("sent") ? data.external.getName() : data.source.getName(),
-                tab.equals("sent") ? data.external.getId() : data.source.getId());
+        var workspace = data.workspace(tab);
+        var sender = tab.equals("sent") ? workspace : data.external;
+        var recipient = tab.equals("sent") ? data.external : workspace;
+        journal.location("Від кого", sender.getName(), sender.getId());
+        journal.location("Кому", recipient.getName(), recipient.getId());
         journal.dates(data.today, data.today);
         return journal;
     }

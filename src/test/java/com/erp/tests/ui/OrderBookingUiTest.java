@@ -7,7 +7,6 @@ import com.erp.enums.BookingState;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.OrderState;
 import com.erp.enums.UserRole;
-import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.request.RelocationOutputRequest;
@@ -484,7 +483,7 @@ public class OrderBookingUiTest extends OrderUiTestBase {
     private OrderResponse prepareMultiLineInProgress(
             UserRole manager, Map<Long, Double> requested) {
         for (Long requestedResourceId : requested.keySet()) {
-            relocationFixture.ensureStock(gatheringStorageId, requestedResourceId, 200.0);
+            ensureStockFloor(gatheringStorageId, requestedResourceId, DEFAULT_SEED_STOCK);
         }
         return prepareMultiLineInProgressWithoutSeeding(manager, requested);
     }
@@ -501,12 +500,9 @@ public class OrderBookingUiTest extends OrderUiTestBase {
     }
 
     private void setGatheringStock(Map<Long, Double> stockByResource) {
-        InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);
         for (Map.Entry<Long, Double> stock : stockByResource.entrySet()) {
-            relocationFixture.seedExactStock(
-                    gatheringStorageId, stock.getKey(), Math.max(stock.getValue(), 1.0));
-            inventory.resetResourceStock(
-                    gatheringStorageId, stock.getKey(), stock.getValue(), UserRole.ADMIN);
+            inventoryFixture.resetResourceStock(
+                    gatheringStorageId, stock.getKey(), stock.getValue(), MANAGER);
         }
     }
 

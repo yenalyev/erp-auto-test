@@ -164,6 +164,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         page = browserContext.newPage();
 
         RelocationPage relocationPage = new RelocationPage(page).open().openLostTab();
+        relocationPage.rowContainingText(marker).waitFor();
         assertThat(relocationPage.isRowWithTextVisible(marker)).isTrue();
         assertThat(relocationPage.getResourceAmountInRow(marker, resourceName))
                 .as("Lost tab: ресурси = WRITE_OFF amount")
@@ -323,6 +324,7 @@ public class RelocationIncidentUITest extends BaseUITest {
         page = browserContext.newPage();
 
         RelocationPage relocationPage = new RelocationPage(page).open().openLostTab();
+        relocationPage.rowContainingText(marker).waitFor();
         assertThat(relocationPage.isRowWithTextVisible(marker)).isTrue();
 
         double displayed = relocationPage.getResourceAmountInRow(marker, resourceName);

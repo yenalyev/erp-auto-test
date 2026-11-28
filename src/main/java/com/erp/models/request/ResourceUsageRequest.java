@@ -21,6 +21,10 @@ public class ResourceUsageRequest {
     private Long resourceId;
     private BigDecimal amount;
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Boolean adjustableAmount;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private BigDecimal totalAmount;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private WeightSpec weightSpec;
     private UUID batchUuid;
     private Long version;

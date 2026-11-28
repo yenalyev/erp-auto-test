@@ -9,6 +9,7 @@ import com.erp.models.request.*;
 import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
 import com.erp.utils.auth.PlaywrightSessionProvider;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.validators.SchemaRegistry;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Allure;
@@ -172,8 +173,9 @@ public class OrderMergeFixture extends BaseFixture {
         inProgress(order);
         ensureGathering(order);
         if(!gatheringStockSeeded) {
-            orders.relocation().seedExactStock(gathering.getId(),r1.getId(),30.0);
-            gatheringStockSeeded=true;
+            gatheringStockSeeded = true;
+            // Use an inventory adjustment on the owned location so setup creates no supplier invoice to reconcile.
+            inventory.resetResourceStock(gathering.getId(), r1.getId(), 30.0, UserRole.ADMIN);
         }
         orders.setGathering(UserRole.ADMIN,order.getId(),order.getStorage().getId(),gathering.getId());
         orders.book(UserRole.ADMIN,order.getId(),order.getStorage().getId(),r1.getId(),1.0);

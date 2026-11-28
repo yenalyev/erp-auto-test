@@ -5,6 +5,8 @@ import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
+import com.microsoft.playwright.assertions.LocatorAssertions;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -156,6 +158,15 @@ public class UnitManagementPage extends BasePage {
 
     public String inventoryRequestButtonText() {
         return page.getByTestId("inventory-request-open").innerText().trim();
+    }
+
+    public UnitManagementPage expectRejectedInventoryRequest() {
+        var request = PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-open"));
+        request.isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(uiTimeoutMs()));
+        request.hasText("Запит на інвентаризацію");
+        PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-rejected-hint"))
+                .isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(uiTimeoutMs()));
+        return this;
     }
 
     public boolean isInventoryRequestPendingVisible() {
@@ -684,14 +695,14 @@ public class UnitManagementPage extends BasePage {
     /** The stock table names each location in its own column after «Всього». */
     public List<String> getLocationColumnHeaders() {
         Locator headers = stockTable().locator("thead th");
+        List<String> labels = headers.allInnerTexts();
         List<String> names = new ArrayList<>();
         boolean afterTotal = false;
-        for (String header : headers.allInnerTexts()) {
-            String text = header.trim().replaceAll("\\s+", " ");
+        for (int i = 0; i < labels.size(); i++) {
+            String text = normalizedText(labels.get(i));
             if (afterTotal && !text.isEmpty()) {
                 names.add(text);
-            }
-            if (TOTAL_AMOUNT_HEADER.equals(text)) {
+            } else if (matchesStockHeader(headers.nth(i), text, TOTAL_AMOUNT_HEADER)) {
                 afterTotal = true;
             }
         }

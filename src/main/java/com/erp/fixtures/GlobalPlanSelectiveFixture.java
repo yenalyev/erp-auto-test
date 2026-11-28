@@ -31,7 +31,6 @@ public class GlobalPlanSelectiveFixture {
     private final StorageFixture storages;
     private final ResourceFixture resources;
     private final TechnologicalMapFixture maps;
-    private final GlobalPlanFixture globalPlans;
     private final ObjectMapper json = new ObjectMapper().findAndRegisterModules();
     private final List<StorageResponse> locations = new ArrayList<>();
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
@@ -49,7 +48,6 @@ public class GlobalPlanSelectiveFixture {
         this.api = api; users = new UserFixture(context, api);
         storages = new StorageFixture(context, api); resources = new ResourceFixture(context, api);
         maps = new TechnologicalMapFixture(context, api);
-        globalPlans = new GlobalPlanFixture(context, api);
     }
 
     @Step("Arrange: власні A/B/control; GP → A P10/S20, B Q5/T6/V7; ручні B T99/V7/M4")
@@ -94,10 +92,6 @@ public class GlobalPlanSelectiveFixture {
 
     private YearMonth allocatePeriod() {
         YearMonth current = YearMonth.now(ZoneId.of("Europe/Kyiv"));
-        if (LocalFixtureEnvironment.isIsolatedLocal()) {
-            globalPlans.clearOccupiedLocalPeriod(current);
-            return current;
-        }
         var all = api.execute(ApiEndpointDefinition.GLOBAL_PLAN_GET_ALL, UserRole.ADMIN); ok(all);
         var existing = DatabaseIntegrityValidator.extractList(all, GlobalPlanResponse.class);
         YearMonth period = current;

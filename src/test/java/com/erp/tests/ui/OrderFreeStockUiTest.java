@@ -101,8 +101,7 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
             """)
     public void editSendFormBlocksBookedQuantity() {
         pinGatheringOnHand(TOTAL_STOCK);
-        OrderResponse order = orderFixture.prepareInProgressWithGathering(REQUESTER, MANAGER, HOLD_QTY);
-        syncGatheringFromContext();
+        OrderResponse order = prepareManagedInProgressUi(HOLD_QTY);
         new InventoryFixture(testContext, apiExecutor)
                 .resetResourceStock(gatheringStorageId, resourceId, TOTAL_STOCK, MANAGER);
         orderFixture.book(MANAGER, order.getId(), requesterStorageId, resourceId, HOLD_QTY);

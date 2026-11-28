@@ -131,11 +131,29 @@ public class OrderMergeTest extends BaseUITest {
     public void deliveryStartedCannotMergeThroughApiOrUi() {
         d.inDelivery(d.first);d.snapshot();var before=d.parcels(d.first.getId());
         var response=d.merge(MANAGER);assertThat(response.statusCode()).as(response.asString()).isIn(400,409);
-        d.assertUnchanged();assertThat(d.parcels(d.first.getId())).usingRecursiveComparison().isEqualTo(before);
+        d.assertUnchanged();assertDeliveryParcelsUnchanged(before);
         var journal=openAs(d.manager,d.a.getId());attachScreenshot("TC-ORD-MERGE-UI-008 — delivery started, selection forbidden");
         assertThat(journal.row(d.first.getId())).isVisible();assertThat(journal.selection(d.first.getId())).hasCount(0);
         journal.select(d.second.getId());assertThat(journal.mergeButton()).isDisabled();
-        d.assertUnchanged();assertThat(d.parcels(d.first.getId())).usingRecursiveComparison().isEqualTo(before);
+        d.assertUnchanged();assertDeliveryParcelsUnchanged(before);
+    }
+
+    private void assertDeliveryParcelsUnchanged(List<Map<String, Object>> before) {
+        var after = d.parcels(d.first.getId());
+        assertThat(parcelRecords(after)).as("Persisted parcel data").isEqualTo(parcelRecords(before));
+        assertThat(after.stream().map(parcel -> parcel.get("token")).toList()
+                .equals(before.stream().map(parcel -> parcel.get("token")).toList()))
+                .as("Parcel pickup codes remain unchanged").isTrue();
+    }
+
+    private static List<Map<String, Object>> parcelRecords(List<Map<String, Object>> parcels) {
+        return parcels.stream().<Map<String, Object>>map(parcel -> {
+            var record = new LinkedHashMap<>(parcel);
+            // The response calculates receiving options from shared, live location data.
+            record.remove("receivableStorages");
+            record.remove("token");
+            return record;
+        }).toList();
     }
     @Test @TestCaseId("TC-ORD-MERGE-UI-001")
     @Description("Actual UI: left checkbox; disabled at0/1, exact hover tooltip, enabled at2, disabled after deselection; help accessed by user and concise merge steps mention same location, comments. No API substitutes for UI assertions.")
@@ -150,12 +168,35 @@ public class OrderMergeTest extends BaseUITest {
     @Test @TestCaseId("TC-ORD-MERGE-UI-002")
     @Description("UI selects same requester/point sources, confirms, observes real POST with storageId/orderIds, opens merged details, comments visible. GET and re-open verify exact persisted sums/comments and isolation.")
     public void uiMergePersistsCommentsAndQuantities() {
-        var journal=openAs(d.manager,d.a.getId());journal.select(d.first.getId()).select(d.second.getId());journal.requestMerge();attachScreenshot("TC-ORD-MERGE-UI-002 — confirmation");
-        var r=page.waitForResponse(x->x.request().method().equals("POST")&&x.url().endsWith("/orders/merge"),journal::confirm);
-        var raw=new io.restassured.builder.ResponseBuilder().setStatusCode(r.status()).setContentType("application/json").setBody(r.body()).build();d.track(raw);ok(raw);
-        var body=io.restassured.path.json.JsonPath.from(r.request().postData());assertThat(body.getLong("storageId")).isEqualTo(d.a.getId());assertThat(body.getList("orderIds",Long.class)).containsExactlyInAnyOrder(d.first.getId(),d.second.getId());
-        long id=raw.jsonPath().getLong("id");d.assertMerged(id);new OrderListPage(page).openDeepLink(id);
+        long id = mergeThroughJournal("TC-ORD-MERGE-UI-002");
+        new OrderListPage(page).openDeepLink(id);
         assertThat(page.getByText(d.sourceComments.getFirst().getText(),new Page.GetByTextOptions().setExact(true))).isVisible();attachScreenshot("TC-ORD-MERGE-UI-002 — persisted merged order and inherited comment");
+    }
+
+    @Step("Об'єднати два замовлення через журнал і перевірити збережений результат")
+    private long mergeThroughJournal(String caseId) {
+        var journal = openAs(d.manager, d.a.getId());
+        assertThat(journal.row(d.first.getId())).isVisible();
+        assertThat(journal.row(d.second.getId())).isVisible();
+        attachScreenshot(caseId + " — source rows");
+        journal.select(d.first.getId()).select(d.second.getId());
+        assertThat(journal.mergeButton()).isEnabled();
+        journal.requestMerge();
+        attachScreenshot(caseId + " — confirmation");
+
+        var response = page.waitForResponse(
+                candidate -> candidate.request().method().equals("POST") && candidate.url().endsWith("/orders/merge"),
+                journal::confirm);
+        var result = new io.restassured.builder.ResponseBuilder()
+                .setStatusCode(response.status()).setContentType("application/json").setBody(response.body()).build();
+        d.track(result);
+        ok(result);
+        var requestBody = io.restassured.path.json.JsonPath.from(response.request().postData());
+        assertThat(requestBody.getLong("storageId")).isEqualTo(d.a.getId());
+        assertThat(requestBody.getList("orderIds", Long.class)).containsExactlyInAnyOrder(d.first.getId(), d.second.getId());
+        long mergedId = result.jsonPath().getLong("id");
+        d.assertMerged(mergedId);
+        return mergedId;
     }
     @Test @TestCaseId("TC-ORD-MERGE-UI-003")
     @Description("Select different requester rows in all-locations UI. Click merge displays understandable error, never sends merge POST and leaves all records/stock unchanged.")
@@ -173,19 +214,44 @@ public class OrderMergeTest extends BaseUITest {
         assertThat(journal.mergeButton()).isVisible();journal.select(d.first.getId()).select(d.second.getId());assertThat(journal.mergeButton()).isEnabled();d.assertUnchanged();
     }
     @Test @TestCaseId("TC-ORD-MERGE-UI-005")
-    @Description("User clarified active includes IN_PROGRESS. Actual order-admin journal must expose left checkboxes for both in-work orders and enable merge at2. Expected visible, not NEW-only observed implementation.")
+    @Description("The order administrator selects and merges two IN_PROGRESS orders in the journal. The merge succeeds and the result persists with summed quantities and inherited comments.")
     public void inProgressRowsRemainSelectable() {
-        d.inProgress(d.first);d.inProgress(d.second);d.snapshot();var journal=openAs(d.manager,d.a.getId());attachScreenshot("TC-ORD-MERGE-UI-005 — in-work rows");journal.select(d.first.getId()).select(d.second.getId());assertThat(journal.mergeButton()).isEnabled();d.assertUnchanged();
+        d.inProgress(d.first);
+        d.inProgress(d.second);
+        d.snapshot();
+        mergeThroughJournal("TC-ORD-MERGE-UI-005");
     }
     @Test @TestCaseId("TC-ORD-MERGE-UI-006")
-    @Description("Actual READY_TO_DELIVER rows prepared with own booking/location; both remain active per user clarification and must expose left checkboxes. Expected selectable even if current deployment only allows NEW.")
+    @Description("The order administrator selects and merges two READY_TO_DELIVER orders in the journal after real booking and readiness. The result persists with summed quantities and inherited comments.")
     public void readyRowsRemainSelectable() {
-        d.ready(d.first);d.ready(d.second);d.snapshot();var journal=openAs(d.manager,d.a.getId());attachScreenshot("TC-ORD-MERGE-UI-006 — ready rows");journal.select(d.first.getId()).select(d.second.getId());assertThat(journal.mergeButton()).isEnabled();d.assertUnchanged();
+        d.ready(d.first);
+        d.ready(d.second);
+        d.snapshot();
+        mergeThroughJournal("TC-ORD-MERGE-UI-006");
     }
     @Test @TestCaseId("TC-ORD-MERGE-UI-007")
-    @Description("User help must agree with authorized handler-head role and active states before delivery. A claim that order controls including merge are available only to order admin contradicts the requested second role.")
+    @Description("Merge help names both authorized roles and covers New, In Progress and Ready to Deliver.")
     public void helpDoesNotExcludeAuthorizedHandlerHead() {
-        var journal=openAs(d.manager,d.a.getId());journal.openHelp();attachScreenshot("TC-ORD-MERGE-UI-007 — permission guidance");
-        assertThat(journal.help().innerText()).doesNotContain("бачить лише адміністратор замовлень");
+        var journal = openAs(d.manager, d.a.getId());
+        journal.openHelp();
+        attachScreenshot("TC-ORD-MERGE-UI-007 — merge roles and states");
+        var mergeHeading = journal.help().getByText("Об'єднання замовлень", new Locator.GetByTextOptions().setExact(true));
+        var mergeSection = mergeHeading.locator("xpath=..");
+        String mergeInstructions = mergeSection.innerText().toLowerCase(Locale.ROOT);
+        String selectionInstruction = mergeSection.getByRole(com.microsoft.playwright.options.AriaRole.LISTITEM)
+                .first().innerText().toLowerCase(Locale.ROOT);
+        var relatedNotes = journal.help().innerText().toLowerCase(Locale.ROOT).replace('’', '\'').lines()
+                .filter(line -> line.contains("об'єдн")).toList();
+        String mergeGuidance = mergeInstructions + "\n" + String.join("\n", relatedNotes);
+        Allure.addAttachment("Merge help instructions and relevant guidance", mergeInstructions + "\n\n" + mergeGuidance);
+
+        org.assertj.core.api.SoftAssertions.assertSoftly(softly -> {
+            softly.assertThat(selectionInstruction).as("Стани в інструкції з вибору замовлень")
+                    .contains("нове", "в роботі", "готово до доставки");
+            softly.assertThat(mergeGuidance).as("Ролі в описі об'єднання")
+                    .containsPattern("адміністратор(?:а|у|ом)?\\s+замовлень")
+                    .containsPattern("керівник(?:а|у|ом)?\\s+(?:призначеної\\s+)?локації\\s+(?:збору|обробника)")
+                    .doesNotContain("бачить лише адміністратор замовлень");
+        });
     }
 }

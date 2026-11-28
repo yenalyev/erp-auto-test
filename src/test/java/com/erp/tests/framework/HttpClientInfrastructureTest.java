@@ -4,7 +4,10 @@ import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import com.erp.api.clients.*;
+import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.models.response.PagedRelocationInternalResponse;
 import com.erp.utils.config.ConfigProvider;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpServer;
 import io.qameta.allure.*;
 import io.qameta.allure.model.TestResult;
@@ -14,12 +17,15 @@ import io.restassured.http.Method;
 import io.restassured.response.Response;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.*;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetSocketAddress;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.zip.GZIPOutputStream;
 import static org.assertj.core.api.Assertions.*;
 
 public class HttpClientInfrastructureTest {
@@ -182,6 +188,79 @@ public class HttpClientInfrastructureTest {
                 + "{\"PASSWORD\":\"quote\\\"secret\",\"refreshToken\":\"refresh-secret\",\"safe\":\"ok\"}";
         assertThat(HttpSecretRedactor.redact(diagnostic)).contains("\"safe\":\"ok\"")
                 .doesNotContain("wire-auth", "wire-cookie", "secret");
+    }
+
+    @Test
+    public void readsBotGzipResponseLargerThanTwentyMiB() throws IOException {
+        byte[] decoded = new byte[20 * 1024 * 1024 + 1];
+        Arrays.fill(decoded, (byte) ' ');
+        decoded[0] = '[';
+        decoded[1] = ']';
+        byte[] compressed = gzip(decoded);
+        respondWith("/bot/large-inventory", compressed, "gzip");
+
+        assertThat(ConfigProvider.getBotApiMaxResponseBytes()).isEqualTo(64L * 1024 * 1024);
+        BotInternalApiClient.TimedResponse response = new BotInternalApiClient()
+                .get(ConfigProvider.getBackendUrl() + "/bot/large-inventory", AUTH);
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).isEqualTo(decoded);
+    }
+
+    @Test
+    public void enforcesBotGzipLimitOnDecodedBytes() throws IOException {
+        byte[] compressed = gzip(new byte[256]);
+        respondWith("/bot/limited-inventory", compressed, "gzip");
+
+        assertThat(compressed.length).isLessThan(64);
+        try (FrameworkProperties limit = new FrameworkProperties(Map.of("bot.api.max.response.bytes", "64"))) {
+            String url = ConfigProvider.getBackendUrl() + "/bot/limited-inventory";
+            assertThatThrownBy(() -> new BotInternalApiClient().get(url, AUTH))
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessageContaining("max allowed bytes (64)", "decoding 256 bytes");
+        }
+    }
+
+    @Test
+    public void readsBotRelocationsUsingPagedEndpointContract() throws IOException {
+        String path = "/api/v1/internal/relocations";
+        byte[] body = """
+                {"content":[{"id":123}],"page":{"size":20,"number":0,"totalElements":21,"totalPages":2}}
+                """.getBytes(StandardCharsets.UTF_8);
+        respondWith(path, body, null);
+
+        BotInternalApiClient.TimedResponse response = new BotInternalApiClient()
+                .get(ConfigProvider.getBackendUrl() + path, AUTH);
+        ObjectMapper mapper = new ObjectMapper();
+        var type = mapper.constructType(ApiEndpointDefinition.INTERNAL_RELOCATION_GET_ALL.getResponseFullType());
+        Object decoded = mapper.readValue(response.body(), type);
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(decoded).isInstanceOfSatisfying(PagedRelocationInternalResponse.class, page -> {
+            assertThat(page.content()).singleElement().satisfies(relocation -> assertThat(relocation.getId()).isEqualTo(123L));
+            assertThat(page.page()).isEqualTo(new PagedRelocationInternalResponse.PageMetadata(20L, 0L, 21L, 2L));
+        });
+    }
+
+    private static byte[] gzip(byte[] body) throws IOException {
+        ByteArrayOutputStream result = new ByteArrayOutputStream();
+        try (GZIPOutputStream stream = new GZIPOutputStream(result)) {
+            stream.write(body);
+        }
+        return result.toByteArray();
+    }
+
+    private void respondWith(String path, byte[] body, String contentEncoding) {
+        server.createContext(path, exchange -> {
+            try (exchange) {
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                if (contentEncoding != null) {
+                    exchange.getResponseHeaders().set("Content-Encoding", contentEncoding);
+                }
+                exchange.sendResponseHeaders(200, body.length);
+                exchange.getResponseBody().write(body);
+            }
+        });
     }
 
     private Response send(String kind, String path) {

@@ -21,18 +21,13 @@ public final class LocalFixtureEnvironment {
 
     public static boolean isIsolatedLocal() {
         String profile = System.getProperty("env", "");
-        boolean parallelWorker = "local-parallel".equals(profile);
-        if ((!parallelWorker && !"local".equals(profile)) || ConfigProvider.isSshEnabled()
+        if ("local-parallel".equals(profile)) {
+            return ConfigProvider.isIsolatedLocalWorker();
+        }
+        if (!"local".equals(profile) || ConfigProvider.isSshEnabled()
                 || !isLocalHttp(ConfigProvider.getBaseUrl())
                 || !isLocalHttp(ConfigProvider.getBackendUrl())) {
             return false;
-        }
-
-        // The parallel runner gives each worker its own network and these internal aliases.
-        if (parallelWorker
-                && "http://keycloak:8090".equals(ConfigProvider.getKeycloakUrl())
-                && "jdbc:postgresql://postgres:5432/tkdb".equals(ConfigProvider.getDbUrl())) {
-            return ConfigProvider.useDatabase() && "tk_local".equals(ConfigProvider.getDbUsername());
         }
 
         Properties database = Driver.parseURL(ConfigProvider.getDbUrl(), null);

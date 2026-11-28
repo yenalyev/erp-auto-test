@@ -15,6 +15,7 @@ public final class RuntimeTestData {
         REQUESTER,
         GATHERING,
         EXTERNAL_SUPPLIER,
+        MIXED_FULL_ACCESS,
         MIXED_READ_ONLY,
         CUKRARNIA_ROOT,
         ORDER_AVAILABILITY_ROOT

@@ -1,6 +1,7 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.notification.NotificationDataFactory;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.UserRole;
@@ -12,18 +13,22 @@ import com.erp.pages.MyNotificationsPage;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.ProductionPage;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.PollUtils;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.restassured.path.json.JsonPath;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -38,6 +43,8 @@ public class MyNotificationsUITest extends BaseUITest {
     private UserFixture users;
     private UserFixture.BusinessActor orderAdmin;
     private Long storageId;
+    private Integer adminRecipientToRestore;
+    private Optional<List<Long>> originalAdminSubscription = Optional.empty();
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setupActors() {
@@ -47,20 +54,23 @@ public class MyNotificationsUITest extends BaseUITest {
                 .getById(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         storageId = storage.getId();
 
-        orderAdmin = users.createBusinessActor(
+        UserFixture.BusinessActor actor = users.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.ORDER_ADMIN, List.of(storage));
-        apiExecutor.setSessionForRole(ORDER_ADMIN, orderAdmin.username(), orderAdmin.password());
+        apiExecutor.setSessionForRole(ORDER_ADMIN, actor.username(), actor.password());
+        orderAdmin = actor;
     }
 
     @AfterClass(alwaysRun = true)
     public void cleanupActors() {
-        unsubscribeQuietly(ORDER_ADMIN, NotificationDataFactory.TEMPLATE_ORDER_CREATED);
-        unsubscribeQuietly(PRODUCTION_ORDER_ADMIN,
-                NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED);
-        apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
-        apiExecutor.evictSessionForRole(PRODUCTION_ORDER_ADMIN);
-        if (users != null) {
-            users.deactivateTrackedUsers();
+        try {
+            restoreAdminSubscription();
+        } finally {
+            unsubscribeQuietly(ORDER_ADMIN, NotificationDataFactory.TEMPLATE_ORDER_CREATED);
+            apiExecutor.restoreDefaultSessionForRole(ORDER_ADMIN);
+            apiExecutor.evictSessionForRole(PRODUCTION_ORDER_ADMIN);
+            if (users != null) {
+                users.deactivateTrackedUsers();
+            }
         }
     }
 
@@ -69,14 +79,12 @@ public class MyNotificationsUITest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Адміністратор замовлень вмикає «Нове замовлення» у вкладці «Мої сповіщення».")
     public void orderAdminSubscribesToNewOrdersInUi() {
-        loginAs(orderAdmin);
+        loginAs(ORDER_ADMIN);
+        int recipientId = waitForWebPushRecipient(ORDER_ADMIN);
         MyNotificationsPage pageObject = openMyNotifications();
 
         assertThat(pageObject.isNotificationVisible("Нове замовлення")).isTrue();
-        pageObject.setNotificationEnabled("Нове замовлення", true);
-
-        assertThat(notifications.isMySubscribed(
-                ORDER_ADMIN, NotificationDataFactory.TEMPLATE_ORDER_CREATED)).isTrue();
+        subscribeToWebPush(pageObject, ORDER_ADMIN, NotificationDataFactory.TEMPLATE_ORDER_CREATED, recipientId);
         pageObject.attachScreenshot("TC-NOTIF-UI-020 — Нове замовлення enabled");
     }
 
@@ -88,32 +96,26 @@ public class MyNotificationsUITest extends BaseUITest {
             "після її появи сценарій має бути переведений на permission-based роль з production-order.manage.")
     public void productionAdminSubscribesToNewProductionOrdersInUi() {
         loginAs(PRODUCTION_ORDER_ADMIN);
+        String templateCode = NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED;
+        int recipientId = waitForWebPushRecipient(PRODUCTION_ORDER_ADMIN);
+        originalAdminSubscription = webPushSubscriptionLocations(PRODUCTION_ORDER_ADMIN, templateCode);
+        adminRecipientToRestore = recipientId;
+        if (originalAdminSubscription.isPresent()) {
+            removeWebPushSubscription(PRODUCTION_ORDER_ADMIN, templateCode, recipientId);
+        }
         MyNotificationsPage pageObject = openMyNotifications();
 
         assertThat(pageObject.isNotificationVisible("Нове виробниче замовлення")).isTrue();
         assertThat(pageObject.isNotificationVisible("Нове завдання на переміщення")).isTrue();
         assertThat(pageObject.isNotificationVisible("Замовлення переміщення")).isFalse();
-        pageObject.setNotificationEnabled("Нове виробниче замовлення", true);
-
-        assertThat(notifications.isMySubscribed(
-                PRODUCTION_ORDER_ADMIN,
-                NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED)).isTrue();
+        subscribeToWebPush(pageObject, PRODUCTION_ORDER_ADMIN, templateCode, recipientId);
         pageObject.attachScreenshot("TC-NOTIF-UI-021 — Нове виробниче замовлення enabled");
-    }
-
-    private void loginAs(UserFixture.BusinessActor actor) {
-        browserContext.clearCookies();
-        Map<String, String> cookies = authService.getSessionForUser(actor.username(), actor.password());
-        injectSessionCookies(cookies, sessionCookieDomain());
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');");
     }
 
     private void loginAs(UserRole role) {
         browserContext.clearCookies();
         injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');");
+        injectWorkspaceView(role, storageId);
     }
 
     private MyNotificationsPage openMyNotifications() {
@@ -129,7 +131,7 @@ public class MyNotificationsUITest extends BaseUITest {
     }
 
     private void unsubscribeQuietly(UserRole role, String templateCode) {
-        if (notifications == null) {
+        if (notifications == null || orderAdmin == null) {
             return;
         }
         try {
@@ -137,5 +139,62 @@ public class MyNotificationsUITest extends BaseUITest {
         } catch (Exception ignored) {
             // Dynamic user cleanup below is authoritative.
         }
+    }
+
+    private int waitForWebPushRecipient(UserRole role) {
+        return PollUtils.waitUntil(() -> notifications.getMyConfiguration(role).getRecipients().stream()
+                        .filter(recipient -> NotificationDataFactory.TYPE_WEB_PUSH.equals(recipient.type()))
+                        .map(recipient -> recipient.recipientId())
+                        .filter(Objects::nonNull)
+                        .findFirst().orElse(null),
+                Objects::nonNull, 20_000, "WEB_PUSH recipient for " + role);
+    }
+
+    private void subscribeToWebPush(
+            MyNotificationsPage settings, UserRole role, String templateCode, int recipientId) {
+        Response saved = settings.subscribeWebPush(templateCode);
+        assertThat(saved.status()).as("POST web subscription for %s", templateCode).isBetween(200, 299);
+        JsonPath request = JsonPath.from(saved.request().postData());
+        assertThat(request.getInt("recipientId")).isEqualTo(recipientId);
+        assertThat(request.getString("templateCode")).isEqualTo(templateCode);
+        settings.expectWebPushEnabled(templateCode);
+        assertThat(webPushSubscriptionLocations(role, templateCode))
+                .as("Persisted WEB_PUSH subscription for %s", templateCode).isPresent();
+    }
+
+    private Optional<List<Long>> webPushSubscriptionLocations(UserRole role, String templateCode) {
+        var response = apiExecutor.execute(ApiEndpointDefinition.NOTIFICATION_MY_GET, role);
+        assertThat(response.statusCode()).as("GET notification configuration for %s", role).isEqualTo(200);
+        JsonPath configuration = response.jsonPath()
+                .param("channel", NotificationDataFactory.TYPE_WEB_PUSH)
+                .param("code", templateCode);
+        String subscription = "subscriptions.find { it.type == channel && it.templateCode == code }";
+        if (configuration.get(subscription) == null) {
+            return Optional.empty();
+        }
+        return Optional.of(configuration.getList(subscription + ".storages.id", Long.class));
+    }
+
+    private void removeWebPushSubscription(UserRole role, String templateCode, int recipientId) {
+        var removed = apiExecutor.execute(ApiEndpointDefinition.NOTIFICATION_MY_UNSUBSCRIBE,
+                role, NotificationDataFactory.removeSubscription(recipientId, templateCode));
+        assertThat(removed.statusCode()).as("Remove WEB_PUSH subscription for %s", templateCode)
+                .isBetween(200, 299);
+    }
+
+    private void restoreAdminSubscription() {
+        if (adminRecipientToRestore == null) {
+            return;
+        }
+        String templateCode = NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED;
+        if (originalAdminSubscription.isPresent()) {
+            var restored = notifications.subscribeMyRaw(PRODUCTION_ORDER_ADMIN, NotificationDataFactory.subscription(
+                    adminRecipientToRestore, templateCode, originalAdminSubscription.orElseThrow()));
+            assertThat(restored.statusCode()).as("Restore admin WEB_PUSH subscription").isBetween(200, 299);
+        } else if (webPushSubscriptionLocations(PRODUCTION_ORDER_ADMIN, templateCode).isPresent()) {
+            removeWebPushSubscription(PRODUCTION_ORDER_ADMIN, templateCode, adminRecipientToRestore);
+        }
+        assertThat(webPushSubscriptionLocations(PRODUCTION_ORDER_ADMIN, templateCode))
+                .as("Original Admin WEB_PUSH storage scope restored").isEqualTo(originalAdminSubscription);
     }
 }

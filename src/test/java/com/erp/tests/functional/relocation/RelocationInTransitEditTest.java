@@ -71,7 +71,7 @@ public class RelocationInTransitEditTest extends BaseFunctionalTest {
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureStock() {
         fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
     }

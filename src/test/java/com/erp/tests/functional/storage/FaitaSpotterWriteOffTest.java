@@ -39,6 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("FAITA spotter write-off")
 public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     private static final double AMOUNT = 2.0;
+    private static final double POINT_STOCK = 5.0;
     private ResourceResponse resource;
     private FaitaResourceFixture faitaFixture;
     private List<Long> reconciliationIds = List.of();
@@ -51,8 +52,9 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
     public void prepare() {
-        assertThat(LocalFixtureEnvironment.allows("dev"))
-                .as("Spotter write-off fixture requires dev or an isolated local worker").isTrue();
+        if (!LocalFixtureEnvironment.allows("dev")) {
+            throw new SkipException("Spotter fixtures require dev or an isolated local worker");
+        }
         if (getDbHelper() == null) {
             throw new SkipException("Spotter tests require -Duse.database=true");
         }
@@ -62,7 +64,6 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
         externalId = Integer.toString(100_000_000 + Math.floorMod(UUID.randomUUID().hashCode(), 800_000_000));
         faitaFixture = new FaitaResourceFixture(testContext, apiExecutor);
         reconciliationIds = faitaFixture.createFlightReconciliation(externalId, resource.getName(), resource.getId());
-        relocationFixture.ensureStock(primaryTestLocationId, resource.getId(), 30);
     }
 
     @AfterMethod(alwaysRun = true)
@@ -128,8 +129,7 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     @Test(priority = 10)
     public void oneSpotterDebitsItsFlyPoint() throws SQLException {
         CrewRegionScenario first = point("spot-one-");
-        stockFirst(first);
-        StockSnapshot beforePoint = stock(first.flyPoint().getId());
+        StockSnapshot beforePoint = preparePointStock(first, POINT_STOCK);
         StockSnapshot beforeCrew = stock(first.crew().getId());
         long id = seedPending(first.crew().getId(), null);
 
@@ -149,9 +149,8 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     public void secondSpotterIsUsedWhenFirstHasNoStock() throws SQLException {
         CrewRegionScenario first = point("spot-empty-");
         CrewRegionScenario second = point("spot-stock-");
-        stockFirst(second);
+        StockSnapshot beforeSecond = preparePointStock(second, POINT_STOCK);
         StockSnapshot beforeFirst = stock(first.flyPoint().getId());
-        StockSnapshot beforeSecond = stock(second.flyPoint().getId());
         long id = seedPending(first.crew().getId(), second.crew().getId());
 
         complete(id);
@@ -170,10 +169,8 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     public void secondSpotterIsUsedWhenFirstStockIsInsufficient() throws SQLException {
         CrewRegionScenario first = point("spot-partial-");
         CrewRegionScenario second = point("spot-full-");
-        issue(first, 1);
-        stockFirst(second);
-        StockSnapshot beforeFirst = stock(first.flyPoint().getId());
-        StockSnapshot beforeSecond = stock(second.flyPoint().getId());
+        StockSnapshot beforeFirst = preparePointStock(first, 1.0);
+        StockSnapshot beforeSecond = preparePointStock(second, POINT_STOCK);
         long id = seedPending(first.crew().getId(), second.crew().getId());
 
         complete(id);
@@ -192,10 +189,8 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     public void firstSpotterWinsWhenBothHaveStock() throws SQLException {
         CrewRegionScenario first = point("spot-first-");
         CrewRegionScenario second = point("spot-second-");
-        stockFirst(first);
-        stockFirst(second);
-        StockSnapshot beforeFirst = stock(first.flyPoint().getId());
-        StockSnapshot beforeSecond = stock(second.flyPoint().getId());
+        StockSnapshot beforeFirst = preparePointStock(first, POINT_STOCK);
+        StockSnapshot beforeSecond = preparePointStock(second, POINT_STOCK);
         long id = seedPending(first.crew().getId(), second.crew().getId());
 
         complete(id);
@@ -214,10 +209,8 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     public void journalPositionDoesNotOverrideSpotterPoint() throws SQLException {
         CrewRegionScenario spotter = point("spot-position-");
         CrewRegionScenario flight = point("flight-position-");
-        stockFirst(spotter);
-        stockFirst(flight);
-        StockSnapshot beforeSpotter = stock(spotter.flyPoint().getId());
-        StockSnapshot beforeFlight = stock(flight.flyPoint().getId());
+        StockSnapshot beforeSpotter = preparePointStock(spotter, POINT_STOCK);
+        StockSnapshot beforeFlight = preparePointStock(flight, POINT_STOCK);
         long id = seedPending(spotter.crew().getId(), null, flight.flyPoint().getId());
 
         complete(id);
@@ -254,8 +247,8 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     @Test(priority = 50)
     public void fightLogRoutesToOrderedSpotters() throws SQLException {
-        if (!Boolean.getBoolean("faita.spotter.sync.enabled")) {
-            throw new SkipException("Global dev sync opt-in: -Dfaita.spotter.sync.enabled=true");
+        if (!"dev".equals(System.getProperty("env")) || !Boolean.getBoolean("faita.spotter.sync.enabled")) {
+            throw new SkipException("Global sync requires dev and -Dfaita.spotter.sync.enabled=true");
         }
         CrewRegionScenario first = point("spot-src-a-");
         CrewRegionScenario second = point("spot-src-b-");
@@ -303,13 +296,14 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
         return scenario;
     }
 
-    private void stockFirst(CrewRegionScenario scenario) {
-        issue(scenario, 5);
-    }
-
-    private void issue(CrewRegionScenario scenario, double amount) {
-        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
-                scenario.memberStorageId(), scenario.crew().getId(), resource.getId(), amount);
+    private StockSnapshot preparePointStock(CrewRegionScenario scenario, double amount) {
+        long pointId = scenario.flyPoint().getId();
+        // Stock created by inventory is available for debit without a supplier invoice.
+        inventoryFixture.resetResourceStock(pointId, resource.getId(), amount, UserRole.ADMIN);
+        StockSnapshot before = stock(pointId);
+        assertThat(before.amountOf(resource.getId())).as("Початковий залишок на тестовій точці %s", pointId)
+                .isEqualTo(amount);
+        return before;
     }
 
     private StockSnapshot stock(long id) {

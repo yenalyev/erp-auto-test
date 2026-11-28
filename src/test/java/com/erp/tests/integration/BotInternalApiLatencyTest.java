@@ -2,7 +2,8 @@ package com.erp.tests.integration;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.api.clients.BotInternalApiClient;
-import com.erp.models.response.RelocationInternalResponse;
+import com.erp.api.clients.HttpSecretRedactor;
+import com.erp.models.response.PagedRelocationInternalResponse;
 import com.erp.models.response.StorageInternalResponse;
 import com.erp.models.response.StorageViewInternalResponse;
 import com.erp.tests.BaseTest;
@@ -44,6 +45,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class BotInternalApiLatencyTest extends BaseTest {
 
     private static final ObjectMapper JSON = new ObjectMapper();
+    private static final int MAX_ALLURE_BODY_BYTES = 64 * 1024;
 
     private static final String WHATSAPP_BOT = "whatsapp-bot";
     private static final String DELIVERY_BOT = "delivery-bot";
@@ -91,7 +93,9 @@ public class BotInternalApiLatencyTest extends BaseTest {
     @TestCaseId("TC-BOT-002")
     @Story("whatsapp-bot inventory sync")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("GET /api/v1/internal/storages (whatsapp-bot) — HTTP 200, відповідь ≤30 с; Allure: request/response body, параметр storagesCount")
+    @Description("""
+            GET /api/v1/internal/storages (whatsapp-bot) повертає HTTP 200 і повний JSON-масив складів за ≤30 с.
+            Allure фіксує розпакований розмір відповіді та storagesCount.""")
     public void testWhatsappBotInternalStoragesWithinSla() throws Exception {
         String dataUrl = ConfigProvider.getBotWhatsappDataUrl();
         BotInternalApiClient.TimedResponse timed = botInternalApiClient.get(dataUrl, accessToken);
@@ -114,7 +118,9 @@ public class BotInternalApiLatencyTest extends BaseTest {
     @TestCaseId("TC-BOT-003")
     @Story("delivery-bot relocation sync")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("GET /api/v1/internal/relocations (delivery-bot) — HTTP 200, відповідь ≤30 с; Allure: request/response body, параметр relocationsCount")
+    @Description("""
+            GET /api/v1/internal/relocations (delivery-bot) повертає HTTP 200 і повну відповідь за ≤30 с.
+            Перевіряємо масив переміщень content і метадані пагінації page.""")
     public void testDeliveryBotInternalRelocationsWithinSla() throws Exception {
         String dataUrl = ConfigProvider.getBotDeliveryDataUrl();
         BotInternalApiClient.TimedResponse timed = botInternalApiClient.get(dataUrl, accessToken);
@@ -122,15 +128,23 @@ public class BotInternalApiLatencyTest extends BaseTest {
         attachGetExchange(dataUrl, timed);
         assertResponseWithinSla(DELIVERY_BOT, dataUrl, timed);
 
-        List<RelocationInternalResponse> relocations = JSON.readValue(
-                timed.body(), new TypeReference<>() {});
+        PagedRelocationInternalResponse response = JSON.readValue(timed.body(), PagedRelocationInternalResponse.class);
+        assertThat(response).as("Відповідь має містити сторінку переміщень").isNotNull();
+        assertThat(response.content()).as("content має бути масивом переміщень").isNotNull();
+        var page = response.page();
+        assertThat(page).as("page має містити метадані пагінації").isNotNull();
+        assertThat(page.size()).as("page.size").isNotNull().isGreaterThanOrEqualTo(response.content().size());
+        assertThat(page.number()).as("page.number").isNotNull().isNotNegative();
+        assertThat(page.totalPages()).as("page.totalPages").isNotNull().isNotNegative();
+        assertThat(page.totalElements()).as("page.totalElements")
+                .isNotNull().isGreaterThanOrEqualTo(response.content().size());
 
-        assertThat(relocations)
-                .as("Список переміщень має бути валідним JSON-масивом")
-                .isNotNull();
-
-        Allure.parameter("relocationsCount", relocations.size());
-        log.info("TC-BOT-003 PASSED — {} relocations in {} ms", relocations.size(), timed.elapsedMs());
+        Allure.parameter("relocationsCount", response.content().size());
+        Allure.parameter("relocationsTotal", page.totalElements());
+        Allure.parameter("pageNumber", page.number());
+        Allure.parameter("pageSize", page.size());
+        log.info("TC-BOT-003 PASSED — {} of {} relocations on page {} in {} ms",
+                response.content().size(), page.totalElements(), page.number(), timed.elapsedMs());
     }
 
     @Test(priority = 4, dependsOnMethods = "testBotOAuth2TokenWithinSla")
@@ -168,7 +182,7 @@ public class BotInternalApiLatencyTest extends BaseTest {
 
     private void assertResponseWithinSla(String botName, String path, BotInternalApiClient.TimedResponse timed) {
         Allure.parameter("bot", botName);
-        Allure.parameter("path", path);
+        Allure.parameter("path", HttpSecretRedactor.redact(path));
         Allure.parameter("elapsedMs", timed.elapsedMs());
         Allure.parameter("httpStatus", timed.statusCode());
         Allure.parameter("maxResponseSeconds", maxResponseSeconds);
@@ -187,25 +201,27 @@ public class BotInternalApiLatencyTest extends BaseTest {
                 Authorization: Bearer ***
                 Accept: application/json
                 Accept-Encoding: gzip
-                """.formatted(url).strip();
+                """.formatted(HttpSecretRedactor.redact(url)).strip();
         Allure.addAttachment("Request", "text/plain", requestInfo);
 
         Allure.addAttachment("Response Status", String.valueOf(timed.statusCode()));
-        String body = formatJsonForAttachment(timed.body());
-        if (!body.isBlank()) {
-            Allure.addAttachment("Response Body", "application/json", body, "json");
-        }
-    }
-
-    private String formatJsonForAttachment(byte[] body) {
+        byte[] body = timed.body();
+        Allure.parameter("decodedResponseBytes", body.length);
         if (body.length == 0) {
-            return "";
+            return;
+        }
+        if (body.length > MAX_ALLURE_BODY_BYTES) {
+            Allure.addAttachment("Response Body", "text/plain",
+                    "Decoded body: %d bytes. The limit for attaching a response body is %d bytes."
+                            .formatted(body.length, MAX_ALLURE_BODY_BYTES), "txt");
+            return;
         }
         try {
-            Object parsed = JSON.readValue(body, Object.class);
-            return JSON.writerWithDefaultPrettyPrinter().writeValueAsString(parsed);
+            String pretty = JSON.writerWithDefaultPrettyPrinter().writeValueAsString(JSON.readTree(body));
+            Allure.addAttachment("Response Body", "application/json", HttpSecretRedactor.redact(pretty), "json");
         } catch (Exception e) {
-            return new String(body, StandardCharsets.UTF_8);
+            Allure.addAttachment("Response Body", "text/plain",
+                    HttpSecretRedactor.redact(new String(body, StandardCharsets.UTF_8)), "txt");
         }
     }
 }

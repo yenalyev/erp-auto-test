@@ -111,14 +111,21 @@ public class InvoiceImportApiTest extends BaseFunctionalTest {
         assertThat(before.statusCode()).isEqualTo(200);
         assertThat(before.jsonPath().getString("lines[0].status")).isEqualTo("SUGGESTED");
         assertThat(before.jsonPath().getList("lines[0].resourceCandidates.resourceId",Long.class)).contains(data.resource.getId());
+        data.assertUnchanged();
+        String alias = data.marker + "-A";
         var saved=apiExecutor.execute(ApiEndpointDefinition.RESOURCE_RECONCILIATION_CREATE,UserRole.ADMIN,
-                data.mapping(data.marker+"-A",data.sibling.getId()));
+                data.mapping(alias,data.sibling.getId()));
         assertThat(saved.statusCode()).isBetween(200,299);
+        var mappings = readMappings(data.sibling.getId());
+        assertThat(mappings).hasSize(1);
+        org.assertj.core.api.SoftAssertions.assertSoftly(softly ->
+                assertMapping(mappings, alias, data.sibling.getId(), List.of(saved), softly));
+        var mappedBaseline = data.snapshotWithAccountingMappings(Map.of(data.sibling.getId(), mappings));
         var after=apiExecutor.executeInvoiceParse(data.recipient.getId(),UserRole.ADMIN,bytes,"invoice.xlsx");
         assertThat(after.statusCode()).isEqualTo(200);
         assertThat(after.jsonPath().getString("lines[0].status")).isEqualTo("MATCHED");
         assertThat(after.jsonPath().getLong("lines[0].resourceId")).isEqualTo(data.sibling.getId());
-        data.assertUnchanged();
+        data.assertUnchanged(mappedBaseline);
     }
 
     @Test @TestCaseId("TC-REL-IP-API-009")
@@ -161,7 +168,8 @@ public class InvoiceImportApiTest extends BaseFunctionalTest {
         softly.assertThat(primary.stream().filter(r -> same.equals(r.get("externalId"))).toList()).isEqualTo(saved);
         assertMapping(primary,shared,data.resource.getId(),List.of(compatible.get(0)),softly);
         assertMapping(sibling,shared,data.sibling.getId(),List.of(compatible.get(1)),softly);
-        data.assertUnchanged();
+        softly.check(() -> data.snapshotWithAccountingMappings(
+                Map.of(data.resource.getId(), primary, data.sibling.getId(), sibling)));
         softly.assertAll();
     }
 

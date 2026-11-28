@@ -704,12 +704,12 @@ public class OrderListPage extends BasePage {
                 .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(CANCEL_ORDER_BUTTON))
                 .first()
                 .click();
-        Locator confirmation = confirmActionModal();
+        Locator confirmation = page.getByTestId("order-close-dialog");
         confirmation.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
-        Locator confirmButton = confirmation
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(CONFIRM_BUTTON));
+        confirmation.getByTestId("order-close-comment").fill("Скасування тестового замовлення");
+        Locator confirmButton = confirmation.getByTestId("order-close-confirm");
         Response response = page.waitForResponse(
                 r -> r.url().contains("/orders/")
                         && r.url().contains("/cancel")

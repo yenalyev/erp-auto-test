@@ -22,6 +22,7 @@ public class EquipmentCommentFixture extends BaseFixture {
     private final List<Long> locationIds = new ArrayList<>(), receipts = new ArrayList<>();
     private final List<Long> itemIds = new ArrayList<>(), sends = new ArrayList<>();
     private final Set<Long> moved = new HashSet<>();
+    private final Set<Long> sendsGeneratingInvoice = new HashSet<>();
     public final String marker = "eqcomment-" + UUID.randomUUID().toString().substring(0, 8);
     public Long source, target, supplier, category, employee;
     public String supplierName, targetName, employeeName;
@@ -126,18 +127,31 @@ public class EquipmentCommentFixture extends BaseFixture {
                 .fromStorageId(source).toStorageId(target).equipmentIds(List.of(id))
                 .date(LocalDate.now(java.time.ZoneId.of("Europe/Kyiv"))).description(comment).build());
         validateSuccess(response, "Send owned equipment");
-        Long send = response.as(RelocationResponse.class).getId(); trackSend(send, id); return send;
+        var send = response.as(RelocationResponse.class);
+        trackSend(send.getId(), id);
+        if (Boolean.TRUE.equals(send.getCanGenerateInvoice())) {
+            sendsGeneratingInvoice.add(send.getId());
+        }
+        return send.getId();
     }
 
     public void trackSend(Long send, Long item) { if (!sends.contains(send)) sends.add(send); moved.add(item); }
 
+    @Step("Дочекатися актуальної накладної і версії власного передавання {send}")
+    public RelocationResponse readSendReadyForReceipt(Long send) {
+        return equipment.readEquipmentSendForUpdate(UserRole.ADMIN, source, send,
+                sendsGeneratingInvoice.contains(send));
+    }
+
     public void resolve(Long send, String comment) {
-        var journal = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RELOCATION_GET_PAGE,
-                UserRole.ADMIN, Map.of("senderIds", source, "size", 100));
-        validateSuccess(journal, "Read receive snapshot");
-        var snapshot = journal.as(PagedRelocationResponse.class).getContent().stream()
-                .filter(r -> r.getId().equals(send)).findFirst().orElseThrow();
-        Response response = apiExecutor.executeRelocationResolve(send, target,
+        resolve(readSendReadyForReceipt(send), comment);
+    }
+
+    private void resolve(RelocationResponse snapshot, String comment) {
+        assertThat(snapshot.getState()).as("Equipment send %s is pending receipt", snapshot.getId())
+                .isEqualTo(RelocationState.CREATED);
+        assertThat(snapshot.getVersion()).as("Current version of equipment send %s", snapshot.getId()).isNotNull();
+        Response response = apiExecutor.executeRelocationResolve(snapshot.getId(), target,
                 RelocationUpdateRequest.builder().state(RelocationState.FINISHED)
                         .resolutionComment(comment == null || comment.isBlank() ? null : comment)
                         .version(snapshot.getVersion())
@@ -163,10 +177,8 @@ public class EquipmentCommentFixture extends BaseFixture {
         });
         for (Long send : sends) attempt(errors, () -> {
             // FINISHED is safe to leave as history; only settle an outstanding CREATED send.
-            var page = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RELOCATION_GET_PAGE,
-                    UserRole.ADMIN, Map.of("senderIds", source, "size", 100)).as(PagedRelocationResponse.class);
-            var record = page.getContent().stream().filter(r -> r.getId().equals(send)).findFirst().orElseThrow();
-            if (record.getState() == RelocationState.CREATED) resolve(send, marker + " cleanup");
+            var record = equipment.readEquipmentSend(UserRole.ADMIN, source, send);
+            if (record.getState() == RelocationState.CREATED) resolve(record, marker + " cleanup");
         });
         for (Long id : itemIds) attempt(errors, () -> {
             if (item(id).getStatus() == EquipmentStatus.ASSIGNED) validateSuccess(returnItem(id, marker + " cleanup"), "Return cleanup");

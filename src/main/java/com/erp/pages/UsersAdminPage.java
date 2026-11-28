@@ -420,7 +420,14 @@ public class UsersAdminPage extends BasePage {
 
     public UsersAdminPage openAccessTab() {
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Доступ").setExact(true)).click();
-        waitForLoadingFinished();
+        Locator accessPanel = page.getByRole(AriaRole.TABPANEL,
+                new Page.GetByRoleOptions().setName("Доступ").setExact(true));
+        Locator grants = accessPanel.locator("thead th").filter(
+                new Locator.FilterOptions().setHasText(Pattern.compile("^\\s*Роль / право\\s*$")));
+        Locator empty = accessPanel.getByText("Призначень немає", new Locator.GetByTextOptions().setExact(true));
+        grants.or(empty).waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.VISIBLE)
+                .setTimeout(uiTimeoutMs()));
         return this;
     }
 

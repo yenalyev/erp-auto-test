@@ -25,6 +25,7 @@ public class LogisticsAccessUiTest extends BaseUITest {
     @Description("Створений логіст бачить меню логістики й обидві вкладки журналу для перегляду.")
     public void logistOpensLogistics() {
         login(UserRole.LOGIST);
+        page.setViewportSize(2048, 1080);
         LogisticsPage journal = new LogisticsPage(page).open();
         assertThat(new AppSidebarPage(page).waitForSidebarLoaded().isNavItemVisible("Логістика"))
                 .isTrue();
@@ -37,6 +38,7 @@ public class LogisticsAccessUiTest extends BaseUITest {
     @Description("ADMIN sees the logistics menu and the same global read-only journal")
     public void adminOpensLogistics() {
         login(UserRole.ADMIN);
+        page.setViewportSize(2048, 1080);
         LogisticsPage journal = new LogisticsPage(page).open();
         assertThat(new AppSidebarPage(page).waitForSidebarLoaded().isNavItemVisible("Логістика"))
                 .isTrue();

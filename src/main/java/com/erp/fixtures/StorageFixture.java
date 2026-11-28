@@ -15,6 +15,7 @@ import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.config.RuntimeTestData;
+import com.erp.utils.helpers.PollUtils;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.Step;
@@ -22,6 +23,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -35,6 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class StorageFixture extends BaseFixture {
 
     private final Set<Long> storagesToCleanup = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final Set<Long> storagesToRetry = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /**
      * Matches tk {@code StorageController} {@code ALL_DATA_PAGE_SIZE} so /names is not truncated.
@@ -162,24 +165,39 @@ public class StorageFixture extends BaseFixture {
     public void untrackForCleanup(Long storageId) {
         if (storageId != null) {
             storagesToCleanup.remove(storageId);
+            storagesToRetry.remove(storageId);
         }
     }
 
     public void clearTrackedStorages() {
         storagesToCleanup.clear();
+        storagesToRetry.clear();
     }
 
-    @Step("FIXTURE: деактивувати тестові локації після тесту")
+    @Step("FIXTURE: деактивувати локації поточного тесту")
+    void deactivateNewTrackedStorages(UserRole role) {
+        deactivateTrackedStorages(role, false);
+    }
+
+    @Step("FIXTURE: деактивувати тестові локації та повторити відкладене очищення")
     public void deactivateTrackedStorages(UserRole role) {
-        if (storagesToCleanup.isEmpty()) {
-            return;
+        deactivateTrackedStorages(role, true);
+    }
+
+    private void deactivateTrackedStorages(UserRole role, boolean retryDeferred) {
+        Set<Long> candidates = new LinkedHashSet<>(storagesToCleanup);
+        if (retryDeferred) {
+            candidates.addAll(storagesToRetry);
         }
         // Registry ordering handles child locations before the parents created for them.
-        for (Long storageId : apiExecutor.getArtifactRegistry().pendingIds(TestArtifactRegistry.Kind.STORAGE)
-                .stream().filter(storagesToCleanup::contains).toList()) {
+        for (Long storageId : apiExecutor.getArtifactRegistry().pendingIds(TestArtifactRegistry.Kind.STORAGE, candidates)) {
             if (archiveStorage(role, storageId)) {
                 untrackForCleanup(storageId);
             } else {
+                if (!retryDeferred) {
+                    storagesToRetry.add(storageId);
+                    storagesToCleanup.remove(storageId);
+                }
                 log.warn("Cleanup: failed to archive test storage id={}; retained for retry", storageId);
             }
         }
@@ -370,6 +388,28 @@ public class StorageFixture extends BaseFixture {
     public Response deactivate(UserRole role, Long storageId) {
         return apiExecutor.execute(
                 ApiEndpointDefinition.STORAGE_DELETE_DEACTIVATE, role, null, String.valueOf(storageId));
+    }
+
+    /** Archive this fixture's empty location after its tracked children have been archived. */
+    public void archiveOwnedEmptyStorage(StorageResponse storage, Collection<StorageResponse> owned) {
+        Long id = storage.getId();
+        var registry = apiExecutor.getArtifactRegistry();
+        assertThat(registry.owns(TestArtifactRegistry.Kind.STORAGE, id))
+                .as("Storage %s belongs to this run", id).isTrue();
+        var children = owned.stream().filter(child -> child.getParent() != null && id.equals(child.getParent().getId()))
+                .toList();
+        for (var child : children) {
+            assertThat(getById(UserRole.ADMIN, child.getId()).getActive())
+                    .as("Child %s must be archived before its parent %s", child.getId(), id).isFalse();
+        }
+        Response response = children.isEmpty() ? deactivate(UserRole.ADMIN, id) : PollUtils.waitUntil(
+                () -> deactivate(UserRole.ADMIN, id), candidate -> candidate.statusCode() != 400
+                        || !candidate.asString().contains("існують активні дочірні локації"),
+                5_000, "Storage hierarchy to reflect archived children of " + id);
+        assertThat(response.statusCode()).as("Archive storage %s: %s", id, response.asString()).isIn(200, 204);
+        assertThat(getById(UserRole.ADMIN, id).getActive()).as("Archived storage %s", id).isFalse();
+        registry.cleaned(TestArtifactRegistry.Kind.STORAGE, id);
+        untrackForCleanup(id);
     }
 
     /** Archive a location created by this suite, clearing only its own stock if required. */

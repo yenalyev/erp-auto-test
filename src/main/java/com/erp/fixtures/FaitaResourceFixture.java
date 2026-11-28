@@ -8,7 +8,9 @@ import com.erp.models.request.SaveImplicitResourcesRequest;
 import com.erp.models.response.FaitaResourceResponse;
 import com.erp.models.response.ResourceReconciliationResponse;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ApiResponseHelper;
+import com.erp.utils.helpers.IntegrationPrerequisites;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
@@ -37,8 +39,12 @@ public class FaitaResourceFixture extends BaseFixture {
 
     @Step("API: probe GET /integrations/faita/resources")
     public boolean probeAvailable() {
-        return com.erp.utils.helpers.IntegrationPrerequisites.probe(
-                com.erp.utils.config.ConfigProvider.getConfig().faitaIntegrationEnabled(), "FAITA",
+        boolean localWorker = ConfigProvider.isIsolatedLocalWorker();
+        if ("local-parallel".equals(System.getProperty("env")) && !localWorker) {
+            throw new IllegalStateException("Local FAITA resource fixtures require an isolated local worker");
+        }
+        return IntegrationPrerequisites.probe(
+                localWorker || ConfigProvider.getConfig().faitaIntegrationEnabled(), "ERP FAITA resources",
                 () -> apiExecutor.execute(ApiEndpointDefinition.FAITA_RESOURCES_GET, UserRole.ADMIN));
     }
 

@@ -98,7 +98,7 @@ public class DefectTest extends BaseFunctionalTest {
         }
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     @Step("Поповнити запаси перед тестом (ізоляція)")
     public void ensureStockBeforeTest() {
         fixture.getProductionFixture().ensureInputStockAtLeast(storageId, input1, input2, 500.0);

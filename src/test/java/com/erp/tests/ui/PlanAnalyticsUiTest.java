@@ -3,6 +3,7 @@ package com.erp.tests.ui;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.GlobalPlanFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.models.response.ResourceResponse;
 import com.erp.pages.AppSidebarPage;
@@ -15,6 +16,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.Route;
 import com.microsoft.playwright.Response;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -26,6 +28,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URLDecoder;
@@ -162,30 +165,53 @@ public class PlanAnalyticsUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             REQ-PLAN-ANL / AC-04.
-            Створення глобального плану, крок «Заплановано»: після вибору виробу
-            під рядком видно всі п'ять показників «Для плану», значення збігаються
+            Створити власну виробничу локацію, виріб і активну техкарту та знайти вільний місяць.
+            У майстрі глобального плану на кроці «Заплановано» вибрати цей виріб.
+            Під рядком видно всі п'ять показників «Для плану», значення збігаються
             з реальною відповіддю rows для місяця, 3 місяців, півроку й року.
             Нульові значення показуються як тире.
             План не зберігається.
             """)
-    public void creatingPlanShowsInsightsForSelectedProduct() {
-        GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openCreate();
-        assertThat(wizard.isWizardHeadingVisible()).as("Візард глобального плану").isTrue();
-        wizard.attachScreenshot("TC-PLAN-ANL-UI-002 — create form");
+    public void creatingPlanShowsInsightsForSelectedProduct() throws JsonProcessingException {
+        YearMonth planPeriod = new GlobalPlanFixture(testContext, apiExecutor).nextUniquePeriod();
+        try (var scenario = new PlanWizardProductFixture(testContext, apiExecutor, "plan-insights")) {
+            ResourceResponse product = scenario.createProduct();
+            GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page);
+            Response options = page.waitForResponse(
+                    response -> URI.create(response.url()).getPath().endsWith("/technological-maps/output-resources")
+                            && response.request().method().equals("GET"),
+                    wizard::openCreate);
+            assertThat(wizard.isWizardHeadingVisible()).as("Візард глобального плану").isTrue();
+            wizard.attachScreenshot("TC-PLAN-ANL-UI-002 — create form");
+            if (options.status() != 200) {
+                Allure.addAttachment("Wizard output-resources failure", options.text());
+            }
+            assertThat(options.status()).as("GET technological-maps/output-resources (URL %s bytes)",
+                    options.url().getBytes(StandardCharsets.UTF_8).length).isEqualTo(200);
+            Set<Long> optionIds = new HashSet<>();
+            JSON.readTree(options.text()).forEach(row -> optionIds.add(row.path("id").asLong()));
+            assertThat(optionIds.contains(product.getId()))
+                    .as("Wizard offers the output of the owned production map, resource ID %s", product.getId())
+                    .isTrue();
 
-        Response monthRows = page.waitForResponse(
-                response -> response.url().contains("/api/v1/analytics/plan/rows")
-                        && response.request().method().equals("GET"),
-                wizard::selectFirstPlannableProduct);
-        wizard.attachScreenshot("TC-PLAN-ANL-UI-002 — product selected");
-        assertThat(wizard.isInsightsPeriodVisible()).isTrue();
-        assertWizardMatchesRows(wizard, monthRows);
-        for (String period : List.of("3 місяці", "Півроку", "Рік")) {
-            Response rows = page.waitForResponse(
+            int browserYear = new PlanAnalyticsPage(page).browserToday().getYear();
+            assertThat(planPeriod.getYear()).as("Free period %s must be selectable in the wizard", planPeriod)
+                    .isBetween(browserYear, browserYear + 1);
+            wizard.selectPeriod(planPeriod.getMonthValue(), planPeriod.getYear());
+            Response monthRows = page.waitForResponse(
                     response -> response.url().contains("/api/v1/analytics/plan/rows")
                             && response.request().method().equals("GET"),
-                    () -> wizard.selectInsightsPeriod(period));
-            assertWizardMatchesRows(wizard, rows);
+                    () -> wizard.fillOutputProduct(product.getName(), "1"));
+            wizard.attachScreenshot("TC-PLAN-ANL-UI-002 — product selected");
+            assertThat(wizard.isInsightsPeriodVisible()).isTrue();
+            assertWizardMatchesRows(wizard, monthRows, product.getId());
+            for (String period : List.of("3 місяці", "Півроку", "Рік")) {
+                Response rows = page.waitForResponse(
+                        response -> response.url().contains("/api/v1/analytics/plan/rows")
+                                && response.request().method().equals("GET"),
+                        () -> wizard.selectInsightsPeriod(period));
+                assertWizardMatchesRows(wizard, rows, product.getId());
+            }
         }
     }
 
@@ -521,11 +547,10 @@ public class PlanAnalyticsUiTest extends BaseUITest {
         return name == null ? "" : name.trim();
     }
 
-    private void assertWizardMatchesRows(GlobalPlanWizardPage wizard, Response response) {
+    private void assertWizardMatchesRows(GlobalPlanWizardPage wizard, Response response, long productId) {
         assertThat(response.status()).as("GET plan/rows").isEqualTo(200);
         Set<Long> ids = selectedResourceIds(response.url());
-        assertThat(ids).as("Фільтр rows містить один обраний виріб").hasSize(1);
-        long id = ids.iterator().next();
+        assertThat(ids).as("Фільтр rows містить власний обраний виріб").containsExactly(productId);
         JsonNode body;
         try {
             body = JSON.readTree(response.text());
@@ -534,7 +559,7 @@ public class PlanAnalyticsUiTest extends BaseUITest {
         }
         JsonNode row = null;
         for (JsonNode candidate : body.path("content")) {
-            if (candidate.path("resourceId").asLong() == id) {
+            if (candidate.path("resourceId").asLong() == productId) {
                 row = candidate;
                 break;
             }

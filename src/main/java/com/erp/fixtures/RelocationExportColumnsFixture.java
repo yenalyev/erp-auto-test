@@ -1,12 +1,13 @@
 package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
-import com.erp.data.factories.relocation.RelocationDataFactory;
-import com.erp.data.factories.relocation.RelocationStockSeeder;
+import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.*;
 import com.erp.models.query.RelocationJournalQuery;
 import com.erp.models.request.RelocationItemBatchRequest;
+import com.erp.models.request.ResourceBatchSelectionRequest;
 import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.response.*;
 import com.erp.test_context.*;
@@ -31,6 +32,7 @@ public class RelocationExportColumnsFixture {
     private final StorageRegionFixture regions;
     private final ApiExecutor executor;
     private final List<StorageResponse> locations = new ArrayList<>();
+    private final List<Long> batchSelectionLocations = new ArrayList<>();
     private final List<RelocationResponse> created = new ArrayList<>();
     private final List<ResourceResponse> products = new ArrayList<>();
     private final List<Transfer> transfers = new ArrayList<>();
@@ -42,13 +44,11 @@ public class RelocationExportColumnsFixture {
         relocations = new RelocationFixture(context, executor);
         inventory = new InventoryFixture(context, executor);
         regions = new StorageRegionFixture(context, executor);
-        context.set(ContextKey.RELOCATION_SUPPLIER_ID,
-                RelocationStockSeeder.resolveSupplierStorageId());
     }
 
     public void arrangeKinds(long parent) {
         initProducts();
-        var sender = location(parent, StorageKind.LOCATION);
+        var sender = sender(parent);
         var recipients = new ArrayList<StorageResponse>();
         for (var kind : StorageKind.values()) {
             var recipient = location(parent, kind);
@@ -73,7 +73,7 @@ public class RelocationExportColumnsFixture {
             var senderParent = parents.get((i + 1) % parents.size());
             var ownedSenderParent = location(senderParent.getValue(), StorageKind.LOCATION);
             var ownedRecipientParent = location(recipientParent.getValue(), StorageKind.LOCATION);
-            var sender = location(ownedSenderParent.getId(), StorageKind.LOCATION);
+            var sender = sender(ownedSenderParent.getId());
             for (var kind : StorageKind.values()) {
                 send(sender, location(ownedRecipientParent.getId(), kind),
                         senderParent.getKey(), recipientParent.getKey());
@@ -97,22 +97,58 @@ public class RelocationExportColumnsFixture {
         return storage;
     }
 
-    private void send(StorageResponse sender, StorageResponse recipient, String senderGroup, String recipientGroup) {
-        List<ResourceUsageRequest> items = new ArrayList<>();
-        for (int i = 0; i < products.size(); i++) {
-            var product = products.get(i);
-            List<RelocationItemBatchRequest> batches = new ArrayList<>();
-            for (double amount : i == 0 ? new double[]{1.25, 2.5} : new double[]{4.75}) {
-                String batch = "rel-col-" + UUID.randomUUID();
-                created.add(relocations.createExternalReceive(UserRole.ADMIN, sender.getId(), product.getId(), amount, batch));
-                var uuid = ProductionStockAssertions.requireBatchUuid(executor, sender.getId(), UserRole.ADMIN,
-                        product.getId(), batch, false);
-                batches.add(RelocationItemBatchRequest.builder().batchUuid(uuid).batchNumber(batch)
-                        .amount(BigDecimal.valueOf(amount)).isProduced(false).build());
-            }
-            items.add(ResourceUsageRequest.builder().resourceId(product.getId())
-                    .amount(new BigDecimal(i == 0 ? "3.75" : "4.75")).batches(batches).build());
+    private StorageResponse sender(long parent) {
+        var storage = storages.createProductionStorage(parent, "rel-columns-sender-");
+        locations.add(storage);
+        batchSelectionLocations.add(storage.getId());
+        for (var product : products) setBatchSelection(storage.getId(), product.getId(), true);
+        return storage;
+    }
+
+    private void setBatchSelection(Long storageId, Long resourceId, boolean enabled) {
+        var response = executor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT, UserRole.ADMIN,
+                new ResourceBatchSelectionRequest(enabled), storageId, resourceId);
+        assertThat(response.statusCode()).as("Batch selection for %s at %s: %s",
+                resourceId, storageId, response.asString()).isBetween(200, 299);
+    }
+
+    private void countIntoNewBatches(Long storageId, Map<Long, Double> amounts) {
+        inventory.openSession(storageId);
+        try {
+            var request = InventoryDataFactory.mergeWithExisting(inventory.listItems(storageId, UserRole.ADMIN), amounts)
+                    .toBuilder().newBatchResourceIds(List.copyOf(amounts.keySet())).build();
+            inventory.conductInventory(storageId, UserRole.ADMIN, request);
+        } finally {
+            inventory.closeSession(storageId);
         }
+    }
+
+    private ResourceUsageRequest cargo(Long storageId, ResourceResponse resource, List<Double> expectedAmounts) {
+        var batches = ProductionStockAssertions.queryBatches(executor, storageId, UserRole.ADMIN,
+                        resource.getId(), false, null).stream()
+                .filter(batch -> batch.getAmount() > 0).toList();
+        assertThat(batches).extracting(StorageItemBatchResponse::getAmount)
+                .containsExactlyInAnyOrderElementsOf(expectedAmounts);
+        assertThat(batches).extracting(StorageItemBatchResponse::getBatchUuid)
+                .doesNotContainNull().doesNotHaveDuplicates();
+        assertThat(batches).extracting(StorageItemBatchResponse::getBatchNumber)
+                .doesNotHaveDuplicates().allSatisfy(name ->
+                        assertThat(name).matches("\\d{2}\\.\\d{2}\\.\\d{4}-" + resource.getId() + "-\\d+"));
+        var selected = batches.stream().map(batch -> RelocationItemBatchRequest.builder()
+                .batchUuid(batch.getBatchUuid()).batchNumber(batch.getBatchNumber())
+                .amount(BigDecimal.valueOf(batch.getAmount())).isProduced(false).build()).toList();
+        return ResourceUsageRequest.builder().resourceId(resource.getId()).batches(selected)
+                .amount(selected.stream().map(RelocationItemBatchRequest::getAmount)
+                        .reduce(BigDecimal.ZERO, BigDecimal::add)).build();
+    }
+
+    private void send(StorageResponse sender, StorageResponse recipient, String senderGroup, String recipientGroup) {
+        var first = products.getFirst();
+        var second = products.getLast();
+        countIntoNewBatches(sender.getId(), Map.of(first.getId(), 1.25, second.getId(), 4.75));
+        countIntoNewBatches(sender.getId(), Map.of(first.getId(), 3.75));
+        var items = List.of(cargo(sender.getId(), first, List.of(1.25, 2.5)),
+                cargo(sender.getId(), second, List.of(4.75)));
         var sent = relocations.createSendMultiItem(UserRole.ADMIN, sender.getId(), recipient.getId(), items,
                 "rel-columns-" + UUID.randomUUID());
         created.add(sent);
@@ -164,10 +200,21 @@ public class RelocationExportColumnsFixture {
 
     public void cleanup() {
         List<Throwable> errors = new ArrayList<>();
-        // Finished history is immutable on dev. Clear owned stock and archive its entities;
-        // do not attempt to reverse deliveries and then delete seed receipts still in use.
+        // Finished history stays in ERP. Restore batch selection and remove the owned inventory.
         Allure.addAttachment("Retained completed relocation history",
                 created.stream().map(RelocationResponse::getId).toList().toString());
+        for (var storageId : batchSelectionLocations) {
+            for (var product : products) {
+                try { setBatchSelection(storageId, product.getId(), false); }
+                catch (RuntimeException | AssertionError error) { errors.add(error); }
+            }
+            try {
+                var response = executor.execute(ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_GET, UserRole.ADMIN,
+                        (Object) null, storageId);
+                assertThat(response.statusCode()).isEqualTo(200);
+                assertThat(response.jsonPath().getList("$", Long.class)).isEmpty();
+            } catch (RuntimeException | AssertionError error) { errors.add(error); }
+        }
         for (var location : locations) for (var product : products) {
             try { inventory.removeResourceFromStorage(location.getId(), product.getId(), UserRole.ADMIN); }
             catch (Throwable error) { errors.add(error); }

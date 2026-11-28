@@ -145,6 +145,10 @@ public class BattalionInternalRequestUiTest extends BaseUITest {
     public void requestOnlyPermissionsOpenRequestsTab() {
         f.requesterUiAccess(false);
         try {
+            var outgoing = f.list(REQUESTER, f.requester.getId(), "OUTGOING");
+            assertThat(outgoing.statusCode())
+                    .as("Request-only actor can list outgoing requests at the created location %s", f.requester.getId())
+                    .isEqualTo(200);
             var view = as(f.requesterActor, f.requester.getId(), false);
             view.attachScreenshot("TC-BIR-UI-005 — доступ лише за правами запитів");
             assertThat(page.getByTestId("location-request-create")).isVisible();

@@ -32,7 +32,7 @@ public class InventoryExcelExportUiTest extends BaseUITest {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void unchanged() { if (data != null && data.owner != null) data.assertUnchanged(); }
+    public void unchanged() { if (data != null && data.isReady()) data.assertUnchanged(); }
 
     @AfterClass(alwaysRun = true)
     public void cleanup() { if (data != null) data.cleanup(); }
@@ -92,7 +92,7 @@ public class InventoryExcelExportUiTest extends BaseUITest {
     private void download(UnitManagementPage stock, List<Stock> expected, String search) throws IOException {
         var captured = page.waitForRequest(r -> r.url().contains("/export-analytics/inventory"), () -> {
             var download = stock.clickExportToExcelAndDownload();
-            assertThat(download.suggestedFilename()).endsWith(".xlsx");
+            UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
             UiDownloadAssertions.assertNonEmptyXlsx(download.path(), download.sizeBytes(), "Inventory export");
             try {
                 byte[] bytes = Files.readAllBytes(download.path());

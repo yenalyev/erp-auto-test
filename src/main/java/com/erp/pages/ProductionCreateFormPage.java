@@ -41,6 +41,11 @@ public class ProductionCreateFormPage extends BasePage {
         return waitForLoaded();
     }
 
+    public ProductionCreateFormPage openForStorage(long storageId) {
+        navigateTo(ConfigProvider.getBaseUrl() + PATH + "?storageId=" + storageId, "Запис про виготовлення");
+        return waitForLoaded();
+    }
+
     public ProductionCreateFormPage waitForLoaded() {
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
         page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(PAGE_HEADING))
@@ -53,9 +58,9 @@ public class ProductionCreateFormPage extends BasePage {
         page.waitForCondition(() -> !page.getByText("Завантаження змін...").isVisible(),
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
 
-        Locator shiftTrigger = page.locator("form [data-slot='select-trigger']").first();
+        Locator shiftTrigger = shiftTrigger();
         shiftTrigger.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        Locator selectedValue = shiftTrigger.locator("[data-slot='select-value']");
+        Locator selectedValue = selectedShift();
         String value = selectedValue.innerText().trim();
         if (value.isEmpty() || value.equals("Оберіть зміну")) {
             shiftTrigger.click();
@@ -66,6 +71,14 @@ public class ProductionCreateFormPage extends BasePage {
                     new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         }
         return this;
+    }
+
+    public Locator selectedShift() {
+        return shiftTrigger().locator("[data-slot='select-value']");
+    }
+
+    private Locator shiftTrigger() {
+        return page.locator("form [data-slot='select-trigger']").first();
     }
 
     public ProductionCreateFormPage selectProduct(String productName) {

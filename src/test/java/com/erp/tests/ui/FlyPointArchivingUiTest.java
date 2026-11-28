@@ -17,6 +17,7 @@ import com.erp.pages.FlyPointClosePage;
 import com.erp.pages.FlyPointIncidentPage;
 import com.erp.pages.FlyPointsPage;
 import com.erp.pages.RelocationCreateOutputFlyPointPage;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -109,7 +110,7 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         FlyPointClosePage close = new FlyPointClosePage(page).waitForReady();
         assertThat(close.content())
                 .contains("Архівувати точку вильоту", point.getName());
-        close.confirmArchive();
+        close.confirmArchive(point.getId());
 
         assertThat(storages.getById(UserRole.ADMIN, point.getId()).getActive()).isFalse();
         list.waitForLoaded();
@@ -133,7 +134,7 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         assertThat(list.hasArchiveActionOnPointCard(point.getId()))
                 .as("Комірник має бачити кнопку архівації всередині картки без додаткових грантів")
                 .isTrue();
-        list.clickArchiveOnPointCard(point.getId()).confirmArchive();
+        list.clickArchiveOnPointCard(point.getId()).confirmArchive(point.getId());
         assertThat(storages.getById(UserRole.ADMIN, point.getId()).getActive()).isFalse();
     }
 
@@ -181,7 +182,7 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         waitForNoActiveCrews(source.getId());
         close.doneWithCrews();
         assertThat(close.hasAction("fly-point-close-confirm-archive")).isTrue();
-        close.confirmArchive();
+        close.confirmArchive(source.getId());
         assertThat(storages.getById(UserRole.ADMIN, source.getId()).getActive()).isFalse();
     }
 
@@ -228,7 +229,7 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         assertThat(inventory.getResourceStock(source.getId(), resource.getId(), UserRole.ADMIN))
                 .isZero();
         assertThat(page.url()).endsWith("/fly-points/close/" + source.getId());
-        close.waitForArchiveConfirmation().confirmArchive();
+        close.waitForArchiveConfirmation().confirmArchive(source.getId());
         assertThat(storages.getById(UserRole.ADMIN, source.getId()).getActive()).isFalse();
     }
 
@@ -253,7 +254,7 @@ public class FlyPointArchivingUiTest extends BaseUITest {
         assertThat(inventory.getResourceStock(point.getId(), resource.getId(), UserRole.ADMIN))
                 .isZero();
         assertThat(page.url()).endsWith("/fly-points/close/" + point.getId());
-        close.waitForArchiveConfirmation().confirmArchive();
+        close.waitForArchiveConfirmation().confirmArchive(point.getId());
         assertThat(storages.getById(UserRole.ADMIN, point.getId()).getActive()).isFalse();
     }
 
@@ -335,18 +336,22 @@ public class FlyPointArchivingUiTest extends BaseUITest {
     public void concurrentCrewCreationPreventsFinalArchive() {
         StorageResponse point = point("concurrent-");
         loginAdmin();
-        FlyPointClosePage close = new FlyPointClosePage(page).open(point.getId());
-        assertThat(close.hasAction("fly-point-close-confirm-archive")).isTrue();
+        FlyPointClosePage close = new FlyPointClosePage(page).open(point.getId()).openArchiveDialog();
 
-        storages.createCrewStorage(point.getId(), "concurrent-crew-");
-        com.microsoft.playwright.Response deletion = page.waitForResponse(
-                response -> response.url().contains("/api/v1/storages/" + point.getId())
-                        && "DELETE".equals(response.request().method()),
-                () -> page.getByTestId("fly-point-close-confirm-archive").click());
-
+        StorageResponse crew = storages.createCrewStorage(point.getId(), "concurrent-crew-");
+        com.microsoft.playwright.Response deletion = close.submitArchiveDialogRaw(point.getId());
+        String activeChildError = "існують активні дочірні локації";
         assertThat(deletion.status()).as("Сервер повторно перевіряє блокери")
-                .isBetween(400, 499);
-        assertThat(storages.getById(UserRole.ADMIN, point.getId()).getActive()).isTrue();
+                .isEqualTo(400);
+        assertThat(deletion.text()).contains(activeChildError);
+        PlaywrightAssertions.assertThat(close.archiveDialog().getByText(activeChildError)).isVisible();
+
+        StorageResponse pointAfter = storages.getById(UserRole.ADMIN, point.getId());
+        assertThat(pointAfter.getActive()).isTrue();
+        assertThat(pointAfter.getParent().getId()).isEqualTo(battalion.getId());
+        StorageResponse crewAfter = storages.getById(UserRole.ADMIN, crew.getId());
+        assertThat(crewAfter.getActive()).isTrue();
+        assertThat(crewAfter.getParent().getId()).isEqualTo(point.getId());
     }
 
     private StorageResponse point(String prefix) {

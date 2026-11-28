@@ -7,6 +7,7 @@ import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.assertions.RelocationEquipmentExportAssertions;
+import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.*;
 import org.testng.annotations.*;
 
@@ -92,6 +93,16 @@ public class RelocationFiltersApiTest extends BaseFunctionalTest {
     public void shippingDateBoundsAreInclusive(String tab) {
         Map<String, Object> query = data.query(tab);
         query.put("productIds", List.of(data.first.getId()));
+        if (!data.expectedIds(tab).isEmpty()) {
+            Map<String, Object> restoredScope = new LinkedHashMap<>(query);
+            restoredScope.remove("startDate");
+            restoredScope.remove("endDate");
+            PollUtils.waitUntil(
+                    () -> data.rows(restoredScope).stream().map(RelocationResponse::getId).toList(),
+                    ids -> ids.containsAll(data.expectedIds(tab)), 10_000,
+                    "Restore the fixture's journal scope before checking dates: " + tab);
+        }
+        query.put("fromIds", List.of(data.source.getId()));
         assertRows(query, data.expectedIds(tab), List.of(data.first));
         query.put("startDate", data.today.plusDays(1).toString());
         query.put("endDate", data.today.plusDays(1).toString());

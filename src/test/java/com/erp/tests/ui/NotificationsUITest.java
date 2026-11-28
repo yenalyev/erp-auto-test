@@ -5,17 +5,22 @@ import com.erp.data.factories.notification.NotificationDataFactory;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.NotificationFixture;
 import com.erp.fixtures.TestArtifactCleanup;
+import com.erp.fixtures.UserFixture;
+import com.erp.models.response.NotificationRecipientResponse;
+import com.erp.models.response.UserModelResponse;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.NotificationsPage;
 import com.erp.pages.ProductionPage;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Response;
 import io.qameta.allure.*;
+import io.restassured.path.json.JsonPath;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.util.Map;
+import java.net.URI;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -25,14 +30,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class NotificationsUITest extends BaseUITest {
 
     private NotificationFixture fixture;
-    private String createdCaption;
+    private UserFixture recipientUsers;
 
     @BeforeClass(alwaysRun = true)
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
         fixture = new NotificationFixture(testContext, apiExecutor);
-        fixture.prepareContext();
+        recipientUsers = new UserFixture(testContext, apiExecutor);
     }
 
     @AfterClass(alwaysRun = true)
@@ -40,7 +45,15 @@ public class NotificationsUITest extends BaseUITest {
         if (TestArtifactCleanup.shouldSkipApiCleanup()) {
             return;
         }
-        fixture.disableTrackedRecipients(UserRole.ADMIN);
+        try {
+            if (fixture != null) {
+                fixture.disableTrackedRecipients(UserRole.ADMIN);
+            }
+        } finally {
+            if (recipientUsers != null) {
+                recipientUsers.deactivateTrackedUsers();
+            }
+        }
     }
 
     @Test(priority = 1)
@@ -60,31 +73,36 @@ public class NotificationsUITest extends BaseUITest {
     @Test(priority = 2)
     @TestCaseId("TC-NOTIF-UI-002")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("ADMIN: створити отримувача через діалог")
+    @Description("ADMIN створює отримувача WhatsApp для створеного користувача і перевіряє його в UI та API.")
     public void createRecipientViaDialog() {
-        createdCaption = NotificationDataFactory.uniqueCaption();
+        UserModelResponse user = recipientUsers.createTestUser("notif-ui-recipient-");
+        String createdCaption = NotificationDataFactory.uniqueCaption();
         String phone = NotificationDataFactory.randomPhone();
 
         prepareAdminSession();
         NotificationsPage notifications = new NotificationsPage(page).open()
                 .openRecipientsTab()
                 .openCreateRecipientDialog()
-                .fillRecipientForm(createdCaption, phone)
-                .saveRecipientDialog();
+                .selectRecipientUser(user.getId(), user.getUsername())
+                .fillRecipientForm(createdCaption, phone);
+        Response saved = notifications.saveRecipientDialog();
+        assertThat(saved.status()).as("POST notification recipient").isBetween(200, 299);
+        int recipientId = JsonPath.from(saved.text()).getInt("id");
+        fixture.trackRecipient(recipientId);
 
-        boolean apiCreated = fixture.getAllRecipients(UserRole.ADMIN).stream()
-                .anyMatch(r -> createdCaption.equals(r.getCaption()));
-        Allure.parameter("apiCreated", apiCreated);
-        assertThat(apiCreated)
-                .as("POST recipient має зʼявитись у GET /notification-recipients")
-                .isTrue();
-        assertThat(notifications.isCaptionVisibleInTable(createdCaption)).isTrue();
-
-        // Track for API cleanup (find by caption)
-        fixture.getAllRecipients(UserRole.ADMIN).stream()
-                .filter(r -> createdCaption.equals(r.getCaption()))
-                .findFirst()
-                .ifPresent(r -> fixture.trackRecipient(r.getId()));
+        JsonPath request = JsonPath.from(saved.request().postData());
+        assertThat(request.getString("userId")).isEqualTo(user.getId());
+        assertThat(request.getString("caption")).isEqualTo(createdCaption);
+        assertThat(request.getString("addressInfo")).isEqualTo(phone);
+        assertThat(request.getString("type")).isEqualTo(NotificationDataFactory.TYPE_WHATSAPP);
+        assertThat(request.getString("state")).isEqualTo(NotificationDataFactory.STATE_ACTIVE);
+        NotificationRecipientResponse created = fixture.getRecipientById(UserRole.ADMIN, recipientId);
+        assertThat(created.getId()).isEqualTo(recipientId);
+        assertThat(created.getUserId()).isEqualTo(user.getId());
+        assertThat(created.getCaption()).isEqualTo(createdCaption);
+        assertThat(created.getType()).isEqualTo(NotificationDataFactory.TYPE_WHATSAPP);
+        assertThat(created.getState()).isEqualTo(NotificationDataFactory.STATE_ACTIVE);
+        notifications.expectRecipientInTable(recipientId, createdCaption);
 
         notifications.attachScreenshot("TC-NOTIF-UI-002 — recipient created");
     }
@@ -111,34 +129,29 @@ public class NotificationsUITest extends BaseUITest {
         NotificationsPage notifications = new NotificationsPage(page).open()
                 .openLogTab();
 
-        assertThat(notifications.isLogTableRendered()).isTrue();
+        notifications.expectLogColumns();
         notifications.attachScreenshot("TC-NOTIF-UI-004 — journal");
     }
 
     @Test(priority = 5)
     @TestCaseId("TC-NOTIF-UI-001")
     @Severity(SeverityLevel.NORMAL)
-    @Description("ADMIN: sidebar «Сповіщення» відкриває /notifications")
+    @Description("ADMIN відкриває /notifications через «Доступ» → «Сповіщення» в бічному меню.")
     public void sidebarNavigatesToNotifications() {
         prepareAdminSession();
         page.navigate(ConfigProvider.getBaseUrl() + "/production");
         new ProductionPage(page).waitForLoaded();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openGroup("Сповіщення");
+        sidebar.openCollapsiblePath(AppSidebarPage.GROUP_ACCESS, NotificationsPage.LIST_PATH);
 
         NotificationsPage notifications = new NotificationsPage(page).waitForLoaded();
-        assertThat(page.url()).contains(NotificationsPage.LIST_PATH);
+        assertThat(URI.create(page.url()).getPath()).isEqualTo(NotificationsPage.LIST_PATH);
         assertThat(notifications.isPageLoaded()).isTrue();
         notifications.attachScreenshot("TC-NOTIF-UI-001 — sidebar");
     }
 
     private void prepareAdminSession() {
         injectAllLocationsView(UserRole.ADMIN);
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.ADMIN.getUsername(), UserRole.ADMIN.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
+        injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
     }
 }

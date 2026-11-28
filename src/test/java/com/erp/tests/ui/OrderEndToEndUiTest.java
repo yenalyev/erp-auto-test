@@ -2,14 +2,15 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
 import com.erp.enums.BusinessRole;
+import com.erp.enums.LocationFeature;
 import com.erp.enums.OrderRelocationTaskState;
 import com.erp.enums.OrderState;
 import com.erp.enums.ProductionOrderState;
 import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
-import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.OrderRelocationTaskFixture;
 import com.erp.fixtures.ProductionOrderFixture;
 import com.erp.fixtures.ResourceFixture;
@@ -47,6 +48,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -69,7 +71,6 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
     private static final UserRole PRODUCTION_WORKER = UserRole.ORDER_PRODUCTION_WORKER;
 
     private UserFixture userFixture;
-    private InventoryFixture inventoryFixture;
     private ResourceFixture resourceFixture;
     private TechnologicalMapFixture technologicalMapFixture;
     private ProductionOrderFixture productionOrderFixture;
@@ -92,7 +93,6 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
     public void setupEndToEndActors() {
         requireOrderUiContext();
         userFixture = new UserFixture(testContext, apiExecutor);
-        inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         technologicalMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
         productionOrderFixture = new ProductionOrderFixture(testContext, apiExecutor);
@@ -272,8 +272,7 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
         ensureProductionScenario();
         double quantity = 2.0;
         seedStock(productionResource.getId(), 0.0, 0.0);
-        relocationFixture.seedExactStock(
-                isolatedGatheringStorage.getId(), resourceId, 20.0, UserRole.ADMIN);
+        seedProductionInput();
         long orderId = createOrderThroughUi(productionResource.getName(), quantity);
 
         OrderListPage adminPage = takeToWorkAndChooseGathering(orderId)
@@ -534,15 +533,19 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
         if (productionResource != null) {
             return;
         }
-        isolatedGatheringStorage = storageFixture.ensureProductionFeature(
-                UserRole.ADMIN, isolatedGatheringStorage.getId());
+        var features = new LinkedHashSet<>(isolatedGatheringStorage.getFeatures());
+        features.add(LocationFeature.PRODUCE);
+        features.add(LocationFeature.TASKS);
+        var update = StorageDataFactory.updateFromExisting(
+                isolatedGatheringStorage, builder -> builder.features(features));
+        var response = storageFixture.update(UserRole.ADMIN, isolatedGatheringStorage.getId(), update);
+        assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+        isolatedGatheringStorage = response.as(StorageResponse.class);
         productionWorker = createActor(
                 BusinessRole.BUSINESS_UNIT_OWNER, PRODUCTION_WORKER, isolatedGatheringStorage);
         productionResource = resourceFixture.createUniqueResource("ord-e2e-production-");
         // A zero inventory record grants the requester dictionary visibility without adding stock.
-        relocationFixture.seedExactStock(requesterStorageId, productionResource.getId(), 1.0, UserRole.ADMIN);
-        inventoryFixture.resetResourceStock(
-                requesterStorageId, productionResource.getId(), 0.0, UserRole.ADMIN);
+        seedSelectableRequesterResource(productionResource.getId());
         productionTechMap = technologicalMapFixture.createTechMapWithRequest(
                 UserRole.ADMIN,
                 TechnologicalMapDataFactory.createProductionMapWithStorages(
@@ -565,8 +568,7 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
     }
 
     private void seedProductionInput() {
-        relocationFixture.seedExactStock(
-                isolatedGatheringStorage.getId(), resourceId, 20.0, UserRole.ADMIN);
+        ensureStockFloor(isolatedGatheringStorage.getId(), resourceId, 20.0);
     }
 
     private long createAndGenerateProductionOrder(long orderId, int quantity) {
@@ -616,9 +618,7 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
     }
 
     private void seedStock(Long testedResourceId, double gatheringAmount, double sourceAmount) {
-        // RelocationFixture.seedExactStock only raises stock to a minimum and
-        // cannot reduce leftovers from a previous method. Inventory gives the
-        // two isolated locations an exact, repeatable baseline.
+        // Pin each owned location to the exact quantities for this scenario.
         inventoryFixture.resetResourceStock(
                 isolatedGatheringStorage.getId(), testedResourceId, gatheringAmount, UserRole.ADMIN);
         inventoryFixture.resetResourceStock(

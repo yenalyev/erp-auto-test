@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
@@ -75,7 +76,7 @@ public class ExportAnalyticsPage extends BasePage {
         org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
         org.assertj.core.api.Assertions.assertThat(java.net.URI.create(response.url()).getQuery()).isNull();
         var download = downloaded.get();
-        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
         io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -109,7 +110,7 @@ public class ExportAnalyticsPage extends BasePage {
         org.assertj.core.api.Assertions.assertThat(query.split("&")).containsExactlyInAnyOrder(
                 "start=" + start, "end=" + end, "include_batches=" + batches);
         var download = downloaded.get();
-        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
         io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -175,7 +176,7 @@ public class ExportAnalyticsPage extends BasePage {
             org.assertj.core.api.Assertions.assertThat(uri.getQuery()).isEqualTo("atDate=" + atDate);
         }
         Download download = downloaded.get();
-        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
         io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

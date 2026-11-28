@@ -76,7 +76,7 @@ public class EquipmentUnitHistoryApiTest extends BaseFunctionalTest {
                 .date(LocalDate.now())
                 .description("Оновлений опис передавання")
                 .build();
-        equipmentFixture.editEquipmentSend(UserRole.ADMIN, transfer.getId(), senderStorageId, edit);
+        equipmentFixture.editLatestEquipmentSend(UserRole.ADMIN, transfer, senderStorageId, edit);
 
         assertThat(sentCount(equipment.getId()))
                 .as("Редагування не створює дубль «Відправлено»")

@@ -71,7 +71,7 @@ public class TechMapGraphUiTest extends BaseUITest {
         graph.assertNodes(data.product, data.middleProduct, data.bottomProduct, data.raw);
         assertThat(graph.edges()).hasCount(3);
         String a = data.product.getId().toString();
-        String b = a + "/" + data.middleProduct.getId();
+        String b = "root/" + data.middleProduct.getId();
         String c = b + "/" + data.bottomProduct.getId();
         graph.assertEdge(b, a); graph.assertEdge(c, b); graph.assertEdge(c + "/" + data.raw.getId(), c);
         graph.close();
@@ -88,14 +88,14 @@ public class TechMapGraphUiTest extends BaseUITest {
         graph.assertNodes(data.bottomProduct, data.raw);
         assertThat(graph.edges()).hasCount(1);
         String c = data.bottomProduct.getId().toString();
-        graph.assertEdge(c + "/" + data.raw.getId(), c);
+        graph.assertEdge("root/" + data.raw.getId(), c);
         graph.close();
         graph.openVersionsGraph(data.sibling);
         graph.attachScreenshot("TC-TM-GRAPH-UI-003 — інша вибрана карта");
         graph.assertNodes(data.otherProduct, data.otherRaw);
         assertThat(graph.edges()).hasCount(1);
         String other = data.otherProduct.getId().toString();
-        graph.assertEdge(other + "/" + data.otherRaw.getId(), other);
+        graph.assertEdge("root/" + data.otherRaw.getId(), other);
         graph.close();
         data.assertUnchanged();
     }
@@ -114,12 +114,12 @@ public class TechMapGraphUiTest extends BaseUITest {
             assertThat(graph.nodes()).hasCount(7);
             assertThat(graph.edges()).hasCount(4);
             String root = data.altProduct.getId().toString();
-            String group = root + "/g" + data.grouped.getGroups().getFirst().getId();
+            String group = "root/g" + data.grouped.getGroups().getFirst().getId();
             String b = group + "/" + data.middleProduct.getId();
             String c = b + "/" + data.bottomProduct.getId();
             assertThat(graph.dialog().locator(".react-flow__node-resource[data-id='" + group + "/"
                     + data.alternative.getId() + "']")).isVisible();
-            graph.assertEdge(root + "/" + data.raw.getId(), root);
+            graph.assertEdge("root/" + data.raw.getId(), root);
             graph.assertEdge(group, root);
             graph.assertEdge(c, b);
             graph.assertEdge(c + "/" + data.raw.getId(), c);

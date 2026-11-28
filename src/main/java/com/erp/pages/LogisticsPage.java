@@ -4,12 +4,14 @@ import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /** The global, read-only relocation journal at {@code /logistics}. */
 public class LogisticsPage extends BasePage {
@@ -18,7 +20,7 @@ public class LogisticsPage extends BasePage {
     public static final String ACTIVE_TABLE_ID = "logistics-relocations-active";
     public static final String HISTORY_TABLE_ID = "logistics-relocations-history";
 
-    private static final String TABLE = "[data-slot='table-container']";
+    private static final Pattern RELOCATION_ROW = Pattern.compile("^relocation-row-\\d+$");
 
     public LogisticsPage(Page page) {
         super(page);
@@ -40,20 +42,27 @@ public class LogisticsPage extends BasePage {
     }
 
     public LogisticsPage waitForTable() {
-        page.waitForCondition(() -> page.locator(TABLE).count() > 0
-                        || page.getByText("Не вдалося завантажити дані").count() > 0,
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        Locator error = journalMessage("Не вдалося завантажити дані");
+        journalRows().or(journalMessage("Немає записів")).or(error).first()
+                .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        if (error.isVisible()) {
+            throw new AssertionError("Logistics journal could not load at " + page.url());
+        }
         return this;
     }
 
     public LogisticsPage openHistory() {
-        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Історія переміщень"))
-                .click();
-        return waitForTable();
+        return openTab("Історія переміщень");
     }
 
     public LogisticsPage openActive() {
-        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("В дорозі")).click();
+        return openTab("В дорозі");
+    }
+
+    private LogisticsPage openTab(String label) {
+        Locator tab = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(label).setExact(true));
+        tab.click();
+        PlaywrightAssertions.assertThat(tab).hasAttribute("aria-selected", "true");
         return waitForTable();
     }
 
@@ -90,13 +99,13 @@ public class LogisticsPage extends BasePage {
     }
 
     public LogisticsPage sortBy(String header) {
-        page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(header))
+        headers().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(header).setExact(true))
                 .click();
         return waitForTable();
     }
 
     public List<String> rowTexts() {
-        return page.locator(TABLE + " tbody tr").allInnerTexts();
+        return journalRows().allInnerTexts();
     }
 
     public boolean hasRowContaining(String text) {
@@ -104,9 +113,26 @@ public class LogisticsPage extends BasePage {
     }
 
     public boolean hasHeader(String label) {
-        return page.locator(TABLE + " thead th").allInnerTexts().stream()
+        return headers().allInnerTexts().stream()
                 .map(String::trim)
                 .anyMatch(label::equals);
+    }
+
+    private Locator activePanel() {
+        return page.locator("[role='tabpanel']:visible");
+    }
+
+    private Locator journalRows() {
+        return activePanel().getByTestId(RELOCATION_ROW).and(page.locator(":visible"));
+    }
+
+    private Locator journalMessage(String text) {
+        return activePanel().getByText(text, new Locator.GetByTextOptions().setExact(true))
+                .and(page.locator(":visible"));
+    }
+
+    private Locator headers() {
+        return activePanel().locator("table:visible thead th");
     }
 
     public LogisticsPage setColumnVisible(String label, boolean visible) {

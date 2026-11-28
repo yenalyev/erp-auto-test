@@ -44,9 +44,7 @@ public class StorageRegionArchiveUiTest extends BaseUITest {
         view.assertRegion(s.secondRegion(), "Регіони", "Учасник");
         view.assertRegion(third, "Повний доступ", "Учасник", "Локація", "Одержувач");
         view.attachScreenshot("TC-LRA-UI-001 — усі ролі й режими");
-        view.card().getByTestId("storage-regions-row-" + third + "-link").click();
-        page.waitForURL("**/storage-regions/" + third);
-        assertThat(page.locator("h1")).containsText(fixture.regions.getById(UserRole.ADMIN, third).getName());
+        view.openRegion(third, fixture.regions.getById(UserRole.ADMIN, third).getName());
     }
 
     @Test @TestCaseId("TC-LRA-UI-002")

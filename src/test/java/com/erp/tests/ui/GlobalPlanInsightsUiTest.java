@@ -3,7 +3,9 @@ package com.erp.tests.ui;
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.GlobalPlanFixture;
+import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.response.GlobalPlanResponse;
+import com.erp.models.response.ResourceResponse;
 import com.erp.pages.GlobalPlanWizardPage;
 import com.erp.pages.PlanAnalyticsPage;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -13,8 +15,10 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.microsoft.playwright.APIResponse;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Route;
 import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -34,6 +38,7 @@ import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -65,22 +70,29 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
     @Test
     @Story("Step 1 insights for selected products and completed-month periods")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Створення: фільтр лише за обраними виробами, п'ять показників для кожного, "
+    @Description("У вільному місяці обираються два вироби з техкарт сценарію. Перевіряється фільтр "
+            + "лише за обраними виробами, п'ять показників для кожного, "
             + "чотири повні періоди, фактичні дати, середнє за місяць і локації залишку.")
     public void createFormShowsPerProductMetricsForEveryPeriodAndStockLocations() {
+        try (var fixture = newProductFixture()) {
+            ResourceResponse first = fixture.createProduct();
+            ResourceResponse second = fixture.createProduct();
+            verifyCreateFormInsights(first, second);
+        }
+    }
+
+    private void verifyCreateFormInsights(ResourceResponse first, ResourceResponse second) {
         AtomicReference<String> lastRowsUrl = new AtomicReference<>();
-        AtomicReference<Long> firstId = new AtomicReference<>();
         AtomicReference<String> stockUrl = new AtomicReference<>();
         page.route(ROWS_ROUTE, route -> {
             String url = route.request().url();
             lastRowsUrl.set(url);
             List<Long> ids = selectedIds(url);
-            if (!ids.isEmpty()) firstId.compareAndSet(null, ids.getFirst());
             LocalDate from = LocalDate.parse(query(url, "fromDate"));
             LocalDate to = LocalDate.parse(query(url, "toDate"));
             int months = (int) ChronoUnit.MONTHS.between(YearMonth.from(from), YearMonth.from(to)) + 1;
             List<Map<String, Object>> rows = ids.stream()
-                    .map(id -> id.equals(firstId.get())
+                    .map(id -> id.equals(first.getId())
                             ? row(id, months * 12, 6, 3, 18, 9)
                             : row(id, months * 24, 7, 4, 30, 12))
                     .toList();
@@ -94,16 +106,16 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
                     location(201, "Склад В", "Зовнішній склад", false, 9))));
         });
 
-        GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openCreate();
+        GlobalPlanWizardPage wizard = openCreateFor(first, second);
         assertThat(wizard.isInsightsPeriodVisible()).as("Перемикач прихований без виробу").isFalse();
         assertThat(lastRowsUrl.get()).as("Без вибору запит rows не потрібен").isNull();
 
         LocalDate today = new PlanAnalyticsPage(page).browserToday();
-        wizard.selectFirstPlannableProduct();
+        wizard.selectOutputProduct(first.getName()).waitForStockSummary();
         assertThat(wizard.isInsightsPeriodVisible()).isTrue();
-        assertThat(page.getByText("В наявності", new com.microsoft.playwright.Page.GetByTextOptions()
+        assertThat(page.getByText("В наявності", new Page.GetByTextOptions()
                 .setExact(true)).count()).as("Старий інвентарний блок видалено").isZero();
-        assertThat(selectedIds(lastRowsUrl.get())).containsExactly(firstId.get());
+        assertThat(selectedIds(lastRowsUrl.get())).containsExactly(first.getId());
 
         for (PeriodCase period : List.of(
                 new PeriodCase("Місяць", 1), new PeriodCase("3 місяці", 3),
@@ -136,12 +148,12 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
             assertAverage(wizard, "Використано", 3, period.months());
         }
 
-        page.getByRole(AriaRole.BUTTON, new com.microsoft.playwright.Page.GetByRoleOptions()
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
                 .setName("Додати виріб")).click();
-        wizard.selectFirstPlannableProductWithoutWaiting();
+        wizard.selectOutputProduct(second.getName());
         page.waitForCondition(() -> lastRowsUrl.get() != null && selectedIds(lastRowsUrl.get()).size() == 2
                 && wizard.insightsMetricValue(1, "Вироблено").equals("288"));
-        assertThat(selectedIds(lastRowsUrl.get())).contains(firstId.get());
+        assertThat(selectedIds(lastRowsUrl.get())).containsExactlyInAnyOrder(first.getId(), second.getId());
         assertThat(wizard.insightsMetricValue(0, "Вироблено")).isEqualTo("144");
         assertThat(wizard.insightsMetricValue(1, "Вироблено")).isEqualTo("288");
         assertThat(wizard.insightsMetricValue(1, "Відвантажено")).isEqualTo("7");
@@ -153,7 +165,7 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
         Locator popover = page.locator("[data-radix-popper-content-wrapper]").last();
         popover.getByRole(AriaRole.HEADING, new Locator.GetByRoleOptions().setName("Цукрарня"))
                 .waitFor();
-        assertThat(stockUrl.get()).endsWith("/api/v1/analytics/plan/stock/" + firstId.get());
+        assertThat(stockUrl.get()).endsWith("/api/v1/analytics/plan/stock/" + first.getId());
         assertThat(popover.innerText()).contains("Цукрарня", "Інші локації", "Цех А", "Цех Б", "Склад В");
         assertThat(popover.getByRole(AriaRole.HEADING,
                 new Locator.GetByRoleOptions().setName("Цукрарня"))
@@ -169,15 +181,23 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Якщо API не повертає рядок для виробу з нульовими показниками, всі картки показують тире.")
     public void missingAnalyticsRowShowsDashes() {
-        page.route(ROWS_ROUTE, route -> fulfillJson(route, 200, analyticPage(List.of())));
-        GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openCreate();
-        wizard.selectFirstPlannableProduct();
-        for (String label : LABELS) {
-            assertThat(wizard.insightsMetricValue(0, label)).as(label).isEqualTo("—");
+        try (var fixture = newProductFixture()) {
+            ResourceResponse product = fixture.createProduct();
+            AtomicReference<String> rowsUrl = new AtomicReference<>();
+            page.route(ROWS_ROUTE, route -> {
+                rowsUrl.set(route.request().url());
+                fulfillJson(route, 200, analyticPage(List.of()));
+            });
+            GlobalPlanWizardPage wizard = openCreateFor(product);
+            wizard.selectOutputProduct(product.getName()).waitForStockSummary();
+            assertThat(selectedIds(rowsUrl.get())).containsExactly(product.getId());
+            for (String label : LABELS) {
+                assertThat(wizard.insightsMetricValue(0, label)).as(label).isEqualTo("—");
+            }
+            assertThat(page.getByRole(AriaRole.BUTTON,
+                    new Page.GetByRoleOptions().setName("Залишок усього: за локаціями"))
+                    .count()).isZero();
         }
-        assertThat(page.getByRole(AriaRole.BUTTON,
-                new com.microsoft.playwright.Page.GetByRoleOptions().setName("Залишок усього: за локаціями"))
-                .count()).isZero();
     }
 
     @TestCaseId("TC-GP-UI-INSIGHTS-003")
@@ -186,18 +206,22 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Поки rows очікує, є п'ять скелетонів; після HTTP 503 є повідомлення, форма лишається доступною.")
     public void loadingThenApiErrorLeavesFormUsable() {
-        List<Route> held = new ArrayList<>();
-        page.route(ROWS_ROUTE, held::add);
-        GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openCreate();
-        wizard.selectFirstPlannableProductWithoutWaiting();
-        page.waitForCondition(() -> !held.isEmpty() && wizard.insightsSkeletonCount(0) == 5);
-        assertThat(wizard.insightsSkeletonCount(0)).isEqualTo(5);
-        fulfillJson(held.getFirst(), 503, "{}");
-        page.getByText("Дані аналітики недоступні").waitFor();
-        assertThat(page.getByText("Дані аналітики недоступні").isVisible()).isTrue();
-        wizard.fillDescription("Планування доступне без аналітики");
-        page.getByPlaceholder("Введіть кількість...").first().fill("5");
-        assertThat(page.getByPlaceholder("Введіть кількість...").first().inputValue()).isEqualTo("5");
+        try (var fixture = newProductFixture()) {
+            ResourceResponse product = fixture.createProduct();
+            List<Route> held = new ArrayList<>();
+            page.route(ROWS_ROUTE, held::add);
+            GlobalPlanWizardPage wizard = openCreateFor(product);
+            wizard.selectOutputProduct(product.getName());
+            page.waitForCondition(() -> !held.isEmpty() && wizard.insightsSkeletonCount(0) == 5);
+            assertThat(selectedIds(held.getFirst().request().url())).containsExactly(product.getId());
+            assertThat(wizard.insightsSkeletonCount(0)).isEqualTo(5);
+            fulfillJson(held.getFirst(), 503, "{}");
+            page.getByText("Дані аналітики недоступні").waitFor();
+            assertThat(page.getByText("Дані аналітики недоступні").isVisible()).isTrue();
+            wizard.fillDescription("Планування доступне без аналітики");
+            page.getByPlaceholder("Введіть кількість...").first().fill("5");
+            assertThat(page.getByPlaceholder("Введіть кількість...").first().inputValue()).isEqualTo("5");
+        }
     }
 
     @TestCaseId("TC-GP-UI-INSIGHTS-004")
@@ -206,25 +230,29 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("На кроці 1 під час редагування плану показники також завантажуються для збереженого виробу.")
     public void editFormShowsInsightsForSavedProduct() {
-        GlobalPlanFixture fixture = new GlobalPlanFixture(testContext, apiExecutor);
-        fixture.prepareDecompositionChain();
-        GlobalPlanResponse plan = fixture.createGlobalPlan(10);
-        try {
-            AtomicReference<String> rowsUrl = new AtomicReference<>();
-            page.route(ROWS_ROUTE, route -> {
-                rowsUrl.set(route.request().url());
-                List<Map<String, Object>> rows = selectedIds(rowsUrl.get()).stream()
-                        .map(id -> row(id, 12, 6, 3, 18, 9)).toList();
-                fulfillJson(route, 200, analyticPage(rows));
-            });
-            GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openById(plan.getId());
-            page.waitForCondition(() -> rowsUrl.get() != null
-                    && wizard.insightsMetricValue(0, "Вироблено").equals("12"));
-            assertThat(wizard.isInsightsPeriodVisible()).isTrue();
-            assertThat(selectedIds(rowsUrl.get())).hasSize(1);
-            assertThat(wizard.insightsMetricValue(0, GlobalPlanWizardPage.STOCK_TOTAL_LABEL)).isEqualTo("18");
-        } finally {
-            fixture.deleteGlobalPlan(plan.getId());
+        try (var products = newProductFixture()) {
+            ResourceResponse product = products.createProduct();
+            GlobalPlanFixture plans = new GlobalPlanFixture(testContext, apiExecutor);
+            YearMonth period = plans.nextUniquePeriod();
+            GlobalPlanResponse plan = plans.createGlobalPlanForPeriod(period.getMonthValue(), period.getYear(),
+                    product.getName(), List.of(new ResourceUsageRequest(product.getId(), 10.0)));
+            try {
+                AtomicReference<String> rowsUrl = new AtomicReference<>();
+                page.route(ROWS_ROUTE, route -> {
+                    rowsUrl.set(route.request().url());
+                    List<Map<String, Object>> rows = selectedIds(rowsUrl.get()).stream()
+                            .map(id -> row(id, 12, 6, 3, 18, 9)).toList();
+                    fulfillJson(route, 200, analyticPage(rows));
+                });
+                GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openById(plan.getId());
+                page.waitForCondition(() -> rowsUrl.get() != null
+                        && wizard.insightsMetricValue(0, "Вироблено").equals("12"));
+                assertThat(wizard.isInsightsPeriodVisible()).isTrue();
+                assertThat(selectedIds(rowsUrl.get())).containsExactly(product.getId());
+                assertThat(wizard.insightsMetricValue(0, GlobalPlanWizardPage.STOCK_TOTAL_LABEL)).isEqualTo("18");
+            } finally {
+                plans.deleteGlobalPlan(plan.getId());
+            }
         }
     }
 
@@ -235,39 +263,71 @@ public class GlobalPlanInsightsUiTest extends BaseUITest {
     @Description("У сесії з глобальним планом, але без analytics::read блок і запит rows відсутні. "
             + "Права моделюються на відповіді users/me, оскільки окремої тестової ролі немає.")
     public void missingAnalyticsPermissionHidesInsights() {
-        AtomicInteger rowsRequests = new AtomicInteger();
-        page.route(ROWS_ROUTE, route -> {
-            rowsRequests.incrementAndGet();
-            route.abort();
-        });
-        page.route("**/api/v1/users/me", route -> {
-            APIResponse original = route.fetch();
-            assertThat(original.status()).isEqualTo(200);
-            ObjectNode session;
-            try {
-                session = (ObjectNode) JSON.readTree(original.text());
-            } catch (JsonProcessingException e) {
-                throw new IllegalStateException("Некоректний users/me", e);
-            }
-            ArrayNode permissions = JSON.createArrayNode();
-            for (JsonNode permission : session.path("permissions")) {
-                if (!permission.asText().startsWith("analytics::")) {
-                    permissions.add(permission.asText());
+        try (var fixture = newProductFixture()) {
+            ResourceResponse product = fixture.createProduct();
+            AtomicInteger rowsRequests = new AtomicInteger();
+            page.route(ROWS_ROUTE, route -> {
+                rowsRequests.incrementAndGet();
+                route.abort();
+            });
+            page.route("**/api/v1/users/me", route -> {
+                APIResponse original = route.fetch();
+                assertThat(original.status()).isEqualTo(200);
+                ObjectNode session;
+                try {
+                    session = (ObjectNode) JSON.readTree(original.text());
+                } catch (JsonProcessingException e) {
+                    throw new IllegalStateException("Некоректний users/me", e);
                 }
-            }
-            session.set("permissions", permissions);
-            fulfillJson(route, 200, json(session));
-        });
+                ArrayNode permissions = JSON.createArrayNode();
+                for (JsonNode permission : session.path("permissions")) {
+                    if (!permission.asText().startsWith("analytics::")) {
+                        permissions.add(permission.asText());
+                    }
+                }
+                session.set("permissions", permissions);
+                fulfillJson(route, 200, json(session));
+            });
 
-        GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page).openCreate();
-        wizard.selectFirstPlannableProductWithoutWaiting();
-        page.waitForTimeout(300);
-        assertThat(wizard.isInsightsPeriodVisible()).isFalse();
-        for (String label : LABELS) {
-            assertThat(page.getByText(label, new com.microsoft.playwright.Page.GetByTextOptions()
-                    .setExact(true)).count()).as("«%s» приховано", label).isZero();
+            GlobalPlanWizardPage wizard = openCreateFor(product);
+            wizard.selectOutputProduct(product.getName());
+            page.waitForTimeout(300);
+            assertThat(wizard.isInsightsPeriodVisible()).isFalse();
+            for (String label : LABELS) {
+                assertThat(page.getByText(label, new Page.GetByTextOptions().setExact(true)).count())
+                        .as("«%s» приховано", label).isZero();
+            }
+            assertThat(rowsRequests.get()).as("Без дозволу rows не запитується").isZero();
         }
-        assertThat(rowsRequests.get()).as("Без дозволу rows не запитується").isZero();
+    }
+
+    private PlanWizardProductFixture newProductFixture() {
+        return new PlanWizardProductFixture(testContext, apiExecutor, "global-plan-insights");
+    }
+
+    private GlobalPlanWizardPage openCreateFor(ResourceResponse... products) {
+        YearMonth period = new GlobalPlanFixture(testContext, apiExecutor).nextUniquePeriod();
+        GlobalPlanWizardPage wizard = new GlobalPlanWizardPage(page);
+        var options = page.waitForResponse(response -> response.request().method().equals("GET")
+                        && URI.create(response.url()).getPath().endsWith("/technological-maps/output-resources"),
+                wizard::openCreate);
+        if (!options.ok()) {
+            Allure.addAttachment("Wizard output-resources failure", options.text());
+        }
+        assertThat(options.status()).as("GET technological-maps/output-resources (URL %s bytes)",
+                options.url().getBytes(StandardCharsets.UTF_8).length).isEqualTo(200);
+        List<Long> optionIds = new ArrayList<>();
+        try {
+            JSON.readTree(options.text()).forEach(option -> optionIds.add(option.path("id").asLong()));
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Некоректна відповідь списку виробів", e);
+        }
+        assertThat(optionIds).as("Майстер пропонує вироби з техкарт цього сценарію")
+                .containsAll(Arrays.stream(products).map(ResourceResponse::getId).toList());
+        int browserYear = new PlanAnalyticsPage(page).browserToday().getYear();
+        assertThat(period.getYear()).as("Вільний період %s доступний у майстрі", period)
+                .isBetween(browserYear, browserYear + 1);
+        return wizard.selectPeriod(period.getMonthValue(), period.getYear());
     }
 
     private record PeriodCase(String label, int months) {}
