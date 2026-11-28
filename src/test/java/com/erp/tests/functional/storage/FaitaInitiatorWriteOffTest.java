@@ -43,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("FAITA initiator write-off")
 public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     private static final double AMOUNT = 3.0;
+    private static final double STARTING_STOCK = 10.0;
     private final List<Long> reconciliationIds = new ArrayList<>();
     private FaitaResourceFixture faitaFixture;
     private CrewRegionScenario scenario;
@@ -108,11 +109,7 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     @Test
     public void externalSupplierDoesNotDebitExistingStock() {
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(primaryTestLocationId, externalResource.getId(), 20.0);
-        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
-                scenario.memberStorageId(), scenario.crew().getId(), externalResource.getId(), 10.0);
-        ProductionStockAssertions.StockSnapshot before = stock(flyPointId, externalResource.getId());
-        assertThat(before.amountOf(externalResource.getId())).isGreaterThanOrEqualTo(AMOUNT);
+        ProductionStockAssertions.StockSnapshot before = prepareFlyPointStock(flyPointId, externalResource.getId());
         long id = seedPending(externalId, externalResource);
 
         complete(id);
@@ -128,11 +125,7 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     @Test
     public void inHouseSupplierDebitsFlyPoint() {
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(primaryTestLocationId, inHouseResource.getId(), 20.0);
-        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
-                scenario.memberStorageId(), scenario.crew().getId(), inHouseResource.getId(), 10.0);
-        ProductionStockAssertions.StockSnapshot before = stock(flyPointId, inHouseResource.getId());
-        assertThat(before.amountOf(inHouseResource.getId())).isGreaterThanOrEqualTo(AMOUNT);
+        ProductionStockAssertions.StockSnapshot before = prepareFlyPointStock(flyPointId, inHouseResource.getId());
         long id = seedPending(inHouseId, inHouseResource);
 
         complete(id);
@@ -150,10 +143,7 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     public void unspecifiedSupplierDebitsFlyPoint() {
         ResourceResponse resource = resourceFixture.createUniqueResourceWithSupplier("init-unspecified-", "");
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(primaryTestLocationId, resource.getId(), 20.0);
-        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
-                scenario.memberStorageId(), scenario.crew().getId(), resource.getId(), 10.0);
-        ProductionStockAssertions.StockSnapshot before = stock(flyPointId, resource.getId());
+        ProductionStockAssertions.StockSnapshot before = prepareFlyPointStock(flyPointId, resource.getId());
         long id = seedPending("i-" + UUID.randomUUID(), resource);
 
         complete(id);
@@ -165,15 +155,12 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
     }
 
     @TestCaseId("TC-FAITA-INIT-011")
-    @Description("Кілька зіставлених ресурсів із ПМ Цукрарня списуються за звичайним правилом")
+    @Description("Суміш ресурсів ПМ Цукрарня та іншого постачальника списується за звичайним правилом")
     @Severity(SeverityLevel.CRITICAL)
     @Test
     public void mixedSuppliersDebitFlyPoint() {
         long flyPointId = scenario.flyPoint().getId();
-        relocationFixture.ensureStock(primaryTestLocationId, inHouseResource.getId(), 20.0);
-        relocationFixture.createSendAndFinishBySender(UserRole.ADMIN,
-                scenario.memberStorageId(), scenario.crew().getId(), inHouseResource.getId(), 10.0);
-        ProductionStockAssertions.StockSnapshot before = stock(flyPointId, inHouseResource.getId());
+        ProductionStockAssertions.StockSnapshot before = prepareFlyPointStock(flyPointId, inHouseResource.getId());
         long id = seedPending("i-" + UUID.randomUUID(), externalResource, inHouseResource);
 
         complete(id);
@@ -182,6 +169,14 @@ public class FaitaInitiatorWriteOffTest extends CrewApiTestBase {
         RelocationStockAssertions.assertDebitedFromSender(before,
                 stock(flyPointId, inHouseResource.getId()), flyPointId, inHouseResource.getId(),
                 AMOUNT, "Суміш постачальників із ПМ Цукрарня списується з точки");
+    }
+
+    private ProductionStockAssertions.StockSnapshot prepareFlyPointStock(long flyPointId, long resourceId) {
+        // Stock created by inventory is available for debit without a supplier invoice.
+        inventoryFixture.resetResourceStock(flyPointId, resourceId, STARTING_STOCK, UserRole.ADMIN);
+        ProductionStockAssertions.StockSnapshot before = stock(flyPointId, resourceId);
+        assertThat(before.amountOf(resourceId)).as("Початковий залишок на тестовій точці").isEqualTo(STARTING_STOCK);
+        return before;
     }
 
     private ProductionStockAssertions.StockSnapshot stock(long storageId, long resourceId) {

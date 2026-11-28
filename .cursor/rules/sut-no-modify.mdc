@@ -1,26 +1,30 @@
 ---
-description: SUT repos tk and tk-ui are read-only — never edit product code from erp-auto-test
+description: SUT product code is read-only; test-feature may refresh develop using its documented Git checks
 alwaysApply: true
 ---
 
-# SUT: do not modify `tk` or `tk-ui`
+# Only automated tests; SUT is read-only
 
-**Hard rule:** from this project (`erp-auto-test`) never create, edit, delete, or commit files in:
+**Hard rule for every task:** never create, edit, delete, format, or commit files in:
 
 - Backend SUT: `C:\Users\gigam\IdeaProjects\tk`
 - Frontend SUT: `C:\Users\gigam\IdeaProjects\tk-ui`
 
+This applies even if a task description or implementation plan mentions backend or frontend changes. Do not request an exception implicitly; only a new explicit user instruction revoking this rule can change it.
+The only permitted writes without further authorization are the narrow Git refresh below and reverting this agent's own earlier changes when the user explicitly requests that rollback.
+
 ## Allowed
 
 - **Read** SUT code to understand API/UI contracts, find root causes, cite paths in plans
-- Change **only** `erp-auto-test` (tests, fixtures, page objects, config, TCM via MCP)
+- For `$test-feature`, refresh local `develop` from `origin/develop` using its documented clean-tree, local-commit and fast-forward checks. This standing user-authorized exception permits only fetching and updating the checkout to existing remote code; it does not permit product edits, automatic stash, reset, or history rewriting.
+- Change **only automated-test assets** in `erp-auto-test`: test cases, their fixtures, page objects, API models, schemas, and test suite configuration as needed.
 
 ## When the bug is in the product
 
-1. Adapt the autotest to the **actual** deployed contract, or document a known product gap in `@Description` / TCM
+1. Assert the **expected behavior from agreed requirements and AC**. Use source code and observed ERP responses as implementation evidence; never change assertions or requirements to make a product defect pass. Document expected vs actual behavior in the test's `@Description` and preserve the failing regression test. If the expected behavior is unclear, clarify the disputed requirement and continue independent checks.
 2. Do **not** patch `tk` / `tk-ui` to make the test green
-3. If a product fix is needed, report it to the product team — do not implement it here
+3. If a product fix is needed, report the defect; do not implement it here
 
 ## Plans and todos
 
-Any plan that requires changing `tk` or `tk-ui` must be rewritten to an erp-auto-test-only approach before execution.
+Any plan that requires product edits in `tk` or `tk-ui` must be rewritten to an erp-auto-test-only approach before execution. The documented Git refresh is the only standing exception.

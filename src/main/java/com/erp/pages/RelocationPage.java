@@ -12,11 +12,13 @@ import com.erp.models.common.RelocationJournalRow;
 import com.erp.models.query.RelocationJournalQuery;
 import lombok.extern.slf4j.Slf4j;
 
-import java.nio.file.Path;
-import java.nio.file.Files;
 import java.io.IOException;
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 @Slf4j
 public class RelocationPage extends BasePage {
@@ -35,7 +37,7 @@ public class RelocationPage extends BasePage {
     private static final String SENT_TAB = "Видано";
     private static final String LOST_TAB = "Втрачено";
     private static final String BUNDLES_TAB = "Комплекти для видачі";
-    private static final String CREATE_INCIDENT_BUTTON = "Створити інцидент";
+    private static final Pattern CREATE_INCIDENT_ACTION = Pattern.compile("^(Створити інцидент|Інцидент)$");
     private static final String INCIDENT_DETAILS_BUTTON = "Деталі інциденту";
     private static final String DELETE_INCIDENT_BUTTON = "Видалити інцидент";
     private static final String CATEGORY_LABEL_TEXT = "Категорія";
@@ -477,8 +479,21 @@ public class RelocationPage extends BasePage {
         return openActiveTab();
     }
 
+    public RelocationPage selectEquipmentType() {
+        Locator equipment = page.locator("[data-slot='toggle-group-item']")
+                .and(page.getByText("Обладнання", new Page.GetByTextOptions().setExact(true)));
+        if (!"on".equals(equipment.getAttribute("data-state"))) {
+            equipment.click();
+        }
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(equipment)
+                .hasAttribute("data-state", "on");
+        return waitForJournalDataSettled();
+    }
+
     public RelocationPage openLostTab() {
-        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(LOST_TAB)).click();
+        Locator lostTab = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(LOST_TAB).setExact(true));
+        lostTab.click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(lostTab).hasAttribute("aria-selected", "true");
         waitForJournalDataSettled();
         return this;
     }
@@ -502,14 +517,33 @@ public class RelocationPage extends BasePage {
 
     public RelocationCreateIncidentPage clickCreateIncidentInRow(String rowText) {
         Locator row = rowContainingText(rowText);
-        row.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(CREATE_INCIDENT_BUTTON)).click();
+        row.waitFor();
+        rowAction(row, CREATE_INCIDENT_ACTION).click();
         return new RelocationCreateIncidentPage(page).waitForLoaded();
     }
 
     public boolean isCreateIncidentButtonVisibleInRow(String rowText) {
-        return rowContainingText(rowText)
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(CREATE_INCIDENT_BUTTON))
-                .count() > 0;
+        Locator row = rowContainingText(rowText);
+        row.waitFor();
+        Locator action = rowAction(row, CREATE_INCIDENT_ACTION);
+        boolean visible = action.isVisible();
+        Locator menu = page.getByRole(AriaRole.MENU);
+        if (menu.isVisible()) page.keyboard().press("Escape");
+        return visible;
+    }
+
+    private Locator rowAction(Locator row, Pattern label) {
+        Locator inline = row.getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName(label));
+        if (inline.isVisible()) return inline;
+        Locator more = row.getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Інші дії").setExact(true));
+        if (!more.isVisible()) return inline;
+        more.click();
+        Locator menu = page.getByRole(AriaRole.MENU);
+        menu.waitFor();
+        return menu.getByRole(AriaRole.MENUITEM,
+                new Locator.GetByRoleOptions().setName(label));
     }
 
     public RelocationPage openIncidentDetailsInRow(String rowText) {
@@ -545,7 +579,15 @@ public class RelocationPage extends BasePage {
      * Expected contract: WRITE_OFF / lost qty, not the original relocation sent total.
      */
     public double getResourceAmountInRow(String rowMarker, String resourceName) {
-        Locator row = rowContainingText(rowMarker);
+        return resourceAmountInRow(rowContainingText(rowMarker), rowMarker, resourceName);
+    }
+
+    public double getResourceAmountInRow(long relocationId, String resourceName) {
+        String testId = "relocation-row-" + relocationId;
+        return resourceAmountInRow(journalTableWrapper().getByTestId(testId), testId, resourceName);
+    }
+
+    private double resourceAmountInRow(Locator row, String rowMarker, String resourceName) {
         row.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -719,6 +761,11 @@ public class RelocationPage extends BasePage {
         return new RelocationUpdateInputPage(page).waitForLoaded();
     }
 
+    public RelocationUpdateInputPage clickEditInRow(long relocationId, String rowText) {
+        openRowEditor(relocationId, rowText, "update-input");
+        return new RelocationUpdateInputPage(page).waitForLoaded();
+    }
+
     public RelocationUpdateOutputPage clickEditSendInRow(String rowText) {
         Locator row = rowContainingText(rowText);
         row.waitFor(new Locator.WaitForOptions()
@@ -728,6 +775,26 @@ public class RelocationPage extends BasePage {
         // Waiting for that GET only burns uiTimeout and lets async invoice bump @Version.
         editButtonInRow(rowText).click();
         return new RelocationUpdateOutputPage(page).waitForLoaded();
+    }
+
+    public RelocationUpdateOutputPage clickEditSendInRow(long relocationId, String rowText) {
+        openRowEditor(relocationId, rowText, "update-output");
+        return new RelocationUpdateOutputPage(page).waitForLoaded();
+    }
+
+    private void openRowEditor(long relocationId, String rowText, String editor) {
+        String rowId = "relocation-row-" + relocationId;
+        String editId = rowId + "-edit";
+        Locator row = rowsContainingText(rowText).and(page.getByTestId(rowId));
+        row.waitFor();
+        Locator inlineEdit = row.getByTestId(editId);
+        if (inlineEdit.isVisible()) {
+            inlineEdit.click();
+        } else {
+            row.getByTestId(rowId + "-more").click();
+            page.getByRole(AriaRole.MENUITEM).and(page.getByTestId(editId)).click();
+        }
+        page.waitForURL(url -> URI.create(url).getPath().equals("/relocation/" + editor + "/" + relocationId));
     }
 
     /**
@@ -873,7 +940,8 @@ public class RelocationPage extends BasePage {
 
     public void clickDeleteInRow(String rowText) {
         Locator row = rowContainingText(rowText);
-        row.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Видалити")).click();
+        row.waitFor();
+        rowAction(row, Pattern.compile("^Видалити$")).click();
     }
 
     public void confirmDeleteDialog() {

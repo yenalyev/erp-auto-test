@@ -12,35 +12,56 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** Real category and resource controls in the shared create/edit form. */
 public class FaitaMappingCategoryPage extends FaitaExpenseMappingPage {
+    private static final String CATEGORY_PICKER_ID = "category-multi-select";
     private final ObjectMapper json = new ObjectMapper();
     public FaitaMappingCategoryPage(Page page) { super(page); }
     private Locator dialog() { return page.getByRole(AriaRole.DIALOG); }
-    public Locator categories() {
-        return dialog().locator("label").filter(new Locator.FilterOptions().setHasText("Категорія")).locator("..");
+
+    private Locator categoryPicker() {
+        return dialog().getByTestId(CATEGORY_PICKER_ID);
+    }
+
+    private Locator selectedCategories() {
+        return categoryPicker().locator("[data-slot='combobox-chip']");
+    }
+
+    public void expectSelectedCategories(List<String> names) {
+        Locator chips = selectedCategories();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(categoryPicker()).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(chips).hasCount(names.size());
+        assertThat(chips.allTextContents().stream().map(String::trim).toList())
+                .containsExactlyInAnyOrderElementsOf(names);
     }
 
     @Step("Обрати категорії {names} через UI")
-    public void selectCategories(List<String> names, boolean keyboard) {
-        Locator field = categories();
-        Locator removes = field.locator("[data-slot='combobox-chip-remove']");
-        while (removes.count() > 0) removes.first().click();
-        Locator input = field.locator("input[role='combobox']");
+    public void selectCategories(FaitaMappingCategoryFixture fixture, List<String> names, boolean keyboard) {
+        Locator field = categoryPicker();
+        Locator input = field.getByTestId(CATEGORY_PICKER_ID + "-input");
+        Locator chips = selectedCategories();
+        Locator removes = field.getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Прибрати").setExact(true));
+        if (keyboard) input.press("ArrowDown");
+        else input.click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(field).hasAttribute("aria-expanded", "true");
+        input.fill("");
+        for (int remaining = chips.count(); remaining > 0; remaining--) {
+            if (keyboard) input.press("Backspace");
+            else removes.first().click();
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(chips).hasCount(remaining - 1);
+        }
         for (String name : names) {
-            input.click();
-            if (!"true".equals(input.getAttribute("aria-expanded"))) input.press("ArrowDown");
-            input.fill("");
-            input.pressSequentially(name, new Locator.PressSequentiallyOptions().setDelay(15));
-            Locator option = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(name).setExact(true));
+            if (keyboard) input.pressSequentially(name, new Locator.PressSequentiallyOptions().setDelay(15));
+            else input.fill(name);
+            Locator option = page.getByTestId(CATEGORY_PICKER_ID + "-item-" + fixture.categories.get(name).getId());
             try { com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(option).isVisible(); }
             catch (AssertionError error) {
-                Allure.addAttachment("Category popup accessibility evidence", String.valueOf(page.locator("[data-slot='combobox-content']")
+                Allure.addAttachment("Category popup accessibility evidence", String.valueOf(page.locator("[data-slot='popover-content']")
                         .evaluateAll("els => els.map(el => ({html:el.outerHTML,ariaHiddenAncestor:!!el.closest('[aria-hidden=true]'),inertAncestor:!!el.closest('[inert],[data-base-ui-inert]')}))")));
                 attachScreenshot("Category popup after successive search");
                 throw error;
             }
             if (keyboard) {
-                input.press("ArrowDown");
-                input.press("Enter");
+                option.press("Enter");
             } else {
                 try { option.click(new Locator.ClickOptions().setTimeout(5000)); }
                 catch (TimeoutError error) {
@@ -49,13 +70,9 @@ public class FaitaMappingCategoryPage extends FaitaExpenseMappingPage {
             }
             input.fill("");
         }
-        // Enter can already close Base UI's popup; Escape would then close the parent Radix dialog.
-        dialog().locator("label").filter(new Locator.FilterOptions().setHasText("Категорія")).click();
+        if ("true".equals(field.getAttribute("aria-expanded"))) input.press("Escape");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dialog()).isVisible();
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(field.locator("[data-slot='combobox-chip']"))
-                .hasCount(names.size());
-        assertThat(field.locator("[data-slot='combobox-chip']").allTextContents().stream().map(String::trim).toList())
-                .containsExactlyInAnyOrderElementsOf(names);
+        expectSelectedCategories(names);
     }
 
     private static Map<String, List<String>> query(String url) {

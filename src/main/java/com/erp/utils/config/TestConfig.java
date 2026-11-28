@@ -186,9 +186,9 @@ public interface TestConfig extends Config {
     @DefaultValue("60")
     int botApiTimeoutReadSeconds();
 
-    /** Max response body size for bot internal API GET (bytes). */
+    /** Max decoded response body size for bot internal API GET (bytes). */
     @Key("bot.api.max.response.bytes")
-    @DefaultValue("20971520")
+    @DefaultValue("67108864")
     long botApiMaxResponseBytes();
 
     /** Max wall-clock time (seconds) for bot-facing API responses. */

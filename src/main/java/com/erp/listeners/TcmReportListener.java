@@ -32,7 +32,7 @@ public class TcmReportListener implements ITestListener, ISuiteListener {
 
     @Override
     public void onStart(ISuite suite) {
-        if (!ConfigProvider.isTcmReportingEnabled()) {
+        if (!enabled()) {
             log.info("TCM reporting is disabled");
             return;
         }
@@ -47,12 +47,15 @@ public class TcmReportListener implements ITestListener, ISuiteListener {
 
     @Override
     public void onFinish(ISuite suite) {
-        if (!ConfigProvider.isTcmReportingEnabled()) {
+        if (!enabled()) {
             return;
         }
         SuiteRun run = runs.remove(suite);
         if (run == null) {
             throw new IllegalStateException("TCM suite was not initialized: " + suite.getName());
+        }
+        if (Boolean.getBoolean("tcm.outbox.only")) {
+            return;
         }
         List<TcmApiClient.BufferedResult> toSend;
         synchronized (run.results()) {
@@ -95,9 +98,13 @@ public class TcmReportListener implements ITestListener, ISuiteListener {
         }
     }
 
+    private static boolean enabled() {
+        return Boolean.getBoolean("tcm.outbox.only") || ConfigProvider.isTcmReportingEnabled();
+    }
+
     @Override
     public void onTestStart(ITestResult result) {
-        if (ConfigProvider.isTcmReportingEnabled()) {
+        if (enabled()) {
             startTime.set(System.currentTimeMillis());
         }
     }
@@ -135,7 +142,7 @@ public class TcmReportListener implements ITestListener, ISuiteListener {
     }
 
     private void bufferResult(ITestResult result, int status, String errorMessage) {
-        if (!ConfigProvider.isTcmReportingEnabled()) {
+        if (!enabled()) {
             return;
         }
 

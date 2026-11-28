@@ -2,7 +2,9 @@ package com.erp.tests.functional.location_permissions;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.enums.LocationFeature;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.AccessFixture;
 import com.erp.fixtures.LocationPermissionSupport;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
@@ -37,6 +39,7 @@ public class LocationScopedAccessTest extends BaseFunctionalTest {
     private UserFixture userFixture;
     private StorageFixture storageFixture;
     private UserFixture.LocationPermissionIds ids;
+    private String mixedUserId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void ensureMixedUser() {
@@ -44,6 +47,7 @@ public class LocationScopedAccessTest extends BaseFunctionalTest {
         storageFixture = new StorageFixture(testContext, apiExecutor);
         long ro2 = LocationPermissionSupport.resolveRo2StorageId(storageFixture);
         ids = userFixture.ensureLocationMixedUser(getPlaywrightSessionProvider(), ro2);
+        mixedUserId = userFixture.findUserIdByUsername(UserRole.LOCATION_MIXED.getUsername());
     }
 
     @DataProvider(name = "allowedStorageIds")
@@ -106,10 +110,18 @@ public class LocationScopedAccessTest extends BaseFunctionalTest {
     @TestCaseId("TC-LOC-API-001")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            LOCATION_MIXED: POST production create on full locations must not be RBAC-denied (403).
-            400/422 from validation is acceptable when body is intentionally empty.
+            LOCATION_MIXED has production.create on two PRODUCE locations.
+            The POST reaches payload validation for an intentionally empty production request.
             """)
     public void productionCreateNotRbacDeniedOnFull(String label, long storageId) {
+        assertThat(storageFixture.getById(UserRole.ADMIN, storageId).getFeatures())
+                .as("Production capability on %s (%s)", label, storageId)
+                .contains(LocationFeature.PRODUCE);
+        assertThat(new AccessFixture(testContext, apiExecutor)
+                .hasEffectivePermission(mixedUserId, "production.create", storageId))
+                .as("Scoped production.create on %s (%s)", label, storageId)
+                .isTrue();
+
         ManufacturingListRequest body = emptyCreateBody();
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.PRODUCTION_POST_CREATE,
@@ -117,8 +129,8 @@ public class LocationScopedAccessTest extends BaseFunctionalTest {
                 body,
                 String.valueOf(storageId));
         assertThat(response.statusCode())
-                .as("POST production create on full %s (%s) must not be 403", label, storageId)
-                .isNotEqualTo(403);
+                .as("POST production create on %s (%s) must reach empty-payload validation", label, storageId)
+                .isIn(400, 422);
     }
 
     @Test(dataProvider = "allowedStorageIds")

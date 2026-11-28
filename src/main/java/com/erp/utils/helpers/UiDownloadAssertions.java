@@ -24,6 +24,14 @@ public final class UiDownloadAssertions {
     private UiDownloadAssertions() {
     }
 
+    /** Chromium can report its placeholder for blob downloads with a non-ASCII filename. */
+    public static void assertXlsxSuggestedName(String suggestedName) {
+        assertThat(suggestedName).as("Browser XLSX download name").isNotBlank();
+        if (!"download".equals(suggestedName)) {
+            assertThat(suggestedName).endsWithIgnoringCase(".xlsx");
+        }
+    }
+
     public static void assertNonEmptyOfficeOrPdf(Path path, long sizeBytes, String description) {
         assertThat(path)
                 .as("%s: download path", description)

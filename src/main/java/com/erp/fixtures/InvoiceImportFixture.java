@@ -14,6 +14,7 @@ import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import java.io.*;
 import java.util.*;
+import static org.assertj.core.api.InstanceOfAssertFactories.list;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Stateless parse scenarios own their complete location tree and catalogue records. */
@@ -139,7 +140,40 @@ public class InvoiceImportFixture {
 
     @Step("GET readback: parse/cancel не створює переміщень і не змінює ресурси чи залишки")
     public void assertUnchanged() {
-        snapshots.forEach((id, before) -> assertThat(rawResource(id)).as("catalogue %s unchanged", id).isEqualTo(before));
+        assertUnchanged(snapshots);
+    }
+
+    public void assertUnchanged(Map<Long, Map<String, Object>> baseline) {
+        baseline.forEach((id, before) -> assertThat(rawResource(id)).as("catalogue %s unchanged", id).isEqualTo(before));
+        assertNoStockOrRelocations();
+    }
+
+    @Step("Звірити каталог після збереження бухгалтерських відповідностей")
+    public Map<Long, Map<String, Object>> snapshotWithAccountingMappings(
+            Map<Long, List<Map<String, Object>>> mappingsByResource) {
+        assertThat(snapshots.keySet()).containsAll(mappingsByResource.keySet());
+        Map<Long, Map<String, Object>> actualSnapshots = new LinkedHashMap<>();
+        snapshots.forEach((id, before) -> {
+            var actual = rawResource(id);
+            var expected = new LinkedHashMap<>(before);
+            var mappings = mappingsByResource.get(id);
+            if (mappings != null) {
+                var aliases = mappings.stream().map(mapping -> Map.of(
+                        "id", mapping.get("id"), "externalId", mapping.get("externalId"),
+                        "externalName", mapping.get("externalName"))).toList();
+                var actualAliases = actual.get("accountingReconciliations");
+                assertThat(actualAliases).as("Verified catalogue aliases for %s", id)
+                        .asInstanceOf(list(Map.class)).containsExactlyInAnyOrderElementsOf(aliases);
+                expected.put("accountingReconciliations", actualAliases);
+            }
+            assertThat(actual).as("Catalogue %s after saving the expected aliases", id).isEqualTo(expected);
+            actualSnapshots.put(id, actual);
+        });
+        assertNoStockOrRelocations();
+        return actualSnapshots;
+    }
+
+    private void assertNoStockOrRelocations() {
         for (StorageResponse storage : List.of(recipient, control)) {
             for (ResourceResponse value : createdResources)
                 assertThat(inventory.getResourceStock(storage.getId(), value.getId(), UserRole.ADMIN)).isZero();

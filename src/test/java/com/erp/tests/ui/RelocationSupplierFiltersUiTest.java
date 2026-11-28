@@ -4,6 +4,7 @@ import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.RelocationSupplierFiltersFixture;
 import com.erp.models.response.ResourceResponse;
+import com.erp.pages.RelocationPage;
 import com.erp.pages.RelocationSupplierFiltersPage;
 import com.erp.utils.assertions.RelocationEquipmentExportAssertions;
 import com.erp.utils.helpers.XlsxWorkbookReader;
@@ -41,7 +42,7 @@ public class RelocationSupplierFiltersUiTest extends BaseUITest {
     @Test(dataProvider = "tabs")
     @TestCaseId("TC-REL-SUP-UI-001")
     public void optionsSearchAndSingleSupplierFilter(String tab) {
-        RelocationSupplierFiltersPage journal = scoped(tab);
+        RelocationSupplierFiltersPage journal = scopedExact(tab);
         assertThat(journal.hasField("Постачальник")).isTrue();
         assertThat(journal.chips()).isEmpty();
         assertThat(journal.searchSuppliers("")).contains(MOU, OTHER).doesNotHaveDuplicates();
@@ -58,7 +59,7 @@ public class RelocationSupplierFiltersUiTest extends BaseUITest {
     @Test(dataProvider = "tabs")
     @TestCaseId("TC-REL-SUP-UI-002")
     public void multipleSuppliersAndSameItemIntersection(String tab) {
-        RelocationSupplierFiltersPage journal = scoped(tab);
+        RelocationSupplierFiltersPage journal = scopedExact(tab);
         journal.selectSupplier(MOU);
         journal.selectSupplier(OTHER);
         cargo(journal, tab, true, true, false);
@@ -74,19 +75,20 @@ public class RelocationSupplierFiltersUiTest extends BaseUITest {
     @Test(dataProvider = "tabs")
     @TestCaseId("TC-REL-SUP-UI-003")
     public void removingChipsRestoresAllCargoAndReopeningClearsSelection(String tab) {
-        RelocationSupplierFiltersPage journal = scoped(tab);
+        page.setViewportSize(1920, 1080);
+        RelocationSupplierFiltersPage journal = scopedExact(tab);
         journal.selectSupplier(MOU);
         journal.selectSupplier(OTHER);
         journal.removeSupplier(MOU);
         cargo(journal, tab, false, true, false);
         journal.removeSupplier(OTHER);
-        cargo(journal, tab, true, true, true);
+        assertAllCargoAmounts(journal, tab);
         data.assertExcel(XlsxWorkbookReader.firstSheet(journal.export()), data.expectedIds(tab).size(),
                 data.first, data.sameCategory, data.otherCategory);
         journal.selectSupplier(MOU);
-        journal = scoped(tab);
+        journal = scopedExact(tab);
         assertThat(journal.chips()).isEmpty();
-        cargo(journal, tab, true, true, true);
+        assertAllCargoAmounts(journal, tab);
         journal.attachScreenshot("TC-REL-SUP-UI-003 — " + tab + " reopened without supplier selection");
     }
 
@@ -95,7 +97,7 @@ public class RelocationSupplierFiltersUiTest extends BaseUITest {
     @Description("Select supplier, switch to equipment: field hidden and suppliers absent from actual list/totals/export. "
             + "Switch back: previous selection restored and applied. Equipment rows and real download checked.")
     public void equipmentOmitsSupplierAndResourceModeRestoresIt(String tab) {
-        RelocationSupplierFiltersPage journal = scoped(tab);
+        RelocationSupplierFiltersPage journal = scopedExact(tab);
         journal.selectSupplier(MOU);
         journal.type("EQUIPMENT");
         assertThat(journal.hasField("Постачальник")).isFalse();
@@ -144,6 +146,14 @@ public class RelocationSupplierFiltersUiTest extends BaseUITest {
         return journal;
     }
 
+    private RelocationSupplierFiltersPage scopedExact(String tab) {
+        RelocationSupplierFiltersPage journal = new RelocationSupplierFiltersPage(page).open(tab);
+        journal.replaceLocation("Від кого", data.fromParent.getName(), data.fromParent.getId());
+        journal.replaceLocation("Кому", data.destination.getName(), data.destination.getId());
+        journal.dates(data.today, data.today);
+        return journal;
+    }
+
     private void cargo(RelocationSupplierFiltersPage journal, String tab, boolean first, boolean same, boolean other) {
         int count = data.expectedIds(tab).size();
         journal.assertCargo(data.marker, Map.of(data.first.getName(), first ? count : 0,
@@ -151,5 +161,18 @@ public class RelocationSupplierFiltersUiTest extends BaseUITest {
                 first || same || other ? count : 0);
         journal.assertVisibleTotal(data.first.getUnit().getShortName(),
                 count * ((first ? 2 : 0) + (same ? 3 : 0) + (other ? 5 : 0)));
+    }
+
+    private void assertAllCargoAmounts(RelocationSupplierFiltersPage journal, String tab) {
+        cargo(journal, tab, true, true, true);
+        var table = new RelocationPage(page);
+        var products = List.of(data.first, data.sameCategory, data.otherCategory);
+        for (long id : data.expectedIds(tab)) {
+            for (var product : products) {
+                assertThat(table.getResourceAmountInRow(id, product.getName()))
+                        .as("Relocation %s, resource %s", id, product.getName())
+                        .isEqualTo(Double.parseDouble(data.amount(product)));
+            }
+        }
     }
 }

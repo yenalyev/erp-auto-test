@@ -44,7 +44,7 @@ public class RelocationSidebarFixture {
         resources.fetchSharedUnit(1);
         resources.fetchSharedResourceCategory();
         resource = resources.createUniqueResource(marker + "-resource-");
-        relocations.seedBatchOnStorage(locations.getFirst().getId(), resource.getId(), 10, marker + "-seed");
+        inventory.resetResourceStock(locations.getFirst().getId(), resource.getId(), 10, UserRole.ADMIN);
         for (int i = 0; i < locations.size(); i++) {
             StorageResponse sender = locations.get(i);
             StorageResponse recipient = locations.get((i + 1) % locations.size());

@@ -4,7 +4,7 @@
 
 Синхронізувати екіпажі Файти з Цукерочкою за `team_id`, визначити їхню поточну точку за `watch_schedule.team_code` і обробити записи використання ресурсів. Кожне списання має зберігати окремий історичний текст «Позиція з ЖБД».
 
-Джерела: `imp.vw_cs_teams`, `imp.vw_cs_watch_schedule`, `imp.ammo_agg_v2`. Цільові сутності: `crew.team`, storage типу `CREW` / `FLY_POINT`, `crew.team_flight_log`, `storage_item_write_off`, API та журнал `/inventory-write-off`.
+Джерела: `imp.vw_cs_teams`, `imp.vw_cs_watch_schedule`, `imp.ammo_agg_v2`. Цільові сутності: `crew.team`, storage типу `CREW` / `FLY_POINT`, `crew.team_flight_log`, `storage_item_write_off`, API та вкладка «Журнал з Файти» (`/fly-points?view=write-off`).
 
 ## Правила приймання
 

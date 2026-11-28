@@ -3,9 +3,8 @@ package com.erp.fixtures;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.defect.DefectDataFactory;
-import com.erp.data.factories.relocation.RelocationDataFactory;
-import com.erp.data.factories.relocation.RelocationStockSeeder;
 import com.erp.enums.DefectType;
+import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.models.query.DefectQuery;
 import com.erp.models.request.DefectRequest;
@@ -21,15 +20,19 @@ import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Owns every mutated entity; shared supplier, unit and category are only read. */
+/** Creates its own storage, resources, stock, relocation and defects. */
 public class DefectExcelExportFixture extends BaseFixture {
+    private static final double SEED_AMOUNT = 100.0;
+
     private final StorageFixture storages;
     private final ResourceFixture resources;
+    private final InventoryFixture inventory;
+    private final RelocationFixture relocations;
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
     private final List<DefectResponse> created = new ArrayList<>();
-    private final Map<Long, Long> receipts = new LinkedHashMap<>();
     private final Map<Long, Long> writeOffs = new LinkedHashMap<>();
-    private final Map<Long, String> locationNames = new LinkedHashMap<>();
+    private final Map<Long, StorageResponse> ownedLocations = new LinkedHashMap<>();
+    private Long incomingRelocationId;
     public final String marker = "def-xlsx-" + UUID.randomUUID().toString().substring(0, 8);
     public final LocalDate today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
     public final LocalDate start = today.minusDays(3);
@@ -42,6 +45,8 @@ public class DefectExcelExportFixture extends BaseFixture {
         super(context, executor);
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
+        inventory = new InventoryFixture(context, executor);
+        relocations = new RelocationFixture(context, executor);
     }
 
     @Step("Підготувати ізольований брак до, на межах, усередині та після періоду")
@@ -49,22 +54,18 @@ public class DefectExcelExportFixture extends BaseFixture {
         fetchSharedUnit(1);
         fetchSharedResourceCategory();
         Long parent = storages.resolveParentUnit().getId();
-        var storage = storages.createProductionStorage(parent, "def-xlsx-");
-        var other = storages.createProductionStorage(parent, "def-xlsx-other-");
-        storageId = storage.getId();
-        otherStorageId = other.getId();
-        locationNames.put(storageId, storage.getName());
-        locationNames.put(otherStorageId, other.getName());
+        storageId = recordLocation(storages.createProductionStorage(parent, "def-xlsx-"));
+        otherStorageId = recordLocation(storages.createProductionStorage(parent, "def-xlsx-other-"));
         alpha = resource(marker + " Альфа-");
         beta = resource(marker + " Бета-");
-        Long alphaReceipt = seed(storageId, alpha);
-        seed(storageId, beta);
-        seed(otherStorageId, alpha);
+        receiveOwnedAlpha(parent);
+        inventory.resetResourceStock(storageId, beta.getId(), SEED_AMOUNT, UserRole.ADMIN);
+        inventory.resetResourceStock(otherStorageId, alpha.getId(), SEED_AMOUNT, UserRole.ADMIN);
         before = create(storageId, alpha, start.minusDays(1), "до", 1.25, null);
         first = create(storageId, alpha, start, "початок", 2.5, null);
         partial = create(storageId, alpha, start.plusDays(1), "часткове списання", 4.5, null);
         written = create(storageId, beta, end, "повне списання", 2, null);
-        after = create(storageId, alpha, today, "переміщення після періоду", 3, alphaReceipt);
+        after = create(storageId, alpha, today, "переміщення після періоду", 3, incomingRelocationId);
         elsewhere = create(otherStorageId, alpha, start.plusDays(1), "інша локація", 7, null);
         writeOff(partial, 1.25);
         writeOff(written, 2);
@@ -82,15 +83,22 @@ public class DefectExcelExportFixture extends BaseFixture {
         return result;
     }
 
-    private Long seed(Long location, ResourceResponse resource) {
-        var request = RelocationDataFactory.buildReceiveRequest(
-                RelocationStockSeeder.resolveSupplierStorageId(),
-                location, resource.getId(), 100, marker + "-" + location + "-" + resource.getId());
-        var response = apiExecutor.executeRelocationReceive(request, UserRole.ADMIN);
-        validateSuccess(response, "Seed owned Excel fixture stock");
-        Long id = response.as(RelocationResponse.class).getId();
-        receipts.put(id, location);
-        return id;
+    private Long recordLocation(StorageResponse location) {
+        ownedLocations.put(location.getId(), location);
+        return location.getId();
+    }
+
+    @Step("Поповнити запас Альфи поверненням із власного екіпажу")
+    private void receiveOwnedAlpha(Long parentId) {
+        Long unitId = recordLocation(storages.createUnitStorage(parentId, "def-xlsx-unit-"));
+        Long crewId = recordLocation(storages.createCrewStorage(unitId, "def-xlsx-crew-"));
+        inventory.resetResourceStock(crewId, alpha.getId(), SEED_AMOUNT, UserRole.ADMIN);
+        // A crew receipt is AUTO_FINISHED, which permits rollback after deleting the defects.
+        var response = relocations.tryCrewReceive(UserRole.ADMIN, crewId, storageId, alpha.getId(), SEED_AMOUNT);
+        validateSuccess(response, "Receive the test crew's Alpha stock");
+        incomingRelocationId = response.jsonPath().getLong("id");
+        assertThat(incomingRelocationId).as("ID for rollback of the crew receipt").isNotNull();
+        assertThat(response.as(RelocationResponse.class).getState()).isEqualTo(RelocationState.AUTO_FINISHED);
     }
 
     public DefectResponse create(Long location, ResourceResponse resource, LocalDate date,
@@ -104,7 +112,7 @@ public class DefectExcelExportFixture extends BaseFixture {
         // POST returns resource references with id only on dev; use the owned catalog names.
         return result.toBuilder()
                 .resource(SimpleEntityResponse.builder().id(resource.getId()).name(resource.getName()).build())
-                .storage(SimpleEntityResponse.builder().id(location).name(locationNames.get(location)).build()).build();
+                .storage(SimpleEntityResponse.builder().id(location).name(ownedLocations.get(location).getName()).build()).build();
     }
 
     private void writeOff(DefectResponse defect, double amount) {
@@ -155,9 +163,13 @@ public class DefectExcelExportFixture extends BaseFixture {
         for (var defect : created.reversed()) attempt(errors, () -> validateSuccess(apiExecutor.execute(
                 ApiEndpointDefinition.DEFECT_DELETE, UserRole.ADMIN, null,
                 defect.getId(), defect.getStorage().getId()), "Delete owned defect"));
-        for (var entry : receipts.entrySet()) attempt(errors, () -> new RelocationFixture(testContext, apiExecutor)
-                .deleteRelocation(UserRole.ADMIN, entry.getKey(), entry.getValue()));
-        attempt(errors, () -> storages.deactivateTrackedStorages(UserRole.ADMIN));
+        if (incomingRelocationId != null) {
+            attempt(errors, () -> relocations.deleteRelocation(UserRole.ADMIN, incomingRelocationId, storageId));
+        }
+        for (var location : List.copyOf(ownedLocations.values()).reversed()) attempt(errors, () -> {
+            inventory.clearStock(location.getId());
+            storages.archiveOwnedEmptyStorage(location, ownedLocations.values());
+        });
         for (var resource : ownedResources) attempt(errors, () -> {
             var response = resources.deactivate(UserRole.ADMIN, resource.getId());
             // Existing ERP limitation: even a zero-valued storage_item blocks deactivation.

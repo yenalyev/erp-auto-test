@@ -8,11 +8,12 @@ import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Pattern;
+import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Page Object for the Resources dictionary page.
@@ -73,10 +74,18 @@ public class ResourcesListPage extends BasePage {
     }
 
     public ResourcesListPage searchAndWait(String text) {
-        page.waitForResponse(response -> isResourceListResponse(response)
-                        && decodedUrl(response).contains("name=" + text),
+        return searchAndWait(text, null);
+    }
+
+    public ResourcesListPage searchAndWait(String text, Long storageId) {
+        var response = page.waitForResponse(candidate -> isResourceListResponse(candidate)
+                        && hasQueryParameter(candidate.url(), "name=" + text)
+                        && (storageId == null || hasQueryParameter(candidate.url(), "storageId=" + storageId)),
                 new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
                 () -> page.getByPlaceholder(SEARCH_PLACEHOLDER).fill(text));
+        if (!response.ok()) {
+            throw new IllegalStateException("Resource search returned HTTP " + response.status() + ": " + response.url());
+        }
         waitForLoadingFinished();
         return this;
     }
@@ -115,6 +124,13 @@ public class ResourcesListPage extends BasePage {
         return URLDecoder.decode(response.url(), StandardCharsets.UTF_8);
     }
 
+    private static boolean hasQueryParameter(String url, String parameter) {
+        String query = URI.create(url).getRawQuery();
+        return query != null && Arrays.stream(query.split("&"))
+                .map(pair -> URLDecoder.decode(pair, StandardCharsets.UTF_8))
+                .anyMatch(parameter::equals);
+    }
+
     public boolean isPropertyFilterVisible() {
         return propertyFilterButton().isVisible();
     }
@@ -151,20 +167,24 @@ public class ResourcesListPage extends BasePage {
     }
 
     public List<String> getVisibleResourceNames() {
-        Locator rows = resourceNameCells();
-        List<String> names = new ArrayList<>();
-        for (Locator cell : rows.all()) {
-            String text = ((String) cell.evaluate("""
-                    cell => Array.from(cell.childNodes)
-                        .filter(node => node.nodeType === Node.TEXT_NODE
-                            || node.matches('mark, [data-testid$="-reconciliations"]'))
-                        .map(node => node.textContent).join('')
-                    """)).trim();
-            if (!text.isBlank()) {
-                names.add(normalizeName(text));
-            }
-        }
-        return names;
+        List<?> names = (List<?>) page.locator("table").evaluateAll("""
+                (tables, nameHeader) => tables.flatMap(table => {
+                    const headers = Array.from(table.querySelectorAll('thead th'));
+                    const index = headers.findIndex(header => header.innerText.trim() === nameHeader);
+                    const nameColumn = index < 0 ? 2 : index + 1;
+                    return Array.from(table.querySelectorAll(`tbody tr td:nth-child(${nameColumn})`), cell =>
+                        Array.from(cell.childNodes)
+                            .filter(node => node.nodeType === Node.TEXT_NODE
+                                || (node.nodeType === Node.ELEMENT_NODE
+                                    && node.matches('mark, [data-testid$="-reconciliations"]')))
+                            .map(node => node.textContent).join(''));
+                })
+                """, NAME_COLUMN_HEADER);
+        return names.stream()
+                .map(String.class::cast)
+                .filter(name -> !name.isBlank())
+                .map(ResourcesListPage::normalizeName)
+                .toList();
     }
 
     public boolean isResourceVisible(String resourceName) {
@@ -247,25 +267,6 @@ public class ResourcesListPage extends BasePage {
         return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
                 .setName(PROPERTIES_BUTTON)
                 .setExact(true));
-    }
-
-    private Locator resourceNameCells() {
-        Locator table = page.locator("table");
-        if (table.count() == 0) {
-            return page.locator("[data-placeholder]");
-        }
-        Locator headerCells = table.locator("thead th");
-        int nameColumnIndex = -1;
-        for (int i = 0; i < headerCells.count(); i++) {
-            if (NAME_COLUMN_HEADER.equals(headerCells.nth(i).innerText().trim())) {
-                nameColumnIndex = i;
-                break;
-            }
-        }
-        if (nameColumnIndex < 0) {
-            return table.locator("tbody tr td:nth-child(2)");
-        }
-        return table.locator("tbody tr td:nth-child(" + (nameColumnIndex + 1) + ")");
     }
 
     private void waitForLoadingFinished() {

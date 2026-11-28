@@ -92,22 +92,37 @@ public class InvoiceImportUiTest extends BaseUITest {
     @Description("Реальний user flow: XLSX → SUGGESTED → ручний candidate → remember → apply → submit multipart з оригінальним файлом. GET journal та залишків, replay того самого файлу за збереженим alias. Cleanup видаляє отримання й власні mappings.")
     public void rememberedMappingAndReceiptPersist() {
         var ui=arrange();
-        byte[] bytes=data.workbook(false,false,data.resource.getName()+" extra");
+        String externalId = data.marker + "-A";
+        String externalName = data.resource.getName() + " extra";
+        byte[] bytes = data.workbook(false, false, externalName);
         ui.upload(bytes,"invoice.xlsx");
         assertThat(ui.dialog()).isVisible();
         ui.source(data.control.getName());
         assertThat(ui.field("row-5")).containsText("Є варіанти");
         ui.field("row-5-candidate-"+data.resource.getId()).click();
         assertThat(ui.field("row-5")).containsText("Зіставлено вручну");
+        data.assertUnchanged();
+        ui.field("remember").check();
         ui.attachScreenshot("TC-REL-IP-UI-004 — manual candidate and remember");
         ui.field("apply").click();
         assertThat(ui.dialog()).hasCount(0);
         // Remembering is observable before receipt submission and survives a new parse request.
+        var mappings = data.mappings(data.resource.getId());
+        org.assertj.core.api.Assertions.assertThat(mappings).singleElement().satisfies(mapping -> {
+            org.assertj.core.api.Assertions.assertThat(mapping)
+                    .containsEntry("source", "ACCOUNTING")
+                    .containsEntry("externalId", externalId)
+                    .containsEntry("externalName", externalName);
+            var mappedResource = (Map<?, ?>) mapping.get("resource");
+            org.assertj.core.api.Assertions.assertThat(((Number) mappedResource.get("id")).longValue())
+                    .isEqualTo(data.resource.getId());
+        });
+        var mappedBaseline = data.snapshotWithAccountingMappings(Map.of(data.resource.getId(), mappings));
         var replay=apiExecutor.executeInvoiceParse(data.recipient.getId(),UserRole.ADMIN,bytes,"invoice.xlsx");
         org.assertj.core.api.Assertions.assertThat(replay.statusCode()).isEqualTo(200);
         org.assertj.core.api.Assertions.assertThat(replay.jsonPath().getString("lines[0].status")).isEqualTo("MATCHED");
         org.assertj.core.api.Assertions.assertThat(replay.jsonPath().getLong("lines[0].resourceId")).isEqualTo(data.resource.getId());
-        data.assertUnchanged();
+        data.assertUnchanged(mappedBaseline);
         var received=page.waitForResponse(response -> response.request().method().equals("POST")
                         && response.url().contains("/relocations/receive"),
                 () -> new RelocationCreateInputPage(page).submit());
@@ -136,7 +151,7 @@ public class InvoiceImportUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(new BigDecimal(items.getFirst().get("amount").toString())).isEqualByComparingTo("1234.5");
         List<Map<String,Object>> batches=(List<Map<String,Object>>)items.getFirst().get("batches");
         org.assertj.core.api.Assertions.assertThat(batches).hasSize(1);
-        org.assertj.core.api.Assertions.assertThat(batches.getFirst().get("accResourceId")).isEqualTo(data.marker+"-A");
+        org.assertj.core.api.Assertions.assertThat(batches.getFirst().get("accResourceId")).isEqualTo(externalId);
         org.assertj.core.api.Assertions.assertThat(new BigDecimal(batches.getFirst().get("paidAmount").toString())).isEqualByComparingTo("3086.25");
         org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(),data.resource.getId())).isEqualTo(1234.5);
         org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(),data.sibling.getId())).isZero();

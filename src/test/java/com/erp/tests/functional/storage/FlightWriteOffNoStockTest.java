@@ -14,6 +14,7 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
+import org.assertj.core.api.SoftAssertions;
 import org.testng.SkipException;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
@@ -25,7 +26,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
@@ -40,13 +40,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("ЖБД write-off: no stock and statuses")
 public class FlightWriteOffNoStockTest extends CrewApiTestBase {
 
+    private static final String IMPORTED_WRITE_OFF_SCOPE = """
+            FROM storage_item_write_off
+            WHERE source = 'FLIGHT' AND external_resource_id = ?
+              AND (source_id = ? OR operation_comment = ?)
+            """;
+
+    private record FlightSource(long entryId, long eventId, String marker) {}
+
     private ResourceResponse resource;
     private FaitaResourceFixture faitaFixture;
     private List<Long> reconciliationIds = List.of();
     private int ammunitionId;
     private Integer teamId;
-    private Long flightLogId;
-    private String sourceId;
+    private FlightSource flightSource;
+    private Long seededWriteOffId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
     public void prepareMappedResource() {
@@ -68,13 +76,18 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
             return;
         }
         try {
-            if (flightLogId != null) {
-                executeDelete("DELETE FROM crew.team_flight_log WHERE entry_id = ?", flightLogId);
-                flightLogId = null;
+            if (flightSource != null) {
+                executeDelete("DELETE FROM crew.team_flight_log WHERE entry_id = ?", flightSource.entryId());
+                try (PreparedStatement ps = getDbHelper().getConnection().prepareStatement(
+                        "DELETE " + IMPORTED_WRITE_OFF_SCOPE)) {
+                    bindImportedWriteOffScope(ps);
+                    ps.executeUpdate();
+                }
+                flightSource = null;
             }
-            if (sourceId != null) {
-                executeDelete("DELETE FROM storage_item_write_off WHERE source_id = ?", sourceId);
-                sourceId = null;
+            if (seededWriteOffId != null) {
+                executeDelete("DELETE FROM storage_item_write_off WHERE id = ?", seededWriteOffId);
+                seededWriteOffId = null;
             }
             if (teamId != null) {
                 executeDelete("DELETE FROM crew.team WHERE team_id = ?", teamId);
@@ -120,13 +133,17 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
                 .as("Source log must be processed; a NEW row means syncTeams is disabled on dev")
                 .isNotEqualTo("NEW");
 
-        assertThat(countWriteOffsForSource())
-                .as("No stock: no FLIGHT write-off row for sourceId=%s", sourceId)
-                .isZero();
-        assertThat(journalRows(crewId))
-                .noneMatch(row -> Integer.toString(ammunitionId).equals(row.get("externalResourceId")));
-        RelocationStockAssertions.assertUnchanged(before, stock(crewId, "after ЖБД sync"),
-                crewId, resource.getId(), "ignored ЖБД event does not debit stock");
+        SoftAssertions.assertSoftly(softly -> {
+            softly.assertThat(countWriteOffsForSource())
+                    .as("No stock: no FLIGHT write-off for eventId=%s or marker=%s",
+                            flightSource.eventId(), flightSource.marker())
+                    .isZero();
+            softly.assertThat(journalRows(crewId))
+                    .noneMatch(row -> Integer.toString(ammunitionId).equals(row.get("externalResourceId")));
+            softly.check(() -> RelocationStockAssertions.assertUnchanged(before,
+                    stock(crewId, "after ЖБД sync"), crewId, resource.getId(),
+                    "ignored ЖБД event does not debit stock"));
+        });
     }
 
     @Test
@@ -137,8 +154,8 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
         long crewId = crewFixture.prepareSingleCrewScenario("flight-reject-").crew().getId();
         refreshRoleSessions(UserRole.ADMIN);
         ProductionStockAssertions.StockSnapshot before = stock(crewId, "before reject");
-        sourceId = "erp-flight-status-" + UUID.randomUUID().toString().substring(0, 12);
         long writeOffId = seedPendingFlightWriteOff(crewId);
+        seededWriteOffId = writeOffId;
 
         Response reject = apiExecutor.execute(
                 ApiEndpointDefinition.INVENTORY_WRITE_OFF_PUT_REJECT,
@@ -170,10 +187,10 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
     }
 
     private void insertFlightSource(long unitStorageId, String unitName, long crewId) {
-        teamId = ThreadLocalRandom.current().nextInt(100_000_000, 900_000_000);
+        int syntheticTeamId = ThreadLocalRandom.current().nextInt(100_000_000, 900_000_000);
+        long eventId = ThreadLocalRandom.current().nextLong(Long.MIN_VALUE, -1);
         Instant timestamp = Instant.now().truncatedTo(ChronoUnit.SECONDS);
-        sourceId = teamId + " " + DateTimeFormatter.ISO_INSTANT.format(timestamp);
-        String marker = "erp-flight-no-stock-" + UUID.randomUUID().toString().substring(0, 12);
+        String marker = "erp-flight-no-stock-" + UUID.randomUUID();
         String teamSql = """
                 INSERT INTO crew.team
                     (team_id, team_name, team_status, unit_id, unit_name,
@@ -182,34 +199,36 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
                 """;
         String logSql = """
                 INSERT INTO crew.team_flight_log
-                    (flight_timestamp, unit_name, sub_unit_name, team_id, team_name,
+                    (event_id, flight_timestamp, unit_name, sub_unit_name, team_id, team_name,
                      ammunition_id, ammunition_name, amount, comment, status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, 'NEW')
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'NEW')
                 RETURNING entry_id
                 """;
         try (PreparedStatement team = getDbHelper().getConnection().prepareStatement(teamSql)) {
-            team.setInt(1, teamId);
+            team.setInt(1, syntheticTeamId);
             team.setString(2, marker);
-            team.setInt(3, teamId);
+            team.setInt(3, syntheticTeamId);
             team.setString(4, unitName);
             team.setLong(5, crewId);
             team.setLong(6, unitStorageId);
             team.executeUpdate();
+            teamId = syntheticTeamId;
         } catch (SQLException e) {
             throw new IllegalStateException("Cannot seed isolated Fight team", e);
         }
         try (PreparedStatement log = getDbHelper().getConnection().prepareStatement(logSql)) {
-            log.setTimestamp(1, Timestamp.from(timestamp));
-            log.setString(2, unitName);
+            log.setLong(1, eventId);
+            log.setTimestamp(2, Timestamp.from(timestamp));
             log.setString(3, unitName);
-            log.setInt(4, teamId);
-            log.setString(5, marker);
-            log.setInt(6, ammunitionId);
-            log.setString(7, resource.getName());
-            log.setString(8, marker);
+            log.setString(4, unitName);
+            log.setInt(5, teamId);
+            log.setString(6, marker);
+            log.setInt(7, ammunitionId);
+            log.setString(8, resource.getName());
+            log.setString(9, marker);
             try (ResultSet rs = log.executeQuery()) {
                 assertThat(rs.next()).isTrue();
-                flightLogId = rs.getLong(1);
+                flightSource = new FlightSource(rs.getLong(1), eventId, marker);
             }
         } catch (SQLException e) {
             throw new IllegalStateException("Cannot seed isolated Fight flight log", e);
@@ -219,7 +238,7 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
     private String flightLogStatus() {
         try (PreparedStatement ps = getDbHelper().getConnection().prepareStatement(
                 "SELECT status FROM crew.team_flight_log WHERE entry_id = ?")) {
-            ps.setLong(1, flightLogId);
+            ps.setLong(1, flightSource.entryId());
             try (ResultSet rs = ps.executeQuery()) {
                 assertThat(rs.next()).isTrue();
                 return rs.getString(1);
@@ -231,8 +250,8 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
 
     private long countWriteOffsForSource() {
         try (PreparedStatement ps = getDbHelper().getConnection().prepareStatement(
-                "SELECT COUNT(*) FROM storage_item_write_off WHERE source = 'FLIGHT' AND source_id = ?")) {
-            ps.setString(1, sourceId);
+                "SELECT COUNT(*) " + IMPORTED_WRITE_OFF_SCOPE)) {
+            bindImportedWriteOffScope(ps);
             try (ResultSet rs = ps.executeQuery()) {
                 assertThat(rs.next()).isTrue();
                 return rs.getLong(1);
@@ -240,6 +259,12 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
         } catch (SQLException e) {
             throw new IllegalStateException("Cannot count source write-offs", e);
         }
+    }
+
+    private void bindImportedWriteOffScope(PreparedStatement ps) throws SQLException {
+        ps.setString(1, Integer.toString(ammunitionId));
+        ps.setString(2, Long.toString(flightSource.eventId()));
+        ps.setString(3, flightSource.marker());
     }
 
     private long seedPendingFlightWriteOff(long crewId) {
@@ -260,7 +285,7 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
             ps.setString(4, Integer.toString(ammunitionId));
             ps.setString(5, resource.getName());
             ps.setString(6, "erp-auto-test: explicit reject status");
-            ps.setString(7, sourceId);
+            ps.setString(7, "erp-flight-status-" + UUID.randomUUID());
             try (ResultSet rs = ps.executeQuery()) {
                 assertThat(rs.next()).isTrue();
                 return rs.getLong(1);

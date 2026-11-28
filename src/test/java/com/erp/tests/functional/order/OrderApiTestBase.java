@@ -27,6 +27,7 @@ import com.erp.models.response.UserMeResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.PollUtils;
 import com.erp.validators.SchemaRegistry;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
@@ -99,8 +100,11 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
                 .toList();
         for (ResourceResponse resource : sharedResources) {
             // A zero inventory row makes the resource selectable on the new location.
-            relocationFixture.seedExactStock(requesterStorageId, resource.getId(), 1.0);
             inventoryFixture.resetResourceStock(requesterStorageId, resource.getId(), 0.0, UserRole.ADMIN);
+            assertThat(inventoryFixture.findItemIncludingZero(requesterStorageId, resource.getId(), MANAGER))
+                    .as("Persisted zero stock on requester for resource %s", resource.getId())
+                    .isNotNull()
+                    .satisfies(item -> assertThat(item.getAmount()).isZero());
         }
         resourceId = sharedResources.getFirst().getId();
         resourceName = sharedResources.getFirst().getName();
@@ -114,6 +118,7 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
         UserFixture.BusinessActor requesterActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(requester));
         apiExecutor.setSessionForRole(REQUESTER, requesterActor.username(), requesterActor.password());
+        orderFixture.assertAuthorAccess(requesterActor.userId(), requesterStorageId);
         UserFixture.BusinessActor gathererActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(gathering));
         apiExecutor.setSessionForRole(GATHERER, gathererActor.username(), gathererActor.password());
@@ -224,7 +229,12 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
         gatheringStorageId = primaryGatheringStorageId;
         testContext.set(ContextKey.ORDER_GATHERING_STORAGE_ID, primaryGatheringStorageId);
         clearSharedGatheringHolds();
-        relocationFixture.ensureStock(gatheringStorageId, resourceId, DEFAULT_SEED_STOCK);
+        if (inventoryFixture.getResourceStock(gatheringStorageId, resourceId, MANAGER) < DEFAULT_SEED_STOCK) {
+            inventoryFixture.resetResourceStock(gatheringStorageId, resourceId, DEFAULT_SEED_STOCK, MANAGER);
+            PollUtils.waitUntilTrue(
+                    () -> inventoryFixture.getResourceStock(gatheringStorageId, resourceId, MANAGER) >= DEFAULT_SEED_STOCK,
+                    15_000, "Stock floor for owned order gathering location " + gatheringStorageId);
+        }
     }
 
     @AfterMethod(alwaysRun = true)
@@ -321,11 +331,12 @@ abstract class OrderApiTestBase extends BaseFunctionalTest {
 
     /** Same as {@link #prepareManagedInProgress()} with explicit order-line quantity. */
     protected OrderResponse prepareManagedInProgress(double quantity) {
-        OrderResponse order = orderFixture.prepareInProgressWithGathering(REQUESTER, MANAGER, quantity);
-        Long resolvedGathering = testContext.get(ContextKey.ORDER_GATHERING_STORAGE_ID);
-        if (resolvedGathering != null) {
-            gatheringStorageId = resolvedGathering;
-        }
-        return order;
+        OrderResponse order = orderFixture.createOrder(REQUESTER, requesterStorageId, resourceId, quantity);
+        order = orderFixture.takeToWork(MANAGER, order.getId(), requesterStorageId);
+        Long gathering = orderFixture.resolveGatheringStorageId(MANAGER, order.getId(), requesterStorageId);
+        // Preserve any test-specific stock set after the per-method floor was prepared.
+        OrderResponse prepared = orderFixture.setGathering(MANAGER, order.getId(), requesterStorageId, gathering);
+        gatheringStorageId = gathering;
+        return prepared;
     }
 }

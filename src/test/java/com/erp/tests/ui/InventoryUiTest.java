@@ -18,13 +18,17 @@ import com.erp.pages.AccessForbiddenPage;
 import com.erp.pages.ExportAnalyticsPage;
 import com.erp.pages.InventoryEditPage;
 import com.erp.pages.InventoryProcessesPage;
-import com.erp.pages.OperationHistoryPage;
+import com.erp.pages.OperationHistoryTabsPage;
 import com.erp.pages.UnitManagementPage;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.InventoryStockUiVerification;
 import com.erp.utils.helpers.PollUtils;
 import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.helpers.XlsxContentAssertions;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
 import org.assertj.core.api.SoftAssertions;
@@ -36,10 +40,12 @@ import org.testng.annotations.Test;
 import org.testng.annotations.DataProvider;
 import org.testng.SkipException;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -52,6 +58,8 @@ import static org.assertj.core.api.Assertions.within;
 @Epic("Inventory")
 @Feature("REQ-WMS Manual Coverage UI")
 public class InventoryUiTest extends BaseUITest {
+
+    private static final double BASE_RESOURCE_MINIMUM_STOCK = 50.0;
 
     private InventoryFixture inventoryFixture;
     private RelocationFixture relocationFixture;
@@ -83,7 +91,7 @@ public class InventoryUiTest extends BaseUITest {
         ownerActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
         apiExecutor.setSessionForRole(UserRole.PRIMARY_LOCATION_OWNER, ownerActor.username(), ownerActor.password());
-        relocationFixture.ensureStock(storageId, resourceId, 50.0);
+        replenishBaseStockIfNeeded();
 
         StorageItemResponse item = inventoryFixture.requireItemForResourceWithRetry(
                 storageId, resourceId, UserRole.ADMIN, 15_000);
@@ -98,7 +106,7 @@ public class InventoryUiTest extends BaseUITest {
         }
         resourcesToCleanup.clear();
         inventoryFixture.ensureClosed(storageId);
-        relocationFixture.ensureStock(storageId, resourceId, 50.0);
+        replenishBaseStockIfNeeded();
         injectRoleSession(UserRole.ADMIN, storageId);
     }
 
@@ -109,7 +117,18 @@ public class InventoryUiTest extends BaseUITest {
         }
         cleanupTrackedStorageResources();
         inventoryFixture.ensureClosed(storageId);
-        relocationFixture.ensureStock(storageId, resourceId, 50.0);
+        replenishBaseStockIfNeeded();
+    }
+
+    private void replenishBaseStockIfNeeded() {
+        if (inventoryFixture.getResourceStock(storageId, resourceId, UserRole.ADMIN) < BASE_RESOURCE_MINIMUM_STOCK) {
+            inventoryFixture.resetResourceStock(storageId, resourceId, BASE_RESOURCE_MINIMUM_STOCK, UserRole.ADMIN);
+            PollUtils.waitUntilTrue(
+                    () -> inventoryFixture.getResourceStock(storageId, resourceId, UserRole.ADMIN)
+                            >= BASE_RESOURCE_MINIMUM_STOCK,
+                    15_000,
+                    "Baseline inventory stock on storage " + storageId);
+        }
     }
 
     @AfterClass(alwaysRun = true)
@@ -366,14 +385,16 @@ public class InventoryUiTest extends BaseUITest {
         UnitManagementPage stock = Allure.step("Відкрити «Залишки» після відхилення", () -> {
             injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
-            UnitManagementPage pageObj = new UnitManagementPage(page).openForStorage(storageId);
+            UnitManagementPage pageObj = new UnitManagementPage(page);
+            var response = page.waitForResponse(reply -> "GET".equals(reply.request().method())
+                            && URI.create(reply.url()).getPath().endsWith("/storages/" + storageId + "/inventory/state"),
+                    () -> pageObj.openForStorage(storageId));
+            assertThat(response.status()).as("Inventory state for location %s", storageId).isEqualTo(200);
+            pageObj.waitForInventoryTableSettled().expectRejectedInventoryRequest();
             pageObj.attachScreenshot("TC-INV-PROC-UI-003 — rejected request");
             return pageObj;
         });
 
-        assertThat(stock.isInventoryRequestButtonVisible()).isTrue();
-        assertThat(stock.inventoryRequestButtonText()).isEqualTo("Запит на інвентаризацію");
-        assertThat(stock.isRejectedInventoryHintVisible()).isTrue();
         assertThat(stock.rejectedInventoryHintText()).contains("Перевірку відкладено");
         stock.openInventoryRequestDialog().selectInventoryRequestReason("PARTIAL_RECOUNT")
                 .submitInventoryRequest("Повторна звірка");
@@ -643,7 +664,6 @@ public class InventoryUiTest extends BaseUITest {
             """)
     public void removeResourceUi() {
         inventoryFixture.openSession(storageId);
-        relocationFixture.ensureStock(storageId, resourceId, 10.0);
 
         Allure.step("Видалити ресурс на формі інвентаризації", () -> {
             new UnitManagementPage(page).openForStorage(storageId).clickConductInventory();
@@ -1096,13 +1116,13 @@ public class InventoryUiTest extends BaseUITest {
         String prefix = "InvExpZUi_" + Long.toString(System.currentTimeMillis(), 36) + "_";
         ResourceResponse plus = inventoryFixture.createUniqueCatalogResourceAbsentFromStorage(
                 storageId, UserRole.ADMIN, prefix + "p_");
+        trackStorageResourceForCleanup(plus.getId());
         ResourceResponse zero = inventoryFixture.createUniqueCatalogResourceAbsentFromStorage(
                 storageId, UserRole.ADMIN, prefix + "z_");
-        trackStorageResourceForCleanup(plus.getId());
         trackStorageResourceForCleanup(zero.getId());
 
-        relocationFixture.ensureStock(storageId, plus.getId(), 7.0);
-        relocationFixture.ensureStock(storageId, zero.getId(), 3.0);
+        inventoryFixture.resetResourceStock(storageId, plus.getId(), 7.0, UserRole.ADMIN);
+        inventoryFixture.resetResourceStock(storageId, zero.getId(), 3.0, UserRole.ADMIN);
         inventoryFixture.requireItemForResourceWithRetry(
                 storageId, plus.getId(), UserRole.ADMIN, 15_000);
         inventoryFixture.depleteToZero(storageId, zero.getId());
@@ -1212,22 +1232,35 @@ public class InventoryUiTest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("""
             Після проведення інвентаризації (setup через API) керівник створеної локації відкриває «Історія операцій»
-            і бачить запис типу інвентаризації.
+            і бачить у таблиці ресурсів запис «Додано(Інв.)» із кількістю 2 та коментарем проведеної інвентаризації.
             """)
     public void operationHistoryAfterInventoryUi() {
+        String comment = "Звірка історії " + UUID.randomUUID();
         Allure.step("Підготувати запис інвентаризації (API setup)", () -> {
             inventoryFixture.openSession(storageId);
             double before = inventoryFixture.getResourceStock(storageId, resourceId, UserRole.ADMIN);
-            inventoryFixture.setResourceAmount(storageId, UserRole.ADMIN, resourceId, before + 2.0);
+            InventoryRequest request = InventoryDataFactory.mergeWithExisting(
+                    inventoryFixture.listItems(storageId, UserRole.ADMIN),
+                    Map.of(resourceId, before + 2.0), comment);
+            inventoryFixture.conductInventory(storageId, UserRole.ADMIN, request);
             Allure.parameter("resourceName", resourceName);
+            Allure.parameter("inventoryComment", comment);
         });
 
-        Allure.step("Відкрити «Історія операцій» і знайти маркер інвентаризації", () -> {
+        Allure.step("Знайти у журналі рядок проведеної інвентаризації", () -> {
             injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
             page = browserContext.newPage();
-            OperationHistoryPage history = new OperationHistoryPage(page).open().waitForLoaded();
-            assertThat(history.isLoaded()).isTrue();
-            assertThat(history.containsInventoryOperationMarker()).isTrue();
+            OperationHistoryTabsPage history = new OperationHistoryTabsPage(page)
+                    .open().select(OperationHistoryTabsPage.RESOURCES);
+            Locator operation = history.resourceRow(resourceName)
+                    .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.CELL,
+                            new Page.GetByRoleOptions().setName(comment).setExact(true))))
+                    .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.CELL,
+                            new Page.GetByRoleOptions().setName("Додано(Інв.)").setExact(true))));
+            PlaywrightAssertions.assertThat(operation).hasCount(1);
+            PlaywrightAssertions.assertThat(operation.getByRole(AriaRole.CELL,
+                    new Locator.GetByRoleOptions().setName(Pattern.compile("^2(?:\\s+.+)?$"))))
+                    .isVisible();
             history.attachScreenshot("TC-WMS-007-007 — inventory history");
         });
     }

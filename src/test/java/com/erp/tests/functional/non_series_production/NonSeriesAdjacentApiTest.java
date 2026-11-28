@@ -24,6 +24,9 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @Epic("Non-series production")
 @Feature("CPMA-1066: adjacent stock workflows")
 public class NonSeriesAdjacentApiTest extends BaseFunctionalTest {
+    private static final String REGULAR_ASSET_CATEGORY = "REGULAR";
+    private static final String NON_SERIES_ASSET_CATEGORY = "NON_SERIES_PRODUCT";
+
     private NonSeriesAdjacentFixture data;
     private boolean ownerBound;
 
@@ -378,7 +381,7 @@ public class NonSeriesAdjacentApiTest extends BaseFunctionalTest {
                 .output(List.of(new ResourceUsageRequest(data.raw.getId(), 1.0))).build();
         var invalid = List.of(template.toBuilder().name(data.marker + "-input").input(List.of(new ResourceUsageRequest(data.productId(), 1.0))).build(),
                 template.toBuilder().name(data.marker + "-output").output(List.of(new ResourceUsageRequest(data.productId(), 1.0))).build(),
-                template.toBuilder().name(data.marker + "-alternative").groups(List.of(TechnologicalMapAlternativeGroupRequest.builder()
+                template.toBuilder().name(data.marker + "-alternative").input(List.of()).groups(List.of(TechnologicalMapAlternativeGroupRequest.builder()
                         .name("NSP alternative").alternativeResources(List.of(TechnologicalMapAlternativeGroupResourceRequest.builder()
                                 .resourceId(data.productId()).amount(1.0).isDefault(true).build())).build())).build());
         for (var body : invalid) {
@@ -395,16 +398,23 @@ public class NonSeriesAdjacentApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-NSP-ADJ-API-017")
-    @Description("Каталог list та autocomplete з однаковим власним search: default/false лише regular, nonSeries=true лише NSP, includeNonSeries=true обидва. Звичайна raw та справжній NSP; жодних записів/залишків від читання.")
+    @Description("Каталог list та autocomplete з однаковим власним пошуком. Без фільтра видно обидва ресурси. "
+            + "assetCategory=REGULAR залишає лише сировину, NON_SERIES_PRODUCT лише несерійний виріб, "
+            + "два значення повертають обидва. Залишки після читання незмінні.")
     public void resourceKindFiltersSeparateNonSeriesAndRegularProducts() {
-        prepare(); var before = data.stocks();
+        prepare();
+        var before = data.stocks();
+        var resourceIds = List.of(data.raw.getId(), data.productId());
         for (var endpoint : List.of(ApiEndpointDefinition.RESOURCE_AUTOCOMPLETE, ApiEndpointDefinition.RESOURCE_GET_ALL)) {
             String searchKey = endpoint == ApiEndpointDefinition.RESOURCE_AUTOCOMPLETE ? "search" : "name";
             Map<String, Object> params = new LinkedHashMap<>(Map.of(searchKey, data.marker, "size", 100));
+            assertResourceIds(endpoint, params, resourceIds);
+            params.put("assetCategory", REGULAR_ASSET_CATEGORY);
             assertResourceIds(endpoint, params, List.of(data.raw.getId()));
-            params.put("nonSeries", false); assertResourceIds(endpoint, params, List.of(data.raw.getId()));
-            params.put("nonSeries", true); assertResourceIds(endpoint, params, List.of(data.productId()));
-            params.put("includeNonSeries", true); assertResourceIds(endpoint, params, List.of(data.raw.getId(), data.productId()));
+            params.put("assetCategory", NON_SERIES_ASSET_CATEGORY);
+            assertResourceIds(endpoint, params, List.of(data.productId()));
+            params.put("assetCategory", List.of(REGULAR_ASSET_CATEGORY, NON_SERIES_ASSET_CATEGORY));
+            assertResourceIds(endpoint, params, resourceIds);
         }
         assertThat(data.stocks()).isEqualTo(before);
     }
@@ -465,13 +475,14 @@ public class NonSeriesAdjacentApiTest extends BaseFunctionalTest {
 
     private void assertScopedProduct(long location, boolean expected) {
         var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_GET_ALL, UserRole.SECONDARY_LOCATION_OWNER,
-                Map.of("storageId", location, "name", data.marker, "includeNonSeries", true)); ok(response);
+                Map.of("storageId", location, "name", data.marker, "assetCategory", NON_SERIES_ASSET_CATEGORY)); ok(response);
         assertThat(response.jsonPath().getList("content.id", Long.class).contains(data.productId())).isEqualTo(expected);
     }
 
     private void assertResourceIds(ApiEndpointDefinition endpoint, Map<String,Object> params, List<Long> expected) {
         var response = apiExecutor.executeWithQueryParams(endpoint, UserRole.ADMIN, params); ok(response);
         assertThat(response.jsonPath().getList(endpoint == ApiEndpointDefinition.RESOURCE_AUTOCOMPLETE ? "id" : "content.id", Long.class))
+                .as("%s з assetCategory=%s", endpoint, params.get("assetCategory"))
                 .containsExactlyInAnyOrderElementsOf(expected);
     }
 

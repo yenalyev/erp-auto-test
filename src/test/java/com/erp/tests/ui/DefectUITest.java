@@ -91,7 +91,7 @@ public class DefectUITest extends BaseUITest {
         }
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void prepareUiSession() {
         // ADMIN is used for the browser session: the generated location owner lacks the
         // frontend `dispose` permission (no «Списати» button rendered at all), even though

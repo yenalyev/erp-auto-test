@@ -3,9 +3,9 @@ package com.erp.tests.functional.analytics;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.ResourceDataFactory;
-import com.erp.data.factories.relocation.RelocationStockSeeder;
+import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.enums.UserRole;
-import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.models.request.ResourcePropertyRequest;
@@ -26,6 +26,7 @@ import io.qameta.allure.Story;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -36,6 +37,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -54,6 +57,7 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
     private static final String SUPPLIER_OTHER = "Інші";
 
     private ResourceFixture resourceFixture;
+    private InventoryFixture inventoryFixture;
     private List<ResourceResponse> resources;
     private long resourceId;
     private LocalDate lastMonthFrom;
@@ -63,12 +67,12 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
     private ResourceResponse supplierResourceB;
     private ResourceResponse noSupplierResource;
     private long supplierCategoryId;
-    private long supplierStockStorageId;
-    private RelocationFixture supplierRelocationFixture;
+    private StorageFixture supplierStockFixture;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setupPlanAnalytics() {
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
+        inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         resources = resourceFixture.getPage(UserRole.ADMIN, true, null);
         assertThat(resources)
                 .as("Потрібен хоча б один активний ресурс для plan analytics")
@@ -95,17 +99,18 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
                 "PLAN-ANL-SUP-B-", SUPPLIER_OTHER);
         noSupplierResource = resourceFixture.createUniqueResource("PLAN-ANL-SUP-C-");
 
-        supplierRelocationFixture = new RelocationFixture(testContext, apiExecutor);
-        long supplierStorageId = RelocationStockSeeder.resolveSupplierStorageId();
-        testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, supplierStorageId);
-        supplierStockStorageId = ConfigProvider.getPrimaryTestLocationId();
+        supplierStockFixture = new StorageFixture(testContext, apiExecutor);
+        long storageId = supplierStockFixture.createChildStorage(
+                ConfigProvider.getPrimaryTestLocationId(), "plan-anl-supplier-stock-").getId();
+        Map<Long, Double> amounts = new LinkedHashMap<>();
         for (ResourceResponse resource : supplierResources()) {
-            supplierRelocationFixture.createExternalReceive(
-                    UserRole.ADMIN,
-                    supplierStockStorageId,
-                    resource.getId(),
-                    3.0,
-                    "plan-anl-supplier-" + resource.getId() + "-" + System.nanoTime());
+            amounts.put(resource.getId(), 3.0);
+        }
+        inventoryFixture.openSession(storageId);
+        try {
+            inventoryFixture.conductInventory(storageId, UserRole.ADMIN, InventoryDataFactory.seedAmounts(amounts));
+        } finally {
+            inventoryFixture.closeSession(storageId);
         }
         PollUtils.waitUntilTrue(
                 () -> rowIds(requestSupplierRows(
@@ -114,6 +119,25 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
                         .containsAll(supplierResources().stream().map(ResourceResponse::getId).toList()),
                 20_000,
                 "plan analytics rows contain all isolated supplier resources");
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanupSupplierFilterResources() {
+        if (supplierStockFixture != null) {
+            supplierStockFixture.deactivateTrackedStorages(UserRole.ADMIN);
+        }
+        for (var resource : Stream.of(supplierResourceA, supplierResourceB, noSupplierResource)
+                .filter(Objects::nonNull).toList()) {
+            try {
+                Response response = resourceFixture.deactivate(UserRole.ADMIN, resource.getId());
+                if (response.statusCode() >= 300) {
+                    log.warn("Plan analytics supplier resource {} cleanup returned HTTP {}: {}",
+                            resource.getId(), response.statusCode(), response.asString());
+                }
+            } catch (RuntimeException error) {
+                log.warn("Plan analytics supplier resource {} cleanup failed", resource.getId(), error);
+            }
+        }
     }
 
     @Test(priority = 10)
@@ -259,7 +283,7 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
             REQ-PLAN-ANL / AC-02.
             Розгортання рядка на «Для плану» → GET /analytics/plan/stock/{resourceId}.
             insideRoot=true — склади дерева Цукрарні; false — інші локації ПМ.
-            Власний ресурс із залишками 3 в дереві та 5 за його межами.
+            Власний ресурс із залишками 3 в дереві та 5 за його межами, створеними інвентаризацією.
             Точні локації та мітки збігаються з даними підготовки. Рядок показує stockInRoot=3 і stockTotal=8.
             """)
     public void stockLocationsSplitTsukrarniaFromOtherPmStorages() {
@@ -273,8 +297,8 @@ public class PlanAnalyticApiTest extends BaseFunctionalTest {
             owned.add(inside);
             var outside = storages.createChildStorage(storages.resolveSupplierParent().getId(), "plan-anl-stock-outside-");
             owned.add(outside);
-            supplierRelocationFixture.seedExactStock(inside.getId(), resource.getId(), 3.0, UserRole.ADMIN);
-            supplierRelocationFixture.seedExactStock(outside.getId(), resource.getId(), 5.0, UserRole.ADMIN);
+            inventoryFixture.resetResourceStock(inside.getId(), resource.getId(), 3.0, UserRole.ADMIN);
+            inventoryFixture.resetResourceStock(outside.getId(), resource.getId(), 5.0, UserRole.ADMIN);
 
             Response stock = apiExecutor.execute(
                     ApiEndpointDefinition.PLAN_ANALYTIC_STOCK_GET, UserRole.ADMIN, String.valueOf(resource.getId()));

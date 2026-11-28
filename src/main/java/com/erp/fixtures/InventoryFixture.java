@@ -77,14 +77,24 @@ public class InventoryFixture extends BaseFixture {
 
         ResourceResponse resourceA = resourceFixture.createUniqueResource("inv-ora-");
         resourceFixture.updateNotes(UserRole.ADMIN, resourceA.getId(), HashtagTestData.notesWithTags(tagA));
-        relocationFixture.ensureStock(storageId, resourceA.getId(), 5.0);
 
         ResourceResponse resourceB = resourceFixture.createUniqueResource("inv-orb-");
         resourceFixture.updateNotes(UserRole.ADMIN, resourceB.getId(), HashtagTestData.notesWithTags(tagB));
-        relocationFixture.ensureStock(storageId, resourceB.getId(), 5.0);
 
         ResourceResponse resourceC = resourceFixture.createUniqueResource("inv-orc-");
-        relocationFixture.ensureStock(storageId, resourceC.getId(), 5.0);
+        Map<Long, Double> amounts = Map.of(resourceA.getId(), 5.0, resourceB.getId(), 5.0, resourceC.getId(), 5.0);
+        ensureClosed(storageId);
+        openSession(storageId);
+        try {
+            // New catalog IDs have no stock row to version. Only these three IDs are part of the adjustment.
+            conductInventory(storageId, UserRole.ADMIN, InventoryDataFactory.seedAmounts(amounts));
+        } finally {
+            closeSession(storageId);
+        }
+        amounts.forEach((resourceId, amount) -> assertThat(
+                relocationFixture.getResourceStock(storageId, resourceId, UserRole.ADMIN))
+                .as("Seeded tagged-filter stock for resource %s", resourceId)
+                .isEqualTo(amount));
 
         PollUtils.waitUntil(
                 () -> getTagStatistics(storageId, UserRole.ADMIN),

@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
@@ -39,7 +40,7 @@ public class LogisticsExportPage extends BasePage {
         var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
         assertThat(java.net.URI.create(response.url()).getQuery().split("&"))
                 .contains("startDate=" + today, "endDate=" + today, "include_batches=false");
-        assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         byte[] bytes = Files.readAllBytes(download.path());
         Allure.addAttachment("TC-REL-XLS-009 — Excel Логістики", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 new java.io.ByteArrayInputStream(bytes), "xlsx");

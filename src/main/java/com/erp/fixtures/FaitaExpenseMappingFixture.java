@@ -1,9 +1,12 @@
 package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
+import com.erp.models.response.ResourceCategoryResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseHelper;
 import io.qameta.allure.Step;
 
@@ -11,19 +14,23 @@ import java.math.BigDecimal;
 import java.sql.Connection;
 import java.util.*;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 /** Owned aliases only; no imported FAITA events, shared mappings or stock are modified. */
 public class FaitaExpenseMappingFixture implements AutoCloseable {
     public enum Kind {
-        AMMO("resource_alias_with_ammo", "ammunition_name", "БЧ"),
-        INITIATORS("resource_alias_with_initiators", "initiator_name", "Ініціатори");
+        AMMO("resource_alias_with_ammo", "ammunition_name", "БЧ", "Боєприпас"),
+        INITIATORS("resource_alias_with_initiators", "initiator_name", "Ініціатори", "Ініціатори");
         public final String table, sourceName, tab;
-        Kind(String table, String sourceName, String tab) {
+        private final String categoryName;
+        Kind(String table, String sourceName, String tab, String categoryName) {
             this.table = table; this.sourceName = sourceName; this.tab = tab;
+            this.categoryName = categoryName;
         }
     }
     public record Row(long id, String name, Long resourceId, String resourceName, BigDecimal multiplier) {}
-    private final DatabaseHelper database = new DatabaseHelper();
-    private final Connection connection = database.getConnection();
+    private final DatabaseHelper database;
+    private final Connection connection;
     private final Map<Kind, List<Row>> owned = new EnumMap<>(Kind.class);
     private final List<ResourceResponse> resources = new ArrayList<>();
     private record LifecycleSource(Kind kind, long sourceId, long ownedResourceId) {}
@@ -32,6 +39,14 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
     public final String marker = "fmap-" + UUID.randomUUID().toString().substring(0, 8);
     public final String aliasSearch = "Ф" + marker;
     public final String resourceSearch = "ERP" + marker;
+
+    public FaitaExpenseMappingFixture() {
+        if ("local-parallel".equals(System.getProperty("env")) && !ConfigProvider.isIsolatedLocalWorker()) {
+            throw new IllegalStateException("Local FAITA mapping fixtures require an isolated local worker");
+        }
+        database = new DatabaseHelper();
+        connection = database.getConnection();
+    }
 
     public Connection connection() { return connection; }
 
@@ -47,15 +62,21 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
 
     @Step("Підготувати власні mapped/unmapped aliases із повторами ключів сортування")
     public void prepare(TestContext context, ApiExecutor executor, Kind kind) throws Exception {
-        if (!"dev".equals(System.getProperty("env"))) {
-            throw new IllegalStateException("Mutable mapping fixtures are restricted to env=dev");
+        if (!"dev".equals(System.getProperty("env")) && !ConfigProvider.isIsolatedLocalWorker()) {
+            throw new IllegalStateException("Mutable mapping fixtures require dev or an isolated local worker");
         }
         resourceFixture = new ResourceFixture(context, executor);
         resourceFixture.fetchSharedUnit(1);
-        resourceFixture.fetchSharedResourceCategory();
-        ResourceResponse a = resourceFixture.createUniqueResource(resourceSearch + "-A-");
+        var categoryResponse = executor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.ADMIN);
+        assertThat(categoryResponse.statusCode()).as("Read resource categories for %s mapping", kind).isEqualTo(200);
+        var matches = categoryResponse.jsonPath().getList("", ResourceCategoryResponse.class).stream()
+                .filter(category -> kind.categoryName.equals(category.getName()))
+                .toList();
+        assertThat(matches).as("Unique category «%s» for %s mapping", kind.categoryName, kind).hasSize(1);
+        Long categoryId = matches.getFirst().getId();
+        ResourceResponse a = resourceFixture.createUniqueResource(resourceSearch + "-A-", categoryId);
         resources.add(a);
-        ResourceResponse b = resourceFixture.createUniqueResource(resourceSearch + "-B-");
+        ResourceResponse b = resourceFixture.createUniqueResource(resourceSearch + "-B-", categoryId);
         resources.add(b);
         // Deliberately insert equal names in the reverse resource order.
         insert(kind, "А " + aliasSearch, b, "2");
@@ -91,7 +112,9 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
 
     /** Reserve an unaliased real source; cleanup can match only this source plus an owned resource. */
     public boolean reserveUnmappedSource(Kind kind, long sourceId, String name, long resourceId) throws Exception {
-        if (!"dev".equals(System.getProperty("env"))) throw new IllegalStateException("Lifecycle fixtures require dev");
+        if (!"dev".equals(System.getProperty("env")) && !ConfigProvider.isIsolatedLocalWorker()) {
+            throw new IllegalStateException("Mapping lifecycle fixtures require dev or an isolated local worker");
+        }
         if (resources.stream().noneMatch(r -> r.getId() == resourceId))
             throw new IllegalArgumentException("Lifecycle mapping must use an owned resource");
         String sourceColumn = kind == Kind.AMMO ? "ammunition_id" : "initiator_id";

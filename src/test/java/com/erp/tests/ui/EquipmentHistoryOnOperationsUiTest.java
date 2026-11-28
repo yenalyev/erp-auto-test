@@ -14,12 +14,15 @@ import com.erp.models.response.InventorySessionStatus;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.models.response.UserMeResponse;
-import com.erp.pages.OperationHistoryPage;
+import com.erp.pages.OperationHistoryTabsPage;
 import com.erp.pages.RelocationPage;
 import com.erp.pages.RelocationUpdateOutputPage;
 import com.erp.test_context.ContextKey;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterMethod;
@@ -27,12 +30,19 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.net.URI;
+
+import static com.erp.pages.OperationHistoryTabsPage.EQUIPMENT;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
 @Epic("Operation History")
 @Feature("Equipment operations on /history")
 public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
+
+    private static final String SENT = "Відправлено";
+    private static final String RECEIVED = "Отримано";
+    private static final String ADDED = "Додано";
 
     private EquipmentFixture equipmentFixture;
     private RelocationFixture relocationFixture;
@@ -83,8 +93,8 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
     @Story("Sent equipment card on operation history")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після передачі між створеними локаціями на складі відправника в «Історія операцій»
-            видима картка «Відправлено (Обладнання)» і в таблиці є назва/інв.№.
+            Після передачі між створеними локаціями відправник відкриває вкладку «Обладнання»
+            в історії операцій. Назва одиниці видима в картці «Відправлено» та разом із інв.№ у рядку.
             """)
     public void sentEquipmentShowsOnOperationHistory() {
         EquipmentResponse equipment = Allure.step("API: створити обладнання на складі відправника й видати створеному отримувачу", () -> {
@@ -101,20 +111,13 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі відправника", () ->
-                new OperationHistoryPage(page).open());
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад відправника");
 
-        Allure.step("Перевірити картку «Відправлено (Обладнання)» та таблицю", () -> {
+        Allure.step("Перевірити картку «Відправлено» та таблицю обладнання", () -> {
             historyPage.attachScreenshot("TC-UI-HIST-EQ-001 — sent equipment on /history");
-            assertThat(historyPage.isEquipmentSummaryCardVisible(OperationHistoryPage.EQUIPMENT_SENT_CARD))
-                    .as("Картка «Відправлено (Обладнання)» має бути видима")
-                    .isTrue();
-            assertThat(historyPage.equipmentHistoryContains(equipment.getName()))
-                    .as("У таблиці/картках має бути назва виданої одиниці")
-                    .isTrue();
-            assertThat(historyPage.equipmentHistoryContains(equipment.getInventoryNumber()))
-                    .as("У таблиці має бути інвентарний номер виданої одиниці")
-                    .isTrue();
+            assertEquipmentSummary(historyPage, equipment, SENT);
+            PlaywrightAssertions.assertThat(equipmentOperationRow(historyPage, equipment, SENT))
+                    .containsText(equipment.getInventoryNumber());
         });
     }
 
@@ -123,8 +126,8 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
     @Story("Received equipment card after FINISHED")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Після FINISHED на складі отримувача в «Історія операцій»
-            видима картка «Отримано (Обладнання)» і в таблиці є назва/інв.№.
+            Після FINISHED отримувач відкриває вкладку «Обладнання» в історії операцій.
+            Назва одиниці видима в картці «Отримано» та разом із інв.№ у рядку.
             """)
     public void receivedEquipmentShowsOnOperationHistory() {
         EquipmentResponse equipment = Allure.step(
@@ -147,30 +150,23 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         injectRoleSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         page = browserContext.newPage();
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі отримувача", () ->
-                new OperationHistoryPage(page).open());
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад отримувача");
 
-        Allure.step("Перевірити картку «Отримано (Обладнання)» та таблицю", () -> {
+        Allure.step("Перевірити картку «Отримано» та таблицю обладнання", () -> {
             historyPage.attachScreenshot("TC-UI-HIST-EQ-002 — received equipment on /history");
-            assertThat(historyPage.isEquipmentSummaryCardVisible(OperationHistoryPage.EQUIPMENT_RECEIVED_CARD))
-                    .as("Картка «Отримано (Обладнання)» має бути видима")
-                    .isTrue();
-            assertThat(historyPage.equipmentHistoryContains(equipment.getName()))
-                    .as("У таблиці/картках має бути назва отриманої одиниці")
-                    .isTrue();
-            assertThat(historyPage.equipmentHistoryContains(equipment.getInventoryNumber()))
-                    .as("У таблиці має бути інвентарний номер отриманої одиниці")
-                    .isTrue();
+            assertEquipmentSummary(historyPage, equipment, RECEIVED);
+            PlaywrightAssertions.assertThat(equipmentOperationRow(historyPage, equipment, RECEIVED))
+                    .containsText(equipment.getInventoryNumber());
         });
     }
 
     @Test
     @TestCaseId("TC-UI-HIST-EQ-003")
-    @Story("Inventory ADDED equipment on received card")
+    @Story("Inventory ADDED equipment on equipment history")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Інвентаризаційне додавання без постачальника (ADDED) потрапляє
-            в картку «Отримано (Обладнання)» на /history.
+            Інвентаризаційне додавання без постачальника (ADDED) відображається в картці
+            «Додано» та в таблиці на вкладці «Обладнання» в історії операцій.
             """)
     public void inventoryAddedEquipmentShowsOnOperationHistory() {
         inventoryFixture.openEquipmentSession(primaryTestLocationId);
@@ -185,17 +181,12 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на створеному складі відправника", () ->
-                new OperationHistoryPage(page).open());
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад інвентаризації");
 
-        Allure.step("Перевірити картку «Отримано (Обладнання)» та таблицю", () -> {
+        Allure.step("Перевірити картку «Додано» та таблицю обладнання", () -> {
             historyPage.attachScreenshot("TC-UI-HIST-EQ-003 — inventory ADDED on /history");
-            assertThat(historyPage.isEquipmentSummaryCardVisible(OperationHistoryPage.EQUIPMENT_RECEIVED_CARD))
-                    .as("Картка «Отримано (Обладнання)» має бути видима")
-                    .isTrue();
-            assertThat(historyPage.equipmentHistoryContains(equipment.getName()))
-                    .as("У таблиці має бути назва інвентаризаційно доданої одиниці")
-                    .isTrue();
+            assertEquipmentSummary(historyPage, equipment, ADDED);
+            PlaywrightAssertions.assertThat(equipmentOperationRow(historyPage, equipment, ADDED)).isVisible();
         });
     }
 
@@ -224,36 +215,23 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         injectRoleSession(UserRole.ADMIN, primaryTestLocationId);
         page = browserContext.newPage();
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі відправника", () ->
-                new OperationHistoryPage(page).open());
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад відправника");
 
         Allure.step("Перевірити, що після send є рядок «Відправлено»", () -> {
             historyPage.attachScreenshot("TC-UI-HIST-EQ-004 — SENT before cancel");
-            assertThat(historyPage.equipmentTableHasOperation(
-                    equipment.getInventoryNumber(), OperationHistoryPage.EQUIPMENT_OP_SENT)
-                    || historyPage.equipmentTableHasOperation(
-                    equipment.getName(), OperationHistoryPage.EQUIPMENT_OP_SENT))
-                    .as("Після send у таблиці має бути рядок «Відправлено» для одиниці")
-                    .isTrue();
+            PlaywrightAssertions.assertThat(equipmentOperationRow(historyPage, equipment, SENT)).isVisible();
         });
 
         Allure.step("UI: скасувати відправлення на «В дорозі» (Повернено)", () -> {
-            RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
+            RelocationPage journal = new RelocationPage(page).open().openInTransitTab().selectEquipmentType();
             journal.attachScreenshot("TC-UI-HIST-EQ-004 — in transit before cancel");
             journal.cancelInTransitAsSender(equipment.getName(), "ui-eq-hist-004-cancel");
         });
 
         Allure.step("Оновити /history і перевірити, що рядок «Відправлено» зник", () -> {
-            historyPage.open();
-            historyPage.attachScreenshot("TC-UI-HIST-EQ-004 — SENT removed after UI cancel");
-            assertThat(historyPage.equipmentTableHasOperation(
-                    equipment.getInventoryNumber(), OperationHistoryPage.EQUIPMENT_OP_SENT))
-                    .as("Після скасування рядка «Відправлено» з інв.№ не має бути")
-                    .isFalse();
-            assertThat(historyPage.equipmentTableHasOperation(
-                    equipment.getName(), OperationHistoryPage.EQUIPMENT_OP_SENT))
-                    .as("Після скасування рядка «Відправлено» з назвою не має бути")
-                    .isFalse();
+            OperationHistoryTabsPage afterCancel = openEquipmentHistory("склад відправника");
+            afterCancel.attachScreenshot("TC-UI-HIST-EQ-004 — SENT removed after UI cancel");
+            PlaywrightAssertions.assertThat(equipmentOperationRow(afterCancel, equipment, SENT)).hasCount(0);
         });
     }
 
@@ -270,15 +248,17 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             """)
     public void editedEquipmentSendShowsUpdatedDescriptionOnOperationHistory() {
         String marker = "ui-eq-hist-edit-" + (System.currentTimeMillis() % 1_000_000);
-        EquipmentResponse equipment = Allure.step("API: створити обладнання й видати його іншій тестовій локації", () -> {
+        record EquipmentSend(EquipmentResponse equipment, long relocationId) {}
+        EquipmentSend send = Allure.step("API: створити обладнання й видати його іншій тестовій локації", () -> {
             EquipmentResponse created = equipmentFixture.createEquipmentOnStorage(
                     UserRole.ADMIN, primaryTestLocationId, categoryId);
             RelocationResponse sent = equipmentFixture.sendEquipment(
                     UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, secondaryTestLocationId, created.getId());
             relocationFixture.waitUntilInTransitReadyForEdit(
                     UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, sent.getId());
-            return created;
+            return new EquipmentSend(created, sent.getId());
         });
+        EquipmentResponse equipment = send.equipment();
 
         Allure.parameter("equipmentName", equipment.getName());
         Allure.parameter("editMarker", marker);
@@ -287,24 +267,17 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         page = browserContext.newPage();
 
         Allure.step("UI: редагувати видачу на «В дорозі» — примітки з актуальним version", () -> {
-            RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
-            RelocationUpdateOutputPage form = journal.clickEditSendInRow(equipment.getName());
+            RelocationPage journal = new RelocationPage(page).open().openInTransitTab().selectEquipmentType();
+            RelocationUpdateOutputPage form = journal.clickEditSendInRow(send.relocationId(), equipment.getName());
             form.attachScreenshot("TC-UI-HIST-EQ-005 — edit send form");
             form.fillDescription(marker).submitVersionedEquipmentSend();
         });
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі відправника", () ->
-                new OperationHistoryPage(page).open());
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад відправника");
 
         Allure.step("Перевірити оновлений опис у історії обладнання", () -> {
             historyPage.attachScreenshot("TC-UI-HIST-EQ-005 — edited description on /history");
-            assertThat(historyPage.equipmentHistoryContains(equipment.getName())
-                    || historyPage.equipmentHistoryContains(equipment.getInventoryNumber()))
-                    .as("Одиниця має бути в історії")
-                    .isTrue();
-            assertThat(historyPage.equipmentHistoryContains(marker))
-                    .as("Оновлений опис переміщення має бути видимий")
-                    .isTrue();
+            PlaywrightAssertions.assertThat(equipmentOperationRow(historyPage, equipment, SENT)).containsText(marker);
         });
     }
 
@@ -328,34 +301,25 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
         page = browserContext.newPage();
 
-        OperationHistoryPage historyPage = Allure.step("Відкрити /history на складі отримувача", () ->
-                new OperationHistoryPage(page).open());
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад отримувача");
 
         Allure.step("Перевірити, що після отримання від постачальника одиниця є в історії", () -> {
             historyPage.attachScreenshot("TC-UI-HIST-EQ-006 — receive before delete");
-            assertThat(historyPage.equipmentHistoryContains(equipment.getName())
-                    || historyPage.equipmentHistoryContains(equipment.getInventoryNumber()))
-                    .as("Після отримання від постачальника одиниця має бути в історії")
-                    .isTrue();
+            PlaywrightAssertions.assertThat(equipmentRow(historyPage, equipment)).isVisible();
         });
 
         Allure.step("UI: Admin видаляє отримання на табі «Отримано»", () -> {
             reopenWithSession(UserRole.ADMIN, primaryTestLocationId);
-            RelocationPage journal = new RelocationPage(page).open().openReceivedTab();
+            RelocationPage journal = new RelocationPage(page).open().openReceivedTab().selectEquipmentType();
             journal.attachScreenshot("TC-UI-HIST-EQ-006 — received tab before delete");
             journal.deleteRowAndConfirm(equipment.getName());
         });
 
         Allure.step("Оновити /history і перевірити, що запис зник", () -> {
             reopenWithSession(UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId);
-            OperationHistoryPage afterDelete = new OperationHistoryPage(page).open();
+            OperationHistoryTabsPage afterDelete = openEquipmentHistory("склад отримувача");
             afterDelete.attachScreenshot("TC-UI-HIST-EQ-006 — receive removed after UI delete");
-            assertThat(afterDelete.equipmentHistoryContains(equipment.getName()))
-                    .as("Після видалення отримання назви одиниці в історії не має бути")
-                    .isFalse();
-            assertThat(afterDelete.equipmentHistoryContains(equipment.getInventoryNumber()))
-                    .as("Після видалення отримання інв.№ в історії не має бути")
-                    .isFalse();
+            PlaywrightAssertions.assertThat(equipmentRow(afterDelete, equipment)).hasCount(0);
         });
     }
 
@@ -381,15 +345,10 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
 
         injectRoleSession(UserRole.ADMIN, primaryTestLocationId);
         page = browserContext.newPage();
-        OperationHistoryPage historyPage = new OperationHistoryPage(page).open();
+        OperationHistoryTabsPage historyPage = openEquipmentHistory("склад відправника");
 
         Allure.step("Перевірити, що відправлення є в історії операцій", () -> {
-            assertThat(historyPage.equipmentTableHasOperation(
-                    equipment.getInventoryNumber(), OperationHistoryPage.EQUIPMENT_OP_SENT)
-                    || historyPage.equipmentTableHasOperation(
-                    equipment.getName(), OperationHistoryPage.EQUIPMENT_OP_SENT))
-                    .as("Відправлене обладнання має бути в історії")
-                    .isTrue();
+            PlaywrightAssertions.assertThat(equipmentOperationRow(historyPage, equipment, SENT)).isVisible();
         });
 
         Allure.step("Спробувати видалити обладнання, яке ще в дорозі", () -> {
@@ -404,14 +363,9 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
         });
 
         Allure.step("Перевірити, що чинне відправлення залишилося в історії", () -> {
-            historyPage.open();
-            historyPage.attachScreenshot("TC-UI-HIST-EQ-007 — in-transit send remains after rejected delete");
-            assertThat(historyPage.equipmentTableHasOperation(
-                    equipment.getInventoryNumber(), OperationHistoryPage.EQUIPMENT_OP_SENT)
-                    || historyPage.equipmentTableHasOperation(
-                    equipment.getName(), OperationHistoryPage.EQUIPMENT_OP_SENT))
-                    .as("Відхилене видалення не прибирає відправлення з історії")
-                    .isTrue();
+            OperationHistoryTabsPage afterRejectedDelete = openEquipmentHistory("склад відправника");
+            afterRejectedDelete.attachScreenshot("TC-UI-HIST-EQ-007 — in-transit send remains after rejected delete");
+            PlaywrightAssertions.assertThat(equipmentOperationRow(afterRejectedDelete, equipment, SENT)).isVisible();
         });
     }
 
@@ -473,14 +427,8 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
                     sessionCookieDomain());
             injectWorkspaceView(owner.username(), "all");
 
-            OperationHistoryPage historyPage = new OperationHistoryPage(page);
-            Response equipmentHistoryResponse = Allure.step(
-                    "UI: відкрити /history у режимі «Всі локації»", () ->
-                            page.waitForResponse(
-                                    response -> response.url().contains("/api/v1/equipment/history")
-                                            && "GET".equals(response.request().method())
-                                            && response.status() == 200,
-                                    historyPage::open));
+            OperationHistoryTabsPage historyPage = new OperationHistoryTabsPage(page);
+            Response equipmentHistoryResponse = openEquipmentHistory(historyPage, "усі доступні локації");
 
             String payload = equipmentHistoryResponse.text();
             Allure.addAttachment("GET equipment history — all locations", "application/json", payload);
@@ -498,20 +446,10 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
             });
 
             Allure.step("Перевірити location scope у таблиці обладнання", () -> {
-                page.waitForCondition(() ->
-                        historyPage.equipmentTableContains(equipmentA.getInventoryNumber())
-                                && historyPage.equipmentTableContains(equipmentB.getInventoryNumber()));
                 historyPage.attachScreenshot("TC-UI-HIST-EQ-008 — multi-owner all locations");
-
-                assertThat(historyPage.equipmentTableContains(equipmentA.getInventoryNumber()))
-                        .as("Таблиця має містити обладнання з дозволеної локації A")
-                        .isTrue();
-                assertThat(historyPage.equipmentTableContains(equipmentB.getInventoryNumber()))
-                        .as("Таблиця має містити обладнання з дозволеної локації B")
-                        .isTrue();
-                assertThat(historyPage.equipmentTableContains(forbiddenEquipment.getInventoryNumber()))
-                        .as("Таблиця не повинна містити обладнання зі сторонньої локації C")
-                        .isFalse();
+                PlaywrightAssertions.assertThat(historyPage.equipmentRow(equipmentA.getInventoryNumber())).isVisible();
+                PlaywrightAssertions.assertThat(historyPage.equipmentRow(equipmentB.getInventoryNumber())).isVisible();
+                PlaywrightAssertions.assertThat(equipmentRow(historyPage, forbiddenEquipment)).hasCount(0);
             });
         } finally {
             try {
@@ -525,6 +463,37 @@ public class EquipmentHistoryOnOperationsUiTest extends BaseUITest {
                 storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
             }
         }
+    }
+
+    private OperationHistoryTabsPage openEquipmentHistory(String workspace) {
+        var historyPage = new OperationHistoryTabsPage(page);
+        openEquipmentHistory(historyPage, workspace);
+        return historyPage;
+    }
+
+    private Response openEquipmentHistory(OperationHistoryTabsPage historyPage, String workspace) {
+        return Allure.step("Відкрити вкладку «Обладнання» в історії операцій — " + workspace, () -> {
+            Response response = page.waitForResponse(
+                    reply -> "GET".equals(reply.request().method())
+                            && URI.create(reply.url()).getPath().endsWith("/api/v1/equipment/history"),
+                    () -> historyPage.open().select(EQUIPMENT));
+            assertThat(response.status()).as("HTTP GET %s", response.url()).isEqualTo(200);
+            historyPage.waitForEquipmentHistory();
+            return response;
+        });
+    }
+
+    private void assertEquipmentSummary(OperationHistoryTabsPage historyPage, EquipmentResponse equipment, String label) {
+        PlaywrightAssertions.assertThat(historyPage.summaryCard(label)).containsText(equipment.getName());
+    }
+
+    private Locator equipmentRow(OperationHistoryTabsPage historyPage, EquipmentResponse equipment) {
+        return historyPage.equipmentRow(equipment.getName()).or(historyPage.equipmentRow(equipment.getInventoryNumber()));
+    }
+
+    private Locator equipmentOperationRow(OperationHistoryTabsPage historyPage, EquipmentResponse equipment, String label) {
+        return equipmentRow(historyPage, equipment).filter(new Locator.FilterOptions()
+                .setHas(page.getByText(label, new Page.GetByTextOptions().setExact(true))));
     }
 
     private void reopenWithSession(UserRole role, long selectedStorageId) {

@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Real shared selectors, no response interception. Geometry is the visual contract. */
 public class FlatCategoryFilterPage extends BasePage {
     private final String screen;
-    private final Map<Long, String> selected = new LinkedHashMap<>();
+    private final Set<Long> selected = new LinkedHashSet<>();
     public FlatCategoryFilterPage(Page page, String screen) { super(page); this.screen = screen; }
 
     @Step("Відкрити сторінку та селектор категорій")
@@ -43,7 +43,6 @@ public class FlatCategoryFilterPage extends BasePage {
     private Locator field() { return page.getByTestId(testId()); }
     private Locator trigger() { return field().locator("input"); }
 
-    private Locator popup() { return page.locator("[data-slot='combobox-content']").last(); }
     private Locator option(ResourceCategoryResponse c) {
         return page.getByTestId(testId() + "-item-" + c.getId());
     }
@@ -88,20 +87,20 @@ public class FlatCategoryFilterPage extends BasePage {
         if (screen.equals("production")) page.getByPlaceholder("Пошук...", new Page.GetByPlaceholderOptions().setExact(true)).fill(data.marker);
         ensureOpen();
         trigger().fill(data.marker);
-        select(data.root);
+        select(data.root, data);
         assertProducts(data, Set.of(0, 1, 2));
         attachScreenshot(testId + " — " + screen + " — parent selection");
         ensureOpen();
         trigger().fill(data.marker);
-        select(data.sibling);
+        select(data.sibling, data);
         assertProducts(data, Set.of(0, 1, 2, 3));
-        clear();
+        clear(data);
         ensureOpen();
         trigger().fill(data.marker);
-        select(data.child);
+        select(data.child, data);
         assertProducts(data, Set.of(1, 2));
         attachScreenshot(testId + " — " + screen + " — child subtree and isolation");
-        clear();
+        clear(data);
         assertProducts(data, Set.of(0, 1, 2, 3));
     }
 
@@ -130,30 +129,33 @@ public class FlatCategoryFilterPage extends BasePage {
         trigger().click();
         if (!"true".equals(trigger().getAttribute("aria-expanded"))) trigger().press("ArrowDown");
     }
-    private void select(ResourceCategoryResponse category) {
-        selected.put(category.getId(), category.getName());
-        request(() -> option(category).click(), new ArrayList<>(selected.keySet()));
+    private void select(ResourceCategoryResponse category, FlatCategoryFilterFixture data) {
+        selected.add(category.getId());
+        request(() -> option(category).click(), data);
     }
-    private void clear() {
+    private void clear(FlatCategoryFilterFixture data) {
         closePopup();
-        trigger().fill("");
         while (!selected.isEmpty()) {
-            Locator chip = field().locator("[data-slot='combobox-chip']").first();
-            String name = chip.innerText().trim();
-            Long id = selected.entrySet().stream().filter(e -> name.equals(e.getValue())).map(Map.Entry::getKey)
-                    .findFirst().orElseThrow(() -> new AssertionError("Unexpected selected chip " + name));
+            Long id = selected.iterator().next();
             selected.remove(id);
-            request(() -> chip.locator("[data-slot='combobox-chip-remove']").click(), new ArrayList<>(selected.keySet()));
+            Locator remove = field().getByTestId(testId() + "-chip-" + id + "-remove");
+            request(remove::click, data);
         }
         assertThat(field().locator("[data-slot='combobox-chip']").count()).as("Reset clears category chips").isZero();
     }
 
-    private void request(Runnable action, List<Long> ids) {
+    private void request(Runnable action, FlatCategoryFilterFixture data) {
+        Set<Long> selectedIds = Set.copyOf(selected);
+        Set<Long> expandedIds = new HashSet<>(selectedIds);
+        if (selectedIds.contains(data.root.getId())) expandedIds.add(data.child.getId());
+        if (expandedIds.contains(data.child.getId())) expandedIds.add(data.grandchild.getId());
         String path = screen.equals("technological-maps") ? "/api/v1/technological-maps" : screen.equals("resources")
                 ? "/api/v1/resources" : screen.equals("production") ? "/api/v1/productions" : "/api/v1/relocations";
-        Response response = page.waitForResponse(r -> "GET".equals(r.request().method())
-                && URI.create(r.url()).getPath().equals("/server" + path)
-                && new HashSet<>(categoryParameters(r.url())).equals(new HashSet<>(ids)), action);
+        Response response = page.waitForResponse(r -> {
+            if (!"GET".equals(r.request().method()) || !URI.create(r.url()).getPath().endsWith(path)) return false;
+            Set<Long> requestedIds = new HashSet<>(categoryParameters(r.url()));
+            return requestedIds.equals(selectedIds) || requestedIds.equals(expandedIds);
+        }, action);
         assertThat(response.status()).as("Filtered list status").isEqualTo(200);
         response.finished();
         Allure.addAttachment("Filtered GET " + screen, response.url());

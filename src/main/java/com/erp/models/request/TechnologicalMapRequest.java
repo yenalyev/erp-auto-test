@@ -39,7 +39,7 @@ public class TechnologicalMapRequest {
         @Override
         public UsagePayload convert(ResourceUsageRequest usage) {
             return new UsagePayload(usage.getResourceId(), usage.getAmount(), usage.getWeightSpec(),
-                    false, usage.getRemoved());
+                    Boolean.TRUE.equals(usage.getAdjustableAmount()), usage.getRemoved());
         }
     }
 }

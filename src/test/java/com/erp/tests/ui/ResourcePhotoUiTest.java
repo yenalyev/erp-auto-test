@@ -16,6 +16,7 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -33,6 +34,7 @@ public class ResourcePhotoUiTest extends BaseUITest {
 
     private ResourceFixture resourceFixture;
     private long storageId;
+    private Long createdResourceId;
 
     @BeforeClass(alwaysRun = true)
     @Override
@@ -44,19 +46,30 @@ public class ResourcePhotoUiTest extends BaseUITest {
         storageId = ConfigProvider.getPrimaryTestLocationId();
     }
 
+    @AfterMethod(alwaysRun = true)
+    public void archivePhotoTestResource() {
+        if (createdResourceId != null) {
+            assertThat(resourceFixture.deactivate(UserRole.ADMIN, createdResourceId).statusCode())
+                    .as("Archive owned photo test resource %s", createdResourceId)
+                    .isBetween(200, 299);
+            createdResourceId = null;
+        }
+    }
+
     @Test
     @TestCaseId("TC-UI-RES-030")
     @Story("Delete resource photo")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Ресурс — видалити фото не видаляє фото (регресія):
-            API створює ресурс із фото, UI /resources/update/{id} натискає «Видалити фото»
+            API створює ресурс із постачальником і фото, UI /resources/update/{id} натискає «Видалити фото»
             і «Зберегти». Після повторного відкриття форми прев’ю немає,
             GET /resources/{id}/image → 404.
             """)
     public void deletePhotoPersistsAfterSave() {
-        ResourceResponse resource = Allure.step("API: ресурс з фото", () -> {
-            ResourceResponse created = resourceFixture.createUniqueResource("ui-res-photo-");
+        ResourceResponse resource = Allure.step("API: ресурс із постачальником і фото", () -> {
+            ResourceResponse created = resourceFixture.createUniqueResourceWithSupplier("ui-res-photo-", "Інші");
+            createdResourceId = created.getId();
             resourceFixture.uploadPng(UserRole.ADMIN, created.getId());
             ResourceResponse withPhoto = resourceFixture.getById(UserRole.ADMIN, created.getId());
             assertThat(withPhoto.getImagePath())
@@ -83,7 +96,6 @@ public class ResourcePhotoUiTest extends BaseUITest {
             assertThat(editPage.isPhotoAssigned())
                     .as("Кнопка «Видалити фото» зникає одразу після кліку")
                     .isFalse();
-            editPage.fillEmptyRequiredSelects();
             editPage.saveAndReturnToList();
         });
 

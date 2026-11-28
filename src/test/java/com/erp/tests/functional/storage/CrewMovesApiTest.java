@@ -39,7 +39,9 @@ public class CrewMovesApiTest extends StorageApiTestBase {
 
     @BeforeMethod
     public void prepareHistory() throws SQLException {
-        if (!"dev".equals(System.getProperty("env"))) throw new SkipException("Owned synthetic history: dev only");
+        if (!"dev".equals(System.getProperty("env")) && !ConfigProvider.isIsolatedLocalWorker()) {
+            throw new SkipException("Owned synthetic history requires dev or an isolated local worker");
+        }
         var database = getDbHelper();
         if (database == null) throw new SkipException("Requires use.database=true for isolated historical periods");
         data = new CrewMovesFixture(database, storageFixture);

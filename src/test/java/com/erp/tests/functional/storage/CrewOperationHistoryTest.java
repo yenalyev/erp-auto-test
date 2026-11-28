@@ -39,7 +39,7 @@ public class CrewOperationHistoryTest extends CrewApiTestBase {
         resourceId = resource.getId();
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureSenderStock() {
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);
     }

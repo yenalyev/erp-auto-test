@@ -1,5 +1,6 @@
 package com.erp.models.response;
 
+import com.erp.enums.StorageKind;
 import com.erp.enums.StorageRelation;
 import com.erp.enums.UnitType;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -19,6 +20,7 @@ import java.util.List;
 public class StorageHierarchyResponse {
     private Long id;
     private String name;
+    private StorageKind kind;
     private UnitType unitType;
     private StorageRelation relation;
     @Builder.Default

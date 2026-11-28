@@ -102,6 +102,17 @@ public class ConfigProvider {
         return config.useDatabase();
     }
 
+    /** Matches the ERP and database endpoints inside a regression worker's private Docker network. */
+    public static boolean isIsolatedLocalWorker() {
+        return "local-parallel".equals(System.getProperty("env"))
+                && "http://localhost:5173".equals(getBaseUrl())
+                && "http://localhost:8080".equals(getBackendUrl())
+                && "http://keycloak:8090".equals(getKeycloakUrl())
+                && "jdbc:postgresql://postgres:5432/tkdb".equals(getDbUrl())
+                && "tk_local".equals(getDbUsername())
+                && useDatabase() && !isSshEnabled();
+    }
+
     public static boolean verboseLogging() {
         return config.verboseLogging();
     }

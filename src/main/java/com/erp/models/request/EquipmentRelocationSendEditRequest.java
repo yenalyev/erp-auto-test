@@ -20,6 +20,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class EquipmentRelocationSendEditRequest {
+    private Long version;
     private Long toStorageId;
     @Builder.Default
     private List<Long> equipmentIds = new ArrayList<>();

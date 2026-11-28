@@ -94,7 +94,7 @@ public class ProductionAlternativeInputsTest extends BaseFunctionalTest {
         otherAltAmount = otherRes.getAmount();
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     @Step("Поповнити запас fixed + обох альтернатив перед тестом")
     public void ensureStockBeforeTest() {
         productionFixture.ensureStockForTechMapInputs(storageId, techMap, MIN_STOCK);

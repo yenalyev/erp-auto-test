@@ -158,9 +158,10 @@ public class RelocationSupplierFiltersApiTest extends BaseFunctionalTest {
     @Test
     @TestCaseId("TC-REL-SUP-API-007")
     public void externalReceiptFiltersByResourcePropertyRatherThanSenderLocation() {
+        var receiptLocation = data.prepareExternalReceipt();
         Map<String, Object> query = new LinkedHashMap<>();
         query.put("states", List.of("AUTO_FINISHED"));
-        query.put("toIds", List.of(data.source.getId()));
+        query.put("toIds", List.of(receiptLocation.getId()));
         query.put("type", "RESOURCE");
         query.put("startDate", data.today.minusDays(3).toString());
         query.put("endDate", data.today.minusDays(3).toString());

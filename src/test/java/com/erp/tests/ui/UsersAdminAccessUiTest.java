@@ -11,8 +11,6 @@ import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.Test;
 
-import java.util.Map;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -24,13 +22,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Story("Access control")
 public class UsersAdminAccessUiTest extends BaseUITest {
 
-    private static final String SIDEBAR_ITEM = "Користувачі та ролі";
     private static final String LANDING_PATH = "/production";
 
     @Test
     @TestCaseId("TC-UI-USR-ACC-001")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("ADMIN бачить пункт «Користувачі та ролі» у секції Словники")
+    @Description("ADMIN відкриває сторінку користувачів через пункт «Доступ → Користувачі»")
     public void adminSeesUsersSidebarItem() {
         prepareSession(UserRole.ADMIN);
         openProductionWithSidebar();
@@ -38,17 +35,15 @@ public class UsersAdminAccessUiTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page);
 
         assertThat(sidebar.isSidebarVisible()).isTrue();
-        assertThat(sidebar.isDictionariesSectionVisible()).isTrue();
-        assertThat(sidebar.isDictionaryItemVisible(SIDEBAR_ITEM))
-                .as("ADMIN має бачити «Користувачі та ролі»")
-                .isTrue();
+        sidebar.openCollapsiblePath(AppSidebarPage.GROUP_ACCESS, UsersAdminPage.LIST_PATH);
+        assertThat(new UsersAdminPage(page).waitForListLoaded().isOnUsersListPath()).isTrue();
         sidebar.attachScreenshot("TC-UI-USR-ACC-001 — admin sidebar");
     }
 
     @Test
     @TestCaseId("TC-UI-USR-ACC-002")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Керівник створеної локації не бачить пункт «Користувачі та ролі» у sidebar")
+    @Description("Керівник створеної локації не бачить у меню посилання /users після розгортання доступного розділу «Доступ»")
     public void ownerDoesNotSeeUsersSidebarItem() {
         prepareSession(UserRole.PRIMARY_LOCATION_OWNER);
         openProductionWithSidebar();
@@ -56,8 +51,8 @@ public class UsersAdminAccessUiTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page);
 
         assertThat(sidebar.isSidebarVisible()).isTrue();
-        assertThat(sidebar.isDictionaryItemVisible(SIDEBAR_ITEM))
-                .as("Керівник створеної локації не має бачити «Користувачі та ролі»")
+        assertThat(sidebar.isNavPathVisibleAfterExpandingGroup(AppSidebarPage.GROUP_ACCESS, UsersAdminPage.LIST_PATH))
+                .as("Керівник створеної локації не має бачити посилання /users")
                 .isFalse();
         sidebar.attachScreenshot("TC-UI-USR-ACC-002 — owner sidebar");
     }
@@ -65,7 +60,7 @@ public class UsersAdminAccessUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-USR-ACC-003")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Створений бухгалтер не бачить пункт «Користувачі та ролі» в бічному меню.")
+    @Description("Створений бухгалтер не бачить у меню посилання /users після розгортання доступного розділу «Доступ»")
     public void accountantDoesNotSeeUsersSidebarItem() {
         prepareSession(UserRole.ACCOUNTANT);
         openProductionWithSidebar();
@@ -73,8 +68,8 @@ public class UsersAdminAccessUiTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page);
 
         assertThat(sidebar.isSidebarVisible()).isTrue();
-        assertThat(sidebar.isDictionaryItemVisible(SIDEBAR_ITEM))
-                .as("ACCOUNTANT не має бачити «Користувачі та ролі»")
+        assertThat(sidebar.isNavPathVisibleAfterExpandingGroup(AppSidebarPage.GROUP_ACCESS, UsersAdminPage.LIST_PATH))
+                .as("ACCOUNTANT не має бачити посилання /users")
                 .isFalse();
         sidebar.attachScreenshot("TC-UI-USR-ACC-003 — accountant sidebar");
     }
@@ -133,12 +128,7 @@ public class UsersAdminAccessUiTest extends BaseUITest {
 
     private void prepareSession(UserRole role) {
         injectAllLocationsView(role);
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(role.getUsername(), role.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
     }
 
     private void openProductionWithSidebar() {

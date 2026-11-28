@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.models.response.DefectResponse;
 import com.erp.pages.components.AppliedDateRangePickerComponent;
 import com.microsoft.playwright.Locator;
@@ -90,7 +91,7 @@ public class DefectExcelExportPage extends DefectsPage {
         assertThat(button).isEnabled();
         var download = page.waitForDownload(button::click);
         org.assertj.core.api.Assertions.assertThat(download.failure()).as("Download succeeded").isNull();
-        org.assertj.core.api.Assertions.assertThat(download.suggestedFilename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         byte[] bytes = Files.readAllBytes(download.path());
         Allure.addAttachment(download.suggestedFilename(),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

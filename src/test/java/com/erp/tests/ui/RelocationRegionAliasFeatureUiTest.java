@@ -102,7 +102,7 @@ public class RelocationRegionAliasFeatureUiTest extends BaseUITest {
 
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.selectPageSize(500);
-        journal.clickEditSendInRow(marker);
+        journal.clickEditSendInRow(sent.getId(), marker);
         assertFilteredAlias(pair);
     }
 

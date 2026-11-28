@@ -11,22 +11,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** Deployed contract: one row per operation asset; exact values and duplicate-sensitive comparison. */
 public final class LowValueWriteOffExportAssertions {
+    private static final List<String> COLUMNS = List.of(
+            "Дата", "Локація", "Ресурс", "Кількість", "Од. вимір", "Створив", "Причина списання", "Примітки");
+
     private LowValueWriteOffExportAssertions() {}
-    private record Entry(String date, String storage, String resource, BigDecimal amount, String unit, String author, String comment) {}
+    private record Entry(String date, String storage, String resource, BigDecimal amount, String unit, String author,
+                         String reason, String notes) {}
 
     @SuppressWarnings("unchecked")
     public static void assertMatches(byte[] bytes, List<Map<String, Object>> expected) throws Exception {
         try (var book = new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
             assertThat(book.getNumberOfSheets()).as("One history worksheet").isEqualTo(1);
             Sheet sheet = book.getSheetAt(0);
-            assertThat((Object) sheet.getRow(0)).as("Headers exist even for empty exports").isNotNull();
+            Row header = sheet.getRow(0);
+            assertThat((Object) header).as("Headers exist even for empty exports").isNotNull();
+            assertThat((int) header.getLastCellNum()).as("Exact number of export columns").isEqualTo(COLUMNS.size());
             var formatter = new DataFormatter(Locale.US);
             Map<String, Integer> headers = new LinkedHashMap<>();
-            for (Cell cell : sheet.getRow(0)) {
-                String name = formatter.formatCellValue(cell).trim();
-                if (!name.isEmpty()) assertThat(headers.put(name, cell.getColumnIndex())).as("Unique column %s", name).isNull();
+            for (Cell cell : header) {
+                String name = formatter.formatCellValue(cell);
+                assertThat(headers.put(name, cell.getColumnIndex())).as("Unique column %s", name).isNull();
             }
-            assertThat(headers.keySet()).contains("Дата", "Локація", "Ресурс", "Кількість", "Од. вимір", "Створив", "Коментар");
+            assertThat(headers.keySet()).as("Exact export columns in order").containsExactlyElementsOf(COLUMNS);
             List<Entry> wanted = new ArrayList<>();
             for (var operation : expected) {
                 String storage = (String) ((Map<String, Object>) operation.get("storage")).get("name");
@@ -35,7 +41,8 @@ public final class LowValueWriteOffExportAssertions {
                             (String) ((Map<String, Object>) asset.get("resource")).get("name"),
                             new BigDecimal(asset.get("amount").toString()).stripTrailingZeros(),
                             Objects.toString(((Map<String, Object>) asset.get("unit")).get("shortName"), ""),
-                            operation.get("createdBy").toString(), Objects.toString(operation.get("comment"), "")));
+                            operation.get("createdBy").toString(), Objects.toString(operation.get("reason"), ""),
+                            Objects.toString(operation.get("comment"), "")));
                 }
             }
             List<Entry> actual = new ArrayList<>();
@@ -51,7 +58,8 @@ public final class LowValueWriteOffExportAssertions {
                         text(row, headers, "Локація", formatter), text(row, headers, "Ресурс", formatter),
                         BigDecimal.valueOf(amount.getNumericCellValue()).stripTrailingZeros(),
                         text(row, headers, "Од. вимір", formatter), text(row, headers, "Створив", formatter),
-                        text(row, headers, "Коментар", formatter)));
+                        formatter.formatCellValue(row.getCell(headers.get("Причина списання"))),
+                        formatter.formatCellValue(row.getCell(headers.get("Примітки")))));
             }
             assertThat(actual).as("Exact exported assets, including duplicates, decimals and metadata")
                     .containsExactlyInAnyOrderElementsOf(wanted);

@@ -66,7 +66,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
         refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER, UserRole.SECONDARY_LOCATION_OWNER);
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureSenderStock() {
         scenario = crewFixture.prepareSingleCrewScenario("crew-rel-");
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId, 100.0);

@@ -68,7 +68,7 @@ public class NonSeriesProductionUITest extends BaseUITest {
         log.info("Generated location owner session injected — domain: {}, storageId: {}", domain, storageId);
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void refreshStockSnapshot() {
         seededStock = fixture.getResourceStock(storageId, resourceId);
     }

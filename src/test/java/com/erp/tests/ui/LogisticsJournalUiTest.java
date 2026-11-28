@@ -102,18 +102,17 @@ public class LogisticsJournalUiTest extends BaseUITest {
         loginAndMock(UserRole.LOGIST);
         LogisticsPage journal = new LogisticsPage(page).open();
         Response sender = waitForJournal(() -> journal.selectLocation("Відправник", firstSender.getName()));
-        assertThat(query(sender.url())).containsEntry("senderIds", List.of(firstSender.getId().toString()));
+        assertThat(query(sender.url())).containsEntry("fromIds", List.of(firstSender.getId().toString()));
         Response receiver = waitForJournal(() -> journal.selectLocation("Отримувач", firstRecipient.getName()));
         assertThat(query(receiver.url()))
-                .containsEntry("senderIds", List.of(firstSender.getId().toString()))
-                .containsEntry("receiverIds", List.of(firstRecipient.getId().toString()))
-                .containsEntry("isOr", List.of("false"));
+                .containsEntry("fromIds", List.of(firstSender.getId().toString()))
+                .containsEntry("toIds", List.of(firstRecipient.getId().toString()));
         waitForRow(journal, ACTIVE_AC);
         assertThat(journal.hasRowContaining(ACTIVE_AD)).isFalse();
         assertThat(journal.hasRowContaining(ACTIVE_BC)).isFalse();
 
         Response cleared = waitForJournal(journal::clearFilters);
-        assertThat(query(cleared.url())).doesNotContainKeys("senderIds", "receiverIds");
+        assertThat(query(cleared.url())).doesNotContainKeys("fromIds", "toIds");
         waitForRow(journal, ACTIVE_BC);
     }
 
@@ -231,23 +230,29 @@ public class LogisticsJournalUiTest extends BaseUITest {
     public void relocationTotalsFollowTabs() {
         loginAndMock(UserRole.ADMIN);
         Response active = waitForTotals(() -> new RelocationPage(page).open());
-        assertThat(query(active.url()).get("states")).containsExactly("CREATED", "CANCELLED");
+        assertGlobalTotalsRequest(active, List.of("CREATED", "CANCELLED"));
         assertTotal("шт", "4");
         assertTotal("кг", "6");
 
         RelocationPage journal = new RelocationPage(page);
         Response received = waitForTotals(journal::openReceivedTab);
-        assertThat(query(received.url()).get("states"))
-                .containsExactly("RETURNED", "FINISHED", "AUTO_FINISHED");
+        var historyStates = List.of("RETURNED", "FINISHED", "AUTO_FINISHED");
+        assertGlobalTotalsRequest(received, historyStates);
         assertTotal("шт", "12");
         assertTotal("кг", "6");
 
         Response sent = waitForTotals(journal::openSentTab);
-        assertThat(query(sent.url()).get("states"))
-                .containsExactly("RETURNED", "FINISHED", "AUTO_FINISHED");
+        assertGlobalTotalsRequest(sent, historyStates);
         assertTotal("шт", "12");
         assertTotal("кг", "6");
         journal.attachScreenshot("TC-LOG-UI-013 — sent totals by unit");
+    }
+
+    private void assertGlobalTotalsRequest(Response response, List<String> states) {
+        assertThat(response.status()).isEqualTo(200);
+        assertThat(query(response.url()))
+                .containsEntry("states", states)
+                .doesNotContainKeys("fromIds", "toIds", "senderIds", "receiverIds");
     }
 
     private void assertTabsAndStates(LogisticsPage journal) {
@@ -285,22 +290,24 @@ public class LogisticsJournalUiTest extends BaseUITest {
         assertThat(active.sizeBytes()).isGreaterThan(0);
         assertThat(query(exportUrl.get()))
                 .containsEntry("states", List.of("CREATED", "CANCELLED"))
-                .containsEntry("senderIds", List.of(firstSender.getId().toString()))
-                .containsEntry("receiverIds", List.of(firstRecipient.getId().toString()))
-                .containsEntry("isOr", List.of("false"));
+                .containsEntry("fromIds", List.of(firstSender.getId().toString()))
+                .containsEntry("toIds", List.of(firstRecipient.getId().toString()));
 
         journal.openHistory();
         LogisticsPage.ExportedFile history = journal.export();
         assertThat(history.sizeBytes()).isGreaterThan(0);
-        assertThat(query(exportUrl.get()).get("states"))
-                .containsExactly("RETURNED", "FINISHED", "AUTO_FINISHED");
+        assertThat(query(exportUrl.get()))
+                .containsEntry("states", List.of("RETURNED", "FINISHED", "AUTO_FINISHED"))
+                .containsEntry("fromIds", List.of(firstSender.getId().toString()))
+                .containsEntry("toIds", List.of(firstRecipient.getId().toString()));
     }
 
     private void loginAndMock(UserRole role) {
+        page.setViewportSize(2048, 1080);
         browserContext.clearCookies();
         injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectAllLocationsView(role);
         page.addInitScript("""
-                localStorage.setItem('selectedStorageId', 'all');
                 if (!sessionStorage.getItem('logistics-test-initialized')) {
                     localStorage.setItem('pageSize_logistics-relocations-active', '50');
                     localStorage.setItem('pageSize_logistics-relocations-history', '50');

@@ -13,6 +13,7 @@ import io.qameta.allure.*;
 import org.assertj.core.api.SoftAssertions;
 import org.testng.annotations.*;
 import java.util.*;
+import java.util.regex.Pattern;
 import static org.assertj.core.api.Assertions.assertThat;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -66,7 +67,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
         assertThat(fixture.item(item.getId()).getStatus()).isEqualTo(EquipmentStatus.RETIRED);
         assertThat(fixture.history(item.getId())).anySatisfy(h -> assertThat(h.getComment()).isEqualTo(text));
         page.reload();
-        new EquipmentListPage(page).waitForLoaded().includeStatus("Списане").openUnitDialog(item.getName());
+        new EquipmentDetailDialog(page).waitForOpen();
         assertThat(page.getByRole(AriaRole.DIALOG).getByText(text, new Locator.GetByTextOptions().setExact(true))).isVisible();
         attachScreenshot("TC-EQC-UI-002 — збережена причина після reload");
         assertThat(fixture.item(sibling.getId())).usingRecursiveComparison().isEqualTo(sibling);
@@ -251,6 +252,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
         String text = fixture.marker + " коментар " + operation + " №29 ✓";
         String previous = fixture.marker + " попередня операція";
         EquipmentResponse item;
+        Long pendingSend = null;
         List<EquipmentHistoryResponse> before;
         List<EquipmentHistoryResponse> globalBefore;
         if (operation.equals("ADDED")) {
@@ -262,7 +264,10 @@ public class EquipmentCommentUiTest extends BaseUITest {
                 case "RETURNED" -> assertThat(fixture.assign(item.getId(), previous).statusCode()).isEqualTo(200);
                 case "REPAIRED" -> assertThat(fixture.status(item.getId(), EquipmentStatus.IN_REPAIR, previous).statusCode()).isEqualTo(200);
                 case "RESTORED" -> assertThat(fixture.status(item.getId(), EquipmentStatus.RETIRED, previous).statusCode()).isEqualTo(200);
-                case "RECEIVED" -> fixture.send(item.getId(), previous);
+                case "RECEIVED" -> {
+                    pendingSend = fixture.send(item.getId(), previous);
+                    fixture.readSendReadyForReceipt(pendingSend);
+                }
                 default -> { }
             }
             before = fixture.history(item.getId());
@@ -274,16 +279,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
                 case "REPAIRED", "RESTORED" -> assertThat(fixture.status(item.getId(), EquipmentStatus.AVAILABLE, text).statusCode()).isEqualTo(200);
                 case "WRITE_OFF" -> assertThat(fixture.status(item.getId(), EquipmentStatus.RETIRED, text).statusCode()).isEqualTo(200);
                 case "SENT" -> fixture.send(item.getId(), text);
-                case "RECEIVED" -> {
-                    // The owned fixture has one send for this equipment; use its actual journal id.
-                    var sends = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RELOCATION_GET_PAGE,
-                            UserRole.ADMIN, Map.of("senderIds", fixture.source, "size", 100));
-                    assertThat(sends.statusCode()).isEqualTo(200);
-                    Long id = sends.as(com.erp.models.response.PagedRelocationResponse.class).getContent().stream()
-                            .filter(r -> r.getEquipmentItems() != null && r.getEquipmentItems().stream().anyMatch(e -> e.getId().equals(item.getId())))
-                            .findFirst().orElseThrow().getId();
-                    fixture.resolve(id, text);
-                }
+                case "RECEIVED" -> fixture.resolve(pendingSend, text);
                 default -> throw new IllegalArgumentException(operation);
             }
         }
@@ -303,6 +299,12 @@ public class EquipmentCommentUiTest extends BaseUITest {
         var unitNew = newOperationRows(unit, before, wireOperation);
         var globalNew = newOperationRows(global, before, wireOperation);
         var soft = new SoftAssertions();
+        if (operation.equals("RECEIVED")) {
+            soft.assertThat(current.getStatus()).as("Received equipment inventory status")
+                    .isEqualTo(EquipmentStatus.AVAILABLE);
+            soft.assertThat(current.getStorage().getId()).as("Received equipment inventory location")
+                    .isEqualTo(fixture.target);
+        }
         soft.assertThat(unitNew).as("%s: unit API operation and exact comment", operation).hasSize(1)
                 .allSatisfy(h -> assertThat(h.getComment()).isEqualTo(expectedComment));
         soft.assertThat(globalNew).as("%s: operation-history API operation and exact comment", operation).hasSize(1)
@@ -406,6 +408,13 @@ public class EquipmentCommentUiTest extends BaseUITest {
     private EquipmentDetailDialog open(EquipmentResponse item) {
         return new EquipmentListPage(page).openForStorage(fixture.source).openUnitDialog(item.getName());
     }
-    private Locator button(String name) { return page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON,
-            new Locator.GetByRoleOptions().setName(name).setExact(true)); }
+    private Locator button(String name) {
+        var options = new Locator.GetByRoleOptions();
+        if ("У ремонт".equals(name)) {
+            options.setName(Pattern.compile("^[УВ] ремонт$"));
+        } else {
+            options.setName(name).setExact(true);
+        }
+        return page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, options);
+    }
 }

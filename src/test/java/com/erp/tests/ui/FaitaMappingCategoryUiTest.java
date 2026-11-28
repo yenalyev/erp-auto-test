@@ -52,23 +52,21 @@ public class FaitaMappingCategoryUiTest extends BaseUITest {
         String defaultName = kind == Kind.AMMO ? "Боєприпас" : "Ініціатори";
         String otherName = kind == Kind.AMMO ? "Ініціатори" : "Боєприпас";
         attachScreenshot(testId + " — початкова форма співставлення");
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dictionary.categories()).isVisible();
         if (!keyboard) {
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dictionary.categories().locator("[data-slot='combobox-chip']"))
-                    .hasText(new String[]{defaultName});
-        } else {
-            // This independent case covers explicit filtering, not defaults (asserted by mouse cases).
-            dictionary.selectCategories(List.of(defaultName), true);
+            dictionary.expectSelectedCategories(List.of(defaultName));
         }
         fixture = new FaitaMappingCategoryFixture(testContext, apiExecutor);
         fixture.prepare();
+        if (keyboard) {
+            dictionary.selectCategories(fixture, List.of(defaultName), true);
+        }
         dictionary.searchAndExpect(fixture, List.of(defaultName), fixture.marker, false, testId);
-        dictionary.selectCategories(List.of(otherName), keyboard);
+        dictionary.selectCategories(fixture, List.of(otherName), keyboard);
         dictionary.searchAndExpect(fixture, List.of(otherName), fixture.marker, false, testId);
         dictionary.searchAndExpect(fixture, List.of(otherName), fixture.marker + "-missing", true, testId);
-        dictionary.selectCategories(List.of(defaultName, otherName), keyboard);
+        dictionary.selectCategories(fixture, List.of(defaultName, otherName), keyboard);
         dictionary.searchAndExpect(fixture, List.of(defaultName, otherName), fixture.marker, false, testId);
-        dictionary.selectCategories(List.of(), keyboard);
+        dictionary.selectCategories(fixture, List.of(), keyboard);
         dictionary.searchAndExpect(fixture, List.of(), fixture.marker, false, testId);
         dictionary.cancelCreation();
         var after = apiExecutor.executeWithQueryParams(endpoint, UserRole.ADMIN, parameters);
@@ -80,8 +78,7 @@ public class FaitaMappingCategoryUiTest extends BaseUITest {
         if (edit) dictionary.openEdit(0);
         else dictionary.dataRows().first().getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Співставити").setExact(true)).click();
-        if (!keyboard) com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
-                dictionary.categories().locator("[data-slot='combobox-chip']")).hasText(new String[]{defaultName});
+        if (!keyboard) dictionary.expectSelectedCategories(List.of(defaultName));
         attachScreenshot(testId + " — повторне відкриття з початковою категорією");
         dictionary.cancelCreation();
     }

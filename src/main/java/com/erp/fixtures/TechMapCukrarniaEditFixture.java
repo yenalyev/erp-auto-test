@@ -24,6 +24,7 @@ public class TechMapCukrarniaEditFixture {
     private final ApiExecutor executor;
     private final StorageFixture storages;
     private final ResourceFixture resources;
+    private final InventoryFixture inventory;
     private final Map<Long, Long> ownedMaps = new LinkedHashMap<>();
     private final List<Long> ownedResources = new ArrayList<>();
     private StorageTechnologicalMapMode originalRootMode;
@@ -33,6 +34,7 @@ public class TechMapCukrarniaEditFixture {
         maps = new TechnologicalMapFixture(context, executor);
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
+        inventory = new InventoryFixture(context, executor);
     }
 
     public void prepare(boolean enableRootEditing) {
@@ -73,8 +75,14 @@ public class TechMapCukrarniaEditFixture {
     /** Exact useTechnologicalMapForm payload: association row ids never leave the browser. */
     public static Map<String, Object> formPayload(TechnologicalMapRequest request) {
         return Map.of("name", request.getName(), "type", request.getType(), "storageIds", request.getStorageIds(),
-                "input", request.getInput().stream().map(r -> Map.of("resourceId", r.getResourceId(), "amount", r.getAmount())).toList(),
-                "output", request.getOutput().stream().map(r -> Map.of("resourceId", r.getResourceId(), "amount", r.getAmount())).toList(),
+                "input", request.getInput().stream().map(r -> Map.of(
+                        "resourceId", r.getResourceId(), "amount", r.getAmount(),
+                        "adjustableAmount", "PRODUCTION".equals(request.getType())
+                                && Boolean.TRUE.equals(r.getAdjustableAmount()))).toList(),
+                "output", request.getOutput().stream().map(r -> Map.of(
+                        "resourceId", r.getResourceId(), "amount", r.getAmount(),
+                        "adjustableAmount", "PRODUCTION".equals(request.getType())
+                                && Boolean.TRUE.equals(r.getAdjustableAmount()))).toList(),
                 "groups", request.getGroups().stream().map(g -> Map.of("name", g.getName(), "alternativeResources",
                         g.getAlternativeResources().stream().map(r -> Map.of("resourceId", r.getResourceId(),
                                 "amount", r.getAmount(), "isDefault", r.getIsDefault())).toList())).toList());
@@ -115,13 +123,11 @@ public class TechMapCukrarniaEditFixture {
         }
         for (long id : ownedResources) attempt(failures, () ->
                 assertThat(resources.deactivate(UserRole.ADMIN, id).statusCode()).isIn(200, 204));
-        // The server rejects archiving a parent with active children: archive bottom-up.
-        for (StorageResponse storage : new StorageResponse[]{grandchild, child}) {
-            if (storage == null) continue;
+        var ownedStorages = java.util.stream.Stream.of(grandchild, child).filter(Objects::nonNull).toList();
+        for (StorageResponse storage : ownedStorages) {
             attempt(failures, () -> {
-                assertThat(storages.archiveStorage(UserRole.ADMIN, storage.getId()))
-                        .as("Archive owned location %s", storage.getId()).isTrue();
-                storages.untrackForCleanup(storage.getId());
+                inventory.clearStock(storage.getId());
+                storages.archiveOwnedEmptyStorage(storage, ownedStorages);
             });
         }
         attempt(failures, () -> storages.deactivateTrackedStorages(UserRole.ADMIN));

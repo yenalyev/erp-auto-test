@@ -482,8 +482,8 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .receivingPersonName("Андрій")
                 .receivingPersonRank("Капітан")
                 .build();
-        RelocationResponse updated = equipmentFixture.editEquipmentSend(
-                UserRole.ADMIN, relocation.getId(), primaryTestLocation, request);
+        RelocationResponse updated = equipmentFixture.editLatestEquipmentSend(
+                UserRole.ADMIN, relocation, primaryTestLocation, request);
         assertThat(updated.getDescription()).isEqualTo("person fields");
         equipmentFixture.deleteRelocationRaw(UserRole.ADMIN, relocation.getId(), primaryTestLocation)
                 .then().statusCode(org.hamcrest.Matchers.anyOf(
@@ -515,8 +515,8 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .date(LocalDate.now())
                 .description("swap in transit")
                 .build();
-        RelocationResponse updated = equipmentFixture.editEquipmentSend(
-                UserRole.PRIMARY_LOCATION_OWNER, relocation.getId(), primaryTestLocation, swap);
+        RelocationResponse updated = equipmentFixture.editLatestEquipmentSend(
+                UserRole.PRIMARY_LOCATION_OWNER, relocation, primaryTestLocation, swap);
         assertThat(updated.getState()).isEqualTo(RelocationState.CREATED);
 
         assertThat(equipmentFixture.getEquipmentStatus(

@@ -352,7 +352,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
                 .date(LocalDate.now())
                 .description("Змінений опис передавання")
                 .build();
-        equipmentFixture.editEquipmentSend(UserRole.ADMIN, relocation.getId(), primaryTestLocationId, edit);
+        equipmentFixture.editLatestEquipmentSend(UserRole.ADMIN, relocation, primaryTestLocationId, edit);
         List<EquipmentHistoryResponse> beforeCancel = apiExecutor.execute(
                 ApiEndpointDefinition.EQUIPMENT_GET_UNIT_HISTORY, UserRole.ADMIN, null, equipment.getId())
                 .jsonPath().getList("$", EquipmentHistoryResponse.class);

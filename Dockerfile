@@ -3,7 +3,6 @@ ARG TEST_BASE_IMAGE=mcr.microsoft.com/playwright/java:v1.50.0-noble
 FROM ${TEST_BASE_IMAGE}
 
 ARG MAVEN_VERSION=3.9.9
-ARG VCS_REF=local
 ENV MAVEN_HOME=/opt/maven
 ENV PATH="${MAVEN_HOME}/bin:${PATH}"
 ENV MAVEN_OPTS="-Dfile.encoding=UTF-8"
@@ -27,8 +26,17 @@ RUN mvn --batch-mode --no-transfer-progress dependency:go-offline -DskipTests
 COPY src ./src
 RUN mvn --batch-mode --no-transfer-progress test-compile -DskipTests
 
+ARG WARM_SUREFIRE=false
+RUN if [ "$WARM_SUREFIRE" = true ]; then \
+        mvn --batch-mode --no-transfer-progress surefire:test \
+            -Dtest=BatchIdentityContractTest -Dtcm.enabled=false -Dgoogle.sheets.enabled=false; \
+    fi
+
+ARG VCS_REF=local
+ARG FRAMEWORK_SOURCE_SHA256=
 LABEL org.opencontainers.image.title="erp-auto-test" \
-      org.opencontainers.image.revision="${VCS_REF}"
+      org.opencontainers.image.revision="${VCS_REF}" \
+      com.erp.test.framework.source-sha256="${FRAMEWORK_SOURCE_SHA256}"
 
 ENTRYPOINT ["mvn"]
 CMD ["test", "--batch-mode", "--no-transfer-progress"]

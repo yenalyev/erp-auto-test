@@ -5,6 +5,7 @@ import com.erp.enums.UserRole;
 import com.erp.enums.StorageRelation;
 import com.erp.models.response.StorageResponse;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.RuntimeTestData;
 import lombok.experimental.UtilityClass;
 
 import java.util.HashSet;
@@ -26,7 +27,7 @@ public class LocationPermissionSupport {
     public static long resolveRo2StorageId(StorageFixture storageFixture) {
         long configured = ConfigProvider.getLocationMixedRo2StorageId();
         long a1 = ConfigProvider.getPrimaryTestLocationId();
-        long a2 = ConfigProvider.getUnitStorageId();
+        long a2 = RuntimeTestData.location(RuntimeTestData.Location.MIXED_FULL_ACCESS);
         long b1 = ConfigProvider.getSecondaryTestLocationId();
         Set<Long> reserved = new HashSet<>(List.of(a1, a2, b1));
 

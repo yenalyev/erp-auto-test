@@ -20,8 +20,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.util.Map;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -176,13 +174,9 @@ public class LocationPermissionsUiTest extends BaseUITest {
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');");
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(role.getUsername(), role.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
+        String username = apiExecutor.usernameForRole(role).replace("\\", "\\\\").replace("'", "\\'");
+        page.addInitScript("localStorage.setItem('selectedStorageId:" + username + "', '"
+                + selectedStorageId + "');");
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
     }
 }

@@ -162,15 +162,12 @@ public class FlyPointInventoryTest extends CrewApiTestBase {
             inventoryFixture.conductInventory(flyPointId, UserRole.ADMIN, addRequest);
             assertThat(relocationFixture.getResourceStock(flyPointId, extraId, UserRole.ADMIN))
                     .isCloseTo(4.0, within(0.01));
-
-            InventoryRequest removeRequest = InventoryDataFactory.copyExcept(
-                    inventoryFixture.listItems(flyPointId, UserRole.ADMIN), extraId);
-            inventoryFixture.conductInventory(flyPointId, UserRole.ADMIN, removeRequest);
-            assertThat(relocationFixture.getResourceStock(flyPointId, extraId, UserRole.ADMIN))
-                    .isEqualTo(0.0);
         } finally {
             inventoryFixture.closeSession(flyPointId);
         }
+        inventoryFixture.removeResourceFromStorage(flyPointId, extraId, UserRole.ADMIN);
+        assertThat(relocationFixture.getResourceStock(flyPointId, extraId, UserRole.ADMIN))
+                .isEqualTo(0.0);
     }
 
     @Test(priority = 55)
@@ -302,14 +299,11 @@ public class FlyPointInventoryTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_FLY_INV_NEG_04)
     @Severity(SeverityLevel.MINOR)
     public void sequentialPutsOnFlyPointLastWriteWins() {
-        inventoryFixture.openSession(flyPointId);
-        try {
-            inventoryFixture.setResourceAmount(flyPointId, UserRole.ADMIN, resourceId, ISSUE_AMOUNT + 1);
-            inventoryFixture.setResourceAmount(flyPointId, UserRole.ADMIN, resourceId, ISSUE_AMOUNT + 7);
-            assertThat(relocationFixture.getResourceStock(flyPointId, resourceId, UserRole.ADMIN))
-                    .isCloseTo(ISSUE_AMOUNT + 7, within(0.01));
-        } finally {
-            inventoryFixture.closeSession(flyPointId);
-        }
+        inventoryFixture.resetResourceStock(flyPointId, resourceId, ISSUE_AMOUNT + 1, UserRole.ADMIN);
+        assertThat(relocationFixture.getResourceStock(flyPointId, resourceId, UserRole.ADMIN))
+                .isCloseTo(ISSUE_AMOUNT + 1, within(0.01));
+        inventoryFixture.resetResourceStock(flyPointId, resourceId, ISSUE_AMOUNT + 7, UserRole.ADMIN);
+        assertThat(relocationFixture.getResourceStock(flyPointId, resourceId, UserRole.ADMIN))
+                .isCloseTo(ISSUE_AMOUNT + 7, within(0.01));
     }
 }

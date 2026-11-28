@@ -33,7 +33,7 @@ public class InventoryExcelExportApiTest extends BaseFunctionalTest {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void unchanged() { if (data != null && data.owner != null) data.assertUnchanged(); }
+    public void unchanged() { if (data != null && data.isReady()) data.assertUnchanged(); }
 
     @AfterClass(alwaysRun = true)
     public void cleanup() { if (data != null) data.cleanup(); }

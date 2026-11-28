@@ -173,13 +173,35 @@ public class ProductWeightFixture {
         });
         attempt(errors, () -> TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages));
         for (Long id : storageIds) attempt(errors, () -> {
-            assertThat(storages.getById(UserRole.ADMIN, id).getActive()).isFalse();
+            if (!TestArtifactCleanup.shouldSkipApiCleanup()) {
+                retryStorageArchive(id);
+            }
+            assertThat(storages.getById(UserRole.ADMIN, id).getActive())
+                    .as("Cleanup storage %s is inactive", id).isFalse();
             Allure.addAttachment("Cleanup verified storage " + id, "active=false");
         });
         if (!errors.isEmpty()) {
             var failure = new AssertionError("Product weight cleanup failed");
             errors.forEach(failure::addSuppressed);
             throw failure;
+        }
+    }
+
+    private void retryStorageArchive(Long id) {
+        // The hierarchy updates asynchronously after a child is archived.
+        for (int retry = 0; retry < 6; retry++) {
+            if (storages.archiveStorage(UserRole.ADMIN, id)) {
+                return;
+            }
+            if (retry == 5) {
+                break;
+            }
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException error) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("Interrupted while waiting to archive storage " + id, error);
+            }
         }
     }
 

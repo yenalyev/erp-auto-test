@@ -106,7 +106,7 @@ public class EquipmentCreatePage extends BasePage {
     }
 
     public Locator quantity(int index) {
-        return itemCard(index).locator("[data-testid^='equipment-create-item-'][data-testid$='-count']")
+        return itemCard(index).locator("input[data-testid^='equipment-create-item-'][data-testid$='-count']")
                 .or(itemCard(index).getByRole(AriaRole.SPINBUTTON,
                         new Locator.GetByRoleOptions().setName("Кількість")));
     }

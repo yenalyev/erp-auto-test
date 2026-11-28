@@ -8,6 +8,7 @@ import com.erp.enums.UserRole;
 import com.erp.models.response.*;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
 import io.restassured.response.Response;
 
 import java.time.LocalDate;
@@ -50,8 +51,12 @@ public class LowValueWriteOffFixture {
 
     /** Smaller stock reproduces the manual edit scenario: 6 written off out of 10. */
     public void prepare(double secondStock) {
-        assertThat(System.getProperty("env", "dev")).as("Mutating fixture only in test environments").isIn("dev", "staging");
-        recoverPreviousRun();
+        if (!ConfigProvider.isIsolatedLocalWorker()) {
+            assertThat(System.getProperty("env", "dev"))
+                    .as("Mutating fixture requires dev, staging, or an isolated local worker")
+                    .isIn("dev", "staging");
+            recoverPreviousRun();
+        }
         resources.fetchSharedUnit(1);
         resources.fetchSharedResourceCategory();
         a = location("a", false);
@@ -60,7 +65,8 @@ public class LowValueWriteOffFixture {
         low = resource("gloves", "LOW_VALUE_ITEM");
         second = resource("cloth", "LOW_VALUE_ITEM");
         regular = resource("regular", "REGULAR");
-        absent = resource("no-stock", "LOW_VALUE_ITEM");
+        absent = categorizeOwnedResource(
+                resources.createUniqueResourceWithSupplier(marker + "-no-stock", "Інші"), "LOW_VALUE_ITEM");
         context.set(ContextKey.RELOCATION_SUPPLIER_ID, external.getId());
         seed(a, low, 20, "A");
         seed(a, low, 10, "B");
@@ -89,7 +95,10 @@ public class LowValueWriteOffFixture {
     }
 
     private ResourceResponse resource(String suffix, String category) {
-        ResourceResponse result = resources.createUniqueResource(marker + "-" + suffix);
+        return categorizeOwnedResource(resources.createUniqueResource(marker + "-" + suffix), category);
+    }
+
+    private ResourceResponse categorizeOwnedResource(ResourceResponse result, String category) {
         ownedResources.add(result);
         setCategory(result, category);
         saveManifest();
@@ -212,7 +221,7 @@ public class LowValueWriteOffFixture {
             java.nio.file.Path path = java.nio.file.Path.of(System.getProperty("test.output.directory", "target"),
                     "low-value-write-off-owned.json");
             java.nio.file.Files.createDirectories(path.getParent());
-            var manifest = Map.of("environment", "dev", "marker", marker,
+            var manifest = Map.of("environment", System.getProperty("env", "dev"), "marker", marker,
                             "locations", locations.stream().map(s -> Map.of("id", s.getId(), "name", s.getName())).toList(),
                             "resources", ownedResources.stream().map(r -> Map.of("id", r.getId(), "name", r.getName())).toList(),
                             "operations", operations, "receives", receives);

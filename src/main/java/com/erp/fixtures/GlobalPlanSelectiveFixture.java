@@ -8,6 +8,7 @@ import com.erp.enums.UserRole;
 import com.erp.models.request.*;
 import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Allure;
@@ -51,7 +52,8 @@ public class GlobalPlanSelectiveFixture {
 
     @Step("Arrange: власні A/B/control; GP → A P10/S20, B Q5/T6/V7; ручні B T99/V7/M4")
     public void prepare() {
-        assertThat(System.getProperty("env", "dev")).isEqualTo("dev");
+        assertThat("dev".equals(System.getProperty("env", "dev")) || ConfigProvider.isIsolatedLocalWorker())
+                .as("Global plan fixture requires dev or an isolated local worker").isTrue();
         root = location(storages.createRootStorage(marker + "-root-"));
         a = location(storages.createProductionStorage(root.getId(), marker + "-A-"));
         b = location(storages.createProductionStorage(root.getId(), marker + "-B-"));

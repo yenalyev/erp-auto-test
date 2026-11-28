@@ -122,7 +122,7 @@ public class RelocationLocationSelectorsUiTest extends BaseUITest {
 
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.selectPageSize(500);
-        journal.clickEditSendInRow(marker);
+        journal.clickEditSendInRow(sent.getId(), marker);
         assertFiltered(sendBlocked, sendAllowed);
     }
 
@@ -137,10 +137,12 @@ public class RelocationLocationSelectorsUiTest extends BaseUITest {
                         "REL-SELECT-" + System.nanoTime()).toBuilder().description(marker).build(),
                 UserRole.ADMIN);
         assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+        var received = response.as(RelocationResponse.class);
+        assertThat(received.getId()).isNotNull();
 
         RelocationPage journal = new RelocationPage(page).open().openReceivedTab();
         journal.selectPageSize(500);
-        journal.clickEditInRow(marker);
+        journal.clickEditInRow(received.getId(), marker);
         assertFiltered(receiveBlocked, receiveAllowed);
     }
 

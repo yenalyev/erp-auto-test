@@ -135,7 +135,7 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
             UUID originalBatchId = productionBatchId(productionId);
             UUID sharedBatchId = productionBatchId(sourceProductionId);
             try (PreparedStatement update = getDbHelper().getConnection().prepareStatement(
-                    "UPDATE production_process SET batch_id = ? WHERE id = ?")) {
+                    "UPDATE production_process_output_resource SET batch_id = ? WHERE production_process_id = ?")) {
                 update.setObject(1, sharedBatchId);
                 update.setLong(2, productionId);
                 assertThat(update.executeUpdate()).isEqualTo(1);
@@ -148,13 +148,15 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
 
     private UUID productionBatchId(Long productionId) throws Exception {
         try (PreparedStatement query = getDbHelper().getConnection().prepareStatement(
-                "SELECT batch_id FROM production_process WHERE id = ?")) {
+                "SELECT batch_id FROM production_process_output_resource WHERE production_process_id = ?")) {
             query.setLong(1, productionId);
             try (ResultSet rows = query.executeQuery()) {
                 if (!rows.next()) {
-                    throw new IllegalStateException("Production process not found: " + productionId);
+                    throw new IllegalStateException("Production output not found: " + productionId);
                 }
-                return rows.getObject(1, UUID.class);
+                UUID batchId = rows.getObject(1, UUID.class);
+                assertThat(rows.next()).as("Single output of production %s", productionId).isFalse();
+                return batchId;
             }
         }
     }
@@ -164,7 +166,7 @@ public class InventoryBatchTechMapApiTest extends InventoryApiTestBase {
             return;
         }
         try (PreparedStatement update = getDbHelper().getConnection().prepareStatement(
-                "UPDATE production_process SET batch_id = ? WHERE id = ?")) {
+                "UPDATE production_process_output_resource SET batch_id = ? WHERE production_process_id = ?")) {
             update.setObject(1, originalBatchId);
             update.setLong(2, productionId);
             update.executeUpdate();

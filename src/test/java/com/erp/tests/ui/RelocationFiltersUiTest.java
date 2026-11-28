@@ -42,7 +42,9 @@ public class RelocationFiltersUiTest extends BaseUITest {
     @Description("На кожній вкладці UI обирає parent відправника, одержувача й дату. "
             + "Категорія прибирає сторонні позиції змішаного переміщення; Excel збігається з екраном.")
     public void sharedFiltersAndCategoryTrimTableAndDownload(String tab) {
-        RelocationFiltersPage journal = scoped(tab);
+        // The full journal table shows all three fixture positions without expanding a row.
+        page.setViewportSize(1920, 1080);
+        RelocationFiltersPage journal = scopedExact(tab);
         journal.assertDefaultResourceMode();
         journal.category(data.marker + "-category-A", data.categoryA);
         int count = data.expectedIds(tab).size();
@@ -56,7 +58,7 @@ public class RelocationFiltersUiTest extends BaseUITest {
     @Test(dataProvider = "tabs")
     @TestCaseId("TC-REL-FLT-UI-002")
     public void productAndCategoryIntersectionAndEmptyExport(String tab) {
-        RelocationFiltersPage journal = scoped(tab);
+        RelocationFiltersPage journal = scopedExact(tab);
         journal.product(data.first.getName(), data.first.getId());
         int count = data.expectedIds(tab).size();
         assertCargo(journal, count, 0, 0, count);
@@ -70,7 +72,7 @@ public class RelocationFiltersUiTest extends BaseUITest {
     @Test(dataProvider = "tabs")
     @TestCaseId("TC-REL-FLT-UI-003")
     public void toggleSwitchesFieldsAndExcludesInactiveFilterParameters(String tab) {
-        RelocationFiltersPage journal = scoped(tab);
+        RelocationFiltersPage journal = scopedExact(tab);
         journal.category(data.marker + "-category-A", data.categoryA);
         journal.product(data.first.getName(), data.first.getId());
         journal.type("EQUIPMENT");
@@ -100,7 +102,7 @@ public class RelocationFiltersUiTest extends BaseUITest {
     @Test(dataProvider = "tabs")
     @TestCaseId("TC-REL-FLT-UI-004")
     public void shippingDateChangesResultAndExport(String tab) {
-        RelocationFiltersPage journal = scoped(tab);
+        RelocationFiltersPage journal = scopedExact(tab);
         journal.product(data.first.getName(), data.first.getId());
         journal.dates(data.today.minusDays(2), data.today.minusDays(2));
         int count = tab.equals("sent") || tab.equals("received") ? 1 : 0;
@@ -117,17 +119,18 @@ public class RelocationFiltersUiTest extends BaseUITest {
     @Description("Відкрити журнал; змінити parent створеної локації; перезавантажити сторінку. "
             + "Нове дерево й повторно застосовані фільтри використовують актуальну структуру.")
     public void refreshedLocationTreeFollowsReparentingBothSides() {
+        page.setViewportSize(1920, 1080);
         for (boolean sender : List.of(true, false)) {
             Long location = sender ? data.source.getId() : data.destination.getId();
             Long oldParent = sender ? data.fromParent.getId() : data.toParent.getId();
-            RelocationFiltersPage journal = scoped("active");
+            RelocationFiltersPage journal = scopedExact("active");
             assertCargo(journal, 2, 2, 2, 2);
             try {
                 data.storages.reparent(UserRole.ADMIN, location, data.alternateParent.getId());
                 journal = new RelocationFiltersPage(page).open("active");
-                journal.location("Від кого", sender ? data.alternateParent.getName() : data.fromParent.getName(),
+                journal.replaceLocation("Від кого", sender ? data.alternateParent.getName() : data.fromParent.getName(),
                         sender ? data.alternateParent.getId() : data.fromParent.getId());
-                journal.location("Кому", sender ? data.destination.getName() : data.alternateParent.getName(),
+                journal.replaceLocation("Кому", sender ? data.destination.getName() : data.alternateParent.getName(),
                         sender ? data.destination.getId() : data.alternateParent.getId());
                 journal.dates(data.today, data.today);
                 assertCargo(journal, 2, 2, 2, 2);
@@ -180,6 +183,14 @@ public class RelocationFiltersUiTest extends BaseUITest {
         RelocationFiltersPage journal = new RelocationFiltersPage(page).open(tab);
         journal.location("Від кого", data.fromParent.getName(), data.fromParent.getId());
         journal.location("Кому", data.destination.getName(), data.destination.getId());
+        journal.dates(data.today, data.today);
+        return journal;
+    }
+
+    private RelocationFiltersPage scopedExact(String tab) {
+        RelocationFiltersPage journal = new RelocationFiltersPage(page).open(tab);
+        journal.replaceLocation("Від кого", data.fromParent.getName(), data.fromParent.getId());
+        journal.replaceLocation("Кому", data.destination.getName(), data.destination.getId());
         journal.dates(data.today, data.today);
         return journal;
     }

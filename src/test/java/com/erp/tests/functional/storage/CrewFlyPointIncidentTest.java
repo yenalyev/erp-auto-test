@@ -63,7 +63,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
         refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureSenderStock() {
         relocationFixture.ensureStock(primaryTestLocationId, resourceId, 100.0);
         refreshRoleSessions(UserRole.PRIMARY_LOCATION_OWNER);

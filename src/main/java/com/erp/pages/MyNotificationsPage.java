@@ -2,8 +2,12 @@ package com.erp.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
+
+import java.net.URI;
 
 /** Personal notification settings opened from the sidebar user menu. */
 public class MyNotificationsPage extends BasePage {
@@ -35,20 +39,31 @@ public class MyNotificationsPage extends BasePage {
     }
 
     public boolean isNotificationEnabled(String description) {
-        Locator control = notificationControl(description);
-        String ariaChecked = control.getAttribute("aria-checked");
-        if (ariaChecked != null) {
-            return Boolean.parseBoolean(ariaChecked);
-        }
-        return control.isChecked();
+        return Boolean.parseBoolean(webPushControlForDescription(description).getAttribute("aria-checked"));
     }
 
     public MyNotificationsPage setNotificationEnabled(String description, boolean enabled) {
-        Locator control = notificationControl(description);
+        Locator control = webPushControlForDescription(description);
+        PlaywrightAssertions.assertThat(control).isEnabled();
         if (isNotificationEnabled(description) != enabled) {
             control.click();
         }
+        PlaywrightAssertions.assertThat(control).hasAttribute("aria-checked", String.valueOf(enabled));
         return this;
+    }
+
+    public Response subscribeWebPush(String templateCode) {
+        Locator control = webPushControl(templateCode);
+        PlaywrightAssertions.assertThat(control).isEnabled();
+        PlaywrightAssertions.assertThat(control).hasAttribute("aria-checked", "false");
+        return page.waitForResponse(
+                response -> response.request().method().equals("POST")
+                        && URI.create(response.url()).getPath().endsWith("/api/v1/notifications/my"),
+                control::click);
+    }
+
+    public void expectWebPushEnabled(String templateCode) {
+        PlaywrightAssertions.assertThat(webPushControl(templateCode)).hasAttribute("aria-checked", "true");
     }
 
     public MyNotificationsPage selectLocation(String description, String locationName) {
@@ -70,18 +85,11 @@ public class MyNotificationsPage extends BasePage {
                 .locator("xpath=ancestor::tr[1]");
     }
 
-    private Locator notificationControl(String description) {
-        Locator text = page.getByText(description, new Page.GetByTextOptions().setExact(true));
-        Locator container = text.locator(
-                "xpath=ancestor::*[.//*[@role='switch'] or .//input[@type='checkbox']][1]");
-        Locator roleSwitch = container.getByRole(AriaRole.SWITCH);
-        if (roleSwitch.count() > 0) {
-            return roleSwitch.first();
-        }
-        Locator checkbox = container.locator("input[type='checkbox']");
-        if (checkbox.count() > 0) {
-            return checkbox.first();
-        }
-        throw new IllegalStateException("No subscription control for «" + description + "»");
+    private Locator webPushControlForDescription(String description) {
+        return notificationRow(description).locator("[data-testid^='my-notifications-web-push-toggle-']");
+    }
+
+    private Locator webPushControl(String templateCode) {
+        return page.getByTestId("my-notifications-web-push-toggle-" + templateCode);
     }
 }

@@ -8,7 +8,6 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.fixtures.LocationProfileFixture;
 import com.erp.fixtures.OrderFixture;
-import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
@@ -45,14 +44,14 @@ public class OrderDynamicFixtureSmokeTest extends BaseUITest {
     @TestCaseId(value = {"TC-ORD-FIXTURE-001", "TC-WMS-007-029"}, roles = {
             BusinessRole.BUSINESS_UNIT_OWNER, BusinessRole.ORDER_ADMIN},
             locationProfiles = LocationProfile.BATTALION_UNIT)
-    @Description("Замовлення бронює 2 із 5 одиниць ресурсу на складі. Користувач складу "
+    @Description("Інвентаризація готує 0 одиниць у заявника та 5 на складі збору. "
+            + "Замовлення бронює 2 із 5 одиниць ресурсу на складі. Користувач складу "
             + "копіює залишки та отримує доступну кількість 3 в окремому числовому полі.")
     public void dynamicUnitAndGatheringStorageSupportOrderWorkflow() {
         LocationProfileFixture locations = new LocationProfileFixture(testContext, apiExecutor);
         StorageFixture storages = new StorageFixture(testContext, apiExecutor);
         UserFixture users = new UserFixture(testContext, apiExecutor);
         ResourceFixture resources = new ResourceFixture(testContext, apiExecutor);
-        RelocationFixture relocations = new RelocationFixture(testContext, apiExecutor);
         InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);
         OrderFixture orders = new OrderFixture(testContext, apiExecutor);
 
@@ -107,12 +106,14 @@ public class OrderDynamicFixtureSmokeTest extends BaseUITest {
             resources.fetchSharedUnit(1);
             resources.fetchSharedResourceCategory();
             resource = resources.createUniqueResource("ord-smoke-resource-");
-            relocations.seedExactStock(requester.getId(), resource.getId(), 1.0);
             inventory.resetResourceStock(requester.getId(), resource.getId(), 0.0, UserRole.ADMIN);
+            assertThat(inventory.findItemIncludingZero(requester.getId(), resource.getId(), UserRole.ADMIN))
+                    .as("Persisted zero stock on requester")
+                    .isNotNull()
+                    .satisfies(item -> assertThat(item.getAmount()).isZero());
             assertThat(resources.getPageForStorage(REQUESTER, requester.getId(), resource.getName()))
                     .extracting(ResourceResponse::getId).contains(resource.getId());
-            relocations.seedExactStock(gathering.getId(), resource.getId(), 5.0);
-
+            inventory.resetResourceStock(gathering.getId(), resource.getId(), 5.0, UserRole.ADMIN);
             OrderResponse created = orders.createOrder(REQUESTER, requester.getId(), resource.getId(), 5.0);
             orderId = created.getId();
             assertThat(created.getState()).isEqualTo(OrderState.NEW);
@@ -171,6 +172,17 @@ public class OrderDynamicFixtureSmokeTest extends BaseUITest {
                 apiExecutor.restoreDefaultSessionForRole(role);
             }
             cleanupQuietly("deactivate users", users::deactivateTrackedUsers);
+            if (resource != null) {
+                Long resourceId = resource.getId();
+                if (requesterId != null) {
+                    cleanupQuietly("remove requester stock row", () -> inventory.removeResourceFromStorage(
+                            requesterId, resourceId, UserRole.ADMIN));
+                }
+                if (gatheringId != null) {
+                    cleanupQuietly("remove gathering stock row", () -> inventory.removeResourceFromStorage(
+                            gatheringId, resourceId, UserRole.ADMIN));
+                }
+            }
             if (gatheringId != null) {
                 cleanupQuietly("archive gathering", () -> {
                     if (!storages.archiveStorage(UserRole.ADMIN, gatheringId)) {

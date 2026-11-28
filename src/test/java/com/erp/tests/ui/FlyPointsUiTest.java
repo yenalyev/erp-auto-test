@@ -13,8 +13,11 @@ import com.erp.pages.FlyPointDetailPage;
 import com.erp.pages.FlyPointsPage;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.Route;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -213,16 +216,24 @@ public class FlyPointsUiTest extends BaseUITest {
     @TestCaseId(value = "TC-UI-FLY-POINTS-006", roles = BusinessRole.UNIT_KOMIRNIK,
             locationProfiles = LocationProfile.BATTALION_WARENHAUSE_UNIT)
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Вкладка «Залишки» відкриває вже реалізовану сторінку inventory з storageId точки.")
-    public void stocksTabOpensExistingFlyPointInventory() {
+    @Description("Вкладка «Залишки» на картці точки показує вбудовану таблицю запасів цієї точки.")
+    public void stocksTabShowsInventoryScopedToFlyPoint() {
         mockFlyPoints();
 
         FlyPointsPage flyPoints = new FlyPointsPage(page).open();
         flyPoints.waitForPointCards(2);
-        FlyPointDetailPage detail = flyPoints.openPoint(pointAlpha.getId());
-        detail.openStocks(pointAlpha.getId());
-
-        assertThat(page.url()).contains("/inventory?storageId=" + pointAlpha.getId());
+        FlyPointDetailPage detail = flyPoints.openPoint(pointAlpha.getId())
+                .openTab(FlyPointDetailPage.INCOMING_TAB);
+        Response stock = page.waitForResponse(
+                response -> "GET".equals(response.request().method())
+                        && URI.create(response.url()).getPath().endsWith("/api/v1/storages/inventory")
+                        && pointAlpha.getId().toString().equals(query(response.url(), "parentStorageId")),
+                () -> detail.openStocks(pointAlpha.getId()));
+        assertThat(stock.status()).as("Embedded stock query for the opened fly point").isEqualTo(200);
+        Locator stockTitle = page.locator("[data-slot='card-title']").filter(new Locator.FilterOptions()
+                .setHasText(Pattern.compile("^Ресурси та залишки\\s*—\\s*"
+                        + Pattern.quote(pointAlpha.getName()) + "$")));
+        PlaywrightAssertions.assertThat(stockTitle).isVisible();
     }
 
     private void mockFlyPoints() {

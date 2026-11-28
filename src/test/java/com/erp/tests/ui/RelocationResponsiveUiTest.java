@@ -52,7 +52,7 @@ public class RelocationResponsiveUiTest extends BaseUITest {
         var findings=new LinkedHashMap<String,Map<String,Integer>>();
         var samples=new ArrayList<Map<String,Object>>();
         for(String tab:List.of("sent","received","active")) {
-            var journal=new RelocationResponsivePage(page,data).open(tab,2048);
+            var journal=new RelocationResponsivePage(page,data).openWithExactLocations(tab, 2048);
             var boundaries=new LinkedHashMap<String,Integer>();
             for(int rank=1;rank<modes.size();rank++) {
                 String target=modes.get(rank);
@@ -100,7 +100,7 @@ public class RelocationResponsiveUiTest extends BaseUITest {
     private void modes(String id,int width) {
         var softly=new SoftAssertions();
         for(String tab:List.of("sent","received","active")) Allure.step("Режим на "+width+" px, вкладка "+tab,()-> {
-            var journal=new RelocationResponsivePage(page,data).open(tab,width);
+            var journal=new RelocationResponsivePage(page,data).openWithExactLocations(tab, width);
             journal.evidence("TC-REL-RESP-UI-"+id+"-"+width+"-"+tab);
             journal.assertTableMode(tab,width,softly);
         });
@@ -191,7 +191,7 @@ public class RelocationResponsiveUiTest extends BaseUITest {
             journal.evidence("TC-REL-RESP-UI-008-menu-"+dismissal);
             switch(dismissal) {
                 case "Escape" -> page.keyboard().press("Escape");
-                case "outside" -> page.getByRole(AriaRole.TAB,new Page.GetByRoleOptions().setName("В дорозі")).click();
+                case "outside" -> page.getByText("Дата відправки",new Page.GetByTextOptions().setExact(true)).click();
                 default -> {
                     var scroll=page.locator("[data-sidebar='content']");
                     assertThat((Boolean)scroll.evaluate("e=>e.scrollHeight>e.clientHeight")).as("Реально прокручуваний контейнер").isTrue();

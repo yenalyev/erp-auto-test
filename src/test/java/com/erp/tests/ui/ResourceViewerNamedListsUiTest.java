@@ -101,7 +101,10 @@ public class ResourceViewerNamedListsUiTest extends BaseUITest {
                 .as("каталог ресурсів доступний для UI fixture")
                 .isEqualTo(200);
         page.getByTestId("resource-picker-row-" + first.getId()).click();
-        page.getByTestId("resource-list-save").click();
+        var created = page.waitForResponse(r -> "POST".equals(r.request().method())
+                        && java.net.URI.create(r.url()).getPath().endsWith("/resources-viewer/list"),
+                () -> page.getByTestId("resource-list-save").click());
+        assertThat(created.ok()).as("Named list saved").isTrue();
 
         Response names = apiExecutor.execute(
                 ApiEndpointDefinition.RESOURCE_VIEWER_LIST_NAMES_GET, UserRole.RESOURCE_VIEWER);
@@ -126,7 +129,10 @@ public class ResourceViewerNamedListsUiTest extends BaseUITest {
         page.getByTestId("resource-list-selected-chip-" + first.getId() + "-remove").click();
         page.getByTestId("resource-picker-name-filter").fill(second.getName());
         page.getByTestId("resource-picker-row-" + second.getId()).click();
-        page.getByTestId("resource-list-save").click();
+        var updated = page.waitForResponse(r -> "PUT".equals(r.request().method())
+                        && java.net.URI.create(r.url()).getPath().endsWith("/resources-viewer/list/" + id),
+                () -> page.getByTestId("resource-list-save").click());
+        assertThat(updated.ok()).as("Named list updated").isTrue();
         page.getByTestId("resource-list-row-" + id).waitFor();
         page.keyboard().press("Escape");
 
@@ -138,8 +144,11 @@ public class ResourceViewerNamedListsUiTest extends BaseUITest {
 
         listFilter.getByRole(AriaRole.BUTTON).last().click();
         page.getByTestId("resource-list-row-" + id + "-delete").click();
-        page.getByRole(AriaRole.ALERTDIALOG).getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName("Видалити")).click();
+        var deleted = page.waitForResponse(r -> "DELETE".equals(r.request().method())
+                        && java.net.URI.create(r.url()).getPath().endsWith("/resources-viewer/list/" + id),
+                () -> page.getByRole(AriaRole.ALERTDIALOG).getByRole(AriaRole.BUTTON,
+                        new Locator.GetByRoleOptions().setName("Видалити")).click());
+        assertThat(deleted.ok()).as("Named list deleted").isTrue();
         viewer.attachScreenshot("TC-UI-RVW-014 — named list deleted");
         assertThat(apiExecutor.execute(ApiEndpointDefinition.RESOURCE_VIEWER_LIST_NAMES_GET,
                 UserRole.RESOURCE_VIEWER).jsonPath().getList("id", Long.class)).doesNotContain(id);

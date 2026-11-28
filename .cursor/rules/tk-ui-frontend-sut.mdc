@@ -70,4 +70,4 @@ Login Keycloak selectors and post-login `/production` — correct for typical pr
 
 Broad Playwright coverage across production, relocation, inventory, global plans, tech maps, users, defects, equipment — see `src/test/java/com/erp/tests/ui/` and `ui.xml` / domain suites.
 
-When adding UI tests: prefer `data-testid` in tk-ui first, then Page Objects in `com.erp.pages`.
+When adding UI tests: prefer existing `data-testid` attributes, then stable role/text locators and shared helpers in Page Objects in `com.erp.pages`. Do not add attributes or edit `tk-ui` under this testing workflow; if stable selectors are missing, report the testability gap and use the best available locator.

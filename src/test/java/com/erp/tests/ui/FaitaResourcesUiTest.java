@@ -29,7 +29,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * UI /faita-resources (REQ-FAITA-001 AC-03). ADMIN — resource-reconciliation create/update/delete.
+ * REQ-FAITA-001 AC-03. Список у «Точки вильоту» та картка /faita-resources/{id} під ADMIN.
  */
 @Slf4j
 @Epic("Integration")
@@ -54,7 +54,7 @@ public class FaitaResourcesUiTest extends BaseUITest {
         faitaFixture = new FaitaResourceFixture(testContext, apiExecutor);
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
-        selectedStorageId = ConfigProvider.getPrimaryTestLocationId();
+        selectedStorageId = ConfigProvider.getUnitStorageId();
         faitaApiAvailable = faitaFixture.probeAvailable();
         if (!faitaApiAvailable) {
             log.warn("faita.integration.enabled=false — FaitaResourcesUiTest буде skipped");

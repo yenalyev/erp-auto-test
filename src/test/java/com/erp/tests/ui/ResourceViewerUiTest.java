@@ -344,16 +344,16 @@ public class ResourceViewerUiTest extends BaseUITest {
     @TestCaseId("TC-UI-RVW-007")
     @Story("Roots and individual receivers can be combined")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Дерево дозволяє спільний вибір групи Інші і конкретного отримувача; запит передає unitsOther та receiverIds")
+    @Description("Дерево дозволяє спільний вибір ПМ 414 і конкретного отримувача з групи Інші; запит передає unit414Pm та receiverIds")
     public void receiverTreeCombinesGroupAndStorage() {
         ResourceRelocationViewerPage viewer = new ResourceRelocationViewerPage(page).open()
                 .restoreResourceOnlyFilter(alcohol.getId(), alcohol.getName())
-                .selectReceiver("Інші").selectReceiver(receiverUnitName);
+                .selectReceiver("ПМ 414").selectReceiver(receiverUnitName);
         assertThat(viewer.savedFilters().get("selectedReceivers"))
-                .isEqualTo(List.of(-3, receiverUnitId.intValue()));
+                .isEqualTo(List.of(-1, receiverUnitId.intValue()));
         String query = searchUrl(viewer);
-        assertThat(query).contains("unitsOther=Інші", "receiverIds=" + receiverUnitId)
-                .doesNotContain("unit414Pm=", "unitSbsExcept414Pm=", "receiverIds=-");
+        assertThat(query).contains("unit414Pm=ПМ 414", "receiverIds=" + receiverUnitId)
+                .doesNotContain("unitsOther=", "unitSbsExcept414Pm=", "excludedReceiverIds=", "receiverIds=-");
         viewer.waitForJournalRowCount(product.getName(), 1);
         viewer.attachScreenshot("TC-UI-RVW-007 — group and individual receiver");
     }
@@ -436,10 +436,10 @@ public class ResourceViewerUiTest extends BaseUITest {
         String query = URLDecoder.decode(migratedRequest.url(), StandardCharsets.UTF_8);
         assertThat(query).contains("receiverIds=" + receiverUnitId, "receiverIds=" + receiverParentId)
                 .doesNotContain("unitsOther=", "unit414Pm=", "selectedBattalions=");
-        viewer.selectReceiver("Інші"); // persist the migrated state through a real UI edit
+        viewer.selectReceiver("ПМ 414"); // Persist the migration through a choice outside the existing subtree.
         assertThat(viewer.savedFilters()).doesNotContainKeys("isPm414", "isOthers", "selectedBattalions");
         assertThat(viewer.savedFilters().get("selectedReceivers"))
-                .isEqualTo(List.of(receiverUnitId.intValue(), receiverParentId.intValue(), -3));
+                .isEqualTo(List.of(receiverUnitId.intValue(), receiverParentId.intValue(), -1));
         viewer.attachScreenshot("TC-UI-RVW-018 — legacy receiver filters migrated");
     }
 

@@ -21,6 +21,7 @@ import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.auth.PlaywrightSessionProvider;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.RuntimeTestData;
 import com.erp.utils.helpers.PollUtils;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Step;
@@ -108,7 +109,7 @@ public class UserFixture extends BaseFixture {
     @Step("FIXTURE: Ensure LOCATION_MIXED user (full A1/A2 + RO B1/B2)")
     public LocationPermissionIds ensureLocationMixedUser(PlaywrightSessionProvider playwright, long ro2StorageId) {
         long a1 = ConfigProvider.getPrimaryTestLocationId();
-        long a2 = ConfigProvider.getUnitStorageId();
+        long a2 = RuntimeTestData.location(RuntimeTestData.Location.MIXED_FULL_ACCESS);
         long b1 = ConfigProvider.getSecondaryTestLocationId();
         long b2 = ro2StorageId;
         if (b2 <= 0 || b2 == a1 || b2 == a2 || b2 == b1) {

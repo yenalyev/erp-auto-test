@@ -565,25 +565,29 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
 
         TechnologicalMapResponse map = createMap(
                 "RVW-BOM-BL",
-                List.of(new ResourceUsageRequest(alcohol.getId(), 2.0)),
+                List.of(ResourceUsageRequest.builder()
+                        .resourceId(alcohol.getId())
+                        .amount(BigDecimal.valueOf(2))
+                        .adjustableAmount(true)
+                        .build()),
                 List.of(new ResourceUsageRequest(product.getId(), 1.0)));
 
         String sharedBatch = "BL-" + suffix;
         double qtyLow = 4.0;
         double qtyHigh = 6.0;
         productionFixture.ensureStockForTechMapInputs(productionStorageId, map, STOCK_PAD);
-        var low = productionFixture.createAsWithInputAmounts(
+        var low = productionFixture.createAsWithInputTotals(
                 UserRole.ADMIN, productionStorageId, map, qtyLow, sharedBatch,
-                Map.of(alcohol.getId(), 2.0));
-        var high = productionFixture.createAsWithInputAmounts(
+                Map.of(alcohol.getId(), qtyLow * 2.0));
+        var high = productionFixture.createAsWithInputTotals(
                 UserRole.ADMIN, productionStorageId, map, qtyHigh, sharedBatch,
-                Map.of(alcohol.getId(), 4.0));
+                Map.of(alcohol.getId(), qtyHigh * 4.0));
 
         double relocateTotal = qtyLow + qtyHigh;
         RelocationResponse sent = relocateProduced(product.getId(), relocateTotal, sharedBatch);
 
-        assertStoredProduction(low.getId(), alcohol.getId(), qtyLow, 2.0, sharedBatch);
-        assertStoredProduction(high.getId(), alcohol.getId(), qtyHigh, 4.0, sharedBatch);
+        assertStoredProduction(low.getId(), alcohol.getId(), qtyLow, qtyLow * 2.0, sharedBatch);
+        assertStoredProduction(high.getId(), alcohol.getId(), qtyHigh, qtyHigh * 4.0, sharedBatch);
         evidence("TC-RVW-BOM-030 — shared-batch relocation", sent);
         assertThat(sent.getItems().getFirst().getBatches()).hasSize(1);
         double weightedUsage = (qtyLow * 2.0 + qtyHigh * 4.0) / (qtyLow + qtyHigh);
@@ -1109,7 +1113,7 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         softly.assertAll();
     }
 
-    private void assertStoredProduction(Long id, Long inputId, double quantity, double usage, String batch) {
+    private void assertStoredProduction(Long id, Long inputId, double quantity, double totalUsage, String batch) {
         Response response = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.ADMIN,
                 null, id, productionStorageId);
         assertThat(response.statusCode()).isEqualTo(200);
@@ -1118,7 +1122,7 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         assertThat(production.getAmount()).isEqualTo(quantity);
         assertThat(production.getBatchNumber()).isEqualTo(batch);
         assertThat(production.getInput()).filteredOn(i -> inputId.equals(i.getResource().getId()))
-                .singleElement().satisfies(i -> assertThat(i.getAmount()).isEqualTo(usage));
+                .singleElement().satisfies(i -> assertThat(i.getTotalAmount()).isEqualTo(totalUsage));
     }
 
     private void evidence(String label, Object value) {

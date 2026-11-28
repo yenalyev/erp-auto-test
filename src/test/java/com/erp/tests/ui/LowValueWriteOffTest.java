@@ -246,14 +246,18 @@ public class LowValueWriteOffTest extends BaseUITest {
     @Description("Edit resource accounting category, save through UI and reload. Current UI uses a select with the misspelled МПШ label.")
     public void resourceCategoryCanBeEdited() {
         login(null, fixture.a.getId());
+        var editor = new ResourceEditPage(page).open(fixture.absent.getId(), fixture.a.getId());
+        Locator category = page.getByTestId("resource-form-asset-category");
         try {
             for (String value : List.of("REGULAR", "LOW_VALUE_ITEM")) {
-                var editor = new ResourceEditPage(page).open(fixture.absent.getId(), fixture.a.getId());
-                page.getByTestId("resource-form-asset-category").click();
-                page.getByTestId("resource-form-asset-category-option-" + value).click();
-                editor.fillEmptyRequiredSelects();
+                category.click();
+                Locator option = page.getByTestId("resource-form-asset-category-option-" + value);
+                String label = option.innerText().trim();
+                option.click();
                 editor.saveAndReturnToList();
                 assertThat(fixture.resource(fixture.absent.getId()).jsonPath().getString("assetCategory")).isEqualTo(value);
+                editor.open(fixture.absent.getId(), fixture.a.getId());
+                assertThat(category).hasText(label);
             }
         } finally { fixture.setCategory(fixture.absent, "LOW_VALUE_ITEM"); }
     }

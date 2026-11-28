@@ -7,7 +7,6 @@ import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
-import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -18,7 +17,6 @@ import java.util.Set;
  * Аналітика підрозділів.
  * URL: /analytics/unit-analytics
  */
-@Slf4j
 public class UnitAnalyticsPage extends BasePage {
 
     private static final String PATH = "/analytics/unit-analytics";
@@ -127,13 +125,13 @@ public class UnitAnalyticsPage extends BasePage {
     }
 
     public boolean isByMonthContentReady() {
-        return hasMonthTable() || hasEmptyState();
+        return !isLoadingVisible() && (hasMonthTable() || hasEmptyState());
     }
 
     public boolean isByResourceContentReady() {
         return page.getByPlaceholder(RESOURCE_SEARCH_PLACEHOLDER).first().isVisible()
                 && !isLoadingVisible()
-                && !hasTableLoadError();
+                && visibleAnalyticsTable().isVisible();
     }
 
     public boolean hasLoadError() {
@@ -259,15 +257,7 @@ public class UnitAnalyticsPage extends BasePage {
         tab(name).waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
-        try {
-            page.waitForResponse(
-                    response -> response.url().contains("unit-analytics")
-                            && "GET".equals(response.request().method()),
-                    new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
-                    () -> tab(name).click());
-        } catch (Exception e) {
-            log.warn("unit-analytics response wait on tab «{}»: {}", name, e.getMessage());
-        }
+        tab(name).click();
     }
 
     private Locator tab(String name) {

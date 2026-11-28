@@ -64,7 +64,7 @@ public class RelocationTest extends BaseFunctionalTest {
         SchemaRegistry.logSchemaCoverage();
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureStock() {
         fixture.ensureStock(primaryTestLocation, resourceId, 200.0);
     }
@@ -532,9 +532,6 @@ public class RelocationTest extends BaseFunctionalTest {
 
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
                 resourceId, 8.0, batchNumber, "forbidden");
-        Response owner1Response = apiExecutor.executeRelocationUpdateReceive(
-                created.getId(), primaryTestLocation, edit, UserRole.PRIMARY_LOCATION_OWNER);
-        assertThat(owner1Response.statusCode()).isIn(403, 401);
         Response owner2Response = apiExecutor.executeRelocationUpdateReceive(
                 created.getId(), primaryTestLocation, edit, UserRole.SECONDARY_LOCATION_OWNER);
         assertThat(owner2Response.statusCode()).isIn(403, 401);

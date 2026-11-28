@@ -143,7 +143,7 @@ public final class RuntimeIdentityFixture implements RuntimeTestData.Provisioner
 
     private UserFixture.BusinessActor createMixedOwner() {
         var actor = users.createPermissionActor(playwright, List.of(), List.of());
-        for (var location : List.of(PRIMARY_TEST_LOCATION, UNIT)) {
+        for (var location : List.of(PRIMARY_TEST_LOCATION, MIXED_FULL_ACCESS)) {
             access.ensureGrants(actor.userId(), List.of(UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME), List.of(),
                     GrantScopeKind.LOCATION, storage(location).getId());
         }

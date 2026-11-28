@@ -1118,12 +1118,12 @@ public enum ApiEndpointDefinition {
     ),
 
     STORAGE_GET_SUPPLIER(
-            "/api/v1/storages?types=SUPPLIER&size=100",
+            "/api/v1/storages/suppliers",
             Method.GET,
-            "schemas/storages/storage-paged-list-schema.json",
-            "Get first SUPPLIER storage",
+            "schemas/storages/storage-names-list-schema.json",
+            "List active suppliers",
             null,
-            new TypeReference<List<StorageResponse>>() {},
+            new TypeReference<List<SimpleEntityResponse>>() {},
             null
     ),
 
@@ -3909,9 +3909,9 @@ public enum ApiEndpointDefinition {
             "/api/v1/internal/relocations",
             Method.GET,
             null,
-            "Internal relocations export for delivery-bot sync",
+            "Paged internal relocations export for delivery-bot sync",
             null,
-            new TypeReference<List<RelocationInternalResponse>>() {},
+            new TypeReference<PagedRelocationInternalResponse>() {},
             null
     );
 

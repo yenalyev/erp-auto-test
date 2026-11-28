@@ -27,6 +27,7 @@ import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
+import com.erp.utils.helpers.PollUtils;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
@@ -35,6 +36,8 @@ import lombok.extern.slf4j.Slf4j;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
 public class EquipmentFixture extends BaseFixture {
@@ -408,6 +411,35 @@ public class EquipmentFixture extends BaseFixture {
                 relocationId, storageId, request, role);
     }
 
+    public RelocationResponse readEquipmentSend(UserRole role, Long senderStorageId, Long relocationId) {
+        var journal = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RELOCATION_GET_PAGE,
+                role, Map.of("senderIds", senderStorageId, "type", "EQUIPMENT", "size", 100, "sort", "createdAt,desc"));
+        validateSuccess(journal, "Read owned equipment send");
+        return journal.as(PagedRelocationResponse.class).getContent().stream()
+                .filter(relocation -> relocationId.equals(relocation.getId())).findFirst()
+                .orElseThrow(() -> new IllegalStateException("Owned equipment send missing from journal: " + relocationId));
+    }
+
+    public RelocationResponse readEquipmentSendForUpdate(UserRole role, Long senderStorageId, Long relocationId,
+                                                         boolean generatesInvoice) {
+        // The async invoice assignment updates the same optimistic-lock version used by edit and receipt.
+        var snapshot = generatesInvoice
+                ? PollUtils.waitUntil(() -> readEquipmentSend(role, senderStorageId, relocationId),
+                    send -> send.getInvoiceNumber() != null && !send.getInvoiceNumber().isBlank(),
+                    20_000, "Invoice number on owned equipment send " + relocationId)
+                : readEquipmentSend(role, senderStorageId, relocationId);
+        assertThat(snapshot.getVersion()).as("Current version of equipment send %s", relocationId).isNotNull();
+        return snapshot;
+    }
+
+    public RelocationResponse editLatestEquipmentSend(UserRole role, RelocationResponse sent, Long senderStorageId,
+                                                      EquipmentRelocationSendEditRequest request) {
+        var snapshot = readEquipmentSendForUpdate(role, senderStorageId, sent.getId(),
+                Boolean.TRUE.equals(sent.getCanGenerateInvoice()));
+        return editEquipmentSend(role, snapshot.getId(), senderStorageId,
+                request.toBuilder().version(snapshot.getVersion()).build());
+    }
+
     public RelocationResponse editEquipmentSend(UserRole role,
                                                 Long relocationId,
                                                 Long storageId,
@@ -432,14 +464,10 @@ public class EquipmentFixture extends BaseFixture {
 
     @Step("API: ім'я SUPPLIER-локації id={supplierId}")
     public String resolveSupplierName(Long supplierId) {
-        Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, UserRole.ADMIN);
-        List<StorageResponse> suppliers = DatabaseIntegrityValidator.extractList(
-                response, StorageResponse.class);
-        return suppliers.stream()
-                .filter(s -> supplierId.equals(s.getId()))
-                .map(StorageResponse::getName)
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Supplier name not found for id=" + supplierId));
+        Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_BY_ID, UserRole.ADMIN,
+                null, supplierId);
+        validateSuccess(response, "Read supplier " + supplierId);
+        return response.as(StorageResponse.class).getName();
     }
 
     @Step("API: ім'я категорії обладнання id={categoryId}")

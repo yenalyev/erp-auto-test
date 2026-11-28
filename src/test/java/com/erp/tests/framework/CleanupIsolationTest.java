@@ -7,6 +7,7 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.OrderFixture;
+import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.fixtures.TestArtifactRegistry;
 import com.erp.models.response.StorageRegionResponse;
 import com.erp.models.response.StorageResponse;
@@ -15,6 +16,11 @@ import com.erp.test_context.GlobalTestContext;
 import io.restassured.builder.ResponseBuilder;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
+import org.testng.ITestResult;
+import org.testng.TestListenerAdapter;
+import org.testng.TestNG;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
@@ -75,6 +81,88 @@ public class CleanupIsolationTest {
         fixture.deactivateTrackedStorages(UserRole.ADMIN);
         assertThat(active).as("No parent may remain active because its child was archived later").isEmpty();
         assertThat(api.getArtifactRegistry().pendingIds(STORAGE)).isEmpty();
+    }
+
+    @Test
+    public void overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry() {
+        TestNG lifecycle = new TestNG(false);
+        TestListenerAdapter results = new TestListenerAdapter();
+        lifecycle.setUseDefaultListeners(false);
+        lifecycle.setListenersToSkipFromBeingWiredInViaServiceLoaders("io.qameta.allure.testng.AllureTestNg");
+        lifecycle.setVerbose(0);
+        lifecycle.setTestClasses(new Class<?>[]{CleanupLifecycleCases.class});
+        lifecycle.addListener(results);
+        lifecycle.run();
+
+        assertThat(results.getConfigurationFailures()).extracting(ITestResult::getThrowable).isEmpty();
+        assertThat(results.getFailedTests()).isEmpty();
+        assertThat(results.getPassedTests()).hasSize(2);
+    }
+
+    public abstract static class CleanupLifecycleBase {
+        private final MemoryClient client = new MemoryClient();
+        private final ApiExecutor api = executor(client);
+        protected final List<Long> archiveAttempts = new ArrayList<>();
+        private boolean classRetry;
+        private int methodCleanups;
+
+        private final StorageFixture storages = new StorageFixture(new GlobalTestContext(), api) {
+            @Override public boolean archiveStorage(UserRole role, Long id) {
+                archiveAttempts.add(id);
+                if (id.equals(71L) || (id.equals(72L) && !classRetry)) {
+                    return false;
+                }
+                api.getArtifactRegistry().cleaned(STORAGE, id);
+                return true;
+            }
+        };
+        private final StorageRegionFixture regions = new StorageRegionFixture(new GlobalTestContext(), api);
+
+        protected void trackStorage(long id) {
+            client.next = response(200, "{\"id\":" + id + "}");
+            api.execute(STORAGE_POST_CREATE, UserRole.ADMIN, Map.of());
+            storages.trackForCleanup(id);
+        }
+
+        @AfterMethod(alwaysRun = true)
+        public void cleanupAfterMethod() {
+            methodCleanups++;
+            TestArtifactCleanup.cleanupRegionsAndStoragesAfterTest(regions, storages);
+        }
+
+        @AfterClass(alwaysRun = true)
+        public void retryAfterClass() {
+            assertThat(methodCleanups).isEqualTo(2);
+            assertThat(archiveAttempts).containsExactly(72L, 71L, 74L, 73L);
+            assertThat(api.getArtifactRegistry().pendingIds(STORAGE)).containsExactly(72L, 71L);
+
+            classRetry = true;
+            TestArtifactCleanup.cleanupRegionsAndStorages(regions, storages);
+
+            assertThat(archiveAttempts).containsExactly(72L, 71L, 74L, 73L, 72L, 71L);
+            assertThat(api.getArtifactRegistry().pendingIds(STORAGE)).containsExactly(71L);
+        }
+    }
+
+    public static final class CleanupLifecycleCases extends CleanupLifecycleBase {
+        @Override
+        @AfterMethod(alwaysRun = true)
+        public void cleanupAfterMethod() {
+            super.cleanupAfterMethod();
+        }
+
+        @Test(priority = 10)
+        public void firstTestCreatesTwoStoragesThatCannotBeArchivedYet() {
+            trackStorage(71L);
+            trackStorage(72L);
+        }
+
+        @Test(priority = 20)
+        public void secondTestCreatesTwoStoragesThatCanBeArchived() {
+            assertThat(archiveAttempts).containsExactly(72L, 71L);
+            trackStorage(73L);
+            trackStorage(74L);
+        }
     }
 
     @Test

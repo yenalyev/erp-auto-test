@@ -22,6 +22,7 @@ import com.erp.models.response.StorageResponse;
 import com.erp.models.response.UserMeResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.PollUtils;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.SkipException;
@@ -45,10 +46,13 @@ abstract class OrderUiTestBase extends BaseUITest {
     protected static final UserRole MANAGER = UserRole.ADMIN;
     /** Fresh location head on the dynamically created gathering STORAGE. */
     protected static final UserRole GATHERER = UserRole.ORDER_GATHERER;
+    protected static final double DEFAULT_SEED_STOCK = 200.0;
+    private static final double DEFAULT_ORDER_QTY = 5.0;
 
     protected OrderFixture orderFixture;
     protected RelocationFixture relocationFixture;
     protected StorageFixture storageFixture;
+    protected InventoryFixture inventoryFixture;
 
     protected long requesterStorageId;
     protected long gatheringStorageId;
@@ -70,6 +74,7 @@ abstract class OrderUiTestBase extends BaseUITest {
         orderFixture = new OrderFixture(testContext, apiExecutor);
         relocationFixture = orderFixture.relocation();
         storageFixture = new StorageFixture(testContext, apiExecutor);
+        inventoryFixture = new InventoryFixture(testContext, apiExecutor);
         locationProfiles = new LocationProfileFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
         long availabilityRootId = ConfigProvider.getOrderAvailabilityRootStorageId();
@@ -104,11 +109,8 @@ abstract class OrderUiTestBase extends BaseUITest {
         ResourceResponse resource = sharedResources.getFirst();
         resourceId = resource.getId();
         resourceName = resource.getName();
-        InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);
         for (ResourceResponse availableResource : sharedResources) {
-            relocationFixture.seedExactStock(requesterStorageId, availableResource.getId(), 1.0);
-            inventory.resetResourceStock(
-                    requesterStorageId, availableResource.getId(), 0.0, UserRole.ADMIN);
+            seedSelectableRequesterResource(availableResource.getId());
         }
         testContext.set(ContextKey.ORDER_REQUESTER_STORAGE_ID, requesterStorageId);
         testContext.set(ContextKey.ORDER_GATHERING_STORAGE_ID, gatheringStorageId);
@@ -120,6 +122,7 @@ abstract class OrderUiTestBase extends BaseUITest {
         requesterActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(requester));
         apiExecutor.setSessionForRole(REQUESTER, requesterActor.username(), requesterActor.password());
+        orderFixture.assertAuthorAccess(requesterActor.userId(), requesterStorageId);
         gathererActor = userFixture.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER, List.of(gathering));
         apiExecutor.setSessionForRole(GATHERER, gathererActor.username(), gathererActor.password());
@@ -191,13 +194,30 @@ abstract class OrderUiTestBase extends BaseUITest {
         }
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void ensureGatheringStock() {
         requireOrderUiContext();
         gatheringStorageId = primaryGatheringStorageId;
         testContext.set(ContextKey.ORDER_GATHERING_STORAGE_ID, primaryGatheringStorageId);
         orderFixture.clearInProgressOrders(MANAGER, gatheringStorageId, requesterStorageId);
-        relocationFixture.ensureStock(gatheringStorageId, resourceId, 200.0);
+        ensureStockFloor(gatheringStorageId, resourceId, DEFAULT_SEED_STOCK);
+    }
+
+    protected void seedSelectableRequesterResource(long testedResourceId) {
+        inventoryFixture.resetResourceStock(requesterStorageId, testedResourceId, 0.0, MANAGER);
+        assertThat(inventoryFixture.findItemIncludingZero(requesterStorageId, testedResourceId, MANAGER))
+                .as("Persisted zero stock on requester for resource %s", testedResourceId)
+                .isNotNull()
+                .satisfies(item -> assertThat(item.getAmount()).isZero());
+    }
+
+    protected void ensureStockFloor(long storageId, long testedResourceId, double floor) {
+        if (inventoryFixture.getResourceStock(storageId, testedResourceId, MANAGER) < floor) {
+            inventoryFixture.resetResourceStock(storageId, testedResourceId, floor, MANAGER);
+            PollUtils.waitUntilTrue(
+                    () -> inventoryFixture.getResourceStock(storageId, testedResourceId, MANAGER) >= floor,
+                    15_000, "Stock floor for owned order location " + storageId + " resource " + testedResourceId);
+        }
     }
 
     protected void injectRoleSession(UserRole role, long selectedStorageId) {
@@ -300,12 +320,19 @@ abstract class OrderUiTestBase extends BaseUITest {
         gatheringStorageName = storageFixture.getNames(UserRole.ADMIN, true, null, gatheringStorageId)
                 .getFirst()
                 .getName();
-        relocationFixture.ensureStock(gatheringStorageId, resourceId, 200.0);
+        ensureStockFloor(gatheringStorageId, resourceId, DEFAULT_SEED_STOCK);
     }
 
     protected OrderResponse prepareManagedInProgressUi() {
-        OrderResponse order = orderFixture.prepareInProgressWithGathering(REQUESTER, MANAGER);
+        return prepareManagedInProgressUi(DEFAULT_ORDER_QTY);
+    }
+
+    protected OrderResponse prepareManagedInProgressUi(double quantity) {
+        OrderResponse order = orderFixture.createOrder(REQUESTER, requesterStorageId, resourceId, quantity);
+        order = orderFixture.takeToWork(MANAGER, order.getId(), requesterStorageId);
+        Long gathering = orderFixture.resolveGatheringStorageId(MANAGER, order.getId(), requesterStorageId);
+        OrderResponse prepared = orderFixture.setGathering(MANAGER, order.getId(), requesterStorageId, gathering);
         syncGatheringFromContext();
-        return order;
+        return prepared;
     }
 }

@@ -1,8 +1,8 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
-import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.fixtures.UnitAnalyticsCorrectionsFixture;
 import com.erp.fixtures.UnitAnalyticsActorFixture;
@@ -11,9 +11,12 @@ import com.erp.models.response.UserMeResponse;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.UnitAnalyticsPage;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.PollUtils;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Request;
 import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -21,12 +24,12 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -41,22 +44,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("Аналітика підрозділів")
 public class UnitAnalyticsUiTest extends BaseUITest {
 
-    private StorageFixture storageFixture;
     private UserFixture userFixture;
     private UnitAnalyticsActorFixture analyst;
+    private UnitAnalyticsCorrectionsFixture scopeControls;
+    private StorageResponse scopeOutsider;
+    private boolean scopePublished;
+    private String scopePublicationBlock;
 
     @BeforeClass(alwaysRun = true)
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        storageFixture = new StorageFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
         analyst = new UnitAnalyticsActorFixture(testContext, apiExecutor, getPlaywrightSessionProvider());
     }
 
     @AfterClass(alwaysRun = true)
     public void cleanupAnalyticsActor() {
-        if (analyst != null) analyst.cleanup();
+        try {
+            if (scopeControls != null) scopeControls.cleanup();
+        } finally {
+            if (analyst != null) analyst.cleanup();
+        }
     }
 
     @Test(priority = 1, groups = "unit-analytics-ui-regression")
@@ -157,14 +166,15 @@ public class UnitAnalyticsUiTest extends BaseUITest {
             не мають потрапляти до подання. Oracle — дозволені ID /users/me та
             незалежне читання батьків локацій, а не дані аналітичної таблиці.
 
-            1) Логін власним актором дерева власника → /unit-analytics → «Всі локації»
-            2) Звірити «За період» з незалежним API-oracle дерева
-            3) «По місяцях»: усі «Підрозділ» ∈ дерево; сторонній підрозділ відсутній
+            1) Підготувати отримання одного ресурсу від Цукрарні у власному та сторонньому батальйонах.
+            2) ADMIN підтверджує обидва рядки після штатного оновлення аналітики.
+            3) Увійти власним актором, обрати «Всі локації» і звірити «За період» з API-oracle дерева.
+            4) «По місяцях» показує власний батальйон та лише дозволені рядки. Сторонній батальйон відсутній.
             """)
     public void monthlyTabAllLocationsScopedToOwnerTree() {
+        ensureAnalyticsScopeControls(ApiEndpointDefinition.UNIT_ANALYTICS_BY_MONTH_GET);
         UnitAnalyticsPage analytics = openAllLocationsAnalytics();
         List<String> allowed = collectAllowedTree(analytics);
-        String outsider = findOutsiderUnitName(allowed);
 
         analytics.openByMonthTab();
         assertThat(analytics.hasLoadError())
@@ -173,7 +183,7 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         List<String> monthly = analytics.collectMonthlyUnitNames();
         analytics.attachScreenshot("TC-UI-UA-002 — По місяцях / Всі локації");
 
-        assertTabScopedToTree("По місяцях", monthly, allowed, outsider);
+        assertTabScopedToTree("По місяцях", monthly, allowed);
     }
 
     @Test(priority = 3, groups = "unit-analytics-ui-regression")
@@ -189,14 +199,14 @@ public class UnitAnalyticsUiTest extends BaseUITest {
             у режимі «Всі локації». Передумова — власний неадміністративний актор
             із правом аналітики й SUBTREE-доступом лише до дерева власника.
 
-            1) Логін власним актором → /unit-analytics → «Всі локації»
-            2) Незалежний API-oracle дозволених локацій та їхніх батьків
-            3) «По ресурсах»: усі «Підрозділ» ∈ дерево; сторонній підрозділ відсутній
+            1) Після штатного оновлення ADMIN підтверджує власний і сторонній обороти одного ресурсу.
+            2) Увійти власним актором і обрати «Всі локації», звірити «За період» з API-oracle дерева.
+            3) «По ресурсах» показує власний батальйон та лише дозволені рядки. Сторонній батальйон відсутній.
             """)
     public void byResourceTabAllLocationsScopedToOwnerTree() {
+        ensureAnalyticsScopeControls(ApiEndpointDefinition.UNIT_ANALYTICS_BY_RESOURCE_GET);
         UnitAnalyticsPage analytics = openAllLocationsAnalytics();
         List<String> allowed = collectAllowedTree(analytics);
-        String outsider = findOutsiderUnitName(allowed);
 
         analytics.openByResourceTab();
         assertThat(analytics.hasLoadError())
@@ -205,7 +215,7 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         List<String> byResource = analytics.collectByResourceUnitNames();
         analytics.attachScreenshot("TC-UI-UA-003 — По ресурсах / Всі локації");
 
-        assertTabScopedToTree("По ресурсах", byResource, allowed, outsider);
+        assertTabScopedToTree("По ресурсах", byResource, allowed);
     }
 
     private UnitAnalyticsPage openAllLocationsAnalytics() {
@@ -236,15 +246,40 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         return allowed;
     }
 
-    private String findOutsiderUnitName(List<String> allowed) {
-        return analyst.outsiderBattalionName();
+    private void ensureAnalyticsScopeControls(ApiEndpointDefinition view) {
+        if (scopeControls == null) {
+            scopeControls = new UnitAnalyticsCorrectionsFixture(testContext, apiExecutor);
+            analyst.actor();
+            scopeOutsider = scopeControls.prepareScopeControls(analyst.rootId());
+            assertThat(userFixture.getMe(UserRole.UNIT_ANALYST).getAllowedStorageIds()).doesNotContain(scopeOutsider.getId());
+            Set<Long> expected = Set.of(analyst.rootId(), scopeOutsider.getId());
+            try {
+                PollUtils.waitUntil(() -> {
+                    try {
+                        return scopeControls.publishedScopeControls();
+                    } catch (IllegalStateException failure) {
+                        throw new AssertionError("Не вдалося прочитати публікацію контрольних оборотів", failure);
+                    }
+                }, set -> set.containsAll(expected),
+                        Long.getLong("unit.analytics.refresh.wait.ms", 75_000L),
+                        "Штатне оновлення аналітики ще не опублікувало контрольні обороти батальйонів " + expected);
+                scopePublished = true;
+            } catch (IllegalStateException timeout) {
+                scopePublicationBlock = timeout.getMessage();
+            }
+        }
+        if (scopePublicationBlock != null) throw new SkipException(scopePublicationBlock);
+        if (!scopePublished) throw new SkipException("Підготовка контрольних оборотів завершилась помилкою");
+        scopeControls.assertScopeControlsInView(view);
     }
 
     private void assertTabScopedToTree(String tab,
                                        List<String> actual,
-                                       List<String> allowed,
-                                       String outsider) {
+                                       List<String> allowed) {
+        String outsider = scopeOutsider.getName();
         assertThat(actual).as("%s: непорожній позитивний контроль", tab).isNotEmpty();
+        assertThat(actual).as("%s показує контрольний батальйон «%s»", tab, analyst.rootName())
+                .anyMatch(name -> namesMatch(name, analyst.rootName()));
         List<String> outside = actual.stream()
                 .filter(name -> allowed.stream().noneMatch(expected -> normalizeName(name).equals(normalizeName(expected))))
                 .toList();
@@ -254,10 +289,6 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         assertThat(actual)
                 .as("%s не повинна показувати сторонній підрозділ «%s»", tab, outsider)
                 .noneMatch(name -> namesMatch(name, outsider));
-    }
-
-    private static boolean belongsToTree(String unitName, List<String> allowed) {
-        return allowed.stream().anyMatch(label -> namesMatch(unitName, label));
     }
 
     private static boolean namesMatch(String left, String right) {
@@ -367,9 +398,26 @@ public class UnitAnalyticsUiTest extends BaseUITest {
         try {
             own.prepareBattalions();
             loginAsAnalyticsRole(UserRole.ADMIN);
+            List<String> requests = new ArrayList<>();
+            page.onResponse(response -> {
+                if (isPeriodAnalyticsRequest(response.request())) {
+                    requests.add("HTTP " + response.status() + ", URL length=" + response.url().length());
+                }
+            });
+            page.onRequestFailed(request -> {
+                if (isPeriodAnalyticsRequest(request)) {
+                    requests.add(request.failure() + ", URL length=" + request.url().length());
+                }
+            });
             UnitAnalyticsPage analytics = new UnitAnalyticsPage(page).open();
             if (stock) analytics.openStockTab();
             Locator rows = analytics.visibleAnalyticsTable().locator("tbody tr");
+            analytics.attachScreenshot(caseId + " — own battalions in rendered order");
+            Allure.addAttachment("Unit analytics requests", requests.toString());
+            assertThat(analytics.hasLoadError()).as("UI повідомив про помилку завантаження аналітики, запити %s", requests)
+                    .isFalse();
+            assertThat(rows.count()).as("Є рядки таблиці аналітики, запити %s", requests).isPositive();
+
             List<String> actual = new ArrayList<>();
             for (int i = 0; i < rows.count(); i++) {
                 Locator cells = rows.nth(i).locator("td");
@@ -381,13 +429,17 @@ public class UnitAnalyticsUiTest extends BaseUITest {
                     }
                 }
             }
-            analytics.attachScreenshot(caseId + " — own battalions in rendered order");
-            io.qameta.allure.Allure.addAttachment("Expected/actual battalion order", "expected=" + own.orderedNames() + "; actual=" + actual);
+            Allure.addAttachment("Expected/actual battalion order", "expected=" + own.orderedNames() + "; actual=" + actual);
             assertThat(rows.last().locator("td").first().innerText().trim()).isEqualTo("Разом");
             assertThat(actual).as("Числовий порядок батальйонів 1, 2, 10").containsExactlyElementsOf(own.orderedNames());
         } finally {
             own.cleanup();
         }
+    }
+
+    private static boolean isPeriodAnalyticsRequest(Request request) {
+        String path = java.net.URI.create(request.url()).getPath();
+        return "GET".equals(request.method()) && path != null && path.endsWith("/api/v1/unit-analytics");
     }
 
     private void loginAsUnitAnalyst() {

@@ -4,6 +4,7 @@ import com.erp.models.response.StorageResponse;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.UserRole;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseHelper;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.Set;
 
-/** Deterministic history fixture, only for test-owned storages on dev. Does not simulate ingestion. */
+/** Deterministic history fixture for test-owned storages on dev and isolated local workers. */
 public final class CrewMovesFixture implements AutoCloseable {
     private final DatabaseHelper database;
     private Connection connection;
@@ -28,8 +29,8 @@ public final class CrewMovesFixture implements AutoCloseable {
     public final LocalDate latest = first.plusDays(20);
 
     public CrewMovesFixture(DatabaseHelper database, StorageFixture storages) {
-        if (!"dev".equals(System.getProperty("env"))) {
-            throw new IllegalStateException("Synthetic crew history is restricted to env=dev");
+        if (!"dev".equals(System.getProperty("env")) && !ConfigProvider.isIsolatedLocalWorker()) {
+            throw new IllegalStateException("Synthetic crew history requires dev or an isolated local worker");
         }
         this.database = database;
         this.storages = storages;

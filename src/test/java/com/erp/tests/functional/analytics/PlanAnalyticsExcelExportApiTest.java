@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Analytics")
 @Feature("Plan analytics Excel export")
 public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
+    private static final long ALL_RESOURCES_REGION_RESOURCE_ID = 0L;
     private static final boolean REQUIRE_STABLE_DATASET = Boolean.getBoolean("plan.analytics.export.requireStableDataset");
     private static final int SNAPSHOT_PAGE_SIZE = REQUIRE_STABLE_DATASET ? 2000 : 100;
     private Map<String, Object> selection;
@@ -142,8 +143,8 @@ public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
     @Description("REQ-PLAN-ANL-EXCEL / AC-03. Позитивний Завод: як UI, GET rows/export передає "
             + "categoryIds, fromDate/toDate та factory=<значення з category_property_options[Завод]>. "
             + "Непорожня очікувана вибірка визначається незалежно за properties[name=Завод] каталогу ресурсів. "
-            + "Перевіряються всі відповідні ресурси, виключення інших заводів/ресурсів без властивості, "
-            + "п'ять числових показників і незалежно підраховані підсумки за одиницями. Дані лише читаються.")
+            + "Перевіряється виключення інших заводів і рядків без властивості, зокрема технічного ресурсу «Всі ресурси», "
+            + "якщо він є у вихідній вибірці. Звіряються сім показників і підсумки за одиницями. Дані лише читаються.")
     public void factoryExportIncludesMatchingResourcesAndExcludesOthers() throws Exception {
         var config = apiExecutor.execute(ApiEndpointDefinition.APP_CONFIG_GET_ALL, UserRole.ADMIN);
         assertThat(config.statusCode()).as("Опції фільтра Завод, які використовує UI").isEqualTo(200);
@@ -153,11 +154,14 @@ public class PlanAnalyticsExcelExportApiTest extends BaseFunctionalTest {
 
         Map<Long, List<String>> resourceFactories = loadResourceFactories();
         var baselineIds = baseline.rows().stream().map(PlanAnalyticsExcelExportApiTest::resourceId).toList();
-        assertThat(resourceFactories.keySet()).as("Каталог охоплює всі ресурси аналітики")
-                .containsAll(baselineIds);
+        var catalogBaselineIds = baselineIds.stream().filter(id -> id != ALL_RESOURCES_REGION_RESOURCE_ID).toList();
+        assertThat(resourceFactories.keySet()).as("Каталог охоплює всі звичайні ресурси аналітики")
+                .containsAll(catalogBaselineIds);
+        // ERP V71 creates this technical resource for the system region without a factory property.
+        resourceFactories.put(ALL_RESOURCES_REGION_RESOURCE_ID, List.of());
         String factory = factories.stream().filter(value -> {
-            long count = baselineIds.stream().filter(id -> resourceFactories.get(id).contains(value)).count();
-            return count > 0 && count < baselineIds.size();
+            long count = catalogBaselineIds.stream().filter(id -> resourceFactories.get(id).contains(value)).count();
+            return count > 0 && count < catalogBaselineIds.size();
         }).findFirst().orElseThrow(() -> new AssertionError(
                 "Потрібен налаштований завод із непорожньою вибіркою та ресурсами поза нею"));
 

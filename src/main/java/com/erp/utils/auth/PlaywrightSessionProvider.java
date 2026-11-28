@@ -13,6 +13,7 @@ import com.microsoft.playwright.options.WaitUntilState;
 import io.restassured.http.ContentType;
 import lombok.extern.slf4j.Slf4j;
 
+import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -155,8 +156,19 @@ public class PlaywrightSessionProvider implements AutoCloseable {
             BrowserContext context, Page page, String username, int timeoutMs) {
         long deadline = System.currentTimeMillis() + timeoutMs;
         IllegalStateException lastError = null;
+        URI localIssuer = localProfileIssuer(username);
+        boolean profileSubmitted = false;
 
         while (System.currentTimeMillis() < deadline) {
+            if (localIssuer != null && !profileSubmitted) {
+                try {
+                    profileSubmitted = completeLocalRequiredProfile(page, localIssuer, username);
+                } catch (PlaywrightException failure) {
+                    if (failure.getMessage() == null || !failure.getMessage().contains("Execution context was destroyed")) {
+                        throw failure;
+                    }
+                }
+            }
             Map<String, String> cookies = toCookieMap(context);
             if (cookies.containsKey("JSESSIONID")) {
                 try {
@@ -174,6 +186,61 @@ public class PlaywrightSessionProvider implements AutoCloseable {
         }
         throw new IllegalStateException(
                 "OAuth login timed out after " + timeoutMs + "ms — no authenticated session");
+    }
+
+    private static URI localProfileIssuer(String username) {
+        if (!"local-parallel".equals(System.getProperty("env")) || !username.matches("autotest-[a-z0-9_-]{1,55}")) {
+            return null;
+        }
+        URI issuer = URI.create(ConfigProvider.getKeycloakUrl());
+        String host = issuer.getHost();
+        if (!"http".equals(issuer.getScheme()) || issuer.getUserInfo() != null
+                || !("keycloak".equals(host) || "localhost".equals(host) || "127.0.0.1".equals(host)
+                || "[::1]".equals(host))) {
+            return null;
+        }
+        return issuer;
+    }
+
+    private static boolean completeLocalRequiredProfile(Page page, URI issuer, String username) {
+        URI pageUrl = URI.create(page.url());
+        if (!sameOrigin(issuer, pageUrl)) {
+            return false;
+        }
+
+        Locator form = page.locator("form#kc-update-profile-form");
+        if (!form.isVisible()) {
+            return false;
+        }
+        String action = form.getAttribute("action");
+        if (action == null) {
+            return false;
+        }
+        URI formAction = pageUrl.resolve(action);
+        String requiredActionPath = issuer.getPath().replaceAll("/+$", "")
+                + "/realms/" + ConfigProvider.getKeycloakRealm() + "/login-actions/required-action";
+        if (!sameOrigin(issuer, formAction) || !requiredActionPath.equals(formAction.getPath())
+                || formAction.getRawQuery() == null
+                || !java.util.Arrays.asList(formAction.getRawQuery().split("&")).contains("execution=VERIFY_PROFILE")) {
+            return false;
+        }
+
+        // ERP creates synthetic users with names but no email. The local realm requires email
+        // for VERIFY_PROFILE after the first password update.
+        Locator email = form.locator("input#email[name=email]");
+        if (!email.isVisible() || !email.inputValue().isBlank()) {
+            return false;
+        }
+        email.fill(username + "@example.test");
+        form.locator("input[type=submit], button[type=submit]:not([name=cancel-aia])")
+                .first().click(new Locator.ClickOptions().setNoWaitAfter(true));
+        log.info("Submitted the synthetic email during the local Keycloak profile action");
+        return true;
+    }
+
+    private static boolean sameOrigin(URI issuer, URI url) {
+        return issuer.getScheme().equals(url.getScheme())
+                && issuer.getRawAuthority().equalsIgnoreCase(url.getRawAuthority());
     }
 
     private static Map<String, String> toCookieMap(BrowserContext context) {

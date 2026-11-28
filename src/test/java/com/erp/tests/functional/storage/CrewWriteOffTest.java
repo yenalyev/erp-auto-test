@@ -5,6 +5,8 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
 import com.erp.models.response.ResourceResponse;
+import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.IntegrationPrerequisites;
 import com.erp.utils.helpers.ProductionStockAssertions;
 import com.erp.utils.helpers.RelocationStockAssertions;
 import io.qameta.allure.Description;
@@ -35,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Write-off після використання екіпажем: списання з parent FLY_POINT.
- * Fight sync (TC-CREW-FIGHT-001) — skip only when fight.integration.enabled=false.
+ * TC-CREW-FIGHT-001 probes the ERP write-off journal and summary endpoints.
  * TC-CREW-FIGHT-002 і TC-FLY-WO-001 сіють PENDING через БД ({@code use.database=true}) і complete через API.
  */
 @Slf4j
@@ -49,15 +51,12 @@ public class CrewWriteOffTest extends CrewApiTestBase {
     private static final double WRITE_OFF_AMOUNT = 5.0;
     private static final UserRole STOCK_READER = UserRole.ADMIN;
 
-    private boolean fightIntegrationEnabled;
     private Long resourceId;
     private String resourceName;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
-    @Step("Probe Fight / write-off integration + підготовка ресурсу")
+    @Step("Підготувати ресурс для перевірок списання")
     public void setupWriteOffTests() {
-        fightIntegrationEnabled = com.erp.utils.config.ConfigProvider.getConfig().fightIntegrationEnabled();
-
         storageFixture.prepareContext();
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
@@ -91,16 +90,20 @@ public class CrewWriteOffTest extends CrewApiTestBase {
 
     @Test(priority = 10)
     @TestCaseId("TC-CREW-FIGHT-001")
-    @Description("Після Fight sync — write-off у GET /write-off для відомого crew (потребує Fight на dev)")
+    @Description("ERP повертає статистику й пагінований журнал списань для екіпажу")
     @Severity(SeverityLevel.NORMAL)
     public void testWriteOffAppearsAfterFightSync() {
-        if (!fightIntegrationEnabled) {
+        boolean localWorker = ConfigProvider.isIsolatedLocalWorker();
+        if ("local-parallel".equals(System.getProperty("env")) && !localWorker) {
+            throw new SkipException("Local write-off fixtures require an isolated local worker");
+        }
+        if (!localWorker && !ConfigProvider.getConfig().fightIntegrationEnabled()) {
             throw new SkipException("Fight explicitly disabled: fight.integration.enabled=false");
         }
-        com.erp.utils.helpers.IntegrationPrerequisites.probe(true, "Fight",
+        IntegrationPrerequisites.probe(true, "ERP write-off short statistics",
                 () -> apiExecutor.execute(ApiEndpointDefinition.INVENTORY_WRITE_OFF_GET_SHORT_STATS, UserRole.ADMIN));
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("fight-wo-");
-        // PRIMARY_LOCATION_OWNER often has no inventory-write-off on staging (403); ADMIN is the Fight reader.
+        // ADMIN can read the journal for the newly created crew.
         Response page = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.INVENTORY_WRITE_OFF_GET_PAGE,
                 UserRole.ADMIN,

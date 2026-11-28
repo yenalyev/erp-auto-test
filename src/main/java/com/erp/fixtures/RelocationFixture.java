@@ -17,6 +17,7 @@ import com.erp.models.request.RelocationUpdateRequest;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceCategoryResponse;
 import com.erp.models.response.ResourceResponse;
+import com.erp.models.response.SimpleEntityResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.models.response.StorageItemBatchResponse;
 import com.erp.enums.LocationFeature;
@@ -732,11 +733,11 @@ public class RelocationFixture extends BaseFixture {
 
     public List<Long> listSupplierIds(UserRole role) {
         Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_SUPPLIER, role);
-        List<StorageResponse> storages = DatabaseIntegrityValidator.extractList(response, StorageResponse.class);
+        validateSuccess(response, "List active suppliers");
+        List<SimpleEntityResponse> storages = DatabaseIntegrityValidator.extractList(response, SimpleEntityResponse.class);
         return storages.stream()
                 .filter(s -> s != null && s.getId() != null)
-                .filter(s -> StorageRelation.EXTERNAL.name().equals(s.getRelation()))
-                .map(StorageResponse::getId)
+                .map(SimpleEntityResponse::getId)
                 .toList();
     }
 

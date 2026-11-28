@@ -7,6 +7,8 @@
 
   Ordering notes:
     - parallel="none" — tests run sequentially in document order.
+    - configfailurepolicy="continue" — report fixture failures and run subsequent scenarios
+      whose own setup succeeds.
     - ResourceDeactivationTest (TC-RES-015 alerts) runs before Inventory API/UI
       so alert teardown does not affect залишки tests on the same storage.
     - StorageRegionTest → GeneratedOwnerScopePreflightTest → StorageVisibilityTest → RelocationVisibility*
@@ -23,7 +25,7 @@
       Hierarchy inventory (TC-WMS-007-010+) is in Inventory API/UI.
       TC-CREW-FIGHT-* skip when Fight write-off probe fails (GET short-stats ≠ 200).
 -->
-<suite name="ERP Regression Suite" parallel="none" verbose="1">
+<suite name="ERP Regression Suite" parallel="none" configfailurepolicy="continue" verbose="1">
 
     <listeners>
         <listener class-name="com.erp.listeners.GoogleSheetsReportListener"/>

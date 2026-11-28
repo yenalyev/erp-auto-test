@@ -52,7 +52,14 @@ public class EquipmentDictionaryPage extends BasePage {
     }
 
     public List<String> headers() {
-        return page.locator("table thead th").allTextContents().stream().map(String::trim).toList();
+        var labels = (List<?>) page.locator("table thead th").evaluateAll("""
+                headers => headers.map(header => {
+                    const label = header.cloneNode(true);
+                    label.querySelector('[data-testid="equipment-models-hint-count"]')?.remove();
+                    return label.textContent.trim();
+                })
+                """);
+        return labels.stream().map(String.class::cast).toList();
     }
 
     public Locator rows() { return page.locator("tr[data-testid^='equipment-models-row-']"); }
