@@ -4,16 +4,23 @@ import com.erp.models.request.UserRequest;
 import com.erp.models.response.UserModelResponse;
 
 public final class UserDataFactory {
+    public static final String TEST_BUSINESS_UNIT = "Автотест ERP";
+    public static final String TEST_NOTES = "Користувач для автоматизованого тесту ERP";
 
     private UserDataFactory() {
     }
 
     public static UserRequest createRandom(String prefix) {
-        String username = prefix + System.currentTimeMillis();
+        return createNamed(prefix + System.currentTimeMillis(), "Auto", "Test");
+    }
+
+    public static UserRequest createNamed(String username, String firstName, String lastName) {
         return UserRequest.builder()
                 .username(username)
-                .firstName("Auto")
-                .lastName("Test")
+                .firstName(firstName)
+                .lastName(lastName)
+                .businessUnit(TEST_BUSINESS_UNIT)
+                .notes(TEST_NOTES)
                 .rank("")
                 .enabled(true)
                 .build();
@@ -25,8 +32,15 @@ public final class UserDataFactory {
                 .firstName(existing.getFirstName())
                 .lastName(existing.getLastName())
                 .rank(existing.getRank() != null ? existing.getRank() : "")
+                .businessUnit(defaultIfBlank(existing.getBusinessUnit(), TEST_BUSINESS_UNIT))
+                .notes(defaultIfBlank(existing.getNotes(), TEST_NOTES))
                 .enabled(existing.isEnabled())
                 .build();
+    }
+
+    // Profiles created before the extra fields were introduced can still have no details.
+    private static String defaultIfBlank(String value, String fallback) {
+        return value == null || value.isBlank() ? fallback : value;
     }
 
     public static UserRequest deactivated(UserModelResponse existing) {

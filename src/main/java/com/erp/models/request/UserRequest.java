@@ -16,6 +16,8 @@ public class UserRequest {
     private String firstName;
     private String lastName;
     private String rank;
+    private String businessUnit;
+    private String notes;
     @Builder.Default
     private boolean enabled = true;
 }

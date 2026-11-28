@@ -530,8 +530,7 @@ public class UserFixture extends BaseFixture {
         if (playwright == null) {
             throw new IllegalStateException("Playwright is required before creating a login-capable test user");
         }
-        UserRequest request = UserRequest.builder().username(username).firstName(firstName).lastName(lastName)
-                .rank("").enabled(true).build();
+        UserRequest request = UserDataFactory.createNamed(username, firstName, lastName);
         Response response = apiExecutor.execute(ApiEndpointDefinition.USER_POST_CREATE, UserRole.ADMIN, request);
         validateSuccess(response, "Create user " + username);
         OneTimeUserCredentialsResponse credentials = response.as(OneTimeUserCredentialsResponse.class);

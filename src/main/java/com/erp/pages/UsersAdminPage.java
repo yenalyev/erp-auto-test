@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.data.factories.user.UserDataFactory;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -355,6 +356,7 @@ public class UsersAdminPage extends BasePage {
         inputs.nth(0).fill(username);
         inputs.nth(1).fill(firstName);
         inputs.nth(2).fill(lastName);
+        fillMissingProfileDetails();
         return this;
     }
 
@@ -471,6 +473,7 @@ public class UsersAdminPage extends BasePage {
     }
 
     public UsersAdminPage saveUser() {
+        fillMissingProfileDetails();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(SAVE_BUTTON)).click();
         return waitForListLoaded();
     }
@@ -855,6 +858,18 @@ public class UsersAdminPage extends BasePage {
             Locator empty = page.getByText("Дозволів немає");
             return empty.count() > 0 && empty.isVisible();
         }, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+    }
+
+    private void fillMissingProfileDetails() {
+        fillProfileFieldIfBlank(page.getByTestId("user-form-business-unit"), UserDataFactory.TEST_BUSINESS_UNIT);
+        fillProfileFieldIfBlank(page.getByTestId("user-form-notes"), UserDataFactory.TEST_NOTES);
+    }
+
+    private static void fillProfileFieldIfBlank(Locator field, String value) {
+        // Older ERP deployments can still render the form without the additional fields.
+        if (field.count() == 1 && field.inputValue().isBlank()) {
+            field.fill(value);
+        }
     }
 
     private Locator formTextInputs() {

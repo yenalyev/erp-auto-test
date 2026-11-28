@@ -8,6 +8,8 @@
     "firstName": { "type": "string" },
     "lastName": { "type": "string" },
     "rank": { "type": ["string", "null"] },
+    "businessUnit": { "type": ["string", "null"] },
+    "notes": { "type": ["string", "null"] },
     "enabled": { "type": "boolean" },
     "grants": {
       "type": "array",
