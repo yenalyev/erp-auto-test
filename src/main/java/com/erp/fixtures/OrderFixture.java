@@ -25,6 +25,7 @@ import com.erp.models.response.UserMeResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.DatabaseHelper;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Step;
@@ -134,9 +135,14 @@ public class OrderFixture extends BaseFixture {
         return new ArrayList<>(List.of(resource));
     }
 
+    public static boolean canChangeAvailabilityRoot(DatabaseHelper dbHelper) {
+        return dbHelper != null && ConfigProvider.useDatabase()
+                && (LocalFixtureEnvironment.isIsolatedLocal() || Boolean.getBoolean("order.availability.isolated-erp"));
+    }
+
     @Step("Перевірити доступність замовлення без налаштованого кореня на ізольованій ERP")
     public void withoutAvailabilityRootConfig(DatabaseHelper dbHelper, Runnable checks) {
-        if (!Boolean.getBoolean("order.availability.isolated-erp") || dbHelper == null) {
+        if (!canChangeAvailabilityRoot(dbHelper)) {
             throw new SkipException("TC-ORD-052 requires an isolated ERP and JDBC "
                     + "(-Dorder.availability.isolated-erp=true -Duse.database=true)");
         }

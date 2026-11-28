@@ -2,6 +2,7 @@ package com.erp.tests.functional.order;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.OrderFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.models.response.OrderAvailabilityLocationResponse;
 import com.erp.models.response.OrderAvailabilityResponse;
@@ -96,8 +97,7 @@ public class OrderAvailabilityApiTest extends OrderApiTestBase {
             Фікстура після перевірки відновлює початкове глобальне налаштування з його знімка.
             """)
     public void testAvailabilityWithoutRootConfig() {
-        if (!Boolean.getBoolean("order.availability.isolated-erp")
-                || !ConfigProvider.useDatabase() || getDbHelper() == null) {
+        if (!OrderFixture.canChangeAvailabilityRoot(getDbHelper())) {
             throw new SkipException("TC-ORD-052 змінює глобальний параметр. Запустіть на ізольованій ERP "
                     + "з -Dorder.availability.isolated-erp=true -Duse.database=true");
         }

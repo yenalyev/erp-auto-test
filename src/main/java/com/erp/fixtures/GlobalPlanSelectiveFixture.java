@@ -8,6 +8,7 @@ import com.erp.enums.UserRole;
 import com.erp.models.request.*;
 import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Allure;
@@ -30,6 +31,7 @@ public class GlobalPlanSelectiveFixture {
     private final StorageFixture storages;
     private final ResourceFixture resources;
     private final TechnologicalMapFixture maps;
+    private final GlobalPlanFixture globalPlans;
     private final ObjectMapper json = new ObjectMapper().findAndRegisterModules();
     private final List<StorageResponse> locations = new ArrayList<>();
     private final List<ResourceResponse> ownedResources = new ArrayList<>();
@@ -47,11 +49,13 @@ public class GlobalPlanSelectiveFixture {
         this.api = api; users = new UserFixture(context, api);
         storages = new StorageFixture(context, api); resources = new ResourceFixture(context, api);
         maps = new TechnologicalMapFixture(context, api);
+        globalPlans = new GlobalPlanFixture(context, api);
     }
 
     @Step("Arrange: власні A/B/control; GP → A P10/S20, B Q5/T6/V7; ручні B T99/V7/M4")
     public void prepare() {
-        assertThat(System.getProperty("env", "dev")).isEqualTo("dev");
+        assertThat("dev".equals(System.getProperty("env", "dev")) || LocalFixtureEnvironment.isIsolatedLocal())
+                .as("Selective plan fixture requires dev or an isolated local worker").isTrue();
         root = location(storages.createRootStorage(marker + "-root-"));
         a = location(storages.createProductionStorage(root.getId(), marker + "-A-"));
         b = location(storages.createProductionStorage(root.getId(), marker + "-B-"));
@@ -64,13 +68,7 @@ public class GlobalPlanSelectiveFixture {
         qMap = map("Q", b, List.of(usage(raw, 1)), q);
         tMap = map("T", b, List.of(usage(raw, 1)), t);
         vMap = map("V", b, List.of(usage(raw, 1)), v);
-        var all = api.execute(ApiEndpointDefinition.GLOBAL_PLAN_GET_ALL, UserRole.ADMIN); ok(all);
-        var existing = DatabaseIntegrityValidator.extractList(all, GlobalPlanResponse.class);
-        period = YearMonth.now(ZoneId.of("Europe/Kyiv"));
-        for (int i = 0; i < 240; i++, period = period.plusMonths(1)) {
-            var candidate = period;
-            if (existing.stream().noneMatch(p -> p.getMonth() == candidate.getMonthValue() && p.getYear() == candidate.getYear())) break;
-        }
+        period = allocatePeriod();
         var created = api.execute(ApiEndpointDefinition.GLOBAL_PLAN_POST_CREATE, UserRole.ADMIN,
                 GlobalPlanRequest.builder().description(marker).month(period.getMonthValue()).year(period.getYear())
                         .output(List.of(usage(product, 10), usage(q, 5), usage(t, 6), usage(v, 7))).build());
@@ -92,6 +90,22 @@ public class GlobalPlanSelectiveFixture {
         savedSnapshot = readGlobal().getDecomposition();
         assertThat(mapIds(savedSnapshot)).contains(productMap.getId(), semiMap.getId(), qMap.getId(), tMap.getId(), vMap.getId());
         manifest();
+    }
+
+    private YearMonth allocatePeriod() {
+        YearMonth current = YearMonth.now(ZoneId.of("Europe/Kyiv"));
+        if (LocalFixtureEnvironment.isIsolatedLocal()) {
+            globalPlans.clearOccupiedLocalPeriod(current);
+            return current;
+        }
+        var all = api.execute(ApiEndpointDefinition.GLOBAL_PLAN_GET_ALL, UserRole.ADMIN); ok(all);
+        var existing = DatabaseIntegrityValidator.extractList(all, GlobalPlanResponse.class);
+        YearMonth period = current;
+        for (int i = 0; i < 240; i++, period = period.plusMonths(1)) {
+            var candidate = period;
+            if (existing.stream().noneMatch(p -> p.getMonth() == candidate.getMonthValue() && p.getYear() == candidate.getYear())) break;
+        }
+        return period;
     }
 
     private StorageResponse location(StorageResponse result) { locations.add(result); manifest(); return result; }
@@ -216,7 +230,8 @@ public class GlobalPlanSelectiveFixture {
         try {
             var path = Path.of(System.getProperty("test.output.directory", "target"), marker + "-owned.json");
             Files.createDirectories(path.getParent());
-            json.writerWithDefaultPrettyPrinter().writeValue(path.toFile(), Map.of("marker", marker, "environment", "dev",
+            json.writerWithDefaultPrettyPrinter().writeValue(path.toFile(), Map.of(
+                    "marker", marker, "environment", System.getProperty("env", "dev"),
                     "locations", locations.stream().map(l -> Map.of("id",l.getId(),"name",l.getName())).toList(),
                     "resources", ownedResources.stream().map(r -> Map.of("id",r.getId(),"name",r.getName())).toList(),
                     "maps", ownedMaps, "plans", List.copyOf(ownedPlans), "globalPlanId", gp == null ? 0 : gp.getId()));

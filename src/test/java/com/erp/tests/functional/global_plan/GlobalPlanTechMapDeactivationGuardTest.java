@@ -18,6 +18,7 @@ import com.erp.models.response.GlobalPlanRefResponse;
 import com.erp.models.response.GlobalPlanResponse;
 import com.erp.models.response.PlanResponse;
 import com.erp.models.response.TechnologicalMapResponse;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -29,6 +30,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.time.YearMonth;
+import java.time.ZoneId;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -697,6 +699,13 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
             trackGlobalPlan(created.getId());
 
             DecompositionRequest decomposition = globalPlanFixture.buildCompleteDecomposition();
+            if (LocalFixtureEnvironment.isIsolatedLocal()) {
+                decomposition.getBlocks().stream().flatMap(block -> block.getItems().stream())
+                        .flatMap(item -> item.getAssignments().stream())
+                        .map(DecompositionRequest.DecompositionAssignmentRequest::getStorageId)
+                        .distinct()
+                        .forEach(storageId -> globalPlanFixture.clearOccupiedLocalLocationPeriod(storageId, period));
+            }
             globalPlanFixture.decompose(created.getId(), decomposition);
             GenerationResponse generation = globalPlanFixture.generate(created.getId(), decomposition);
             trackGeneratedPlans(generation.getPlans().stream()
@@ -718,6 +727,9 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
     private TechMapInGlobalPlan arrangeCurrentMonthTechMapForStructureGuard() {
         YearMonth current = allocateCurrentMonthIfFree();
         if (current != null) {
+            if (LocalFixtureEnvironment.isIsolatedLocal()) {
+                globalPlanFixture.clearOccupiedLocalLocationPeriod(l1StorageId, current);
+            }
             return arrangeIsolatedTechMapInGlobalPlan(current);
         }
         if (currentMonthGuardPlan != null) {
@@ -767,7 +779,12 @@ public class GlobalPlanTechMapDeactivationGuardTest extends GlobalPlanApiTestBas
     }
 
     private YearMonth allocateCurrentMonthIfFree() {
-        YearMonth current = YearMonth.now();
+        boolean isolatedLocal = LocalFixtureEnvironment.isIsolatedLocal();
+        YearMonth current = isolatedLocal ? YearMonth.now(ZoneId.of("Europe/Kyiv")) : YearMonth.now();
+        if (isolatedLocal && currentMonthGuardPlan == null) {
+            globalPlanFixture.clearOccupiedLocalPeriod(current);
+            return current;
+        }
         GlobalPlanResponse occupant = globalPlanFixture.getAllGlobalPlans().stream()
                 .filter(p -> p.getYear() == current.getYear()
                         && p.getMonth() == current.getMonthValue())

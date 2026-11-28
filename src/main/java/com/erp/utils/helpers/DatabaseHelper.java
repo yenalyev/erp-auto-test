@@ -22,7 +22,7 @@ public class DatabaseHelper {
     public DatabaseHelper() {
         String profile = System.getProperty("env", "local");
 
-        if ("local".equals(profile)) {
+        if ("local".equals(profile) && Boolean.getBoolean("use.docker")) {
             if (TestcontainersManager.isRunning()) {
                 this.jdbcUrl = TestcontainersManager.getDatabaseUrl();
                 this.username = TestcontainersManager.getDatabaseUsername();

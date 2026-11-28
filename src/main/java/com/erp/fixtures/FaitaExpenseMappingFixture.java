@@ -4,6 +4,7 @@ import com.erp.api.clients.ApiExecutor;
 import com.erp.enums.UserRole;
 import com.erp.models.response.ResourceResponse;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.DatabaseHelper;
 import io.qameta.allure.Step;
 
@@ -47,9 +48,7 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
 
     @Step("Підготувати власні mapped/unmapped aliases із повторами ключів сортування")
     public void prepare(TestContext context, ApiExecutor executor, Kind kind) throws Exception {
-        if (!"dev".equals(System.getProperty("env"))) {
-            throw new IllegalStateException("Mutable mapping fixtures are restricted to env=dev");
-        }
+        requireFixtureEnvironment();
         resourceFixture = new ResourceFixture(context, executor);
         resourceFixture.fetchSharedUnit(1);
         resourceFixture.fetchSharedResourceCategory();
@@ -91,7 +90,7 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
 
     /** Reserve an unaliased real source; cleanup can match only this source plus an owned resource. */
     public boolean reserveUnmappedSource(Kind kind, long sourceId, String name, long resourceId) throws Exception {
-        if (!"dev".equals(System.getProperty("env"))) throw new IllegalStateException("Lifecycle fixtures require dev");
+        requireFixtureEnvironment();
         if (resources.stream().noneMatch(r -> r.getId() == resourceId))
             throw new IllegalArgumentException("Lifecycle mapping must use an owned resource");
         String sourceColumn = kind == Kind.AMMO ? "ammunition_id" : "initiator_id";
@@ -109,6 +108,12 @@ public class FaitaExpenseMappingFixture implements AutoCloseable {
         }
         lifecycleSources.add(new LifecycleSource(kind, sourceId, resourceId));
         return true;
+    }
+
+    private static void requireFixtureEnvironment() {
+        if (!LocalFixtureEnvironment.allows("dev")) {
+            throw new IllegalStateException("FAITA mapping fixture requires dev or an isolated local worker");
+        }
     }
 
     @Step("Видалити лише aliases поточного fixture та деактивувати його ERP-ресурси")

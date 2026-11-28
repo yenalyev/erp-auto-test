@@ -14,6 +14,7 @@ import com.erp.pages.CrewMovesPage;
 import com.erp.pages.FlyPointIncidentPage;
 import com.erp.pages.RelocationCreateOutputFlyPointPage;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -41,7 +42,9 @@ public class CrewMovesUiTest extends BaseUITest {
 
     @BeforeMethod
     public void prepareHistoryAndLogin() throws SQLException {
-        if (!"dev".equals(System.getProperty("env"))) throw new SkipException("Owned synthetic history: dev only");
+        if (!LocalFixtureEnvironment.allows("dev")) {
+            throw new SkipException("Synthetic crew history requires dev or an isolated local worker");
+        }
         var database = getDbHelper();
         if (database == null) throw new SkipException("Requires use.database=true for isolated historical periods");
         storages = new StorageFixture(testContext, apiExecutor);

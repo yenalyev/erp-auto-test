@@ -10,6 +10,8 @@ import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import io.restassured.response.Response;
 
+import com.erp.utils.config.LocalFixtureEnvironment;
+
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
@@ -50,7 +52,8 @@ public class LowValueWriteOffFixture {
 
     /** Smaller stock reproduces the manual edit scenario: 6 written off out of 10. */
     public void prepare(double secondStock) {
-        assertThat(System.getProperty("env", "dev")).as("Mutating fixture only in test environments").isIn("dev", "staging");
+        assertThat(LocalFixtureEnvironment.allows("dev", "staging"))
+                .as("Write-off fixture requires dev, staging or an isolated local worker").isTrue();
         recoverPreviousRun();
         resources.fetchSharedUnit(1);
         resources.fetchSharedResourceCategory();
@@ -212,7 +215,7 @@ public class LowValueWriteOffFixture {
             java.nio.file.Path path = java.nio.file.Path.of(System.getProperty("test.output.directory", "target"),
                     "low-value-write-off-owned.json");
             java.nio.file.Files.createDirectories(path.getParent());
-            var manifest = Map.of("environment", "dev", "marker", marker,
+            var manifest = Map.of("environment", recoveryEnvironment(), "marker", marker,
                             "locations", locations.stream().map(s -> Map.of("id", s.getId(), "name", s.getName())).toList(),
                             "resources", ownedResources.stream().map(r -> Map.of("id", r.getId(), "name", r.getName())).toList(),
                             "operations", operations, "receives", receives);
@@ -246,13 +249,17 @@ public class LowValueWriteOffFixture {
                 UserRole.ADMIN, null, storage, row.getResourceId()).statusCode()).isEqualTo(404);
     }
 
+    private static String recoveryEnvironment() {
+        return LocalFixtureEnvironment.isIsolatedLocal() ? "local" : "dev";
+    }
+
     public void recoverPreviousRun() {
         String path = System.getProperty("mshp.recovery");
         if (path == null || path.isBlank()) return;
         try {
             var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
             var manifest = mapper.readTree(new java.io.File(path));
-            assertThat(manifest.path("environment").asText()).isEqualTo("dev");
+            assertThat(manifest.path("environment").asText()).isEqualTo(recoveryEnvironment());
             assertThat(manifest.path("operations").size()).isZero();
             assertThat(manifest.path("receives").size()).isZero();
             String prefix = manifest.path("marker").asText();

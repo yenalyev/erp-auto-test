@@ -6,6 +6,7 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
 import com.erp.fixtures.FaitaResourceFixture;
 import com.erp.models.response.ResourceResponse;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.ProductionStockAssertions.StockSnapshot;
 import com.erp.utils.helpers.RelocationStockAssertions;
 import io.qameta.allure.Description;
@@ -50,7 +51,8 @@ public class FaitaSpotterWriteOffTest extends CrewApiTestBase {
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "setupCrewApiBase")
     public void prepare() {
-        assertThat(System.getProperty("env")).as("spotter integration suite is dev-only").isEqualTo("dev");
+        assertThat(LocalFixtureEnvironment.allows("dev"))
+                .as("Spotter write-off fixture requires dev or an isolated local worker").isTrue();
         if (getDbHelper() == null) {
             throw new SkipException("Spotter tests require -Duse.database=true");
         }

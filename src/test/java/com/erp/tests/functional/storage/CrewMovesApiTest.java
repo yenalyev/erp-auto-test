@@ -10,6 +10,7 @@ import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.InventoryFixture;
 import com.erp.models.response.ResourceResponse;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -39,7 +40,9 @@ public class CrewMovesApiTest extends StorageApiTestBase {
 
     @BeforeMethod
     public void prepareHistory() throws SQLException {
-        if (!"dev".equals(System.getProperty("env"))) throw new SkipException("Owned synthetic history: dev only");
+        if (!LocalFixtureEnvironment.allows("dev")) {
+            throw new SkipException("Synthetic crew history requires dev or an isolated local worker");
+        }
         var database = getDbHelper();
         if (database == null) throw new SkipException("Requires use.database=true for isolated historical periods");
         data = new CrewMovesFixture(database, storageFixture);

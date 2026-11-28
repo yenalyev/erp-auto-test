@@ -15,6 +15,8 @@ import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.assertj.core.api.SoftAssertions;
+import com.erp.utils.config.LocalFixtureEnvironment;
+
 import java.math.BigDecimal;
 import java.nio.file.*;
 import java.util.*;
@@ -57,7 +59,8 @@ public class OrderMergeFixture extends BaseFixture {
 
     @Step("Власні локації/ресурси та справжні ролі адміністратора замовлень, керівника orderHub і читача")
     public void prepare(PlaywrightSessionProvider provider) {
-        assertThat(System.getProperty("env","dev")).isEqualTo("dev");
+        assertThat(LocalFixtureEnvironment.allows("dev"))
+                .as("Order merge fixture requires dev or an isolated local worker").isTrue();
         root=own(storages.createRootStorage(marker+"-root-"));
         a=own(storages.createStorage(StorageDataFactory.childStorage(root.getId(),marker+"-requester-A-")
                 .features(Set.of(LocationFeature.RELOCATIONS,LocationFeature.EQUIPMENT,LocationFeature.ORDERS,LocationFeature.ORDER_HUB)).orderHub(true).build()));
@@ -219,7 +222,7 @@ public class OrderMergeFixture extends BaseFixture {
     private synchronized void manifest() {
         try {
             var path=Path.of(System.getProperty("test.output.directory","target"),marker+"-owned.json");Files.createDirectories(path.getParent());
-            new ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(path.toFile(),Map.of("marker",marker,"environment","dev",
+            new ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(path.toFile(),Map.of("marker",marker,"environment",System.getProperty("env","dev"),
                     "locations",locations.stream().map(l->Map.of("id",l.getId(),"name",l.getName())).toList(),
                     "resources",ownResources.stream().map(r->Map.of("id",r.getId(),"name",r.getName())).toList(),
                     "orders",List.copyOf(ownOrders),"users",actors.stream().map(UserFixture.BusinessActor::userId).toList(),

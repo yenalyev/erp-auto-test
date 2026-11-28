@@ -1,6 +1,7 @@
 package com.erp.fixtures;
 
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.DatabaseHelper;
 import com.erp.utils.helpers.FaitaUsageOracle;
 import com.erp.utils.helpers.FaitaUsageOracle.*;
@@ -29,9 +30,12 @@ public class PlanFaitaSourceFixture implements AutoCloseable {
     private final Connection connection;
 
     public PlanFaitaSourceFixture() {
-        if(!"dev".equals(System.getProperty("env")) || !"https://dev.cukerochka.sbs".equals(ConfigProvider.getBaseUrl())
-                || !ConfigProvider.getDbUrl().contains("candyshop-db.dev.cukerochka.sbs"))
-            throw new IllegalStateException("Primary FAITA audit is restricted to the configured ERP dev database");
+        boolean devDatabase = "dev".equals(System.getProperty("env"))
+                && "https://dev.cukerochka.sbs".equals(ConfigProvider.getBaseUrl())
+                && ConfigProvider.getDbUrl().contains("candyshop-db.dev.cukerochka.sbs");
+        if (!devDatabase && !LocalFixtureEnvironment.isIsolatedLocal()) {
+            throw new IllegalStateException("Primary FAITA audit requires the ERP dev database or its isolated local copy");
+        }
         helper=new DatabaseHelper(); connection=helper.getConnection();
     }
 

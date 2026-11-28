@@ -23,6 +23,7 @@ import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.config.LocalFixtureEnvironment;
 import com.erp.utils.helpers.DatabaseHelper;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.erp.validators.SchemaRegistry;
@@ -38,6 +39,8 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -386,6 +389,64 @@ public class GlobalPlanFixture extends BaseFixture {
         validateSuccess(response, "Get all global plans");
         List<GlobalPlanResponse> plans = DatabaseIntegrityValidator.extractList(response, GlobalPlanResponse.class);
         return plans != null ? plans : new ArrayList<>();
+    }
+
+    @Step("API: звільнити місяць {period} для глобального плану в локальній ERP")
+    public void clearOccupiedLocalPeriod(YearMonth period) {
+        requireIsolatedLocalForPeriodCleanup();
+        List<GlobalPlanResponse> occupied = getGlobalPlansForPeriod(period);
+        for (GlobalPlanResponse plan : occupied) {
+            deleteGlobalPlan(plan.getId());
+        }
+        if (!occupied.isEmpty()) {
+            assertThat(getGlobalPlansForPeriod(period)).as("Global plan period %s is free", period).isEmpty();
+        }
+    }
+
+    private List<GlobalPlanResponse> getGlobalPlansForPeriod(YearMonth period) {
+        Response response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.GLOBAL_PLAN_GET_ALL,
+                UserRole.ADMIN, Map.of("year", period.getYear(), "month", period.getMonthValue()));
+        validateSuccess(response, "List global plans for " + period);
+        List<GlobalPlanResponse> plans = DatabaseIntegrityValidator.extractList(response, GlobalPlanResponse.class);
+        assertThat(plans).allSatisfy(plan -> {
+            assertThat(plan.getId()).isPositive();
+            assertThat(matchesPeriod(period, plan.getYear(), plan.getMonth())).isTrue();
+        });
+        return plans;
+    }
+
+    @Step("API: звільнити місяць {period} для плану локації {storageId} в локальній ERP")
+    public void clearOccupiedLocalLocationPeriod(Long storageId, YearMonth period) {
+        requireIsolatedLocalForPeriodCleanup();
+        List<PlanResponse> occupied = getLocationPlansForPeriod(storageId, period);
+        assertThat(occupied).allSatisfy(plan -> {
+            assertThat(plan.getId()).isPositive();
+            assertThat(plan.getStorage()).isNotNull();
+            assertThat(plan.getStorage().getId()).isEqualTo(storageId);
+        });
+        for (PlanResponse plan : occupied) {
+            deleteLocationPlan(plan.getId());
+        }
+        if (!occupied.isEmpty()) {
+            assertThat(getLocationPlansForPeriod(storageId, period))
+                    .as("Location %s plan period %s is free", storageId, period).isEmpty();
+        }
+    }
+
+    private List<PlanResponse> getLocationPlansForPeriod(Long storageId, YearMonth period) {
+        return getLocationPlans(storageId).stream()
+                .filter(plan -> matchesPeriod(period, plan.getYear(), plan.getMonth()))
+                .toList();
+    }
+
+    private static boolean matchesPeriod(YearMonth period, Integer year, Integer month) {
+        return Objects.equals(year, period.getYear()) && Objects.equals(month, period.getMonthValue());
+    }
+
+    private static void requireIsolatedLocalForPeriodCleanup() {
+        if (!LocalFixtureEnvironment.isIsolatedLocal()) {
+            throw new IllegalStateException("Occupied plan periods can only be cleared in an isolated local ERP");
+        }
     }
 
     @Step("API: створити глобальний план output A={amount}")

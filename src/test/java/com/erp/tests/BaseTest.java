@@ -267,10 +267,7 @@ public abstract class BaseTest {
      * UI-тести перевизначають у {@link com.erp.tests.ui.BaseUITest}.
      */
     protected boolean shouldInitializeDatabase() {
-        String profile = System.getProperty("env", "debug");
-
-        // ✅ Використовуємо ConfigProvider
-        return isTestcontainersMode || ConfigProvider.useDatabase() || "local".equals(profile);
+        return isTestcontainersMode || ConfigProvider.useDatabase();
     }
 
     /** A configured database is required; unavailable configured dependencies fail suite setup. */
