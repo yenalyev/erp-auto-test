@@ -82,26 +82,35 @@ public class BattalionInternalRequestUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-BIR-UI-002")
-    public void formRejectsAmountAboveSupplierStock() {
+    public void formWarnsButAllowsAmountAboveSupplierStock() {
         f.resetStock();
         Set<Long> before = f.ids(f.requester.getId());
         Map<String, Double> stock = f.stock();
         var view = as(f.requesterActor, f.requester.getId(), false);
-        view.create(); view.resource(f.resource.getName(), 11); view.next();
+        view.create();
+        view.resource(f.resource.getName(), 11);
+        view.next();
         view.amount(f.resource.getId(), f.supplier.getId()).fill("11");
+        assertThat(view.supplierRow(f.resource.getId(), f.supplier.getId()))
+                .containsText("більше, ніж вільно");
+        assertThat(view.submit()).isEnabled();
         view.attachScreenshot("TC-BIR-UI-002 — запит 11 при залишку 10");
-        if (view.submit().isEnabled()) {
-            Response response = page.waitForResponse(r -> r.url().contains("/location-requests/batch")
-                    && r.request().method().equals("POST"), () -> view.submit().click());
-            if (response.status() >= 200 && response.status() < 300) {
-                for (Object id : new io.restassured.path.json.JsonPath(response.text()).getList("id"))
-                    f.trackRequest(((Number) id).longValue());
-            }
-            assertThat(response.status()).as("Cannot save above supplier stock: " + response.text()).isEqualTo(400);
-        }
-        assertThat(f.ids(f.requester.getId())).isEqualTo(before);
+        Response response = page.waitForResponse(r -> r.url().contains("/location-requests/batch")
+                && r.request().method().equals("POST"), () -> view.submit().click());
+        assertThat(response.status()).isBetween(200, 299);
+        List<Number> createdIds = new io.restassured.path.json.JsonPath(response.text()).getList("id");
+        createdIds.forEach(id -> f.trackRequest(id.longValue()));
+        assertThat(createdIds).hasSize(1);
+        long id = createdIds.getFirst().longValue();
+        var saved = f.get(REQUESTER, id);
+        success(saved);
+        assertThat(saved.jsonPath().getDouble("lines[0].requestedAmount")).isEqualTo(11);
+        assertThat(saved.jsonPath().getLong("supplierStorage.id")).isEqualTo(f.supplier.getId());
+        Set<Long> expectedIds = new HashSet<>(before);
+        expectedIds.add(id);
+        assertThat(f.ids(f.requester.getId())).isEqualTo(expectedIds);
         assertThat(f.stock()).isEqualTo(stock);
-        assertThat(view.dialog()).isVisible();
+        assertThat(view.dialog()).isHidden();
     }
 
     @Test @TestCaseId("TC-BIR-UI-003")

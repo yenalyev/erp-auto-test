@@ -11,12 +11,12 @@ import com.erp.models.request.*;
 import com.erp.models.response.*;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
+import com.erp.utils.helpers.BusinessCalendar;
 import com.erp.utils.helpers.XlsxWorkbookReader;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,7 +38,7 @@ public class RelocationFiltersFixture extends BaseFixture {
     public final Map<String, List<Long>> ids = new LinkedHashMap<>();
     public final Map<String, List<Long>> equipmentIds = new LinkedHashMap<>();
     public final String marker = "rel-filter-" + UUID.randomUUID().toString().substring(0, 8);
-    public final LocalDate today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+    public final LocalDate today = BusinessCalendar.today();
     public StorageResponse fromParent, toParent, alternateParent, source, destination, sibling;
     public ResourceResponse first, sameCategory, otherCategory;
     public Long categoryA, categoryB, modelA, modelB;

@@ -115,11 +115,7 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
         reopenPageWithSession(MANAGER, gatheringStorageId);
         RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
         journal.attachScreenshot("TC-ORD-UI-026 — in transit");
-        assertThat(journal.isEditButtonVisibleInRow(marker))
-                .as("Олівець для видачі %s", marker)
-                .isTrue();
-
-        RelocationUpdateOutputPage form = journal.clickEditSendInRow(marker);
+        RelocationUpdateOutputPage form = journal.clickEditSendInRow(sent.getId(), marker);
         form.waitForBookedLimitHint();
         form.attachScreenshot("TC-ORD-UI-026 — booked hint");
         assertThat(form.hasBookedUnavailableHint())
@@ -134,6 +130,10 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
         assertThat(form.isConfirmDisabled())
                 .as("«Підтвердити» disabled коли кількість заходить у бронь")
                 .isTrue();
+        RelocationResponse saved = relocationFixture.findInTransitById(MANAGER, gatheringStorageId, sent.getId());
+        assertThat(saved).isNotNull();
+        assertThat(saved.getItems()).singleElement()
+                .satisfies(item -> assertThat(item.getAmount()).isEqualTo(FREE_SEND_QTY));
     }
 
     private void inventoryFixtureOpenIfNeeded() {

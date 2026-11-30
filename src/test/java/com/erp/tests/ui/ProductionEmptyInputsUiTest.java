@@ -100,18 +100,19 @@ public class ProductionEmptyInputsUiTest extends BaseUITest {
         assertThat(response.status()).as(response.text()).isEqualTo(200);
         var body = mapper.readTree(response.request().postData());
         var inputs = body.path("items").get(0).path("inputs");
-        assertThat(inputs.size()).isEqualTo(2);
-        inputs.forEach(input -> {
-            assertThat(input.path("resourceId").asLong()).isPositive();
-            assertThat(input.path("amount").asDouble()).isPositive();
-        });
+        var recipe = f.getData().getTechMap().getInput();
+        assertThat(inputs).extracting(input -> input.path("resourceId").asLong())
+                .containsExactlyInAnyOrderElementsOf(recipe.stream().map(input -> input.getResource().getId()).toList());
         page.waitForCondition(form::isOnProductionJournal);
         form.attachScreenshot("Saved production — " + role);
         var after = f.getData().snapshot(null);
         assertThat(after.journal()).isEqualTo(before.journal() + 1);
         assertThat(after.stock().get(f.getData().getProductId()) - before.stock().get(f.getData().getProductId())).isCloseTo(1, within(.001));
-        inputs.forEach(input -> assertThat(after.stock().get(input.path("resourceId").asLong())
-                - before.stock().get(input.path("resourceId").asLong())).isCloseTo(-input.path("amount").asDouble(), within(.001)));
+        recipe.forEach(input -> {
+            var resourceId = input.getResource().getId();
+            assertThat(after.stock().get(resourceId) - before.stock().get(resourceId))
+                    .isCloseTo(-input.getAmount(), within(.001));
+        });
     }
 
     private AtomicInteger watchPosts() {

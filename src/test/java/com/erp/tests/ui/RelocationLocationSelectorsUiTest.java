@@ -141,7 +141,6 @@ public class RelocationLocationSelectorsUiTest extends BaseUITest {
         assertThat(received.getId()).isNotNull();
 
         RelocationPage journal = new RelocationPage(page).open().openReceivedTab();
-        journal.selectPageSize(500);
         journal.clickEditInRow(received.getId(), marker);
         assertFiltered(receiveBlocked, receiveAllowed);
     }

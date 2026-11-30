@@ -7,8 +7,10 @@ import com.erp.enums.UserRole;
 import com.erp.models.response.*;
 import com.erp.test_context.ContextKey;
 import com.erp.test_context.TestContext;
+import com.erp.utils.helpers.BusinessCalendar;
 import io.qameta.allure.Allure;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +24,7 @@ public class OperationHistoryTabsAccessFixture {
     private final RelocationFixture relocations;
     private final InventoryFixture inventory;
     private final TestContext context;
+    public final LocalDate today = BusinessCalendar.today();
     public StorageResponse parent;
     private ResourceResponse parentResource;
     private Long parentReceive;
@@ -66,7 +69,8 @@ public class OperationHistoryTabsAccessFixture {
             ResourceResponse resource = resources.createUniqueResource("hist-tabs-access-" + label + "-resource-");
             resourceItems.add(resource);
             var response = executor.executeRelocationReceive(RelocationDataFactory.buildReceiveRequest(supplier,
-                    location.getId(), resource.getId(), 3.0, RelocationDataFactory.uniqueBatchNumber()), UserRole.ADMIN);
+                    location.getId(), resource.getId(), 3.0, RelocationDataFactory.uniqueBatchNumber())
+                    .toBuilder().date(today).build(), UserRole.ADMIN);
             assertThat(response.statusCode()).isBetween(200, 299);
             receives.add(response.as(RelocationResponse.class).getId());
             EquipmentResponse unit = equipment.createEquipmentOnStorage(UserRole.ADMIN, location.getId(),
@@ -157,7 +161,8 @@ public class OperationHistoryTabsAccessFixture {
         parentResource = resources.createUniqueResource("hist-tabs-access-parent-resource-");
         long supplier = RelocationStockSeeder.resolveSupplierStorageId();
         var response = executor.executeRelocationReceive(RelocationDataFactory.buildReceiveRequest(supplier,
-                parent.getId(), parentResource.getId(), 7.0, RelocationDataFactory.uniqueBatchNumber()), UserRole.ADMIN);
+                parent.getId(), parentResource.getId(), 7.0, RelocationDataFactory.uniqueBatchNumber())
+                .toBuilder().date(today).build(), UserRole.ADMIN);
         assertThat(response.statusCode()).isBetween(200, 299);
         parentReceive = response.as(RelocationResponse.class).getId();
         return parentResource;
@@ -169,7 +174,8 @@ public class OperationHistoryTabsAccessFixture {
         grandchildResource = resources.createUniqueResource("hist-tabs-access-grandchild-resource-");
         long supplier = RelocationStockSeeder.resolveSupplierStorageId();
         var response = executor.executeRelocationReceive(RelocationDataFactory.buildReceiveRequest(supplier,
-                grandchild.getId(), grandchildResource.getId(), 11.0, RelocationDataFactory.uniqueBatchNumber()), UserRole.ADMIN);
+                grandchild.getId(), grandchildResource.getId(), 11.0, RelocationDataFactory.uniqueBatchNumber())
+                .toBuilder().date(today).build(), UserRole.ADMIN);
         assertThat(response.statusCode()).isBetween(200, 299);
         grandchildReceive = response.as(RelocationResponse.class).getId();
         return grandchildResource;

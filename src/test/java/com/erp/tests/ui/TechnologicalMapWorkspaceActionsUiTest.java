@@ -25,7 +25,9 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.net.URI;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +43,7 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
     private TechnologicalMapFixture techMapFixture;
     private StorageResponse root;
     private StorageResponse child;
+    private StorageResponse outside;
     private final Set<Long> createdMapIds = new LinkedHashSet<>();
 
     @BeforeClass(alwaysRun = true)
@@ -53,6 +56,7 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
                 storageFixture.resolveParentUnit().getId(), "TM-Workspace-Root-");
         techMapFixture.setMode(root.getId(), StorageTechnologicalMapMode.EDIT_ALLOWED);
         child = storageFixture.createProductionStorage(root.getId(), "TM-Workspace");
+        outside = storageFixture.createProductionStorage(root.getParent().getId(), "TM-Workspace-Outside-");
         techMapFixture.prepareContext();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
     }
@@ -65,9 +69,9 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
     @Test(dataProvider = "unavailableActions")
     @TestCaseId("TC-UI-MFG-WORKSPACE-HINT")
     @Description("""
-            CPMA-895: при виборі батьківської production-локації натиснути «Редагувати» або «Клонувати» для
-            техкарти дочірньої локації. Після помилки завантаження показано повідомлення
-            з назвою відповідної локації та відновлено список. Техкарта не змінена,
+            CPMA-895: відкрити «Редагувати» або «Клонувати» з батьківської локації, потім на відкритій формі
+            вибрати робочий простір поза її ієрархією. Після HTTP 404 показано підказку з назвою
+            відповідної локації та відновлено список. Техкарта не змінена,
             нових версій немає, POST/PUT/PATCH/DELETE техкарт не відправляються.
             """)
     public void unavailableActionShowsLocationHintAndReturnsToList(String action) {
@@ -157,16 +161,30 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
         };
         page.onRequest(listener);
         try {
-            Response response = page.waitForResponse(
+            Response initial = page.waitForResponse(
                     r -> "GET".equals(r.request().method())
                             && URI.create(r.url()).getPath().endsWith("/api/v1/technological-maps/" + source.getId()),
                     () -> list.clickTechMapAction(source.getName(), action));
+            assertThat(initial.status()).as("Parent can load a descendant map").isEqualTo(200);
+            TechnologicalMapFormPage form = new TechnologicalMapFormPage(page);
+            if ("Редагувати".equals(action)) {
+                form.waitForUpdateLoaded();
+            } else {
+                form.waitForCloneLoaded();
+            }
+            Response response = page.waitForResponse(
+                    r -> "GET".equals(r.request().method())
+                            && URI.create(r.url()).getPath().endsWith("/api/v1/technological-maps/" + source.getId())
+                            && Arrays.asList(Objects.toString(URI.create(r.url()).getQuery(), "").split("&"))
+                                    .contains("storageId=" + outside.getId()),
+                    () -> new AppSidebarPage(page).selectWorkspaceByName(outside.getName()));
             io.qameta.allure.Allure.parameter("mapLoadStatus", response.status());
+            assertThat(response.status()).as("Map does not belong to the selected sibling workspace").isEqualTo(404);
             assertThat(list.waitForLocationHint(child.getName()))
                     .contains("Для вибраної Технологічної карти виберіть одну з наступних локацій: " + child.getName());
             page.waitForURL(url -> URI.create(url).getPath().equals(TechnologicalMapsListPage.PATH));
             list.waitForLoaded();
-            assertSelectedWorkspace(true);
+            page.waitForCondition(() -> new AppSidebarPage(page).getSelectedLocationName().equals(outside.getName().trim()));
             assertThat(mutations).as("Unavailable action must not mutate tech maps").isEmpty();
         } finally {
             page.offRequest(listener);

@@ -33,6 +33,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature("CPMA-568 adjacent UI flows")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class TechMapAdjacentUiTest extends BaseUITest {
     private TechMapMultiOutputFixture data;
 

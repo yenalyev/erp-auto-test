@@ -478,12 +478,10 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
     public void obsoleteCrewsModeUrlDoesNotCrash() {
         injectRoleSession(UserRole.ADMIN, ConfigProvider.getPrimaryTestLocationId());
         page.navigate(ConfigProvider.getBaseUrl() + "/inventory?mode=crews");
-        UnitManagementPage stock = new UnitManagementPage(page).waitForLoaded();
-        assertThat(page.getByText("Управління запасами").count())
-                .as("Застарілий ?mode=crews не ламає сторінку Залишків")
-                .isGreaterThan(0);
-        assertThat(stock.isOpenInventoryButtonVisible() || stock.isCloseInventoryButtonVisible()
-                || !page.url().isBlank()).isTrue();
+        new UnitManagementPage(page).waitForLoaded();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByText("Ресурси та залишки", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true)))
+                .isVisible();
     }
 
     @Test(priority = 65)

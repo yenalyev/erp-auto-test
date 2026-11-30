@@ -57,6 +57,18 @@ WORKER_ASSIGNMENTS = {
 REPOSITORY = Path(__file__).resolve().parents[1]
 REGRESSION_SUITE = Path("src/test/resources/suites/regression.xml")
 POSTGRES_INITDB_ARGS = "--locale-provider=icu --icu-locale=uk-UA"
+POSTGRES_SEED_FORMAT_VERSION = 2
+# Dev notification payloads and addresses are encrypted with a different key.
+# Keep schema, templates and sequence positions; local tests seed their own records.
+POSTGRES_SEED_TOC_FILTER = (
+    r"sed -E '/ USER MAPPING /s/^/; /; "
+    r"/^[0-9]+; [0-9]+ [0-9]+ TABLE DATA public "
+    r"(notification|notification_recipient|notification_subscription) /s/^/; /'"
+)
+# Each local worker has its own ERP and identity provider. Percentages of the
+# Docker VM's RAM give every JVM the same budget and can exhaust it in parallel.
+LOCAL_BACKEND_JAVA_OPTIONS = "-Xms256m -Xmx1024m -XX:ActiveProcessorCount=2"
+LOCAL_KEYCLOAK_HEAP = "-Xms128m -Xmx512m"
 REGRESSION_JAVA_OPTIONS = "-Xms128m -Xmx768m -XX:ActiveProcessorCount=2"
 REGRESSION_MAVEN_OPTIONS = "-Dfile.encoding=UTF-8 -Xms64m -Xmx256m"
 PROGRESS_INTERVAL_SECONDS = 4
@@ -246,6 +258,47 @@ def canonical_uuid(value):
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def allow_nameless_worker_profiles(realm):
+    """Allow a synthetic user without name claims in a freshly provisioned worker realm."""
+    provider_type = "org.keycloak.userprofile.UserProfileProvider"
+    provider_id = "declarative-user-profile"
+    config_key = "kc.user.profile.config"
+    profiles = realm.setdefault("components", {}).setdefault(provider_type, [])
+    component = next((item for item in profiles if item.get("providerId") == provider_id), None)
+    if component is None:
+        component = {"name": "user-profile", "providerId": provider_id}
+        profiles.append(component)
+
+    config = component.setdefault("config", {})
+    configured_profile = config.get(config_key)
+    if configured_profile and configured_profile[0].strip():
+        profile = json.loads(configured_profile[0])
+    else:
+        # Keycloak 26.4.7's built-in profile when no realm override exists.
+        validation_rules = {
+            "username": {"length": {"min": 3, "max": 255}, "username-prohibited-characters": {},
+                         "up-username-not-idn-homograph": {}},
+            "email": {"email": {}, "length": {"max": 255}},
+            "firstName": {"length": {"max": 255}, "person-name-prohibited-characters": {}},
+            "lastName": {"length": {"max": 255}, "person-name-prohibited-characters": {}},
+        }
+        profile = {
+            "attributes": [
+                {"name": name, "displayName": "${" + name + "}",
+                 "permissions": {"view": ["admin", "user"], "edit": ["admin", "user"]},
+                 "validations": validations, **({"required": {"roles": ["user"]}} if name == "email" else {})}
+                for name, validations in validation_rules.items()
+            ],
+            "groups": [{"name": "user-metadata", "displayHeader": "User metadata",
+                        "displayDescription": "Attributes, which refer to user metadata"}],
+        }
+
+    for attribute in profile["attributes"]:
+        if attribute["name"] in ("firstName", "lastName"):
+            attribute.pop("required", None)
+    config[config_key] = [json.dumps(profile)]
 
 
 def write_json(path, value):
@@ -626,7 +679,7 @@ class Run:
         self.check_cancel()
         restore_mode = "--single-transaction" if self.restore_jobs == 1 else f"--jobs={self.restore_jobs}"
         restore = (
-            "pg_restore -l /tmp/seed.dump | sed '/ USER MAPPING /s/^/; /' > /tmp/seed.list\n"
+            f"pg_restore -l /tmp/seed.dump | {POSTGRES_SEED_TOC_FILTER} > /tmp/seed.list\n"
             "options=$(pg_restore --create --schema-only --no-owner --no-acl -f - /tmp/seed.dump "
             r"| sed -n 's/^CREATE DATABASE .* WITH \(.*\);$/\1/p' | head -1)" "\n"
             'test -n "$options"\n'
@@ -681,7 +734,8 @@ class Run:
     def prepare_database_seed(self):
         started = time.monotonic()
         key = hashlib.sha256(json.dumps([
-            1, self.manifest["seedSha256"], self.manifest["schemaVersion"], self.images["postgres"],
+            POSTGRES_SEED_FORMAT_VERSION, self.manifest["seedSha256"],
+            self.manifest["schemaVersion"], self.images["postgres"],
             POSTGRES_INITDB_ARGS,
         ]).encode()).hexdigest()
         cache = self.output.parent / ".database-seeds"
@@ -794,6 +848,7 @@ class Run:
         worker["state"] = "START_ERP"
         self.snapshot()
         realm = read_json(self.args.realm)
+        allow_nameless_worker_profiles(realm)
         realm_admin = next(user for user in realm["users"] if user["username"] == "admin")
         subject = str(uuid.uuid4())
         realm_admin["id"] = subject
@@ -808,7 +863,8 @@ class Run:
             FROM access_role WHERE system_key IN ('system-administrator', 'full-access', 'access-manager');""")
         keycloak = self.create(
             worker, "keycloak", "-v", f"{self.volume(worker, 'kc')}:/opt/keycloak/data",
-            env={"KC_HOSTNAME": KEYCLOAK, "KC_HTTP_ENABLED": "true"},
+            env={"KC_HOSTNAME": KEYCLOAK, "KC_HTTP_ENABLED": "true",
+                 "JAVA_OPTS_KC_HEAP": LOCAL_KEYCLOAK_HEAP, "JAVA_OPTS_APPEND": "-XX:ActiveProcessorCount=2"},
             command=("start-dev", "--import-realm", "--http-port=8090"), start=False,
         )
         with tempfile.TemporaryDirectory() as directory:
@@ -833,7 +889,7 @@ class Run:
                  "ENCRYPTION_KEY": "ZHVtbXlFbmNyeXB0aW9uS2V5", "FILE_STORAGE_PATH": "/app/files",
                  "INTEGRATION_FIGHT_JOB_IMPORTFAITA_ENABLED": "false",
                  "INTEGRATION_FIGHT_JOB_SYNCTEAMS_ENABLED": "false", "TK_CHATBOT_CRON": "-",
-                 "TZ": "UTC", "TIME_ZONE": "Europe/Kyiv", "JAVA_TOOL_OPTIONS": "-XX:MaxRAMPercentage=70"},
+                 "TZ": "UTC", "TIME_ZONE": "Europe/Kyiv", "JAVA_TOOL_OPTIONS": LOCAL_BACKEND_JAVA_OPTIONS},
         )
         self.create(worker, "frontend", f"container:{test_container}")
         with tempfile.TemporaryDirectory() as directory:

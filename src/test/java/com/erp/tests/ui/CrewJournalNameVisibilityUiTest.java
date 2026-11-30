@@ -13,7 +13,6 @@ import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.fixtures.UserFixture;
-import com.erp.models.common.RelocationJournalRow;
 import com.erp.models.query.RelocationJournalQuery;
 import com.erp.models.response.RelocationResponse;
 import com.erp.models.response.ResourceResponse;
@@ -111,7 +110,7 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         String crewName = crewScenario.crew().getName();
         String marker = "TC-UI-CREW-012-" + System.currentTimeMillis();
 
-        Allure.step("API: підготувати залишок на створеній локації поза областю та підтвердити видачу екіпажу відправником", () -> {
+        long relocationId = Allure.step("API: підготувати залишок на створеній локації поза областю та підтвердити видачу екіпажу відправником", () -> {
             RelocationStockSeeder.receiveFromSupplier(
                     apiExecutor, UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId, Map.of(resourceId, 50.0));
             RelocationResponse sent = relocationFixture.createSendWithDescription(
@@ -127,23 +126,17 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
             RelocationResponse finished = relocationFixture.resolve(
                     UserRole.ADMIN, sent.getId(), secondaryTestLocationId, RelocationState.FINISHED);
             assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
+            return finished.getId();
         });
 
         RelocationPage journal = Allure.step(
                 "UI: журнал → «Видано»",
                 () -> openJournalAsOwner2().openSentTab().waitForJournalDataSettled());
 
-        assertThat(journal.isRowWithTextVisible(marker))
-                .as("Рядок з маркером «%s» має бути у «Видано»", marker)
-                .isTrue();
-
-        RelocationJournalRow row = findRowContaining(journal.getDisplayedJournalRows(), marker, crewName);
-        assertThat(row.getRecipientName())
-                .as("Колонка «До»: реальна назва екіпажу поза областю видимості")
-                .isEqualTo(crewName);
-        assertThat(row.getRecipientName())
-                .as("Колонка «До» не маскується як «_приховано_» для CREW")
-                .isNotEqualTo(HIDDEN_NAME);
+        var row = page.getByTestId("relocation-row-" + relocationId);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).containsText(crewName);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).not().containsText(HIDDEN_NAME);
 
         journal.attachScreenshot("TC-UI-CREW-012 — Видано crew name");
     }
@@ -258,20 +251,6 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
                 .anyMatch(row -> HIDDEN_NAME.equals(row.getSenderName()));
 
         journal.attachScreenshot("TC-UI-CREW-014 — Отримано outsider hidden");
-    }
-
-    /**
-     * Sent-tab rows expose description in col 6; match marker there when present,
-     * otherwise fall back to crew name in recipient column.
-     */
-    private static RelocationJournalRow findRowContaining(
-            List<RelocationJournalRow> rows, String marker, String crewName) {
-        return rows.stream()
-                .filter(row -> (row.getDescription() != null && row.getDescription().contains(marker))
-                        || crewName.equals(row.getRecipientName()))
-                .findFirst()
-                .orElseThrow(() -> new AssertionError(
-                        "Не знайдено рядок журналу з маркером «" + marker + "» або екіпажем «" + crewName + "»"));
     }
 
     private RelocationPage openJournalAsOwner2() {

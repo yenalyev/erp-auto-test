@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Relocation")
 @Feature("REQ-REL-FILTERS — спільна панель фільтрів")
 @Severity(SeverityLevel.CRITICAL)
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RelocationFiltersUiTest extends BaseUITest {
     private RelocationFiltersFixture data;
 

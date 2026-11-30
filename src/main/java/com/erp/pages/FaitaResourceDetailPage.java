@@ -88,20 +88,15 @@ public class FaitaResourceDetailPage extends BasePage {
         card(RECONCILIATION_CARD)
                 .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(ADD_RESOURCE))
                 .click();
-        page.getByText(DIALOG_TITLE).first().waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(uiTimeoutMs()));
-
-        Locator search = page.getByPlaceholder(FaitaResourceListPage.SEARCH_PLACEHOLDER);
-        search.last().fill(erpName);
-        page.waitForCondition(
-                () -> page.getByText(erpName, new Page.GetByTextOptions().setExact(true)).count() > 0,
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
-        page.getByText(erpName, new Page.GetByTextOptions().setExact(true)).last().click();
+        Locator dialog = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName(DIALOG_TITLE).setExact(true));
+        dialog.getByPlaceholder("Пошук за назвою...").fill(erpName);
+        Locator resource = dialog.getByRole(AriaRole.ROW).filter(new Locator.FilterOptions()
+                .setHas(page.getByText(erpName, new Page.GetByTextOptions().setExact(true))));
+        resource.getByRole(AriaRole.CHECKBOX).check();
 
         waitForResponseTolerant(
                 r -> r.url().contains("/resources/reconciliations") && "POST".equalsIgnoreCase(r.request().method()),
-                () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(ASSIGN_RESOURCE)).click(),
+                () -> dialog.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(ASSIGN_RESOURCE)).click(),
                 "POST reconciliations");
         waitForConditionTolerant(
                 () -> isReconciliationListed(erpName),

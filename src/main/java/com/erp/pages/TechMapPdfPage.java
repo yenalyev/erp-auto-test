@@ -23,6 +23,7 @@ public class TechMapPdfPage extends BasePage {
     }
 
     public Locator addButton() { return page.getByTestId("technological-map-attachment-add"); }
+    public Locator filenameLink(String id) { return page.getByTestId("technological-map-attachment-" + id + "-open"); }
     public Locator downloadLink(String id) { return page.getByTestId("technological-map-attachment-" + id + "-download"); }
     public Locator editButton(String id) { return page.getByTestId("technological-map-attachment-" + id + "-edit"); }
     public Locator deleteButton(String id) { return page.getByTestId("technological-map-attachment-" + id + "-delete"); }

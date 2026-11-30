@@ -230,6 +230,12 @@ public class OrderBookingUiTest extends OrderUiTestBase {
     public void partialOrderCanBeSentOnlyAfterReadyConfirmation() {
         OrderResponse order = prepareManagedInProgressUi();
         orderFixture.book(MANAGER, order.getId(), requesterStorageId, resourceId, 2.0);
+        loginAsGatherer();
+        new OrderListPage(page).openDeepLink(order.getId()).waitForOrderState("В роботі");
+        com.microsoft.playwright.assertions.PlaywrightAssertions
+                .assertThat(page.getByTestId("order-send")).isDisabled();
+
+        loginAsAdmin();
         OrderListPage ordersPage = new OrderListPage(page)
                 .openDeepLink(order.getId())
                 .waitForBookingPanel();
@@ -243,7 +249,10 @@ public class OrderBookingUiTest extends OrderUiTestBase {
 
         ordersPage.markReadyToDeliver();
 
-        assertThat(ordersPage.isSendOrderEnabled()).isTrue();
+        loginAsGatherer();
+        new OrderListPage(page).openDeepLink(order.getId()).waitForOrderState("Готово до доставки");
+        com.microsoft.playwright.assertions.PlaywrightAssertions
+                .assertThat(page.getByTestId("order-send")).isEnabled();
     }
 
     @Test(priority = 7)

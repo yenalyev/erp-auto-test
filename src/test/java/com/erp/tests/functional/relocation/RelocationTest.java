@@ -5,9 +5,11 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.AccessFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.TestArtifactCleanup;
+import com.erp.fixtures.UserFixture;
 import com.erp.enums.StorageRelation;
 import com.erp.models.request.RelocationInputEditRequest;
 import com.erp.models.request.RelocationInputRequest;
@@ -771,13 +773,25 @@ public class RelocationTest extends BaseFunctionalTest {
     @Test(priority = 60)
     @TestCaseId("TC-REL-060b")
     @Story("RBAC negative delete")
-    public void testOwner1CannotDeleteRelocation() {
+    public void readerCannotDeleteRelocation() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         RelocationResponse created = fixture.createExternalReceive(
                 UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 10.0, batchNumber);
-        Response response = fixture.deleteRelocationRaw(
-                UserRole.PRIMARY_LOCATION_OWNER, created.getId(), primaryTestLocation);
-        assertThat(response.statusCode()).isIn(403, 401);
+        UserFixture users = new UserFixture(testContext, apiExecutor);
+        UserRole reader = UserRole.DYNAMIC_GLOBAL_ACTOR;
+        try {
+            var actor = users.createPermissionActor(getPlaywrightSessionProvider(), List.of(),
+                    List.of("location.read", "relocation.read"));
+            AccessFixture access = new AccessFixture(testContext, apiExecutor);
+            assertThat(access.hasEffectivePermission(actor.userId(), "relocation.read", primaryTestLocation)).isTrue();
+            assertThat(access.hasEffectivePermission(actor.userId(), "relocation.delete", primaryTestLocation)).isFalse();
+            apiExecutor.setSessionForRole(reader, actor.username(), actor.password());
+            Response response = fixture.deleteRelocationRaw(reader, created.getId(), primaryTestLocation);
+            assertThat(response.statusCode()).isEqualTo(403);
+        } finally {
+            apiExecutor.restoreDefaultSessionForRole(reader);
+            users.deactivateTrackedUsers();
+        }
     }
 
     @Test(priority = 61)

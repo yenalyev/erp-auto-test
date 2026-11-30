@@ -11,6 +11,7 @@ import com.erp.models.response.StorageResponse;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.OperationHistoryTabsPage;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.BusinessCalendar;
 import com.microsoft.playwright.Page;
 import io.qameta.allure.*;
 import org.testng.annotations.AfterClass;
@@ -38,6 +39,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Epic("Operation History")
 @Feature("History tabs — real permissions and workspace scope")
 @Severity(SeverityLevel.BLOCKER)
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class OperationHistoryTabsAccessUiTest extends BaseUITest {
     private static final UserRole SLOT = UserRole.DYNAMIC_GLOBAL_ACTOR;
     private static final List<String> RESOURCE_KEYS = List.of("location.read", "inventory.history.read", "relocation.read", "resource.read");
@@ -410,7 +412,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
     private io.restassured.response.Response resourceHistoryAt(UserRole role, List<Long> ids) {
         var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_OPERATION_HISTORY_GET, role,
                 Map.of("storageIds", ids.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(",")),
-                        "from", LocalDate.now().toString(), "to", LocalDate.now().plusDays(1).toString()));
+                        "from", data.today.toString(), "to", data.today.plusDays(1).toString()));
         Allure.addAttachment("Resource history " + role + " " + ids + " HTTP " + response.statusCode(),
                 "application/json", response.asString(), ".json");
         return response;
@@ -621,9 +623,9 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             org.assertj.core.api.Assertions.assertThat(new AppSidebarPage(page).getSelectedLocationName()).isEqualTo(data.parent.getName());
             history.attachScreenshot("TC-HIST-TABS-UI-023 — Equipment Excel must be available for P+A+B+D");
             assertThat(page.getByTestId("operation-history-equipment-export")).isVisible();
-            assertEquipmentWorkbook(exportEquipment(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
+            assertEquipmentWorkbook(exportEquipment(data.parent.getId(), data.today, data.today.plusDays(1), 200).asByteArray(),
                     json, "subtree-equipment-api.xlsx");
-            assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1)),
+            assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), data.today, data.today.plusDays(1)),
                     json, "subtree-equipment-ui.xlsx");
         }
     }
@@ -635,7 +637,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         var actor = equipmentActor(GrantScopeKind.LOCATION);
         for (var location : List.of(data.locations.get(0), data.locations.get(1), data.grandchild, data.locations.get(2)))
             org.assertj.core.api.Assertions.assertThat(access.hasEffectivePermission(actor.userId(), "equipment.read", location.getId())).isFalse();
-        var json = equipmentJson(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1));
+        var json = equipmentJson(data.parent.getId(), data.today, data.today.plusDays(1));
         org.assertj.core.api.Assertions.assertThat(json.size()).isEqualTo(1);
         org.assertj.core.api.Assertions.assertThat(json.get(0).path("equipment").path("name").asText()).isEqualTo(data.parentEquipment.getName());
         var history = start(actor, data.parent.getId()).select(EQUIPMENT);
@@ -643,9 +645,9 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         for (var unit : List.of(data.units.get(0), data.units.get(1), data.units.get(2), data.grandchildEquipment))
             assertThat(history.equipmentRow(unit.getName())).hasCount(0);
         history.attachScreenshot("TC-HIST-TABS-UI-024 — LOCATION P excludes A/B/D/C");
-        assertEquipmentWorkbook(exportEquipment(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
+        assertEquipmentWorkbook(exportEquipment(data.parent.getId(), data.today, data.today.plusDays(1), 200).asByteArray(),
                 json, "location-equipment-api.xlsx");
-        assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1)),
+        assertUiEquipmentWorkbook(downloadEquipmentHistory(data.parent.getId(), data.today, data.today.plusDays(1)),
                 json, "location-equipment-ui.xlsx");
     }
 
@@ -653,7 +655,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
     @Description("Період до створення даних: порожній equipment JSON і таблиця, API та реальний UI Download XLSX із сімома заголовками без операцій.")
     public void emptyEquipmentPeriodDownloadsHeadersOnly() throws Exception {
         var actor = equipmentActor(GrantScopeKind.LOCATION);
-        LocalDate from = LocalDate.now().minusYears(2), to = from.plusDays(1);
+        LocalDate from = data.today.minusYears(2), to = from.plusDays(1);
         var json = equipmentJson(data.parent.getId(), from, to);
         org.assertj.core.api.Assertions.assertThat(json.size()).isZero();
         var history = start(actor, data.parent.getId()).open(from, to).select(EQUIPMENT);
@@ -700,7 +702,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         data.prepareParentAndGrandchildEquipment();
         var resourcesOnly = actor(RESOURCE_KEYS, 0);
         bind(resourcesOnly);
-        exportEquipment(id(0), LocalDate.now(), LocalDate.now().plusDays(1), 403);
+        exportEquipment(id(0), data.today, data.today.plusDays(1), 403);
         var resourceHistory = start(resourcesOnly, id(0));
         assertThat(resourceHistory.tab(EQUIPMENT)).hasCount(0);
         resourceHistory.attachScreenshot("TC-HIST-TABS-UI-027 — resource-only actor cannot export equipment");
@@ -713,17 +715,17 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
                 org.assertj.core.api.Assertions.assertThat(access.hasEffectivePermission(locationActor.userId(), "equipment.read", location.getId()))
                         .as("No effective equipment.read on forbidden location %s", location.getId()).isFalse();
         });
-        var permitted = equipmentJson(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1));
+        var permitted = equipmentJson(data.parent.getId(), data.today, data.today.plusDays(1));
         org.assertj.core.api.Assertions.assertThat(permitted.size()).as("Positive control: exactly one operation P").isEqualTo(1);
         org.assertj.core.api.Assertions.assertThat(permitted.get(0).path("equipment").path("name").asText())
                 .isEqualTo(data.parentEquipment.getName());
-        assertEquipmentWorkbook(exportEquipment(data.parent.getId(), LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
+        assertEquipmentWorkbook(exportEquipment(data.parent.getId(), data.today, data.today.plusDays(1), 200).asByteArray(),
                 permitted, "permission-positive-equipment.xlsx");
         var soft = new org.assertj.core.api.SoftAssertions();
         var observations = new ArrayList<Map<String, Object>>();
         for (Long denied : List.of(id(0), data.grandchild.getId(), id(2))) {
             var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.EQUIPMENT_HISTORY_EXPORT_GET, SLOT,
-                    Map.of("parentStorageId", denied, "fromDate", LocalDate.now().toString(), "toDate", LocalDate.now().plusDays(1).toString()));
+                    Map.of("parentStorageId", denied, "fromDate", data.today.toString(), "toDate", data.today.plusDays(1).toString()));
             Allure.addAttachment("Forbidden equipment export status " + denied, String.valueOf(response.statusCode()));
             var observation = new LinkedHashMap<String, Object>();
             observation.put("parentStorageId", denied);
@@ -749,7 +751,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
                 new com.fasterxml.jackson.databind.ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(observations), ".json");
         // No multi-location payload is specified: capture repeated scalar parameters without inventing an expected status.
         var mixed = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.EQUIPMENT_HISTORY_EXPORT_GET, SLOT,
-                Map.of("parentStorageId", List.of(data.parent.getId(), id(2)), "fromDate", LocalDate.now().toString(), "toDate", LocalDate.now().plusDays(1).toString()));
+                Map.of("parentStorageId", List.of(data.parent.getId(), id(2)), "fromDate", data.today.toString(), "toDate", data.today.plusDays(1).toString()));
         Allure.addAttachment("Mixed scalar parameters — diagnostic only", "parentStorageId=P&parentStorageId=C; status=" + mixed.statusCode()
                 + "; multi-location format is not specified by current client contract; not an AC PASS");
         soft.assertAll();
@@ -776,7 +778,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             movementData.retainHistoricalEquipment(incoming.getId());
             equipment.resolveEquipment(UserRole.ADMIN, second.getId(), allowed, com.erp.enums.RelocationState.FINISHED);
             // Generate the optional invoice through the supported API; automatic async rendering is a separate dependency.
-            var invoiceRequest = com.erp.models.request.InvoiceDataRequest.builder().operationDate(LocalDate.now())
+            var invoiceRequest = com.erp.models.request.InvoiceDataRequest.builder().operationDate(data.today)
                     .operationType("Видача").sendName(movementData.locations.get(0).getName())
                     .receiveName(movementData.locations.get(2).getName()).sendingPersonName("Test").receivingPersonName("Test")
                     .items(List.of(com.erp.models.request.InvoiceItemRequest.builder().name(outgoing.getName())
@@ -801,7 +803,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             var keys = new ArrayList<>(RESOURCE_KEYS); keys.add("equipment.read");
             access.ensureGrants(actor.userId(), List.of(), keys, GrantScopeKind.LOCATION, allowed);
             bind(actor);
-            var json = equipmentJson(allowed, LocalDate.now(), LocalDate.now().plusDays(1));
+            var json = equipmentJson(allowed, data.today, data.today.plusDays(1));
             org.assertj.core.api.Assertions.assertThat(json.size()).isEqualTo(3);
             var operations = new ArrayList<String>();
             for (var item : json) {
@@ -817,9 +819,9 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             assertThat(history.equipmentRow(outgoing.getName())).hasCount(2);
             assertThat(history.equipmentRow(incoming.getName())).hasCount(1);
             history.attachScreenshot("TC-HIST-TABS-UI-028 — historical scope after opposite-direction moves");
-            assertEquipmentWorkbook(exportEquipment(allowed, LocalDate.now(), LocalDate.now().plusDays(1), 200).asByteArray(),
+            assertEquipmentWorkbook(exportEquipment(allowed, data.today, data.today.plusDays(1), 200).asByteArray(),
                     json, "historical-location-equipment-api.xlsx");
-            assertUiEquipmentWorkbook(downloadEquipmentHistory(allowed, LocalDate.now(), LocalDate.now().plusDays(1)),
+            assertUiEquipmentWorkbook(downloadEquipmentHistory(allowed, data.today, data.today.plusDays(1)),
                     json, "historical-location-equipment-ui.xlsx");
         } catch (RuntimeException | AssertionError error) {
             primaryFailure = error;
@@ -884,7 +886,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
 
     @Step("Звірити всі сім полів XLSX обладнання з JSON без пропусків та дублів")
     private void assertEquipmentWorkbook(byte[] bytes, com.fasterxml.jackson.databind.JsonNode json, String name) throws Exception {
-        assertEquipmentWorkbook(bytes, json, name, java.time.ZoneId.of("Europe/Kyiv"));
+        assertEquipmentWorkbook(bytes, json, name, BusinessCalendar.KYIV);
     }
 
     private void assertUiEquipmentWorkbook(byte[] bytes, com.fasterxml.jackson.databind.JsonNode json, String name) throws Exception {
@@ -944,8 +946,8 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(response[0].status()).isEqualTo(200);
         var query = params(response[0].url());
         org.assertj.core.api.Assertions.assertThat(query.get("storage")).containsExactly(String.valueOf(data.parent.getId()));
-        org.assertj.core.api.Assertions.assertThat(query.get("start")).containsExactly(LocalDate.now().toString());
-        org.assertj.core.api.Assertions.assertThat(query.get("end")).containsExactly(LocalDate.now().plusDays(1).toString());
+        org.assertj.core.api.Assertions.assertThat(query.get("start")).containsExactly(data.today.toString());
+        org.assertj.core.api.Assertions.assertThat(query.get("end")).containsExactly(data.today.plusDays(1).toString());
         org.assertj.core.api.Assertions.assertThat(download.failure()).isNull();
         UiDownloadAssertions.assertNonEmptyXlsx(download.path(), Files.size(download.path()), "Operation history export");
         Allure.addAttachment("Browser export URL", response[0].url());
@@ -954,7 +956,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
 
     private io.restassured.response.Response exportHistory(List<Long> storages, int expectedStatus) {
         var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_OPERATION_HISTORY_EXPORT_GET, SLOT,
-                Map.of("storage", storages, "start", LocalDate.now().toString(), "end", LocalDate.now().plusDays(1).toString()));
+                Map.of("storage", storages, "start", data.today.toString(), "end", data.today.plusDays(1).toString()));
         org.assertj.core.api.Assertions.assertThat(response.statusCode()).as("Export for %s", storages).isEqualTo(expectedStatus);
         return response;
     }
@@ -1041,7 +1043,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
                 List.of(username, String.valueOf(storageId)));
         var history = new OperationHistoryTabsPage(page);
         if (denied) {
-            page.navigate(ConfigProvider.getBaseUrl() + "/history?startDate=" + LocalDate.now() + "&endDate=" + LocalDate.now().plusDays(1));
+            page.navigate(ConfigProvider.getBaseUrl() + "/history?startDate=" + data.today + "&endDate=" + data.today.plusDays(1));
             assertThat(page.getByText("У вас немає прав для перегляду цієї сторінки.", new Page.GetByTextOptions().setExact(true))).isVisible();
         } else history.open();
         var annotation = org.testng.Reporter.getCurrentTestResult().getMethod().getConstructorOrMethod().getMethod().getAnnotation(TestCaseId.class);
@@ -1088,14 +1090,14 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
     private void directResourceIds(List<Long> requested, int status, Set<Integer> expected) {
         String ids = requested.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(","));
         var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_OPERATION_HISTORY_GET, SLOT,
-                Map.of("storageIds", ids, "from", LocalDate.now().toString(), "to", LocalDate.now().plusDays(1).toString()));
+                Map.of("storageIds", ids, "from", data.today.toString(), "to", data.today.plusDays(1).toString()));
         org.assertj.core.api.Assertions.assertThat(response.statusCode()).isEqualTo(status);
         assertPayload(response.asString(), "resources", expected);
     }
     private void directEquipment(Long storageId, int status, Set<Integer> expected) {
         Map<String, Object> query = new LinkedHashMap<>();
         if (storageId != null) query.put("parentStorageId", storageId);
-        query.put("fromDate", LocalDate.now().toString()); query.put("toDate", LocalDate.now().plusDays(1).toString());
+        query.put("fromDate", data.today.toString()); query.put("toDate", data.today.plusDays(1).toString());
         var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.EQUIPMENT_GET_HISTORY, SLOT, query);
         org.assertj.core.api.Assertions.assertThat(response.statusCode()).isEqualTo(status);
         assertPayload(response.asString(), "equipment", expected);

@@ -59,6 +59,10 @@ public class ProductionFixture extends BaseFixture {
 
     /** Uses an isolated owner location while preserving the default setup for other suites. */
     public void prepareContext(Long storageId) {
+        prepareContext(storageId, false);
+    }
+
+    void prepareContext(Long storageId, boolean firstInputAdjustable) {
         if (testContext.get(ContextKey.PRODUCTION_TECH_MAP) != null) {
             return;
         }
@@ -77,6 +81,9 @@ public class ProductionFixture extends BaseFixture {
         TechnologicalMapRequest request = TechnologicalMapDataFactory
                 .createProductionTechMap(isolatedResources, storageId)
                 .build();
+        if (firstInputAdjustable) {
+            request.getInput().getFirst().setAdjustableAmount(true);
+        }
         TechnologicalMapResponse techMap = techMapFixture.createTechMapWithRequest(UserRole.ADMIN, request);
 
         testContext.set(ContextKey.PRODUCTION_TECH_MAP, techMap);

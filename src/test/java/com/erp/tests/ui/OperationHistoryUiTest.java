@@ -9,6 +9,7 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.DisassembleFixture;
 import com.erp.fixtures.NonSeriesProductionFixture;
 import com.erp.fixtures.ResourceFixture;
+import com.erp.utils.helpers.BusinessCalendar;
 import com.erp.models.response.NonSeriesProductionResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.TechnologicalMapResponse;
@@ -33,6 +34,7 @@ import static org.assertj.core.api.Assertions.within;
 @Slf4j
 @Epic("Operation History")
 @Feature("NSP and disassemble in history UI")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class OperationHistoryUiTest extends BaseUITest {
 
     private static final String PRODUCED_CARD_TITLE = "Вироблено";
@@ -52,7 +54,7 @@ public class OperationHistoryUiTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        disassembleFixture = new DisassembleFixture(testContext, apiExecutor);
+        disassembleFixture = new DisassembleFixture(testContext, apiExecutor, BusinessCalendar.KYIV);
         disassembleFixture.prepareContext();
         nspFixture = new NonSeriesProductionFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);

@@ -11,7 +11,6 @@ import com.erp.fixtures.InventoryFixture;
 import com.erp.models.request.RelocationUpdateRequest;
 import com.erp.models.response.RelocationIncidentResponse;
 import com.erp.models.response.RelocationResponse;
-import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionStockAssertions;
@@ -48,10 +47,9 @@ public class RelocationIncidentTest extends BaseFunctionalTest {
     public void setupIncidentTests() {
         incidentFixture = new IncidentFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
-        incidentFixture.prepareContext();
         primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
         secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
-        resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
+        resourceId = incidentFixture.relocation().createResourceWithStock("incident-fifo-", primaryTestLocation, 200);
     }
 
     @Test

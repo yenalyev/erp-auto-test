@@ -29,6 +29,7 @@ public class ProductionEmptyInputsFixture {
     private final StorageFixture storages;
     private final Map<BusinessRole, UserFixture.BusinessActor> actors = new EnumMap<>(BusinessRole.class);
     private ShiftResponse shift;
+    private boolean firstInputAdjustable;
 
     public ProductionEmptyInputsFixture(TestContext context, ApiExecutor api) {
         this.api = api;
@@ -39,7 +40,12 @@ public class ProductionEmptyInputsFixture {
     }
 
     public void prepare(PlaywrightSessionProvider playwright) {
-        data.prepare();
+        prepare(playwright, false);
+    }
+
+    public void prepare(PlaywrightSessionProvider playwright, boolean firstInputAdjustable) {
+        this.firstInputAdjustable = firstInputAdjustable;
+        data.prepare(firstInputAdjustable);
         data.setManual(data.getRawId(), false);
         shift = shifts.create(UserRole.ADMIN, data.getStorageId(), shifts.uniqueRequest("empty-inputs-"));
         var storage = storages.getById(UserRole.ADMIN, data.getStorageId());
@@ -56,6 +62,10 @@ public class ProductionEmptyInputsFixture {
 
     public ManufacturingListRequest request() {
         var request = data.request(com.erp.data.factories.production.ProductionDataFactory.uniqueBatchNumber(), null, 1);
+        if (firstInputAdjustable) {
+            var input = request.getItems().getFirst().getInputs().getFirst();
+            input.setTotalAmount(input.getAmount());
+        }
         request.setShift(ShiftSnapshotRequest.builder().shiftId(shift.getId()).name(shift.getName())
                 .workerQty(shift.getWorkerQty()).timeStart(shift.getTimeStart()).timeEnd(shift.getTimeEnd()).build());
         return request;

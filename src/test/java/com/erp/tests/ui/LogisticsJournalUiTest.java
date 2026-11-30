@@ -7,6 +7,7 @@ import com.erp.models.response.StorageResponse;
 import com.erp.pages.LogisticsPage;
 import com.erp.pages.RelocationPage;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.Response;
@@ -44,6 +45,10 @@ public class LogisticsJournalUiTest extends BaseUITest {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final String PRODUCT = "Тестовий кабель логістики";
     private static final String OTHER_PRODUCT = "Тестовий акумулятор логістики";
+    private static final String UNUSED_PRODUCT = "Тестовий виріб без переміщень";
+    private static final int PRODUCT_ID = 501;
+    private static final int OTHER_PRODUCT_ID = 502;
+    private static final int UNUSED_PRODUCT_ID = 503;
     private static final String ACTIVE_AC = "logistics-active-A-C";
     private static final String ACTIVE_AD = "logistics-active-A-D";
     private static final String ACTIVE_BC = "logistics-active-B-C";
@@ -108,8 +113,8 @@ public class LogisticsJournalUiTest extends BaseUITest {
                 .containsEntry("fromIds", List.of(firstSender.getId().toString()))
                 .containsEntry("toIds", List.of(firstRecipient.getId().toString()));
         waitForRow(journal, ACTIVE_AC);
-        assertThat(journal.hasRowContaining(ACTIVE_AD)).isFalse();
-        assertThat(journal.hasRowContaining(ACTIVE_BC)).isFalse();
+        assertThat(journal.hasRowContaining("LOG-2")).isFalse();
+        assertThat(journal.hasRowContaining("LOG-3")).isFalse();
 
         Response cleared = waitForJournal(journal::clearFilters);
         assertThat(query(cleared.url())).doesNotContainKeys("fromIds", "toIds");
@@ -119,21 +124,22 @@ public class LogisticsJournalUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-LOG-UI-007")
     @Severity(SeverityLevel.NORMAL)
-    @Description("ADMIN product search filters after debounce; Reset removes productName")
+    @Description("ADMIN selects a product found through autocomplete; Reset removes productIds")
     public void adminSearchesAndClearsProductName() {
         loginAndMock(UserRole.ADMIN);
         LogisticsPage journal = new LogisticsPage(page).open();
-        Response searched = waitForJournal(() -> journal.searchProduct("кабель"));
-        assertThat(query(searched.url())).containsEntry("productName", List.of("кабель"));
+        Response searched = waitForJournal(() -> journal.selectProduct(PRODUCT));
+        assertThat(query(searched.url())).containsEntry("productIds", List.of(String.valueOf(PRODUCT_ID)));
         waitForRow(journal, ACTIVE_AC);
-        assertThat(journal.hasRowContaining(ACTIVE_AD)).isFalse();
+        assertThat(journal.hasRowContaining("LOG-2")).isFalse();
 
-        Response empty = waitForJournal(() -> journal.searchProduct("немає-такого-ресурсу"));
-        assertThat(query(empty.url())).containsKey("productName");
+        waitForJournal(journal::clearFilters);
+        Response empty = waitForJournal(() -> journal.selectProduct(UNUSED_PRODUCT));
+        assertThat(query(empty.url())).containsEntry("productIds", List.of(String.valueOf(UNUSED_PRODUCT_ID)));
         page.getByText("Немає записів").waitFor();
 
         Response cleared = waitForJournal(journal::clearFilters);
-        assertThat(query(cleared.url())).doesNotContainKey("productName");
+        assertThat(query(cleared.url())).doesNotContainKey("productIds");
         waitForRow(journal, ACTIVE_AD);
     }
 
@@ -181,8 +187,10 @@ public class LogisticsJournalUiTest extends BaseUITest {
     public void adminSortsAndPersistsColumns() {
         loginAndMock(UserRole.ADMIN);
         LogisticsPage journal = new LogisticsPage(page).open();
-        Response sorted = waitForJournal(() -> journal.sortBy("Надіслано"));
-        assertThat(query(sorted.url()).get("sort")).contains("dateTime,ASC");
+        String firstSort = query(waitForDateSort(journal, null).url()).get("sort").getFirst();
+        assertThat(firstSort).isIn("dateTime,ASC", "dateTime,DESC");
+        String reverseSort = firstSort.endsWith("ASC") ? "dateTime,DESC" : "dateTime,ASC";
+        assertThat(query(waitForDateSort(journal, reverseSort).url()).get("sort")).containsExactly(reverseSort);
         journal.setColumnVisible("Примітки", false);
         page.reload();
         journal.waitForLoaded();
@@ -257,19 +265,19 @@ public class LogisticsJournalUiTest extends BaseUITest {
 
     private void assertTabsAndStates(LogisticsPage journal) {
         waitForRow(journal, ACTIVE_AC);
-        assertThat(journal.hasRowContaining(ACTIVE_BC)).isTrue();
-        assertThat(journal.hasRowContaining(CANCELLED)).isTrue();
-        assertThat(journal.hasRowContaining(FINISHED)).isFalse();
-        assertThat(journal.hasRowContaining(LOST)).isFalse();
+        assertThat(journal.hasRowContaining("LOG-3")).isTrue();
+        assertThat(journal.hasRowContaining("LOG-4")).isTrue();
+        assertThat(journal.hasRowContaining("LOG-5")).isFalse();
+        assertThat(journal.hasRowContaining("LOG-8")).isFalse();
         assertThat(journal.hasHeader("Від")).isTrue();
         assertThat(journal.hasHeader("До")).isTrue();
 
         journal.openHistory();
         waitForRow(journal, FINISHED);
-        assertThat(journal.hasRowContaining(AUTO_FINISHED)).isTrue();
-        assertThat(journal.hasRowContaining(RETURNED)).isTrue();
-        assertThat(journal.hasRowContaining(ACTIVE_AC)).isFalse();
-        assertThat(journal.hasRowContaining(LOST)).isFalse();
+        assertThat(journal.hasRowContaining("LOG-6")).isTrue();
+        assertThat(journal.hasRowContaining("LOG-7")).isTrue();
+        assertThat(journal.hasRowContaining("LOG-1")).isFalse();
+        assertThat(journal.hasRowContaining("LOG-8")).isFalse();
         assertThat(journal.hasHeader("Статус")).isTrue();
     }
 
@@ -286,7 +294,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
         waitForJournal(() -> journal.selectLocation("Отримувач", firstRecipient.getName()));
 
         LogisticsPage.ExportedFile active = journal.export();
-        assertThat(active.filename()).endsWith(".xlsx");
+        UiDownloadAssertions.assertXlsxSuggestedName(active.filename());
         assertThat(active.sizeBytes()).isGreaterThan(0);
         assertThat(query(exportUrl.get()))
                 .containsEntry("states", List.of("CREATED", "CANCELLED"))
@@ -295,6 +303,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
 
         journal.openHistory();
         LogisticsPage.ExportedFile history = journal.export();
+        UiDownloadAssertions.assertXlsxSuggestedName(history.filename());
         assertThat(history.sizeBytes()).isGreaterThan(0);
         assertThat(query(exportUrl.get()))
                 .containsEntry("states", List.of("RETURNED", "FINISHED", "AUTO_FINISHED"))
@@ -309,8 +318,8 @@ public class LogisticsJournalUiTest extends BaseUITest {
         injectAllLocationsView(role);
         page.addInitScript("""
                 if (!sessionStorage.getItem('logistics-test-initialized')) {
-                    localStorage.setItem('pageSize_logistics-relocations-active', '50');
-                    localStorage.setItem('pageSize_logistics-relocations-history', '50');
+                    localStorage.setItem('pageSize_logistics-relocations-active', '25');
+                    localStorage.setItem('pageSize_logistics-relocations-history', '25');
                     localStorage.removeItem('hiddenColumns_logistics-relocations-active');
                     localStorage.removeItem('hiddenColumns_logistics-relocations-history');
                     localStorage.removeItem('sorting_logistics-relocations-active');
@@ -329,6 +338,14 @@ public class LogisticsJournalUiTest extends BaseUITest {
                 .setBody(locations)));
         page.route("**/api/v1/relocations?**", this::fulfillJournal);
         page.route("**/api/v1/relocations/totals?**", this::fulfillTotals);
+        page.route("**/api/v1/resources/autocomplete?**", route -> {
+            String term = query(route.request().url()).getOrDefault("search", List.of("")).getFirst();
+            var products = Map.of(PRODUCT, PRODUCT_ID, OTHER_PRODUCT, OTHER_PRODUCT_ID, UNUSED_PRODUCT, UNUSED_PRODUCT_ID);
+            var matches = products.entrySet().stream()
+                    .filter(product -> product.getKey().contains(term))
+                    .map(product -> Map.of("name", product.getKey(), "id", product.getValue())).toList();
+            route.fulfill(new Route.FulfillOptions().setContentType("application/json").setBody(json(matches)));
+        });
         page.route("**/api/v1/relocations/export?**", route -> route.fulfill(
                 new Route.FulfillOptions()
                         .setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
@@ -337,21 +354,11 @@ public class LogisticsJournalUiTest extends BaseUITest {
 
     private void fulfillJournal(Route route) {
         Map<String, List<String>> params = query(route.request().url());
-        List<Map<String, Object>> matches = new ArrayList<>(sampleRows());
-        List<String> states = params.get("states");
-        if (states != null) matches.removeIf(row -> !states.contains(row.get("state")));
-        List<String> senders = params.getOrDefault("fromIds", params.get("senderIds"));
-        if (senders != null) matches.removeIf(row -> !senders.contains(String.valueOf(locationId(row, "sender"))));
-        List<String> receivers = params.getOrDefault("toIds", params.get("receiverIds"));
-        if (receivers != null) matches.removeIf(row -> !receivers.contains(String.valueOf(locationId(row, "recipient"))));
-        String productName = params.getOrDefault("productName", List.of("")).getFirst().toLowerCase();
-        if (!productName.isBlank()) {
-            matches.removeIf(row -> !String.valueOf(row.get("testProduct")).toLowerCase().contains(productName));
-        }
-        matches.forEach(row -> row.remove("testProduct"));
+        List<Map<String, Object>> matches = matchingRows(params);
+        matches.forEach(row -> row.remove("testProductId"));
         route.fulfill(new Route.FulfillOptions().setContentType("application/json")
                 .setBody(json(Map.of("content", matches,
-                        "page", Map.of("size", 50, "number", 0, "totalElements", matches.size(),
+                         "page", Map.of("size", 25, "number", 0, "totalElements", matches.size(),
                                 "totalPages", 1)))));
     }
 
@@ -383,10 +390,8 @@ public class LogisticsJournalUiTest extends BaseUITest {
         if (senders != null) matches.removeIf(row -> !senders.contains(String.valueOf(locationId(row, "sender"))));
         List<String> receivers = params.getOrDefault("toIds", params.get("receiverIds"));
         if (receivers != null) matches.removeIf(row -> !receivers.contains(String.valueOf(locationId(row, "recipient"))));
-        String productName = params.getOrDefault("productName", List.of("")).getFirst().toLowerCase();
-        if (!productName.isBlank()) {
-            matches.removeIf(row -> !String.valueOf(row.get("testProduct")).toLowerCase().contains(productName));
-        }
+        List<String> products = params.get("productIds");
+        if (products != null) matches.removeIf(row -> !products.contains(row.get("testProductId").toString()));
         return matches;
     }
 
@@ -414,7 +419,8 @@ public class LogisticsJournalUiTest extends BaseUITest {
         row.put("invoiceNumber", "LOG-" + id);
         row.put("sender", storage(sender));
         row.put("recipient", storage(recipient));
-        row.put("items", List.of(Map.of("resource", Map.of("id", id, "name", product,
+        int productId = PRODUCT.equals(product) ? PRODUCT_ID : OTHER_PRODUCT_ID;
+        row.put("items", List.of(Map.of("resource", Map.of("id", productId, "name", product,
                 "unit", Map.of("shortName", id % 2 == 0 ? "кг" : "шт")),
                 "amount", id, "batches", List.of())));
         row.put("equipmentItems", List.of());
@@ -424,7 +430,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
         row.put("hasExternalInvoicePhoto", false);
         row.put("isPaidByCash", false);
         row.put("paidAmount", 0);
-        row.put("testProduct", product);
+        row.put("testProductId", productId);
         return row;
     }
 
@@ -473,6 +479,17 @@ public class LogisticsJournalUiTest extends BaseUITest {
                 && "GET".equals(response.request().method()), action);
     }
 
+    private Response waitForDateSort(LogisticsPage journal, String expectedSort) {
+        return page.waitForResponse(response -> {
+            if (!URI.create(response.url()).getPath().equals("/api/v1/relocations")
+                    || !"GET".equals(response.request().method()) || response.status() != 200) {
+                return false;
+            }
+            return query(response.url()).getOrDefault("sort", List.of()).stream()
+                    .anyMatch(sort -> expectedSort == null ? sort.startsWith("dateTime,") : sort.equals(expectedSort));
+        }, () -> journal.sortBy("Надіслано"));
+    }
+
     private Response waitForTotals(Runnable action) {
         return page.waitForResponse(response -> response.url().contains("/api/v1/relocations/totals?")
                 && "GET".equals(response.request().method()), action);
@@ -488,7 +505,9 @@ public class LogisticsJournalUiTest extends BaseUITest {
     }
 
     private void waitForRow(LogisticsPage journal, String marker) {
-        page.waitForCondition(() -> journal.hasRowContaining(marker),
+        String invoice = sampleRows().stream().filter(row -> marker.equals(row.get("description")))
+                .map(row -> (String) row.get("invoiceNumber")).findFirst().orElseThrow();
+        page.waitForCondition(() -> journal.hasRowContaining(invoice),
                 new com.microsoft.playwright.Page.WaitForConditionOptions()
                         .setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000L));
     }

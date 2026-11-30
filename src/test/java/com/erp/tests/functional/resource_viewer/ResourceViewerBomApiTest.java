@@ -9,6 +9,7 @@ import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.LocationProfile;
+import com.erp.enums.RelocationState;
 import com.erp.enums.StorageTechnologicalMapMode;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.InventoryFixture;
@@ -156,7 +157,7 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         String suffix = uniqueSuffix();
         ResourceResponse component = resourceFixture.createUniqueResource("RVW-BOM-HIER-C-" + suffix);
         ResourceResponse product = resourceFixture.createUniqueResource("RVW-BOM-HIER-P-" + suffix);
-        createMap(
+        TechnologicalMapResponse map = createMap(
                 "RVW-BOM-HIER",
                 List.of(new ResourceUsageRequest(component.getId(), ALC_PER_UNIT)),
                 List.of(new ResourceUsageRequest(product.getId(), 1.0)));
@@ -170,22 +171,27 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                 .locations().getFirst();
 
         double movedAmount = 4.0;
-        relocationFixture.ensureStock(
-                allowedUnitLikeSource.getId(), product.getId(), 20.0, UserRole.ADMIN);
-        relocationFixture.ensureStock(
-                outsideWarehouseLikeSource.getId(), product.getId(), 20.0, UserRole.ADMIN);
-        RelocationResponse allowed = relocationFixture.createSend(
+        ManufacturingItemResponse produced = produce(map, movedAmount * 2);
+        for (StorageResponse sender : List.of(allowedUnitLikeSource, outsideWarehouseLikeSource)) {
+            RelocationResponse seed = relocationFixture.createSendWithBatch(UserRole.ADMIN,
+                    productionStorageId, sender.getId(), product.getId(), movedAmount,
+                    produced.getBatchNumber(), true);
+            if (seed.getState() == RelocationState.CREATED) {
+                relocationFixture.resolve(UserRole.ADMIN, seed.getId(), sender.getId(), RelocationState.FINISHED);
+            }
+        }
+        RelocationResponse allowed = relocationFixture.createSendWithBatch(
                 UserRole.ADMIN,
                 allowedUnitLikeSource.getId(),
                 receiverUnitId,
                 product.getId(),
-                movedAmount);
-        RelocationResponse excluded = relocationFixture.createSend(
+                movedAmount, produced.getBatchNumber(), true);
+        RelocationResponse excluded = relocationFixture.createSendWithBatch(
                 UserRole.ADMIN,
                 outsideWarehouseLikeSource.getId(),
                 receiverUnitId,
                 product.getId(),
-                movedAmount);
+                movedAmount, produced.getBatchNumber(), true);
 
         List<ResourceRelocationViewerResponse> rows = fetchJournal(List.of(component.getId()));
         assertThat(rows.stream().map(ResourceRelocationViewerResponse::getRelocationId))
@@ -804,8 +810,8 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
     @Story("Recipe cycle does not hang or double-count")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            Цикл техкарт A←B←C←A: видача A без production → expand повертає A-B-C,
-            зупиняється перед повторним A та не дублює жоден компонент.
+            Цикл ресурсу A←B←C←A у виробничих партіях: відвантаження виробленого A дає
+            рівно A, B і C та не повторює компоненти після повернення до кореня.
             """)
     public void testRecipeCycleDoesNotInfiniteExpand() {
         String suffix = uniqueSuffix();
@@ -813,22 +819,24 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
         ResourceResponse resourceB = resourceFixture.createUniqueResource("RVW-CYC-B-" + suffix);
         ResourceResponse resourceC = resourceFixture.createUniqueResource("RVW-CYC-C-" + suffix);
 
-        createMap(
+        TechnologicalMapResponse mapA = createMap(
                 "RVW-BOM-CYC-A",
                 List.of(new ResourceUsageRequest(resourceB.getId(), 1.0)),
                 List.of(new ResourceUsageRequest(resourceA.getId(), 1.0)));
-        createMap(
+        TechnologicalMapResponse mapB = createMap(
                 "RVW-BOM-CYC-B",
                 List.of(new ResourceUsageRequest(resourceC.getId(), 1.0)),
                 List.of(new ResourceUsageRequest(resourceB.getId(), 1.0)));
-        createMap(
+        TechnologicalMapResponse mapC = createMap(
                 "RVW-BOM-CYC-C",
                 List.of(new ResourceUsageRequest(resourceA.getId(), 1.0)),
                 List.of(new ResourceUsageRequest(resourceC.getId(), 1.0)));
 
-        relocationFixture.ensureStock(productionStorageId, resourceA.getId(), STOCK_PAD, UserRole.ADMIN);
-        RelocationResponse sent = relocationFixture.createSend(
-                UserRole.ADMIN, productionStorageId, receiverUnitId, resourceA.getId(), RELOCATE_AMOUNT);
+        // Produce each input in dependency order so no fallback supply replaces a produced batch.
+        produce(mapC, STOCK_PAD);
+        produce(mapB, STOCK_PAD);
+        ManufacturingItemResponse produced = produce(mapA, PRODUCE_AMOUNT);
+        RelocationResponse sent = relocateProduced(resourceA.getId(), RELOCATE_AMOUNT, produced.getBatchNumber());
 
         List<ResourceRelocationViewerResponse> rows = fetchJournal(
                 List.of(resourceA.getId(), resourceB.getId(), resourceC.getId()));

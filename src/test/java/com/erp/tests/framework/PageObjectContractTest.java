@@ -17,6 +17,11 @@ import com.erp.pages.RelocationPage;
 import com.erp.pages.StorageRegionArchivePage;
 import com.erp.pages.UnitManagementPage;
 import com.erp.pages.UsersAdminPage;
+import com.erp.tests.ui.BaseUITest;
+import com.erp.tests.ui.RelocationEditReturnFiltersUiTest;
+import com.erp.tests.ui.RelocationFiltersUiTest;
+import com.erp.tests.ui.RelocationFutureDateUiTest;
+import com.erp.tests.ui.RelocationSupplierFiltersUiTest;
 import com.erp.utils.helpers.XlsxWorkbookReader;
 import com.microsoft.playwright.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -25,6 +30,7 @@ import org.testng.annotations.*;
 import java.io.ByteArrayOutputStream;
 import java.net.URI;
 import java.nio.file.Files;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.*;
@@ -64,6 +70,29 @@ public class PageObjectContractTest {
     public void stopBrowser() {
         if (browser != null) browser.close();
         if (playwright != null) playwright.close();
+    }
+
+    @DataProvider
+    public Object[][] browserTimezones() {
+        return new Object[][] {
+                {RelocationFiltersUiTest.class, "2026-11-28", "2026-07-01"},
+                {RelocationEditReturnFiltersUiTest.class, "2026-11-28", "2026-07-01"},
+                {RelocationSupplierFiltersUiTest.class, "2026-11-28", "2026-07-01"},
+                {RelocationFutureDateUiTest.class, "2026-11-27", "2026-06-30"}
+        };
+    }
+
+    @Test(dataProvider = "browserTimezones")
+    public void browserContextUsesDeclaredCalendarAtMidnight(
+            Class<? extends BaseUITest> testClass, String winterDate, String summerDate) {
+        try (BrowserContext testContext = browser.newContext(BaseUITest.contextOptions(testClass))) {
+            Page testPage = testContext.newPage();
+            List<?> dates = (List<?>) testPage.evaluate("""
+                    () => ['2026-11-27T22:00:00Z', '2026-06-30T21:00:00Z']
+                        .map(timestamp => new Date(timestamp).toLocaleDateString('sv-SE'))
+                    """);
+            assertThat(dates).isEqualTo(List.of(winterDate, summerDate));
+        }
     }
 
     @Test
@@ -332,14 +361,19 @@ public class PageObjectContractTest {
                         <section role="tabpanel">
                           <div>
                             <label>Від кого</label>
-                            <button role="combobox" id="location" onclick="document.querySelector('#tree').hidden=false">
+                            <button role="combobox" id="location" aria-expanded="false"
+                              onclick="document.querySelector('#tree').hidden=false; this.setAttribute('aria-expanded','true')">
                               Попередня локація
                             </button>
                           </div>
                         </section>
-                        <div data-radix-popper-content-wrapper><div id="tree" data-state="open" hidden>
-                          <input placeholder="Пошук..." onkeydown="if(event.key==='Escape') this.parentElement.hidden=true">
-                          <button onclick="document.querySelector('#location').textContent='Усі'">Скинути</button>
+                        <div data-radix-popper-content-wrapper><div id="tree" data-state="open" hidden onkeydown="
+                          if (event.key === 'Escape') {
+                            this.hidden = true;
+                            document.querySelector('#location').setAttribute('aria-expanded', 'false');
+                          }">
+                          <input placeholder="Пошук...">
+                          <button onclick="document.querySelector('#location').textContent='Усі'; this.remove()">Скинути</button>
                           <button onclick="
                             const selection = document.querySelector('#location');
                             const cleared = selection.textContent === 'Усі';

@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Relocation")
 @Feature("REQ-REL-SUPPLIER — Постачальник у Видати/Отримати")
 @Severity(SeverityLevel.CRITICAL)
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RelocationSupplierFiltersUiTest extends BaseUITest {
     private RelocationSupplierFiltersFixture data;
 

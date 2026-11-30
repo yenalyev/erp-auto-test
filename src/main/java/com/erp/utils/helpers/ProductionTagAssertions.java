@@ -58,11 +58,11 @@ public class ProductionTagAssertions {
     }
 
     public static void assertTagStatisticsContains(ProductionFixture fixture,
-                                                   long storageId,
+                                                   ProductionJournalQuery query,
                                                    String tag,
                                                    long minCount) {
         List<ProductionProcessTagStatisticResponse> stats =
-                fixture.getTagStatistics(ProductionJournalQuery.uiDefaults(storageId));
+                fixture.getTagStatistics(query);
         Allure.parameter("statisticsTag", tag);
         Allure.parameter("minCount", minCount);
 

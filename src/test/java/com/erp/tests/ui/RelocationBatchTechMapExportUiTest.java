@@ -39,6 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Relocation")
 @Feature("Excel export from received and sent relocation tabs")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RelocationBatchTechMapExportUiTest extends BaseUITest {
     private RelocationFixture relocations;
     private ResourceFixture ownedResources;
@@ -83,11 +84,12 @@ public class RelocationBatchTechMapExportUiTest extends BaseUITest {
         testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, RelocationStockSeeder.resolveSupplierStorageId());
         relocations = new RelocationFixture(testContext, apiExecutor);
         batchNumber = "REL-XLS-UI-" + java.util.UUID.randomUUID();
+        var today = com.erp.utils.helpers.BusinessCalendar.today();
         receive = relocations.createExternalReceive(UserRole.ADMIN, storageId,
-                ownedResourceId, 4.0, batchNumber);
+                ownedResourceId, 4.0, batchNumber, false, today);
         send = relocations.createSendWithBatch(UserRole.ADMIN, storageId,
                 ownedRecipientId, ownedResourceId,
-                2.0, batchNumber, false);
+                2.0, batchNumber, false, today);
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         injectWorkspaceView(UserRole.ADMIN, storageId);
     }

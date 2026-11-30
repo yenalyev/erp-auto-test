@@ -132,6 +132,14 @@ public class TechMapCukrarniaEditUiTest extends BaseUITest {
     }
 
     private TechnologicalMapFormPage openFromWorkspace(boolean root, String testId) {
+        String name = root ? data.root.getName() : data.grandchild.getName();
+        long storageId = root ? data.root.getId() : data.grandchild.getId();
+        page.navigate(ConfigProvider.getBaseUrl() + "/");
+        var sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
+        if (!sidebar.getSelectedLocationName().equals(name.trim())) {
+            sidebar.selectWorkspaceByName(name.trim());
+        }
+        assertSelected(name);
         Set<Request> pending = new java.util.HashSet<>();
         Consumer<Request> started = request -> { if (isListRequest(request)) pending.add(request); };
         Consumer<Request> finished = pending::remove;
@@ -139,16 +147,9 @@ public class TechMapCukrarniaEditUiTest extends BaseUITest {
         page.onRequestFinished(finished);
         page.onRequestFailed(finished);
         try {
-            page.waitForResponse(r -> isListRequest(r.request()),
+            page.waitForResponse(r -> isListRequest(r.request()) && hasStorage(r.url(), storageId),
                     () -> page.navigate(ConfigProvider.getBaseUrl() + TechnologicalMapsListPage.PATH)).finished();
             var list = new TechnologicalMapsListPage(page).waitForLoaded();
-            String name = root ? data.root.getName() : data.grandchild.getName();
-            long storageId = root ? data.root.getId() : data.grandchild.getId();
-            var sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-            if (!sidebar.getSelectedLocationName().equals(name.trim())) {
-                page.waitForResponse(r -> isListRequest(r.request()) && hasStorage(r.url(), storageId),
-                        () -> sidebar.selectWorkspaceByName(name.trim())).finished();
-            }
             assertSelected(name);
             // Finish outstanding initial/workspace loads before issuing the filter request.
             page.waitForCondition(pending::isEmpty);

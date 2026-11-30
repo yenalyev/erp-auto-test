@@ -4,6 +4,7 @@ import com.erp.api.clients.ApiExecutor;
 import com.erp.enums.UserRole;
 import com.erp.test_context.GlobalTestContext;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -71,6 +72,10 @@ public final class TestArtifactCleanup {
             StorageFixture storageFixture,
             boolean includeStorages) {
         if (regionFixture == null || storageFixture == null) {
+            return;
+        }
+        if (ConfigProvider.isIsolatedLocalWorker()) {
+            log.info("Skipping suite artifact sweep on the isolated worker database");
             return;
         }
         if (shouldSkipApiCleanup()) {

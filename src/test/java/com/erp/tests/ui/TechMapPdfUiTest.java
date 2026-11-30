@@ -47,12 +47,13 @@ public class TechMapPdfUiTest extends BaseUITest {
         String id = io.restassured.path.json.JsonPath.from(response.text()).getString("id");
         pdf.trackAttachment(id);
         assertThat(view.downloadLink(id)).isVisible();
-        assertThat(view.downloadLink(id)).hasText("quality.pdf");
+        assertThat(view.filenameLink(id)).hasText("quality.pdf");
         Download download = view.download(id);
         assertThat(download.suggestedFilename()).isEqualTo("quality.pdf");
         assertThat(Files.readAllBytes(download.path())).isEqualTo(CONTENT);
         page.reload();
         assertThat(view.downloadLink(id)).isVisible();
+        assertThat(view.filenameLink(id)).hasText("quality.pdf");
         assertThat(pdf.maps.getVersionsByGroupId(UserRole.ADMIN, map.getGroupId(), pdf.storageId)).hasSize(1);
     }
 

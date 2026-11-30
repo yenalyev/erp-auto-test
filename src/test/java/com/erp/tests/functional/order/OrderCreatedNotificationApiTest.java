@@ -10,6 +10,7 @@ import com.erp.fixtures.UserFixture;
 import com.erp.models.response.OrderResponse;
 import com.erp.models.response.PushNotificationResponse;
 import com.erp.models.response.StorageResponse;
+import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -75,18 +76,20 @@ public class OrderCreatedNotificationApiTest extends OrderApiTestBase {
         OrderResponse order = orderFixture.createOrder(
                 REQUESTER, requesterStorageId, resourceId, DEFAULT_ORDER_QTY);
 
-        PushNotificationResponse notification = notifications.awaitBrowserNotification(
-                ORDER_ADMIN,
-                NotificationDataFactory.TEMPLATE_ORDER_CREATED,
-                "order_id",
-                order.getId(),
-                30_000);
+        List<PushNotificationResponse> matching = PollUtils.waitUntil(
+                () -> notifications.listBrowserNotifications(ORDER_ADMIN).stream()
+                        .filter(entry -> "/orders".equals(entry.getLink()))
+                        .filter(entry -> entry.getParams() != null && NotificationDataFactory.TEMPLATE_ORDER_CREATED
+                                .equals(entry.getParams().get("template_code")))
+                        .filter(entry -> requesterStorageName.equals(entry.getParams().get("storage_name")))
+                        .filter(entry -> entry.getParams().getOrDefault("items_short", "").contains(resourceName))
+                        .toList(),
+                entries -> !entries.isEmpty(), 30_000,
+                "order_created browser notification for order " + order.getId());
 
-        assertThat(notification.getParams())
-                .containsEntry("template_code", NotificationDataFactory.TEMPLATE_ORDER_CREATED)
-                .containsEntry("order_id", String.valueOf(order.getId()))
-                .containsEntry("storage_name", requesterStorageName);
+        assertThat(matching).hasSize(1);
+        PushNotificationResponse notification = matching.getFirst();
         assertThat(notification.getTitle()).isNotBlank();
-        assertThat(notification.getDescription()).isNotBlank();
+        assertThat(notification.getDescription()).contains(requesterStorageName, resourceName);
     }
 }

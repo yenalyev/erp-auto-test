@@ -13,6 +13,7 @@ import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
+import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -101,17 +102,19 @@ public class ProductionOrderCreatedNotificationApiTest extends BaseFunctionalTes
                 productionOrders.buildCreateRequest(targetStorageId, resourceId, 2.0));
         createdProductionOrderId = order.getId();
 
-        PushNotificationResponse notification = notifications.awaitBrowserNotification(
-                PRODUCTION_ORDER_ADMIN,
-                NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED,
-                "production_order_id",
-                order.getId(),
-                30_000);
+        String link = "/production-orders/" + order.getId();
+        List<PushNotificationResponse> matching = PollUtils.waitUntil(
+                () -> notifications.listBrowserNotifications(PRODUCTION_ORDER_ADMIN).stream()
+                        .filter(entry -> link.equals(entry.getLink()))
+                        .toList(),
+                entries -> !entries.isEmpty(), 30_000,
+                "production_order_created browser notification for " + link);
 
+        assertThat(matching).hasSize(1);
+        PushNotificationResponse notification = matching.getFirst();
         assertThat(notification.getParams())
                 .containsEntry("template_code",
                         NotificationDataFactory.TEMPLATE_PRODUCTION_ORDER_CREATED)
-                .containsEntry("production_order_id", String.valueOf(order.getId()))
                 .containsEntry("storage_name", targetStorageName);
         assertThat(notification.getTitle()).isNotBlank();
         assertThat(notification.getDescription()).isNotBlank();

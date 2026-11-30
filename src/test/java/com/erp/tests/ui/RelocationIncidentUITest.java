@@ -77,10 +77,6 @@ public class RelocationIncidentUITest extends BaseUITest {
                 UserRole.PRIMARY_LOCATION_OWNER, storageId, secondaryTestLocation, resourceId, 1.0, marker);
 
         RelocationPage relocationPage = new RelocationPage(page).open().openInTransitTab();
-        assertThat(relocationPage.isCreateIncidentButtonVisibleInRow(marker))
-                .as("Кнопка «Створити інцидент» на рядку В дорозі")
-                .isTrue();
-
         relocationPage.clickCreateIncidentInRow(marker)
                 .fillDescription(marker)
                 .saveAndReturnToJournal();
@@ -196,10 +192,6 @@ public class RelocationIncidentUITest extends BaseUITest {
         String recipientName = sent.getRecipient().getName();
 
         RelocationPage relocationPage = new RelocationPage(page).open().openInTransitTab();
-        assertThat(relocationPage.isCreateIncidentButtonVisibleInRow(marker))
-                .as("Кнопка «Створити інцидент» на рядку В дорозі")
-                .isTrue();
-
         relocationPage.clickCreateIncidentInRow(marker)
                 .selectPartialDelivery()
                 .selectDeliveryStorage(recipientName)

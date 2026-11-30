@@ -22,6 +22,7 @@ public class EquipmentCreateRequest {
     private Long storageId;
     private Long senderStorageId;
     private String invoiceNumber;
+    private String description;
     private Boolean isPaidByCash;
     private BigDecimal paidAmount;
     private List<EquipmentRequest> items;

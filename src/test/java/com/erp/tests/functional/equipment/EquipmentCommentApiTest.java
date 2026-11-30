@@ -103,7 +103,7 @@ public class EquipmentCommentApiTest extends BaseFunctionalTest {
     }
 
     @Test(dataProvider = "optionalComments") @TestCaseId("TC-EQC-API-005")
-    @Description("Real multipart receipt items[].description; send.description; resolve {state, resolutionComment, receivedDate, version}. User-approved contract 2026-10-29: receive displays send comment + space + receive comment, or send alone if receive is blank. Earlier send row and control remain unchanged.")
+    @Description("Real multipart receipt description; send.description; resolve {state, resolutionComment, receivedDate, version}. User-approved contract 2026-10-29: receive displays send comment + space + receive comment, or send alone if receive is blank. Earlier send row and control remain unchanged.")
     public void receiptSendReceiveHaveOptionalComment(String comment) {
         var item = fixture.receive(fixture.marker + " receipt", comment);
         var control = fixture.create("control"); var before = fixture.history(control.getId());

@@ -18,6 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Relocation")
 @Feature("Issue date")
 @Story("Future dates are unavailable on issue forms")
+@BrowserTimezone(BrowserTimezone.UTC)
 public class RelocationFutureDateUiTest extends BaseUITest {
 
     @BeforeClass(alwaysRun = true)

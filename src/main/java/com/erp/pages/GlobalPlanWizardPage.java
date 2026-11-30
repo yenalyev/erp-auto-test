@@ -178,8 +178,10 @@ public class GlobalPlanWizardPage extends BasePage {
         Locator combo = row.getByPlaceholder(RESOURCE_COMBO_PLACEHOLDER);
         combo.click();
         combo.fill(name);
-        Locator option = page.locator("[data-slot='combobox-item']").and(
-                page.getByText(name, new Page.GetByTextOptions().setExact(true)));
+        // Playwright evaluates this pattern in the browser, where Java's \\Q…\\E quoting is unsupported.
+        String literalName = name.replaceAll("[\\\\.^$|?*+()\\[\\]{}]", "\\\\$0");
+        Pattern optionLabel = Pattern.compile("^" + literalName + "(?: \\(.+\\))?$");
+        Locator option = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(optionLabel));
         option.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -471,28 +473,15 @@ public class GlobalPlanWizardPage extends BasePage {
     @Step("Tab 2: дочекатися завершення розрахунку декомпозиції")
     public GlobalPlanWizardPage waitForDecompositionIdle() {
         log.info("Global plan wizard — waiting for decomposition to settle");
-        final long[] lastDecomposeAt = {0};
-        page.onResponse(response -> {
-            if (response.url().contains("/decompose") && response.status() >= 200 && response.status() < 300) {
-                lastDecomposeAt[0] = System.currentTimeMillis();
-            }
-        });
-
-        Locator spinner = page.getByText(DECOMPOSITION_SPINNER);
-        if (spinner.count() > 0 && spinner.first().isVisible()) {
-            spinner.first().waitFor(new Locator.WaitForOptions()
-                    .setState(WaitForSelectorState.HIDDEN)
-                    .setTimeout(uiTimeoutMs()));
+        Locator firstLevel = page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName(Pattern.compile("^Рівень 1\\b")));
+        Locator failure = page.getByText(DECOMPOSITION_FAILED);
+        page.waitForCondition(() -> firstLevel.isVisible() || failure.isVisible(),
+                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        if (failure.isVisible()) {
+            throw new IllegalStateException("Global plan decomposition failed: " + failure.innerText());
         }
-        long deadline = System.currentTimeMillis() + uiTimeoutMs();
-        while (System.currentTimeMillis() < deadline) {
-            if (page.getByText("Рівень").count() > 0 || isDistributeButtonVisible()) {
-                waitForDecomposeNetworkQuiet(lastDecomposeAt, 1_000);
-                return this;
-            }
-            page.waitForTimeout(200);
-        }
-        throw new IllegalStateException("Tab 2 decomposition content did not appear within timeout");
+        return this;
     }
 
     @Step("Tab 2: розгорнути рівень декомпозиції для «{resourceName}»")
@@ -585,11 +574,8 @@ public class GlobalPlanWizardPage extends BasePage {
             displayed = mapField.innerText();
             if (!displayed.contains(expectedMapName)) {
                 mapField.click();
-                boolean optionVisible = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(expectedMapName))
-                        .or(page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions()
-                                .setName(Pattern.compile(".*" + Pattern.quote(expectedMapName) + ".*"))))
-                        .first()
-                        .isVisible();
+                boolean optionVisible = page.getByRole(AriaRole.OPTION,
+                        new Page.GetByRoleOptions().setName(expectedMapName)).first().isVisible();
                 if (!optionVisible) {
                     throw new AssertionError(String.format(
                             "Очікувалась техкарта «%s» для «%s» на локації «%s», у діалозі: «%s»",
@@ -638,8 +624,14 @@ public class GlobalPlanWizardPage extends BasePage {
             row.locator("input[type='number']").fill(line.amount());
         }
 
-        dialog.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Зберегти"))
-                .click();
+        Response response = page.waitForResponse(candidate -> candidate.url().endsWith("/decompose")
+                        && "POST".equals(candidate.request().method()),
+                () -> dialog.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Зберегти"))
+                        .click());
+        if (!response.ok()) {
+            throw new IllegalStateException("Assign production failed: HTTP " + response.status()
+                    + " — " + response.text());
+        }
         dialog.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.HIDDEN)
                 .setTimeout(uiTimeoutMs()));
@@ -652,7 +644,6 @@ public class GlobalPlanWizardPage extends BasePage {
         Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(DISTRIBUTE_BUTTON));
         long deadline = System.currentTimeMillis() + uiTimeoutMs();
         while (System.currentTimeMillis() < deadline) {
-            waitForDecompositionIdleQuiet();
             if (button.isVisible() && button.isEnabled()) {
                 return this;
             }
@@ -833,17 +824,6 @@ public class GlobalPlanWizardPage extends BasePage {
                 .first();
     }
 
-    private void waitForDecomposeNetworkQuiet(long[] lastDecomposeAt, long quietPeriodMs) {
-        long deadline = System.currentTimeMillis() + uiTimeoutMs();
-        while (System.currentTimeMillis() < deadline) {
-            if (lastDecomposeAt[0] > 0 && System.currentTimeMillis() - lastDecomposeAt[0] >= quietPeriodMs) {
-                return;
-            }
-            page.waitForTimeout(150);
-        }
-        throw new IllegalStateException("Decompose API chain did not settle");
-    }
-
     private Locator assignmentDialog() {
         return page.getByRole(AriaRole.DIALOG)
                 .filter(new Locator.FilterOptions().setHasText(ASSIGN_DIALOG_TITLE_PREFIX));
@@ -877,20 +857,11 @@ public class GlobalPlanWizardPage extends BasePage {
     private void selectDialogCombobox(Locator row, int index, String optionText) {
         Locator combo = row.getByRole(AriaRole.COMBOBOX).nth(index);
         combo.click();
-        Locator option = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(optionText))
-                .or(page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions()
-                        .setName(Pattern.compile(".*" + Pattern.quote(optionText) + ".*"))))
-                .first();
+        Locator option = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(optionText)).first();
         option.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         option.click();
     }
 
-    private void waitForDecompositionIdleQuiet() {
-        Locator spinner = page.getByText(DECOMPOSITION_SPINNER);
-        if (spinner.count() > 0 && spinner.first().isVisible()) {
-            return;
-        }
-    }
 }

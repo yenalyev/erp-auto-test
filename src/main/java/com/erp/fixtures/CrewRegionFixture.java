@@ -143,7 +143,11 @@ public class CrewRegionFixture extends BaseFixture {
         Long issuerStorageId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, issuerStorageId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : issuerStorageId;
+        return prepareSingleCrewScenarioUnder(namePrefix, parentId, issuerStorageId, memberStorageIds);
+    }
 
+    public CrewRegionScenario prepareSingleCrewScenarioUnder(String namePrefix, long parentId,
+                                                              long issuerStorageId, Long... memberStorageIds) {
         StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
         StorageResponse crew = storageFixture.createCrewStorage(unit.getId(), namePrefix + "crew-");
 

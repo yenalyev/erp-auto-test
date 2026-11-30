@@ -25,7 +25,7 @@ public class ProductionEmptyInputsApiTest extends BaseFunctionalTest {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void prepare() {
         f = new ProductionEmptyInputsFixture(testContext, apiExecutor);
-        f.prepare(getPlaywrightSessionProvider());
+        f.prepare(getPlaywrightSessionProvider(), true);
     }
     @AfterMethod(alwaysRun = true) public void cleanupRecords() { if (f != null) f.getData().cleanupProductions(); }
     @AfterClass(alwaysRun = true) public void cleanup() { if (f != null) f.cleanup(); }
@@ -56,7 +56,7 @@ public class ProductionEmptyInputsApiTest extends BaseFunctionalTest {
     }
 
     @Test(dataProvider = "emptyRows") @TestCaseId("TC-PROD-EMPTY-API-002")
-    @Description("Прямий POST перевіряє порожній рядок inputs, відсутній resourceId/amount, 0 та від'ємний amount. Валідні shift, outputs і решта сировини збережені.")
+    @Description("POST перевіряє порожній рядок, відсутній resourceId і некоректний totalAmount для регульованої сировини.")
     public void emptyInputFieldsAreRejected(BusinessRole role, String variant) {
         f.activate(role);
         ObjectNode body = mapper.valueToTree(f.request());
@@ -64,9 +64,9 @@ public class ProductionEmptyInputsApiTest extends BaseFunctionalTest {
         switch (variant) {
             case "empty-row" -> input.removeAll();
             case "resource-null" -> input.putNull("resourceId");
-            case "amount-null" -> input.putNull("amount");
-            case "amount-zero" -> input.put("amount", 0);
-            case "amount-negative" -> input.put("amount", -1);
+            case "amount-null" -> input.putNull("totalAmount");
+            case "amount-zero" -> input.put("totalAmount", 0);
+            case "amount-negative" -> input.put("totalAmount", -1);
             default -> throw new IllegalArgumentException(variant);
         }
         rejectWithoutEffects(body, "inputs");

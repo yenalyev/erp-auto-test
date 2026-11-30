@@ -11,8 +11,11 @@ import io.qameta.allure.*;
 import org.testng.annotations.*;
 
 import java.io.IOException;
+import java.net.URI;
 import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -42,13 +45,20 @@ public class InventoryExcelExportUiTest extends BaseUITest {
     @Description("Справжня кнопка /inventory: пошук R → Excel; змінити пошук на B → новий Excel; очистити → повний Excel. Перевірка payload locations, searchTerm, showZeroStock та точних рядків обох аркушів, без foreign=99 і дочірнього складу.")
     public void searchChangesAndResetProduceFreshWorkbooks() throws IOException {
         var stock = open();
-        stock.searchAndWaitForResource(data.shared.getName(), data.shared.getName());
+        searchAndWaitForInventory(data.shared.getName());
+        stock.waitForResourceInTable(data.shared.getName());
+        stock.waitForResourceAbsentFromTable(data.onlyA.getName());
+        stock.waitForResourceAbsentFromTable(data.onlyB.getName());
         stock.attachScreenshot("TC-INV-XLSX-UI-001 — filtered inventory before export");
         download(stock, List.of(sharedA(), sharedB()), data.shared.getName());
-        stock.searchAndWaitForResource(data.onlyB.getName(), data.onlyB.getName());
+        searchAndWaitForInventory(data.onlyB.getName());
+        stock.waitForResourceInTable(data.onlyB.getName());
+        stock.waitForResourceAbsentFromTable(data.shared.getName());
         download(stock, List.of(new Stock(data.b.getName(), data.onlyB.getName(), 11, 0,
                 data.onlyB.getUnit().getShortName(), data.onlyB.getCategory().getName())), data.onlyB.getName());
-        stock.search("");
+        searchAndWaitForInventory("");
+        stock.waitForResourceInTable(data.shared.getName());
+        stock.waitForResourceInTable(data.onlyA.getName());
         download(stock, List.of(sharedA(), sharedB(),
                 new Stock(data.a.getName(), data.onlyA.getName(), 7, 0,
                         data.onlyA.getUnit().getShortName(), data.onlyA.getCategory().getName()),
@@ -56,6 +66,22 @@ public class InventoryExcelExportUiTest extends BaseUITest {
                         data.onlyB.getUnit().getShortName(), data.onlyB.getCategory().getName()),
                 new Stock(data.a.getName(), data.otherCategory.getName(), 17, 0,
                         data.otherCategory.getUnit().getShortName(), data.otherCategory.getCategory().getName())), null);
+    }
+
+    private void searchAndWaitForInventory(String search) {
+        var input = page.getByPlaceholder(Pattern.compile("^(Пошук\\.\\.\\.|Пошук по назві)$")).first();
+        var response = page.waitForResponse(reply -> {
+            URI uri = URI.create(reply.url());
+            if (!"GET".equals(reply.request().method()) || !uri.getPath().endsWith("/api/v1/storages/inventory")) {
+                return false;
+            }
+            String query = uri.getQuery();
+            return search.equals(Arrays.stream(query == null ? new String[0] : query.split("&"))
+                    .filter(value -> value.startsWith("searchTerm="))
+                    .map(value -> value.substring("searchTerm=".length()))
+                    .findFirst().orElse(""));
+        }, () -> input.fill(search));
+        assertThat(response.ok()).isTrue();
     }
 
     @Test

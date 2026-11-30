@@ -113,7 +113,7 @@ public class RelocationEditActionsUiTest extends BaseUITest {
                 .as("Олівець «Редагувати» для CREATED видачі (%s)", marker)
                 .isTrue();
 
-        RelocationUpdateOutputPage form = journal.clickEditSendInRow(marker);
+        RelocationUpdateOutputPage form = journal.clickEditSendInRow(sent.getId(), marker);
         form.attachScreenshot("TC-UI-REL-018 — edit form");
     }
 

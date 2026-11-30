@@ -177,11 +177,12 @@ public class RelocationResponsivePage extends BasePage {
             return;
         }
         boolean route=width<COMPACT_MIN_WIDTH;
-        for(String h:route?List.of("Маршрут","Ресурси","№ накладної"):List.of("Надіслано","Від","До","Ресурси","№ накладної","Примітки"))
+        String dateHeader = tab.equals("received") ? "Отримано" : "Надіслано";
+        for(String h:route?List.of("Маршрут","Ресурси","№ накладної"):List.of(dateHeader,"Від","До","Ресурси","№ накладної","Примітки"))
             softly.assertThat(header(h).isVisible()).as("Стовпець %s на %s",h,width).isTrue();
         if(route) {
             softly.assertThat(header("Від").isVisible()).isFalse(); softly.assertThat(header("До").isVisible()).isFalse();
-            softly.assertThat(header("Надіслано").isVisible()).as("Дата перенесена під номер").isFalse();
+            softly.assertThat(header(dateHeader).isVisible()).as("Дата перенесена під номер").isFalse();
             if(header("№ накладної").count()>0) {
                 int index=((Number)header("№ накладної").evaluate("e=>[...e.parentElement.children].indexOf(e)")).intValue();
                 var invoiceCell=row.locator("td").nth(index);

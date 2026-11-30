@@ -15,7 +15,10 @@ public class FaitaMappingCategoryPage extends FaitaExpenseMappingPage {
     private static final String CATEGORY_PICKER_ID = "category-multi-select";
     private final ObjectMapper json = new ObjectMapper();
     public FaitaMappingCategoryPage(Page page) { super(page); }
-    private Locator dialog() { return page.getByRole(AriaRole.DIALOG); }
+    private Locator dialog() {
+        return page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName(
+                java.util.regex.Pattern.compile("^(Співставлення з ресурсом|Редагування співставлення)$")));
+    }
 
     private Locator categoryPicker() {
         return dialog().getByTestId(CATEGORY_PICKER_ID);

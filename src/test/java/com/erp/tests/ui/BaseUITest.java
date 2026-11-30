@@ -55,12 +55,19 @@ public abstract class BaseUITest extends BaseTest {
         }
 
         Browser browser = provider.getBrowser();
-        browserContext = browser.newContext(
-                new Browser.NewContextOptions()
-                        .setIgnoreHTTPSErrors(true)
-                        .setAcceptDownloads(true)
-        );
+        browserContext = browser.newContext(contextOptions(getClass()));
         log.info("BrowserContext created for: {}", this.getClass().getSimpleName());
+    }
+
+    public static Browser.NewContextOptions contextOptions(Class<? extends BaseUITest> testClass) {
+        Browser.NewContextOptions options = new Browser.NewContextOptions()
+                .setIgnoreHTTPSErrors(true)
+                .setAcceptDownloads(true);
+        BrowserTimezone timezone = testClass.getAnnotation(BrowserTimezone.class);
+        if (timezone != null) {
+            options.setTimezoneId(timezone.value());
+        }
+        return options;
     }
 
     @AfterClass(alwaysRun = true)

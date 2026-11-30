@@ -11,13 +11,17 @@ import com.erp.pages.RelocationPage;
 import com.erp.test_context.ContextKey;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.RelocationJournalUiVerification;
+import com.microsoft.playwright.Response;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.net.URI;
+import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -57,17 +61,10 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(role.getUsername(), role.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectWorkspaceView(role, selectedStorageId);
         browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');"
-                        + "localStorage.setItem('"
-                        + RelocationPage.pageSizeStorageKey(SENT_RELOCATIONS_TABLE_ID) + "', '"
-                        + RelocationJournalQuery.DEFAULT_UI_PAGE_SIZE + "');");
+                "localStorage.setItem('" + RelocationPage.pageSizeStorageKey(SENT_RELOCATIONS_TABLE_ID) + "', '25');");
     }
 
     @Test
@@ -139,20 +136,26 @@ public class RelocationJournalFilterSortUITest extends BaseUITest {
                     List.of(sendToOwner2.getId(), sendToUnit.getId()));
         });
 
-        Allure.step("Сортувати за колонкою «До» (recipient.name ASC)", () -> {
-            relocationPage.sortByColumn("До");
+        Response sorted = Allure.step("Сортувати за колонкою «До» (recipient.name ASC)", () -> {
+            var response = relocationPage.sortByRecipientAscending();
             relocationPage.attachScreenshot("TC-UI-REL-009 — sorted by recipient ASC");
+            return response;
         });
 
-        RelocationJournalQuery sortedQuery = filteredQuery.toBuilder()
+        var requestParams = Arrays.stream(URI.create(sorted.url()).getQuery().split("&"))
+                .map(pair -> pair.split("=", 2))
+                .collect(Collectors.toMap(pair -> pair[0], pair -> pair.length == 2 ? pair[1] : "", (first, next) -> first));
+        var sortedQuery = filteredQuery.toBuilder()
                 .sortField(RelocationJournalQuery.SortField.RECIPIENT_NAME)
-                .build();
-
-        RelocationJournalUiVerification.assertDisplayedOrderMatchesApi(
-                relocationPage,
-                fixture,
-                sortedQuery,
-                UserRole.PRIMARY_LOCATION_OWNER,
-                "UI-таблиця «Видано» має збігатися з API після фільтра продукту та сорту за «До»");
+                .pageSize(Integer.parseInt(requestParams.get("size")));
+        if (requestParams.containsKey("startDate")) sortedQuery.startDate(LocalDate.parse(requestParams.get("startDate")));
+        if (requestParams.containsKey("endDate")) sortedQuery.endDate(LocalDate.parse(requestParams.get("endDate")));
+        List<Long> expectedOrder = fixture.getJournalPage(sortedQuery.build(),
+                UserRole.PRIMARY_LOCATION_OWNER).stream().map(RelocationResponse::getId).toList();
+        assertThat(expectedOrder).isNotEmpty();
+        page.waitForCondition(() -> relocationPage.getDisplayedRelocationIds().equals(expectedOrder));
+        assertThat(relocationPage.getDisplayedRelocationIds())
+                .as("Порядок переміщень у журналі «Видано» збігається з API після сортування за отримувачем")
+                .containsExactlyElementsOf(expectedOrder);
     }
 }

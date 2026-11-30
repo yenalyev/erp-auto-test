@@ -839,18 +839,25 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
         assertThat(analytics.isExcelExportButtonEnabled()).isTrue();
 
         List<String> contentDispositions = new ArrayList<>();
-        page.onResponse(response -> {
-            if (response.url().contains("/api/v1/production/analytic/export")) {
+        java.util.function.Consumer<Response> collectExportFilename = response -> {
+            if (response.url().contains("/api/v1/production/analytic/export")
+                    && "GET".equals(response.request().method())) {
                 contentDispositions.add(response.headers().getOrDefault("content-disposition", "<none>"));
             }
-        });
-        ProductionAnalyticsPage.ExportDownloadResult export = analytics.exportStatisticsToExcel();
+        };
+        page.onResponse(collectExportFilename);
+        ProductionAnalyticsPage.ExportDownloadResult export;
+        try {
+            export = analytics.exportStatisticsToExcel();
+        } finally {
+            page.offResponse(collectExportFilename);
+        }
         try {
             UiDownloadAssertions.assertNonEmptyXlsx(
                     export.path(), export.sizeBytes(), "Production Analytics multi-sheet Excel");
-            assertThat(export.suggestedFilename())
-                    .as("Назва завантаження; Content-Disposition=%s", contentDispositions)
-                    .endsWithIgnoringCase(".xlsx");
+            UiDownloadAssertions.assertXlsxSuggestedName(export.suggestedFilename());
+            assertThat(contentDispositions).hasSize(1);
+            assertThat(contentDispositions.getFirst()).containsIgnoringCase(".xlsx");
             assertThat(XlsxWorkbookReader.sheetNames(Files.readAllBytes(export.path())))
                     .isNotEmpty();
         } finally {

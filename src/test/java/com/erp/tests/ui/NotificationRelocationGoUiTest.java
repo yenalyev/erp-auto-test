@@ -24,12 +24,16 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.net.URI;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -138,36 +142,36 @@ public class NotificationRelocationGoUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             LOGIST (Logist-ROLE, /logistics, без /relocations): «Перейти» відкриває
-            /logistics?senderId={sender} і ставить фільтр «Відправник».
+            /logistics?senderId={sender} і застосовує фільтр «Від кого».
             """)
     public void logistGoOpensLogisticsFilteredBySender() {
         RelocationResponse sent = sendIncoming();
         PushNotificationResponse push = awaitPush(UserRole.LOGIST, sent);
 
         openAppWithBell(UserRole.LOGIST, recipientStorageId, push);
-        new NotificationBellPage(page)
-                .openBell()
-                .clickFirstGo();
+        NotificationBellPage bell = new NotificationBellPage(page).openBell();
+        Response filteredRelocations = page.waitForResponse(response -> {
+            URI uri = URI.create(response.url());
+            String query = uri.getQuery();
+            return response.request().method().equals("GET")
+                    && uri.getPath().endsWith("/api/v1/relocations")
+                    && query != null
+                    && Arrays.stream(query.split("&")).anyMatch(parameter ->
+                    parameter.equals("fromIds=" + senderStorageId)
+                            || parameter.equals("fromIds[]=" + senderStorageId));
+        }, bell::clickFirstGo);
 
         page.waitForURL(
                 url -> url.contains(RelocationPage.LOGISTICS_PATH)
                         && url.contains("senderId=" + senderStorageId)
                         && url.contains("relocationId=" + sent.getId()),
-                new com.microsoft.playwright.Page.WaitForURLOptions().setTimeout(
+                new Page.WaitForURLOptions().setTimeout(
                         ConfigProvider.getUiTimeoutSeconds() * 1000L));
 
-        RelocationPage logistics = new RelocationPage(page).waitForLoaded();
-        waitForLogisticsSenderSettled(logistics);
-        String filter = logistics.getLogisticsSenderFilterValue();
-        if (!filter.contains(senderName)) {
-            assertThat(logistics.logisticsSenderOptionsContain(senderName))
-                    .as("LOGIST names API listed sender «%s» but combobox stayed «%s»", senderName, filter)
-                    .isFalse();
-            log.warn("LOGIST getNames omitted sender «{}»; URL senderId is the applied contract", senderName);
-        } else {
-            assertThat(filter).as("LOGIST sender filter after Перейти").contains(senderName);
-        }
-        logistics.attachScreenshot("TC-NOTIF-UI-011 — logist sender filter");
+        assertThat(filteredRelocations.status()).as("Filtered logistics request").isEqualTo(200);
+        com.microsoft.playwright.assertions.PlaywrightAssertions
+                .assertThat(page.getByTestId("relocation-row-" + sent.getId())).isVisible();
+        attachScreenshot("TC-NOTIF-UI-011 — logist sender filter");
     }
 
     @Test(priority = 3)
@@ -299,20 +303,6 @@ public class NotificationRelocationGoUiTest extends BaseUITest {
             return;
         }
         sidebar.selectWorkspaceByName(locationName);
-    }
-
-    private void waitForLogisticsSenderSettled(RelocationPage logistics) {
-        try {
-            page.waitForCondition(
-                    () -> {
-                        String value = logistics.getLogisticsSenderFilterValue();
-                        return value.contains(senderName);
-                    },
-                    new com.microsoft.playwright.Page.WaitForConditionOptions().setTimeout(
-                            Math.min(10_000, ConfigProvider.getUiTimeoutSeconds() * 1000L)));
-        } catch (RuntimeException e) {
-            log.warn("LOGIST sender combobox did not show «{}»: {}", senderName, e.getMessage());
-        }
     }
 
     private void subscribeRole(UserRole role) {

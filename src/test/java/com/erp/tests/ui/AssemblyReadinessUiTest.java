@@ -89,12 +89,14 @@ public class AssemblyReadinessUiTest extends BaseUITest {
         page.navigate(ConfigProvider.getBaseUrl() + "/production");
         page.waitForLoadState(com.microsoft.playwright.options.LoadState.NETWORKIDLE);
 
-        AppSidebarPage sidebar = new AppSidebarPage(page);
-        assertThat(sidebar.isSidebarVisible()).isTrue();
-        assertThat(sidebar.isNavItemVisible(AppSidebarPage.GROUP_PRODUCTION)).isTrue();
-
-        AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).openViaSidebar();
-        assertThat(arPage.isHeadingVisible()).isTrue();
+        page.locator("a[href='/production'][data-sidebar='menu-button']").click();
+        var readinessTab = page.getByRole(com.microsoft.playwright.options.AriaRole.TAB,
+                new com.microsoft.playwright.Page.GetByRoleOptions()
+                        .setName(AppSidebarPage.TAB_ASSEMBLY_READINESS).setExact(true));
+        readinessTab.click();
+        page.waitForURL("**" + AssemblyReadinessPage.PATH);
+        AssemblyReadinessPage arPage = new AssemblyReadinessPage(page).waitForLoaded();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(readinessTab).hasAttribute("aria-selected", "true");
         assertThat(page.url()).contains(AssemblyReadinessPage.PATH);
         arPage.attachScreenshot("TC-UI-AR-001 — assembly readiness page");
     }

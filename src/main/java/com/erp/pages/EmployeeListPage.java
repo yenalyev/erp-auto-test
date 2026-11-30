@@ -13,7 +13,7 @@ public class EmployeeListPage extends BasePage {
 
     public static final String PATH = "/employees";
     private static final String SEARCH_PLACEHOLDER = "Пошук за позивним";
-    private static final String CREATE_BUTTON = "Новий співробітник";
+    private static final String CREATE_BUTTON = "Додати співробітника";
     private static final String CREATE_TITLE = "Новий співробітник";
     private static final String STORAGE_PLACEHOLDER = "Виберіть підрозділи";
     private static final String COMBOBOX_ITEM_SELECTOR = "[data-slot='combobox-item']";

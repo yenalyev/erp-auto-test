@@ -5,6 +5,7 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewRegionFixture;
 import com.erp.enums.LocationFeature;
+import com.erp.enums.RelocationState;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.fixtures.ResourceFixture;
@@ -19,6 +20,9 @@ import com.erp.pages.ProductionPage;
 import com.erp.pages.RelocationPage;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.*;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterMethod;
@@ -28,8 +32,6 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -66,7 +68,7 @@ public class AccountantCabinetUITest extends BaseUITest {
 
     private static final List<String> EXPECTED_DICTIONARIES = List.of(
             "Техкарти",
-            "Довідники ресурсів"
+            "Ресурси"
     );
 
     private static final List<String> EXPECTED_PRODUCTION_TABS = List.of(
@@ -210,13 +212,11 @@ public class AccountantCabinetUITest extends BaseUITest {
                     .isTrue();
         }
 
-        Allure.step("Перевірити PageTabs у групі «Довідники ресурсів»", () -> {
+        Allure.step("Перевірити PageTabs у групі «Ресурси»", () -> {
             sidebar.navigateToGroupedPage(
-                    AppSidebarPage.GROUP_RESOURCES, AppSidebarPage.TAB_RESOURCES_DICT);
+                    "Ресурси", AppSidebarPage.TAB_RESOURCES_DICT);
             for (String tab : EXPECTED_RESOURCE_TABS) {
-                assertThat(sidebar.isPageTabVisible(tab))
-                        .as("PageTab «%s» має бути видимим у довідниках ресурсів", tab)
-                        .isTrue();
+                sidebar.waitForPageTab(tab);
             }
             sidebar.openGroup(AppSidebarPage.GROUP_PRODUCTION);
             new ProductionPage(page).waitForLoaded();
@@ -286,26 +286,25 @@ public class AccountantCabinetUITest extends BaseUITest {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("acc-ui-crew-");
         relocationFixture.ensureStock(scenario.unit().getId(), resourceId, 50.0);
 
-        relocationFixture.createSendAndFinishBySender(
+        var crewTransfer = relocationFixture.createSendAndFinishBySender(
                 UserRole.ADMIN,
                 scenario.unit().getId(),
                 scenario.crew().getId(),
                 resourceId,
                 SEND_AMOUNT);
+        relocationFixture.ensureStock(primaryTestLocationId, resourceId, 50.0);
+        var control = relocationFixture.createSend(UserRole.ADMIN, primaryTestLocationId,
+                secondaryTestLocationId, resourceId, SEND_AMOUNT);
+        relocationFixture.resolve(UserRole.ADMIN, control.getId(), secondaryTestLocationId,
+                RelocationState.FINISHED);
 
         loginAsAccountant();
         injectAccountantStorage(primaryTestLocationId);
 
-        RelocationPage logistics = new RelocationPage(page).openLogistics().openSentTab();
-        Set<String> journalText = logistics.getDisplayedJournalRows().stream()
-                .map(row -> (row.getSenderName() != null ? row.getSenderName() : "")
-                        + (row.getRecipientName() != null ? row.getRecipientName() : ""))
-                .collect(Collectors.toSet());
-
-        String crewMarker = scenario.crew().getName();
-        assertThat(journalText.stream().noneMatch(text -> text.contains(crewMarker)))
-                .as("UNIT→CREW не повинен з'являтися в логістиці accountant")
-                .isTrue();
+        new RelocationPage(page).openLogistics();
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Історія переміщень")).click();
+        PlaywrightAssertions.assertThat(page.getByTestId("relocation-row-" + control.getId())).isVisible();
+        PlaywrightAssertions.assertThat(page.getByTestId("relocation-row-" + crewTransfer.getId())).isHidden();
     }
 
     private void loginAsAccountant() {
