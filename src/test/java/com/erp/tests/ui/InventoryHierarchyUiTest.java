@@ -14,6 +14,8 @@ import com.erp.pages.UnitManagementPage;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.helpers.XlsxContentAssertions;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -26,6 +28,8 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.net.URI;
+import java.util.Arrays;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -58,12 +62,14 @@ public class InventoryHierarchyUiTest extends BaseUITest {
 
     @AfterMethod(alwaysRun = true)
     public void cleanupStoragesAfterMethod() {
-        TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
+        if (!ConfigProvider.isIsolatedLocalWorker()) {
+            TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
+        }
     }
 
     @AfterClass(alwaysRun = true)
     public void cleanupStoragesAfterClass() {
-        TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
+        cleanupStoragesAfterMethod();
     }
 
     @Test(priority = 10)
@@ -124,23 +130,33 @@ public class InventoryHierarchyUiTest extends BaseUITest {
         StorageResponse external = storageFixture.createExternalChildStorage(
                 storageFixture.resolveParentUnit().getId(), "ui-hier-ext-");
 
-        assertThat(external.getRelation()).isEqualTo(com.erp.enums.StorageRelation.EXTERNAL);
+        assertThat(external.getRelation()).isEqualTo(com.erp.enums.StorageRelation.EXTERNAL.name());
         assertThat(inventoryFixture.getInventoryState(external.getId(), UserRole.ADMIN).getState())
                 .isEqualTo("CLOSED");
 
         injectRoleSession(UserRole.ADMIN, external.getId());
         page = browserContext.newPage();
-        UnitManagementPage stock = new UnitManagementPage(page)
-                .openWithStorageIdQuery(external.getId(), false);
+        UnitManagementPage stock = new UnitManagementPage(page);
+        var result = page.waitForResponse(response -> {
+            URI url = URI.create(response.url());
+            return "GET".equals(response.request().method())
+                    && url.getPath().endsWith("/api/v1/storages/inventory")
+                    && url.getQuery() != null
+                    && Arrays.asList(url.getQuery().split("&")).contains("parentStorageId=" + external.getId());
+        }, () -> stock.openWithStorageIdQuery(external.getId(), false));
+        assertThat(result.status()).as("Hierarchy inventory for the selected external location").isEqualTo(200);
 
         assertThat(stock.isHierarchyCheckboxVisible())
                 .as("Чекбокс «По всій ієрархії» прибрано з /inventory")
                 .isFalse();
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByRole(
-                com.microsoft.playwright.options.AriaRole.COLUMNHEADER,
-                new com.microsoft.playwright.Page.GetByRoleOptions().setName("Всього"))).isVisible();
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
-                page.getByTestId("inventory-start")).isHidden();
+        PlaywrightAssertions.assertThat(page.locator("[data-slot='card-title']").getByText(external.getName(),
+                new Locator.GetByTextOptions().setExact(true))).isVisible();
+        Locator totalColumn = page.locator("table thead th")
+                .filter(new Locator.FilterOptions().setHas(page.getByTestId("inventory-hint-total")));
+        PlaywrightAssertions.assertThat(totalColumn).isVisible();
+        PlaywrightAssertions.assertThat(totalColumn).containsText("Всього");
+        PlaywrightAssertions.assertThat(page.getByTestId("inventory-start")).isHidden();
+        assertThat(stock.isConductInventoryButtonEnabled()).isFalse();
         stock.attachScreenshot("TC-WMS-007-015 — EXTERNAL hierarchy table");
     }
 

@@ -802,11 +802,15 @@ public class PlanExecutionPage extends BasePage {
     }
 
     public PlanExecutionPage openManageFavouritesDialog() {
+        return showManageFavouritesDialog().waitForManageDialogReady();
+    }
+
+    public PlanExecutionPage showManageFavouritesDialog() {
         manageFavouritesButton().click();
         manageFavouritesDialog().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
-        return waitForManageDialogReady();
+        return this;
     }
 
     /** Uses «Обрати все» / «Зняти все» for the resources currently visible under dialog filters. */
@@ -1019,6 +1023,10 @@ public class PlanExecutionPage extends BasePage {
     public boolean isProductListedInManageDialog(String productName) {
         return manageDialogProductRow(productName).count() > 0
                 && manageDialogProductRow(productName).first().isVisible();
+    }
+
+    public List<String> getManageDialogProductNames() {
+        return manageFavouritesDialog().locator("tbody tr td:first-child").allInnerTexts();
     }
 
     public boolean isProductFavouritedInManageDialog(String productName) {

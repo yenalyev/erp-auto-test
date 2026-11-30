@@ -14,6 +14,7 @@ import com.erp.models.request.StorageRequest;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
 import com.erp.utils.auth.PlaywrightSessionProvider;
+import com.erp.utils.config.ConfigProvider;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Allure;
@@ -112,12 +113,16 @@ public class UnitAnalyticsActorFixture extends BaseFixture {
 
     @Step("Restore role binding, revoke own actor grants, deactivate and verify cleanup")
     public void cleanup() {
+        boolean isolated = ConfigProvider.isIsolatedLocalWorker();
         try {
             if (bound) apiExecutor.restoreDefaultSessionForRole(UserRole.UNIT_ANALYST);
         } finally {
-            users.deactivateTrackedUsers();
-            if (!TestArtifactCleanup.shouldSkipApiCleanup()) storages.deactivateTrackedStorages(UserRole.ADMIN);
+            if (!isolated) {
+                users.deactivateTrackedUsers();
+                if (!TestArtifactCleanup.shouldSkipApiCleanup()) storages.deactivateTrackedStorages(UserRole.ADMIN);
+            }
         }
+        if (isolated) return;
         if (actor != null) {
             assertThat(users.getUser(UserRole.ADMIN, actor.userId()).isEnabled()).isFalse();
             assertThat(access.grants(actor.userId(), false)).isEmpty();

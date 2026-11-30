@@ -21,6 +21,10 @@ import com.erp.pages.AppSidebarPage;
 import com.erp.pages.RelocationPage;
 import com.erp.tests.functional.storage.StorageRegionsAllureDescriptions;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.*;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
@@ -29,8 +33,10 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 /**
  * UI: назви екіпажів у журналі «Видано»/«Отримано» завжди реальні,
@@ -199,7 +205,7 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         StorageResponse outsider = storageFixture.createUniqueStorage(SCENARIO_PREFIX + "out-");
         String marker = "TC-UI-CREW-014-" + System.currentTimeMillis();
 
-        Allure.step("API: підтвердити переміщення зі сторонньої локації до створеного отримувача", () -> {
+        Long relocationId = Allure.step("API: підтвердити переміщення зі сторонньої локації до створеного отримувача", () -> {
             RelocationStockSeeder.receiveFromSupplier(
                     apiExecutor, UserRole.ADMIN, outsider.getId(), Map.of(resourceId, 50.0));
             RelocationResponse inTransit = relocationFixture.createSendWithDescription(
@@ -211,6 +217,7 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
                     marker);
             relocationFixture.resolve(
                     UserRole.SECONDARY_LOCATION_OWNER, inTransit.getId(), secondaryTestLocationId, RelocationState.FINISHED, marker);
+            return inTransit.getId();
         });
 
         String apiSenderName = Allure.step("API: перевірити sender.name у журналі ізольованого отримувача", () -> {
@@ -221,7 +228,8 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
                             .build(),
                     UserRole.SECONDARY_LOCATION_OWNER);
             return apiRows.stream()
-                    .filter(row -> row.getDescription() != null && row.getDescription().contains(marker))
+                    .filter(row -> relocationId.equals(row.getId())
+                            && row.getDescription() != null && row.getDescription().contains(marker))
                     .findFirst()
                     .map(row -> row.getSender() != null ? row.getSender().getName() : "SENDER_NULL")
                     .orElse("ROW_MISSING");
@@ -229,28 +237,45 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         Allure.parameter("apiSenderName", apiSenderName);
         Allure.parameter("outsiderName", outsider.getName());
 
-        RelocationPage journal = Allure.step(
-                "UI: журнал → «Отримано»",
-                () -> openJournalAsOwner2().openReceivedTab().waitForJournalDataSettled());
+        RelocationPage journal = Allure.step("UI: журнал → «Отримано»", () -> {
+            RelocationPage journalPage = openJournalAsOwner2();
+            Locator received = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Отримано").setExact(true));
+            received.click();
+            PlaywrightAssertions.assertThat(received).hasAttribute("aria-selected", "true");
+            return journalPage;
+        });
+        Locator row = page.getByRole(AriaRole.TABPANEL).getByTestId("relocation-row-" + relocationId);
+        PlaywrightAssertions.assertThat(row).isVisible();
+        String visibleSenderName = senderField(row).innerText().trim();
+        journal.attachScreenshot("TC-UI-CREW-014 — Отримано outsider");
 
-        assertThat(journal.isRowWithTextVisible(marker))
-                .as("Рядок з маркером «%s» має бути у «Отримано»", marker)
-                .isTrue();
-        assertThat(apiSenderName)
-                .as("API GET /relocations sender.name для non-CREW outsider поза REGIONS scope")
-                .isEqualTo(HIDDEN_NAME);
-        assertThat(journal.isRowWithTextVisible(HIDDEN_NAME))
-                .as("Non-CREW outsider маскується як «_приховано_»")
-                .isTrue();
-        assertThat(journal.isRowWithTextVisible(outsider.getName()))
-                .as("Реальне ім'я outsider не показується")
-                .isFalse();
+        assertSoftly(softly -> {
+            softly.assertThat(apiSenderName)
+                    .as("API GET /relocations sender.name для non-CREW outsider поза REGIONS scope")
+                    .isEqualTo(HIDDEN_NAME);
+            softly.assertThat(visibleSenderName)
+                    .as("Поле «Від» саме тестового переміщення %s", relocationId)
+                    .isEqualTo(HIDDEN_NAME);
+            softly.assertThat(row.innerText())
+                    .as("Реальне ім'я outsider не показується в тестовому переміщенні %s", relocationId)
+                    .doesNotContain(outsider.getName());
+        });
+    }
 
-        assertThat(journal.getDisplayedJournalRows())
-                .as("Колонка «Від» для non-CREW поза scope = «_приховано_»")
-                .anyMatch(row -> HIDDEN_NAME.equals(row.getSenderName()));
+    private Locator senderField(Locator row) {
+        Locator cardSender = row.locator("dt").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Від$")))
+                .locator("xpath=following-sibling::dd[1]");
+        if (cardSender.count() > 0) return cardSender;
 
-        journal.attachScreenshot("TC-UI-CREW-014 — Отримано outsider hidden");
+        List<String> headers = row.locator("xpath=ancestor::table[1]").locator("thead th")
+                .allInnerTexts().stream().map(String::trim).toList();
+        int senderColumn = headers.indexOf("Від");
+        if (senderColumn >= 0) return row.locator("td").nth(senderColumn);
+
+        int routeColumn = headers.indexOf("Маршрут");
+        assertThat(routeColumn).as("Заголовок «Від» або «Маршрут» у таблиці переміщень: %s", headers)
+                .isGreaterThanOrEqualTo(0);
+        return row.locator("td").nth(routeColumn).locator(":scope > div > div").first();
     }
 
     private RelocationPage openJournalAsOwner2() {

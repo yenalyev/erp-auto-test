@@ -268,7 +268,10 @@ public class UnitAnalyticsUiTest extends BaseUITest {
                 scopePublicationBlock = timeout.getMessage();
             }
         }
-        if (scopePublicationBlock != null) throw new SkipException(scopePublicationBlock);
+        if (scopePublicationBlock != null) {
+            if (ConfigProvider.isIsolatedLocalWorker()) throw new AssertionError(scopePublicationBlock);
+            throw new SkipException(scopePublicationBlock);
+        }
         if (!scopePublished) throw new SkipException("Підготовка контрольних оборотів завершилась помилкою");
         scopeControls.assertScopeControlsInView(view);
     }

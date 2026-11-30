@@ -10,6 +10,7 @@ import com.erp.models.request.StorageRequest;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.GlobalTestContext;
 import com.erp.utils.auth.PlaywrightSessionProvider;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.config.RuntimeTestData;
 
 import java.util.EnumMap;
@@ -155,6 +156,9 @@ public final class RuntimeIdentityFixture implements RuntimeTestData.Provisioner
     }
 
     public void cleanup() {
+        if (ConfigProvider.isIsolatedLocalWorker()) {
+            return;
+        }
         try {
             users.deactivateTrackedUsers();
         } finally {
