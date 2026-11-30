@@ -189,7 +189,14 @@ public class UserFixture extends BaseFixture {
                                              BusinessRole businessRole,
                                              List<StorageResponse> storages,
                                              List<String> permissionKeys) {
-        return createBusinessActor(playwright, businessRole, storages, permissionKeys, true);
+        return createBusinessActor(playwright, businessRole, storages, permissionKeys, true,
+                "Autotest", businessRole.name());
+    }
+
+    BusinessActor createBusinessActorWithoutName(PlaywrightSessionProvider playwright,
+                                                BusinessRole businessRole,
+                                                List<StorageResponse> storages) {
+        return createBusinessActor(playwright, businessRole, storages, List.of(), true, null, null);
     }
 
     /** Creates an actor with isolated global roles copied from the configured role permissions. */
@@ -288,14 +295,17 @@ public class UserFixture extends BaseFixture {
     public BusinessActor createLowPrivilegeBusinessActor(PlaywrightSessionProvider playwright,
                                                          BusinessRole businessRole,
                                                          List<StorageResponse> storages) {
-        return createBusinessActor(playwright, businessRole, storages, List.of(), false);
+        return createBusinessActor(playwright, businessRole, storages, List.of(), false,
+                "Autotest", businessRole.name());
     }
 
     private BusinessActor createBusinessActor(PlaywrightSessionProvider playwright,
                                               BusinessRole businessRole,
                                               List<StorageResponse> storages,
                                               List<String> permissionKeys,
-                                              boolean includeDefaultLocationRole) {
+                                              boolean includeDefaultLocationRole,
+                                              String firstName,
+                                              String lastName) {
         if (playwright == null) {
             throw new IllegalStateException("PlaywrightSessionProvider is required to bootstrap actor password");
         }
@@ -315,7 +325,7 @@ public class UserFixture extends BaseFixture {
         String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         String username = "autotest-" + businessRole.name().toLowerCase().replace('_', '-') + "-" + suffix;
         String permanentPassword = "Autotest1!" + suffix;
-        UserModelResponse created = createUserProfile(username, "Autotest", businessRole.name(),
+        UserModelResponse created = createUserProfile(username, firstName, lastName,
                 playwright, permanentPassword);
         trackForCleanup(created.getId());
 

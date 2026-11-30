@@ -68,7 +68,8 @@ public class TechnologicalMapHierarchyApiTest extends StorageApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Arrange: isolated REGIONS owner bound to STORAGE parent P (not UNIT);
-            sibling PRODUCTION parent P; each with A (grant), B (no grant) → C (grant); sibling X (grant).
+            sibling PRODUCTION parent P with an explicit LOCATION grant. Each parent has A (grant),
+            B (no grant) → C (grant); sibling X also has a separate LOCATION grant.
             Maps on P/A/B/C/X.
             Act: GET /technological-maps?storageIds=P as SECONDARY_LOCATION_OWNER for STORAGE and PRODUCTION; then leaf A.
             Assert: P → TM-P, TM-A, TM-B, TM-C (усе піддерево, включно з B без доступу), без TM-X

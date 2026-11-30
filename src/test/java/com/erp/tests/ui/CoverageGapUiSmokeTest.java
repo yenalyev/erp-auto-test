@@ -96,8 +96,8 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
                                 && URI.create(reply.url()).getPath().endsWith("/api/v1/shifts/" + locationId),
                         () -> form.openForStorage(locationId));
                 assertThat(response.status()).as("HTTP GET %s", response.url()).isEqualTo(200);
-                PlaywrightAssertions.assertThat(page.locator("form label[aria-required='true']")
-                        .filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Зміна\\s*\\*$")))).isVisible();
+                PlaywrightAssertions.assertThat(page.locator("form label[data-required='true']")
+                        .filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Зміна\\s*\\*\\s*$")))).isVisible();
                 PlaywrightAssertions.assertThat(form.selectedShift()).hasText(shift.getName());
                 attachScreenshot("TC-SHIFT-UI-002 — обов’язкова зміна створеної локації");
             } finally {
@@ -184,7 +184,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     }
 
     private void awaitPage(String route, String caseId) {
-        page.waitForURL(Pattern.compile(Pattern.quote(route) + "(?:[?#].*)?$"));
+        page.waitForURL(url -> java.net.URI.create(url).getPath().equals(route));
         attachScreenshot(caseId + " — " + route);
     }
 }

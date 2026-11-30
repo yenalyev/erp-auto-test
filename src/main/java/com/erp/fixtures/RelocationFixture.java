@@ -34,6 +34,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -86,6 +87,16 @@ public class RelocationFixture extends BaseFixture {
     @Step("API: поповнити залишок ресурсу {resourceId} на складі {storageId}")
     public void ensureStock(Long storageId, Long resourceId, double minAmount) {
         ensureStock(storageId, resourceId, minAmount, UserRole.ADMIN);
+    }
+
+    @Step("Seed FIFO stock for a test-owned resource at storage {storageId}")
+    public long createResourceWithStock(String prefix, long storageId, double amount) {
+        ResourceFixture resources = new ResourceFixture(testContext, apiExecutor);
+        resources.fetchSharedUnit(3);
+        resources.fetchSharedResourceCategory();
+        long resourceId = resources.createUniqueResource(prefix).getId();
+        seedExactStock(storageId, resourceId, amount);
+        return resourceId;
     }
 
     /**
@@ -159,16 +170,23 @@ public class RelocationFixture extends BaseFixture {
         return createExternalReceive(role, recipientId, resourceId, amount, batchNumber, false);
     }
 
-    @Step("API: отримання SUPPLIER→storage, {amount} од., партія {batchNumber}, isProduced={isProduced}")
     public RelocationResponse createExternalReceive(UserRole role,
                                                     Long recipientId,
                                                     Long resourceId,
                                                     double amount,
                                                     String batchNumber,
                                                     boolean isProduced) {
+        return createExternalReceive(role, recipientId, resourceId, amount, batchNumber, isProduced,
+                LocalDate.now(ZoneOffset.UTC));
+    }
+
+    @Step("API: отримання SUPPLIER→storage, {amount} од., партія {batchNumber}, isProduced={isProduced}")
+    public RelocationResponse createExternalReceive(UserRole role, Long recipientId, Long resourceId,
+                                                     double amount, String batchNumber, boolean isProduced,
+                                                     LocalDate date) {
         Long supplierId = testContext.get(ContextKey.RELOCATION_SUPPLIER_ID);
         RelocationInputRequest request = RelocationDataFactory.buildReceiveRequest(
-                supplierId, recipientId, resourceId, amount, batchNumber, isProduced);
+                supplierId, recipientId, resourceId, amount, batchNumber, isProduced).toBuilder().date(date).build();
         Response response = apiExecutor.executeRelocationReceive(request, role);
         validateSuccess(response, "External receive");
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.RELOCATION_POST_RECEIVE);
@@ -231,8 +249,14 @@ public class RelocationFixture extends BaseFixture {
                                                   Long recipientId,
                                                   List<com.erp.models.request.ResourceUsageRequest> items,
                                                   String description) {
+        return createSendMultiItem(role, senderId, recipientId, items, description, LocalDate.now(ZoneOffset.UTC));
+    }
+
+    public RelocationResponse createSendMultiItem(UserRole role, Long senderId, Long recipientId,
+                                                  List<com.erp.models.request.ResourceUsageRequest> items,
+                                                  String description, LocalDate date) {
         RelocationOutputRequest request = RelocationDataFactory.buildSendMultiItem(
-                senderId, recipientId, items, description);
+                senderId, recipientId, items, description).toBuilder().date(date).build();
         Response response = apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, role, request);
         validateSuccess(response, "Send multi-item relocation");
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.RELOCATION_POST_SEND);
@@ -553,11 +577,18 @@ public class RelocationFixture extends BaseFixture {
                                                   double amount,
                                                   String batchNumber,
                                                   boolean isProduced) {
+        return createSendWithBatch(role, senderId, recipientId, resourceId, amount, batchNumber,
+                isProduced, LocalDate.now(ZoneOffset.UTC));
+    }
+
+    public RelocationResponse createSendWithBatch(UserRole role, Long senderId, Long recipientId,
+                                                  Long resourceId, double amount, String batchNumber,
+                                                  boolean isProduced, LocalDate date) {
         java.util.UUID sourceBatchUuid = com.erp.utils.helpers.ProductionStockAssertions.requireBatchUuid(
                 apiExecutor, senderId, role, resourceId, batchNumber, isProduced);
         RelocationOutputRequest request = RelocationDataFactory.buildSendWithBatch(
                 senderId, recipientId, resourceId, amount, sourceBatchUuid,
-                batchNumber, isProduced);
+                batchNumber, isProduced).toBuilder().date(date).build();
         Response response = apiExecutor.execute(ApiEndpointDefinition.RELOCATION_POST_SEND, role, request);
         validateSuccess(response, "Send with batch");
         return response.as(RelocationResponse.class);

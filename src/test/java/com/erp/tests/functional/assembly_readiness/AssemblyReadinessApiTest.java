@@ -91,8 +91,12 @@ public class AssemblyReadinessApiTest extends BaseFunctionalTest {
                 .orElseThrow(() -> new AssertionError("Tech map not found in assembly-readiness response"));
 
         assertThat(row.getTechnologicalMapName()).isEqualTo(setup.getTechMap().getName());
-        assertThat(row.getProductName()).isEqualTo(setup.getProduct().getName());
-        assertThat(row.getUnit()).isNotBlank();
+        assertThat(row.getOutputs()).singleElement().satisfies(output -> {
+            assertThat(output.resource().getId()).isEqualTo(setup.getProduct().getId());
+            assertThat(output.resource().getName()).isEqualTo(setup.getProduct().getName());
+            assertThat(output.unit()).isNotBlank();
+            assertThat(output.amountPerRun()).isEqualTo(1.0);
+        });
         assertThat(row.getComponents()).hasSize(2);
 
         AssemblyComponentResponse comp1 = fixture.findComponent(row, setup.getInput1().getId()).orElseThrow();

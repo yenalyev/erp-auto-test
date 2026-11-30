@@ -5,6 +5,7 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.FaitaResourceFixture;
 import com.erp.models.response.ResourceResponse;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionStockAssertions;
 import com.erp.utils.helpers.RelocationStockAssertions;
 import io.qameta.allure.Description;
@@ -114,6 +115,9 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
     @Description("ЖБД event with mapped resource and zero stock must create no write-off journal row")
     @Severity(SeverityLevel.CRITICAL)
     public void noStockEventIsAbsentFromWriteOffJournal() {
+        if (!ConfigProvider.getConfig().fightIntegrationEnabled()) {
+            throw new SkipException("Fight sync is disabled for this environment");
+        }
         var scenario = crewFixture.prepareSingleCrewScenario("flight-no-stock-");
         long crewId = scenario.crew().getId();
         refreshRoleSessions(UserRole.ADMIN);
@@ -285,7 +289,7 @@ public class FlightWriteOffNoStockTest extends CrewApiTestBase {
             ps.setString(4, Integer.toString(ammunitionId));
             ps.setString(5, resource.getName());
             ps.setString(6, "erp-auto-test: explicit reject status");
-            ps.setString(7, "erp-flight-status-" + UUID.randomUUID());
+            ps.setString(7, "flight-" + UUID.randomUUID());
             try (ResultSet rs = ps.executeQuery()) {
                 assertThat(rs.next()).isTrue();
                 return rs.getLong(1);

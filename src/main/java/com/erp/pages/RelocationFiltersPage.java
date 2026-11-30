@@ -100,7 +100,8 @@ public class RelocationFiltersPage extends BasePage {
         String parameter = locationParameter(label);
         expected.put(parameter, String.valueOf(id));
         exactLocationParameters.add(parameter);
-        if (name.equals(trigger.innerText().trim())) {
+        String selectedLabel = trigger.innerText().trim();
+        if (name.equals(selectedLabel)) {
             return;
         }
         trigger.click();
@@ -108,7 +109,12 @@ public class RelocationFiltersPage extends BasePage {
         tree.locator("input").waitFor();
         Locator reset = tree.getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Скинути").setExact(true));
-        if (reset.isVisible()) {
+        if (verifyListRequest && !"Усі".equals(selectedLabel)) {
+            reset.waitFor();
+            reset.click();
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasText("Усі");
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(reset).hasCount(0);
+        } else if (reset.isVisible()) {
             reset.click();
         }
         Locator option = locationOption(name);
@@ -119,7 +125,7 @@ public class RelocationFiltersPage extends BasePage {
                     return false;
                 }
                 Map<String, List<String>> query = parameters(result.url());
-                return query.getOrDefault("states", List.of()).containsAll(expectedStates)
+                return matchesStates(query)
                         && matchesExactLocations(query);
             }, option::click);
             assertThat(response.status()).as("Journal query %s", response.url()).isEqualTo(200);
@@ -129,6 +135,7 @@ public class RelocationFiltersPage extends BasePage {
         }
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasText(name);
         page.keyboard().press("Escape");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasAttribute("aria-expanded", "false");
     }
 
     private static String locationParameter(String label) {
@@ -286,9 +293,10 @@ public class RelocationFiltersPage extends BasePage {
     private Response listAction(Runnable action) {
         Map<String, String> active = activeExpectedFilters();
         Response response = page.waitForResponse(result -> {
-            if (!URI.create(result.url()).getPath().endsWith("/api/v1/relocations")) return false;
+            if (!"GET".equals(result.request().method())
+                    || !URI.create(result.url()).getPath().endsWith("/api/v1/relocations")) return false;
             Map<String, List<String>> query = parameters(result.url());
-            return query.getOrDefault("states", List.of()).containsAll(expectedStates)
+            return matchesStates(query)
                     && ("EQUIPMENT".equals(active.get("type")) || active.containsKey("category")
                             || !query.containsKey("category"))
                     && matchesExactLocations(query)
@@ -299,6 +307,10 @@ public class RelocationFiltersPage extends BasePage {
         assertThat(parameters(response.url())).as("Inactive journal filters").doesNotContainKeys(inactiveTypeKeys());
         response.finished();
         return response;
+    }
+
+    private boolean matchesStates(Map<String, List<String>> query) {
+        return Set.copyOf(query.getOrDefault("states", List.of())).equals(Set.copyOf(expectedStates));
     }
 
     private Map<String, String> activeExpectedFilters() {

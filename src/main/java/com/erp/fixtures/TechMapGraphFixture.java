@@ -7,6 +7,7 @@ import com.erp.enums.UserRole;
 import com.erp.models.request.*;
 import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
@@ -127,6 +128,10 @@ public class TechMapGraphFixture {
 
     @Step("Cleanup: архівувати власні карти, ресурси, локації та користувачів; перевірити GET")
     public void cleanup() {
+        if (ConfigProvider.isIsolatedLocalWorker()) {
+            api.restoreDefaultSessionForRole(UserRole.DYNAMIC_GLOBAL_ACTOR);
+            return;
+        }
         List<Throwable> failures = new ArrayList<>();
         ownedMaps.forEach((map, storageId) -> attempt(failures, () -> {
             assertThat(maps.deactivateTechMap(UserRole.ADMIN, map.getId(), storageId).statusCode()).isIn(200, 204);

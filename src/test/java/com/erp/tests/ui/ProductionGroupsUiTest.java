@@ -311,11 +311,17 @@ public class ProductionGroupsUiTest extends BaseUITest {
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Створити"))
                 .waitFor();
         navigate("/storage/update/" + location.getId());
-        Locator flag = page.getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName("Група виробництва"));
-        assertThat(flag).not().isChecked(); flag.check();
+        Locator flag = page.getByTestId("storage-feature-PRODUCTION_GROUP");
+        flag.waitFor();
+        assertThat(flag).not().isChecked();
+        flag.check();
         planning.clickApi("Зберегти", "PUT", "/storages/" + location.getId());
         page.waitForURL("**/storage/" + location.getId());
-        navigate("/storage/update/" + location.getId()); assertThat(flag).isChecked();
+        page.waitForResponse(response -> response.url().endsWith("/api/v1/storages/" + location.getId())
+                        && "GET".equals(response.request().method()) && response.ok(),
+                () -> navigate("/storage/update/" + location.getId()));
+        flag.waitFor();
+        assertThat(flag).isChecked();
         planning.openOrder(orderId); planning.tab("1. Що виробити").click();
         page.getByRole(AriaRole.TABPANEL).getByRole(AriaRole.COMBOBOX).first().click();
         assertThat(page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(fixture.target.getName()).setExact(true))).isVisible();

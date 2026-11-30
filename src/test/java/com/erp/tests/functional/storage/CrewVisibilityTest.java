@@ -68,7 +68,7 @@ public class CrewVisibilityTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_STR_CREW_005)
     @Severity(SeverityLevel.CRITICAL)
     public void testRelocationCreationOptionsHasCrews() {
-        CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("crew-opt-");
+        CrewRegionScenario scenario = prepareHierarchyWithCrewReadAccess("crew-opt-");
 
         RelocationCreationOptionsResponse memberOptions =
                 crewFixture.getCreationOptions(UserRole.PRIMARY_LOCATION_OWNER, scenario.memberStorageId());

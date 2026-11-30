@@ -13,7 +13,6 @@ import com.erp.models.response.StorageAmountResponse;
 import com.erp.models.response.StorageItemBatchResponse;
 import com.erp.models.response.StorageItemResponse;
 import com.erp.models.response.StorageResponse;
-import com.erp.models.response.InventorySessionStatus;
 import com.erp.tests.functional.storage.StorageApiTestBase;
 import com.erp.validators.SchemaRegistry;
 import com.erp.utils.helpers.XlsxContentAssertions;
@@ -215,7 +214,7 @@ public class InventoryHierarchyApiTest extends StorageApiTestBase {
         relocationFixture.seedBatchOnStorage(leaf.getId(), resource.getId(), 7.0, leafBatch);
 
         List<StorageItemBatchResponse> batches = inventoryFixture.getBatchesByResource(
-                parent.getId(), resource.getId(), UserRole.ADMIN);
+                parent.getId(), resource.getId(), UserRole.ADMIN, true);
 
         assertBatchAtStorage(batches, parentBatch, parent.getId(), 3.0);
         assertBatchAtStorage(batches, childBatch, child.getId(), 5.0);
@@ -321,16 +320,16 @@ public class InventoryHierarchyApiTest extends StorageApiTestBase {
     @Story("EXTERNAL inventory status supported=false")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            CPMA-675: EXTERNAL локація → GET inventory/status повертає supported=false.
+            CPMA-675: для EXTERNAL фактичний GET inventory/state повертає CLOSED.
             """)
-    public void externalInventoryStatusNotSupported() {
+    public void externalInventoryStateIsClosed() {
         StorageResponse external = storageFixture.createExternalChildStorage(
                 storageFixture.resolveParentUnit().getId(), "hier-ext-");
 
-        InventorySessionStatus status = inventoryFixture.getStatus(external.getId(), UserRole.ADMIN);
-        assertThat(status.isSupported())
-                .as("EXTERNAL storage must report supported=false")
-                .isFalse();
+        assertThat(external.getRelation()).isEqualTo(com.erp.enums.StorageRelation.EXTERNAL);
+        var state = inventoryFixture.getInventoryState(external.getId(), UserRole.ADMIN);
+        assertThat(state.getStorageId()).isEqualTo(external.getId());
+        assertThat(state.getState()).isEqualTo("CLOSED");
     }
 
     private record HierarchySeed(long parentResourceId, long childResourceId) {}

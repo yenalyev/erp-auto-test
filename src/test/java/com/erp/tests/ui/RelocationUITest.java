@@ -19,11 +19,14 @@ import com.erp.utils.helpers.RelocationBatchAssertions;
 import com.erp.utils.helpers.RelocationStockAssertions;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -45,18 +48,20 @@ public class RelocationUITest extends BaseUITest {
         fixture.prepareContext();
         storageId = ConfigProvider.getPrimaryTestLocationId();
         resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
+    }
+
+    @BeforeMethod(alwaysRun = true)
+    @Override
+    public void testSetup() {
+        if (browserContext != null) browserContext.close();
+        browserContext = getPlaywrightSessionProvider().getBrowser().newContext(contextOptions(getClass()));
         injectRoleSession(UserRole.PRIMARY_LOCATION_OWNER, storageId);
+        super.testSetup();
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(role.getUsername(), role.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');");
+        injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
+        injectWorkspaceView(role, selectedStorageId);
     }
 
     @Test
@@ -121,8 +126,8 @@ public class RelocationUITest extends BaseUITest {
                 .build();
         Response numberedResponse = apiExecutor.executeRelocationReceive(numberedReceive, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(numberedResponse.statusCode()).isBetween(200, 299);
-        assertThat(numberedResponse.as(RelocationResponse.class).getInvoiceNumber())
-                .isEqualTo(invoiceNumber);
+        RelocationResponse numbered = numberedResponse.as(RelocationResponse.class);
+        assertThat(numbered.getInvoiceNumber()).isEqualTo(invoiceNumber);
 
         RelocationInputRequest unnumberedReceive = RelocationDataFactory.buildReceiveRequest(
                         supplierId, storageId, resourceId, 1.0,
@@ -135,13 +140,12 @@ public class RelocationUITest extends BaseUITest {
                 .as("Зовнішнє отримання без номера накладної дозволене")
                 .isBetween(200, 299);
 
-        RelocationPage journal = new RelocationPage(page).open().openReceivedHistoryTab();
-        assertThat(journal.isInvoiceNumberVisibleInRow(invoiceNumber, invoiceNumber))
-                .as("Номер накладної постачальника видно в історії отримань")
-                .isTrue();
-        assertThat(journal.isInvoiceLinkVisible(invoiceNumber))
-                .as("Номер без прикріпленого файлу відображається звичайним текстом")
-                .isFalse();
+        new RelocationPage(page).open().openReceivedHistoryTab();
+        var row = page.getByTestId("relocation-row-" + numbered.getId());
+        var invoice = row.getByText(invoiceNumber, new Locator.GetByTextOptions().setExact(true));
+        PlaywrightAssertions.assertThat(invoice).isVisible();
+        PlaywrightAssertions.assertThat(row.getByRole(AriaRole.LINK,
+                new Locator.GetByRoleOptions().setName(invoiceNumber).setExact(true))).hasCount(0);
     }
 
     @Test

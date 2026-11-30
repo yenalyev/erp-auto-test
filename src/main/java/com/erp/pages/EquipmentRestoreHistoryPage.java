@@ -30,12 +30,13 @@ public class EquipmentRestoreHistoryPage extends BasePage {
 
     public Locator unitTable() {
         return page.getByRole(AriaRole.DIALOG).locator("table").filter(new Locator.FilterOptions()
-                .setHas(page.getByRole(AriaRole.COLUMNHEADER,
-                        new Page.GetByRoleOptions().setName("Повідомлення").setExact(true))));
+                .setHas(page.locator("thead th").filter(new Locator.FilterOptions().setHasText(
+                        java.util.regex.Pattern.compile("^Повідомлення$")))));
     }
 
-    public Locator row(Locator table, String message) {
-        return table.locator("tbody tr").filter(new Locator.FilterOptions().setHas(
-                page.getByTestId("equipment-history-message").filter(new Locator.FilterOptions().setHasText(message))));
+    public Locator row(Locator table, String inventoryNumber, String comment) {
+        return table.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(inventoryNumber))
+                .filter(new Locator.FilterOptions().setHas(
+                        page.getByText(comment, new Page.GetByTextOptions().setExact(true))));
     }
 }

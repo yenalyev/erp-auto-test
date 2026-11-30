@@ -14,14 +14,13 @@ import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.*;
 import org.testng.annotations.*;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Експорт даних")
 @Feature("Переміщення — порядок колонок, групи та kind")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RelocationExportColumnsUiTest extends BaseUITest {
     private RelocationExportColumnsFixture data;
 
@@ -40,7 +39,7 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
         var exportPage = new ExportAnalyticsPage(page).open().selectRelocationsExport();
         new DateRangePickerComponent(page, ConfigProvider.getUiTimeoutSeconds() * 1000)
                 .selectPreset(DateRangePickerComponent.PRESET_1_DAY);
-        var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+        var today = data.today;
         var bytes = exportPage.downloadRelocationsWorkbook(today, today);
         RelocationExportColumnsAssertions.assertKinds(bytes, data);
         RelocationExportColumnsAssertions.assertJournalMatches(bytes, data, data.journalOracle());
@@ -76,7 +75,7 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
         var exportPage = new ExportAnalyticsPage(page).open().selectRelocationsExport();
         new DateRangePickerComponent(page, ConfigProvider.getUiTimeoutSeconds() * 1000)
                 .selectPreset(DateRangePickerComponent.PRESET_1_DAY);
-        var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+        var today = data.today;
         RelocationExportColumnsAssertions.assertJournalMatches(exportPage.downloadRelocationsWorkbook(today, today),
                 data, data.journalOracle());
     }
@@ -107,7 +106,7 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
         var softly = new org.assertj.core.api.SoftAssertions();
         softly.assertThat(exportPage.relocationBatchesCheckbox().count()).as("Точний підпис Включити партії та техкарти").isEqualTo(1);
         softly.assertThat(checkbox.isChecked()).as("Default checkbox state").isFalse();
-        var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+        var today = data.today;
         java.util.Map<String, java.math.BigDecimal> aggregate = null;
         for (boolean batches : java.util.List.of(false, true, false)) {
             checkbox.setChecked(batches);

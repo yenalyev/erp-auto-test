@@ -5,8 +5,12 @@ import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TechnologicalMapHierarchyFixture;
 import com.erp.fixtures.TestArtifactCleanup;
+import com.erp.models.response.StorageResponse;
+import com.erp.pages.AppSidebarPage;
 import com.erp.pages.TechnologicalMapsListPage;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -19,8 +23,11 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.net.URI;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -71,8 +78,7 @@ public class TechnologicalMapHierarchyUITest extends BaseUITest {
     @Description("""
             Isolated REGIONS owner bound to STORAGE parent P (not UNIT).
             Open /technological-maps with selectedStorageId = STORAGE P, then PRODUCTION P
-            (same storageIds context as TC-MFG-035 API; PRODUCTION P is a sibling, not in the
-            workspace tree of STORAGE home).
+            (both are explicit workspace targets; PRODUCTION P is a granted sibling of STORAGE P).
             Each table contains TM-P, TM-A, TM-B (no location access) and TM-C; not TM-X or the other branch.
             Switch to STORAGE A → only TM-A.
             """)
@@ -83,18 +89,17 @@ public class TechnologicalMapHierarchyUITest extends BaseUITest {
         injectIsolatedOwnerSession(storage.getParent().getId());
         page = browserContext.newPage();
 
-        TechnologicalMapsListPage listPage = new TechnologicalMapsListPage(page)
-                .openForStorage(storage.getParent().getId());
+        page.navigate(ConfigProvider.getBaseUrl() + TechnologicalMapsListPage.PATH);
+        TechnologicalMapsListPage listPage = new TechnologicalMapsListPage(page).waitForLoaded();
+        waitForMap(storage.getMapParent().getName());
         assertParentTable("STORAGE", listPage.getDisplayedTechMapNames(), storage, production);
         listPage.attachScreenshot("TC-MFG-035 — STORAGE parent P subtree");
 
-        // Sibling PRODUCTION P is not in this owner's workspace tree (home is STORAGE P).
-        // Select the same storageIds context the API test uses — not the sidebar picker.
-        listPage.openForStorage(production.getParent().getId());
+        selectWorkspace(listPage, production.getParent(), production.getMapParent().getName());
         assertParentTable("PRODUCTION", listPage.getDisplayedTechMapNames(), production, storage);
         listPage.attachScreenshot("TC-MFG-035 — PRODUCTION parent P subtree");
 
-        listPage.openForStorage(storage.getStorageA().getId());
+        selectWorkspace(listPage, storage.getStorageA(), storage.getMapA().getName());
         List<String> leafNames = listPage.getDisplayedTechMapNames();
         assertThat(leafNames)
                 .as("Leaf A table must contain TM-A and not expand the tree")
@@ -104,6 +109,23 @@ public class TechnologicalMapHierarchyUITest extends BaseUITest {
                 .noneMatch(name -> name.contains(storage.getMapC().getName()))
                 .noneMatch(name -> name.contains(seed.getMapX().getName()));
         listPage.attachScreenshot("TC-MFG-035 — leaf A only");
+    }
+
+    private void selectWorkspace(TechnologicalMapsListPage listPage, StorageResponse location, String expectedMap) {
+        var response = page.waitForResponse(reply -> {
+            URI uri = URI.create(reply.url());
+            return "GET".equals(reply.request().method())
+                    && uri.getPath().endsWith("/api/v1/technological-maps")
+                    && Arrays.asList(Objects.toString(uri.getQuery(), "").split("&"))
+                            .contains("storageIds=" + location.getId());
+        }, () -> new AppSidebarPage(page).selectWorkspaceByName(location.getName()));
+        assertThat(response.status()).as("Tech-map list for workspace %s", location.getId()).isEqualTo(200);
+        listPage.waitForLoaded();
+        waitForMap(expectedMap);
+    }
+
+    private void waitForMap(String name) {
+        PlaywrightAssertions.assertThat(page.getByText(name, new Page.GetByTextOptions().setExact(true))).isVisible();
     }
 
     private void assertParentTable(

@@ -4,6 +4,7 @@ import com.erp.annotations.TestCaseId;
 import com.erp.models.response.OrderCommentResponse;
 import com.erp.models.response.OrderResponse;
 import com.erp.pages.AppSidebarPage;
+import com.erp.pages.OrderFiltersPage;
 import com.erp.pages.OrderListPage;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -122,11 +123,10 @@ public class OrderListUiTest extends OrderUiTestBase {
         loginAsAdmin();
         OrderResponse order = prepareManagedInProgressUi();
         orderFixture.book(MANAGER, order.getId(), requesterStorageId, resourceId, 5.0);
-        OrderListPage ordersPage = new OrderListPage(page).open();
-        if (!ordersPage.isPreparedProgressVisible()) {
-            throw new AssertionError("«Підготовлено» badge not visible on current journal page");
-        }
-        assertThat(ordersPage.isPreparedProgressVisible()).isTrue();
+        OrderFiltersPage journal = new OrderFiltersPage(page).open();
+        journal.selectBattalion(requesterStorageName);
+        com.microsoft.playwright.assertions.PlaywrightAssertions
+                .assertThat(page.getByTestId("order-row-" + order.getId())).containsText("Підготовлено 0/1");
     }
 
     @Test(priority = 8)
@@ -165,11 +165,11 @@ public class OrderListUiTest extends OrderUiTestBase {
         assertThat(ordersPage.orderRowHasNoUnreadHint(order.getId())).isTrue();
 
         loginAsAdmin();
-        ordersPage = new OrderListPage(page)
-                .open()
-                .waitForUnreadCommentsHints(order.getId(), 1)
+        OrderFiltersPage adminJournal = new OrderFiltersPage(page).open();
+        adminJournal.selectBattalion(requesterStorageName);
+        adminJournal.waitForUnreadCommentsHints(order.getId(), 1)
                 .waitForOrdersTabUnreadCommentsHint();
-        assertThat(ordersPage.hasOrdersTabUnreadCommentsHint())
+        assertThat(adminJournal.hasOrdersTabUnreadCommentsHint())
                 .as("Admin бачить grouped tab «Замовлення» з unread hint")
                 .isTrue();
     }

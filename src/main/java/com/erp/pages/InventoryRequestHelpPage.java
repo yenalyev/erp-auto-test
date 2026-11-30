@@ -31,6 +31,12 @@ public class InventoryRequestHelpPage extends BasePage {
     public Locator dialog() { return page.getByTestId("inventory-request-dialog"); }
     public Locator comment() { return page.getByTestId("inventory-request-comment"); }
     public Locator submit() { return page.getByTestId("inventory-request-submit"); }
+    public Locator reason() { return page.getByTestId("inventory-request-reason"); }
+    public Locator reasonOption(String code) { return page.getByTestId("inventory-request-reason-" + code); }
+    public void chooseReason(String code) {
+        reason().click();
+        reasonOption(code).click();
+    }
     public void cancel() { page.getByTestId("inventory-request-cancel").click(); }
 
     @Step("UI: зберегти видимий текст і скріншот довідки")

@@ -67,13 +67,7 @@ public class RelocationSupplierDefectEditUiTest extends BaseUITest {
         RelocationPage journal = new RelocationPage(page).open();
         new AppSidebarPage(page).selectWorkspaceByName(storageName);
         journal.openReceivedHistoryTab();
-        String invoice = receipt.getInvoiceNumber();
-        Locator row = page.locator("tbody tr")
-                .filter(new Locator.FilterOptions().setHasText(invoice));
-        row.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE));
-        assertThat(journal.isEditButtonVisibleInRow(invoice)).isTrue();
-        journal.clickEditInRow(invoice);
+        journal.clickEditInRow(receipt.getId(), receipt.getInvoiceNumber());
 
         assertThat(page.getByRole(AriaRole.HEADING,
                 new com.microsoft.playwright.Page.GetByRoleOptions()
@@ -145,10 +139,7 @@ public class RelocationSupplierDefectEditUiTest extends BaseUITest {
         RelocationPage journal = new RelocationPage(page).open();
         new AppSidebarPage(page).selectWorkspaceByName(storageName);
         journal.openReceivedHistoryTab();
-        String invoice = receipt.getInvoiceNumber();
-        page.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(invoice))
-                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
-        journal.clickEditInRow(invoice);
+        journal.clickEditInRow(receipt.getId(), receipt.getInvoiceNumber());
         Locator quantity = page.getByPlaceholder("Кількість");
         assertThat(quantity.inputValue()).isEqualTo("10");
         quantity.fill("4");

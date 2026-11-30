@@ -405,7 +405,6 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {
         injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + selectedStorageId + "');");
+        injectWorkspaceView(role, selectedStorageId);
     }
 }

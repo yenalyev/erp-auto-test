@@ -641,12 +641,11 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
 
     private OrderListPage takeToWorkAndChooseGathering(long orderId) {
         switchActor(ORDER_ADMIN, orderAdmin, requesterStorageId);
-        OrderListPage pageObject = new OrderListPage(page)
+        return new OrderListPage(page)
                 .openDeepLink(orderId)
                 .clickTakeToWork()
-                .selectGatheringStorage(isolatedGatheringStorage.getName());
-        assertThat(pageObject.isOrderStateVisible("В роботі")).isTrue();
-        return pageObject;
+                .selectGatheringStorage(isolatedGatheringStorage.getName())
+                .waitForOrderState("В роботі");
     }
 
     private OrderListPage reloadOrder(long orderId) {

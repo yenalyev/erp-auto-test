@@ -11,12 +11,14 @@ import com.erp.models.request.ResourceBatchSelectionRequest;
 import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.response.*;
 import com.erp.test_context.*;
+import com.erp.utils.helpers.BusinessCalendar;
 import com.erp.utils.helpers.ProductionStockAssertions;
 import com.erp.utils.helpers.RemainderExportParents;
 import io.qameta.allure.Allure;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
+import java.time.LocalDate;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -25,6 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class RelocationExportColumnsFixture {
     public record Transfer(RelocationResponse relocation, StorageResponse sender, StorageResponse recipient,
                            String senderGroup, String recipientGroup, String kind) { }
+    public final LocalDate today = BusinessCalendar.today();
     private final StorageFixture storages;
     private final ResourceFixture resources;
     private final RelocationFixture relocations;
@@ -150,7 +153,7 @@ public class RelocationExportColumnsFixture {
         var items = List.of(cargo(sender.getId(), first, List.of(1.25, 2.5)),
                 cargo(sender.getId(), second, List.of(4.75)));
         var sent = relocations.createSendMultiItem(UserRole.ADMIN, sender.getId(), recipient.getId(), items,
-                "rel-columns-" + UUID.randomUUID());
+                "rel-columns-" + UUID.randomUUID(), today);
         created.add(sent);
         if (sent.getState() == RelocationState.CREATED) {
             sent = relocations.resolve(UserRole.ADMIN, sent.getId(),

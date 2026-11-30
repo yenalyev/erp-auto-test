@@ -17,6 +17,7 @@ import com.erp.pages.OperationHistoryTabsPage;
 import com.erp.pages.components.DateRangePickerComponent;
 import com.erp.test_context.ContextKey;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.BusinessCalendar;
 import io.qameta.allure.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -39,6 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Operation History")
 @Feature("Ресурси та Обладнання — окремі таби")
 @Severity(SeverityLevel.CRITICAL)
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class OperationHistoryTabsUiTest extends BaseUITest {
     private StorageFixture storages;
     private ResourceFixture resources;
@@ -250,12 +252,13 @@ public class OperationHistoryTabsUiTest extends BaseUITest {
         resources.fetchSharedUnit(1);
         resources.fetchSharedResourceCategory();
         long supplierId = RelocationStockSeeder.resolveSupplierStorageId();
+        var today = BusinessCalendar.today();
         for (String prefix : List.of("hist-tabs-alpha-", "hist-tabs-beta-")) {
             ResourceResponse resource = resources.createUniqueResource(prefix);
             createdResources.add(resource);
             var response = apiExecutor.executeRelocationReceive(RelocationDataFactory.buildReceiveRequest(
                     supplierId, storage.getId(), resource.getId(), 3.0,
-                    RelocationDataFactory.uniqueBatchNumber()), UserRole.ADMIN);
+                    RelocationDataFactory.uniqueBatchNumber()).toBuilder().date(today).build(), UserRole.ADMIN);
             assertThat(response.statusCode()).isBetween(200, 299);
             receivedRelocations.add(response.as(RelocationResponse.class).getId());
         }

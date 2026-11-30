@@ -38,7 +38,9 @@ public class ProductionHashtagApiTest extends ProductionHashtagApiTestBase {
 
         ProductionTagAssertions.assertFilteredByTag(productionFixture, storageId, tagHeat, production.getId());
         ProductionTagAssertions.assertFilteredByTag(productionFixture, storageId, tagControl, production.getId());
-        ProductionTagAssertions.assertTagStatisticsContains(productionFixture, storageId, tagHeat, 1);
+        var statsQuery = com.erp.models.query.ProductionJournalQuery.uiDefaults(storageId).toBuilder()
+                .startDate(production.getDate()).endDate(production.getDate()).build();
+        ProductionTagAssertions.assertTagStatisticsContains(productionFixture, statsQuery, tagHeat, 1);
 
         log.info("TC-PRD-TAG-001 PASSED — productionId={}, notes={}", production.getId(), production.getNotes());
     }

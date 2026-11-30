@@ -12,6 +12,7 @@ import com.erp.models.response.ResourceResponse;
 import com.erp.pages.RelocationPage;
 import com.erp.test_context.ContextKey;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.BusinessCalendar;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -23,9 +24,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -38,7 +37,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Story("WMS journal filters and pagination")
 public class RelocationWmsJournalUiTest extends BaseUITest {
 
-    private static final String RECEIVED_TABLE_ID = "received-relocations";
     private static final String RESOURCE_PREFIX = "ui-wms-flt-";
 
     private RelocationFixture relocationFixture;
@@ -72,7 +70,8 @@ public class RelocationWmsJournalUiTest extends BaseUITest {
         Long categoryId = testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID);
         equipment = equipmentFixture.createEquipmentOnStorage(UserRole.ADMIN, storageId, categoryId);
 
-        injectOwner1Session(RelocationJournalQuery.DEFAULT_UI_PAGE_SIZE);
+        injectSessionCookies(cachedSessionCookies(UserRole.PRIMARY_LOCATION_OWNER), sessionCookieDomain());
+        injectWorkspaceView(UserRole.PRIMARY_LOCATION_OWNER, storageId);
     }
 
     @AfterClass(alwaysRun = true)
@@ -107,13 +106,17 @@ public class RelocationWmsJournalUiTest extends BaseUITest {
         journal.attachScreenshot("TC-WMS-005 — journal filters initial");
 
         assertThat(journal.isProductFilterVisible()).as("Фільтр «Продукт» видимий").isTrue();
-        assertThat(journal.isEquipmentFilterVisible()).as("Фільтр «Обладнання» видимий").isTrue();
-
         journal.filterByProduct(shortName(activeResource.getName()));
         assertThat(journal.isJournalLoadErrorVisible()).as("Після фільтра активного продукту").isFalse();
         journal.attachScreenshot("TC-WMS-005 — active product filter");
 
         journal = new RelocationPage(page).open().waitForJournalDataSettled();
+        journal.filterByExactProduct(archivedResource.getName());
+        assertThat(journal.isJournalLoadErrorVisible()).as("Після фільтра архівного продукту").isFalse();
+        journal.attachScreenshot("TC-WMS-005 — archived product filter");
+
+        journal.selectEquipmentType();
+        assertThat(journal.isEquipmentFilterVisible()).as("Фільтр «Обладнання» видимий у відповідному режимі").isTrue();
         journal.filterByEquipment(shortName(equipment.getName()));
         assertThat(journal.isJournalLoadErrorVisible()).as("Після фільтра обладнання").isFalse();
         journal.attachScreenshot("TC-WMS-005 — equipment filter");
@@ -123,64 +126,47 @@ public class RelocationWmsJournalUiTest extends BaseUITest {
     @TestCaseId("TC-WMS-006")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            REQ-WMS-006 AC-03 / CPMA-463: на табі «Отримано» перші N елементів при pageSize=10
-            збігаються з першими N при pageSize=20 (порядок стабільний).
+            REQ-WMS-006 AC-03 / CPMA-463: на табі «Отримано» перші 25 елементів при pageSize=25
+            збігаються з першими 25 при pageSize=100 (порядок стабільний).
             """)
     public void receivedTabPaginationKeepsStableFirstRows() {
-        ensureReceivedRowsAtLeast(12);
-
-        page.evaluate("localStorage.setItem('"
-                + RelocationPage.pageSizeStorageKey(RECEIVED_TABLE_ID) + "', '10')");
+        ensureReceivedRowsAtLeast(27);
         RelocationPage journal = new RelocationPage(page).open().openReceivedTab();
+        if (journal.getSelectedPageSize() != 25) journal.selectPageSize(25);
+        page.waitForCondition(() -> journal.getDisplayedRelocationIds().size() == 25);
         assertThat(journal.isJournalLoadErrorVisible()).isFalse();
-        List<String> firstPage = journal.getDisplayedRowIdentityTexts();
-        assertThat(firstPage)
-                .as("При pageSize=10 має бути хоча б один рядок на «Отримано»")
-                .isNotEmpty();
-        int compareCount = Math.min(10, firstPage.size());
-        List<String> expectedPrefix = new ArrayList<>(firstPage.subList(0, compareCount));
-        journal.attachScreenshot("TC-WMS-006 — pageSize 10");
+        List<Long> firstPage = journal.getDisplayedRelocationIds();
+        assertThat(firstPage).hasSize(25);
+        journal.attachScreenshot("TC-WMS-006 — pageSize 25");
 
-        page.evaluate("localStorage.setItem('"
-                + RelocationPage.pageSizeStorageKey(RECEIVED_TABLE_ID) + "', '20')");
-        journal = new RelocationPage(page).open().openReceivedTab();
-        List<String> largerPage = journal.getDisplayedRowIdentityTexts();
-        journal.attachScreenshot("TC-WMS-006 — pageSize 20");
+        journal.selectPageSize(100);
+        page.waitForCondition(() -> journal.getDisplayedRelocationIds().size() > firstPage.size());
+        List<Long> largerPage = journal.getDisplayedRelocationIds();
+        journal.attachScreenshot("TC-WMS-006 — pageSize 100");
 
         assertThat(largerPage.size())
-                .as("pageSize=20 показує не менше рядків, ніж pageSize=10")
-                .isGreaterThanOrEqualTo(compareCount);
-        assertThat(largerPage.subList(0, compareCount))
-                .as("Перші %d рядків при pageSize=20 = pageSize=10", compareCount)
-                .isEqualTo(expectedPrefix);
+                .as("pageSize=100 показує більше рядків, ніж pageSize=25")
+                .isGreaterThan(firstPage.size());
+        assertThat(largerPage.subList(0, firstPage.size()))
+                .as("Перші 25 ID при pageSize=100 збігаються з pageSize=25")
+                .containsExactlyElementsOf(firstPage);
     }
 
     private void ensureReceivedRowsAtLeast(int minRows) {
-        RelocationPage probe = new RelocationPage(page).open().openReceivedTab();
-        int current = probe.getDisplayedRowCount();
+        var today = BusinessCalendar.today();
+        var query = RelocationJournalQuery.receivedHistoryUi(storageId).toBuilder()
+                .startDate(today.minusMonths(1)).endDate(today).build();
+        long current = relocationFixture.getJournalTotalElements(query,
+                UserRole.PRIMARY_LOCATION_OWNER);
         if (current >= minRows) {
             return;
         }
-        int toCreate = minRows - current + 2;
+        long toCreate = minRows - current + 2;
         Long resourceId = activeResource.getId();
         for (int i = 0; i < toCreate; i++) {
             String batch = RelocationDataFactory.uniqueBatchNumber();
             relocationFixture.createExternalReceive(UserRole.PRIMARY_LOCATION_OWNER, storageId, resourceId, 1.0, batch);
         }
-    }
-
-    private void injectOwner1Session(int pageSize) {
-        Map<String, String> cookies = getPlaywrightSessionProvider()
-                .getSession(UserRole.PRIMARY_LOCATION_OWNER.getUsername(), UserRole.PRIMARY_LOCATION_OWNER.getPassword());
-        String domain = ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
-        injectSessionCookies(cookies, domain);
-        browserContext.addInitScript(
-                "localStorage.setItem('selectedStorageId', '" + storageId + "');"
-                        + "localStorage.setItem('"
-                        + RelocationPage.pageSizeStorageKey(RECEIVED_TABLE_ID) + "', '"
-                        + pageSize + "');");
     }
 
     private static String shortName(String name) {

@@ -19,6 +19,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,9 +30,15 @@ public class DisassembleFixture extends BaseFixture {
     private static final double INPUT_STOCK = 100.0;
 
     private final TechnologicalMapFixture techMapFixture;
+    private final ZoneId zone;
 
     public DisassembleFixture(TestContext testContext, ApiExecutor apiExecutor) {
+        this(testContext, apiExecutor, ZoneId.systemDefault());
+    }
+
+    public DisassembleFixture(TestContext testContext, ApiExecutor apiExecutor, ZoneId zone) {
         super(testContext, apiExecutor);
+        this.zone = zone;
         this.techMapFixture = new TechnologicalMapFixture(testContext, apiExecutor);
     }
 
@@ -113,7 +120,7 @@ public class DisassembleFixture extends BaseFixture {
                 techMap,
                 disassembleAmount,
                 actualTotalProduced,
-                LocalDate.now(),
+                LocalDate.now(zone),
                 batchNumber);
         Response response = apiExecutor.execute(
                 ApiEndpointDefinition.DISASSEMBLE_POST_CREATE,
@@ -148,7 +155,7 @@ public class DisassembleFixture extends BaseFixture {
                 techMap,
                 disassembleAmount,
                 actualTotalProduced,
-                LocalDate.now(),
+                LocalDate.now(zone),
                 batchNumber);
         return apiExecutor.execute(
                 ApiEndpointDefinition.DISASSEMBLE_PUT_UPDATE,
@@ -196,7 +203,7 @@ public class DisassembleFixture extends BaseFixture {
 
     @Step("API: GET /disassemble page за поточний місяць для складу {storageId}")
     public Response getDisassemblePageForCurrentMonth(long storageId, UserRole role) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(zone);
         Map<String, Object> params = new HashMap<>();
         params.put("storageIds", storageId);
         params.put("startDate", today.withDayOfMonth(1).toString());
@@ -211,7 +218,7 @@ public class DisassembleFixture extends BaseFixture {
 
     @Step("API: Історія операцій за сьогодні для складу {storageId}")
     public Response getOperationHistoryToday(long storageId, UserRole role) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(zone);
         Map<String, Object> params = new HashMap<>();
         params.put("storageIds", storageId);
         params.put("from", today.toString());
@@ -238,7 +245,7 @@ public class DisassembleFixture extends BaseFixture {
     }
 
     private double sumTodayFieldForInput(Response page, long inputResourceId, String field) {
-        String today = LocalDate.now().toString();
+        String today = LocalDate.now(zone).toString();
         List<Map<String, Object>> content = page.jsonPath().getList("content");
         if (content == null || content.isEmpty()) {
             return 0.0;
@@ -258,7 +265,7 @@ public class DisassembleFixture extends BaseFixture {
     }
 
     private double sumTodayOutputTotalAmount(Response page, long outputResourceId) {
-        String today = LocalDate.now().toString();
+        String today = LocalDate.now(zone).toString();
         List<Map<String, Object>> content = page.jsonPath().getList("content");
         if (content == null || content.isEmpty()) {
             return 0.0;

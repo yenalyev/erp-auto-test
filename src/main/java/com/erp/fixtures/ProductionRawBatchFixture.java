@@ -52,8 +52,12 @@ public class ProductionRawBatchFixture {
     }
 
     public void prepare() {
+        prepare(false);
+    }
+
+    void prepare(boolean firstInputAdjustable) {
         storageId = storages.createProductionStorage(ConfigProvider.getPrimaryTestLocationId(), "raw-batch-rule-").getId();
-        production.prepareContext(storageId);
+        production.prepareContext(storageId, firstInputAdjustable);
         techMap = context.get(ContextKey.PRODUCTION_TECH_MAP);
         rawId = techMap.getInput().get(0).getResource().getId();
         fifoId = techMap.getInput().get(1).getResource().getId();

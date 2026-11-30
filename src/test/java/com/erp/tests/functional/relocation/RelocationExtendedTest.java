@@ -556,17 +556,19 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
     @TestCaseId("TC-REL-B02")
     @Story("isProduced on send → FINISHED")
     public void testBatchIsProducedOnFinishedResolve() {
+        long producedResourceId = new com.erp.fixtures.ResourceFixture(testContext, apiExecutor)
+                .createUniqueResource("rel-b02-produced-").getId();
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
-        fixture.createExternalReceive(UserRole.ADMIN, primaryTestLocation, resourceId, 12.0, batchNumber, true);
+        fixture.createExternalReceive(UserRole.ADMIN, primaryTestLocation, producedResourceId, 12.0, batchNumber, true);
         double sendAmount = 6.0;
 
         RelocationResponse sent = fixture.createSendWithBatch(
-                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, resourceId,
+                UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, secondaryTestLocation, producedResourceId,
                 sendAmount, batchNumber, true);
         fixture.resolve(UserRole.SECONDARY_LOCATION_OWNER, sent.getId(), secondaryTestLocation, RelocationState.FINISHED);
 
         RelocationBatchAssertions.BatchSnapshot batchOnRecipient = RelocationBatchAssertions.captureBatch(
-                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, resourceId, batchNumber, true, "B02 produced");
+                apiExecutor, secondaryTestLocation, UserRole.SECONDARY_LOCATION_OWNER, producedResourceId, batchNumber, true, "B02 produced");
         assertThat(batchOnRecipient.amount()).isCloseTo(sendAmount, org.assertj.core.data.Offset.offset(0.01));
     }
 

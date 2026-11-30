@@ -785,10 +785,20 @@ public class InventoryFixture extends BaseFixture {
     public List<StorageItemBatchResponse> getBatchesByResource(long storageId,
                                                                long resourceId,
                                                                UserRole role) {
+        return getBatchesByResource(storageId, resourceId, role, false);
+    }
+
+    public List<StorageItemBatchResponse> getBatchesByResource(long storageId,
+                                                               long resourceId,
+                                                               UserRole role,
+                                                               boolean includeChildren) {
+        Map<String, Object> params = includeChildren
+                ? Map.of("storageId", storageId, "resourceId", resourceId, "includeChildren", true)
+                : Map.of("storageId", storageId, "resourceId", resourceId);
         Response response = apiExecutor.executeWithQueryParams(
                 ApiEndpointDefinition.STORAGE_ITEM_BATCHES_GET_BY_RESOURCE,
                 role,
-                Map.of("storageId", storageId, "resourceId", resourceId));
+                params);
         validateSuccess(response, "GET storage-item batches by resource");
         SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.STORAGE_ITEM_BATCHES_GET_BY_RESOURCE);
         return DatabaseIntegrityValidator.extractList(response, StorageItemBatchResponse.class);

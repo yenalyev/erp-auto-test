@@ -4,9 +4,11 @@ import com.erp.annotations.TestCaseId;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.LocationProfile;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.AccessFixture;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
 import com.erp.fixtures.LocationProfileFixture;
 import com.erp.fixtures.UserFixture;
+import com.erp.models.access.GrantScopeKind;
 import com.erp.models.response.CrewResourceCategoryStockResponse;
 import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.SimpleEntityResponse;
@@ -112,8 +114,9 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
     @BeforeMethod(alwaysRun = true)
     @Step("Підготовка: CREWS region з member=unit.storage.id + stock на екіпажі")
     public void seedBattalionCrewStock() {
-        scenario = crewFixture.prepareSingleCrewScenarioForMembers(
-                SCENARIO_PREFIX, battalionMemberStorageId);
+        scenario = crewFixture.prepareSingleCrewScenarioUnder(
+                SCENARIO_PREFIX, battalionMemberStorageId,
+                ConfigProvider.getPrimaryTestLocationId(), battalionMemberStorageId);
         unitId = scenario.unit().getId();
         crewId = scenario.crew().getId();
 
@@ -140,7 +143,7 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
 
         assertThat(locations)
                 .extracting(SimpleEntityResponse::getId)
-                .contains(unitId);
+                .contains(battalionMemberStorageId);
     }
 
     @Test(priority = 20)
@@ -213,19 +216,30 @@ public class CrewBattalionStocksRbacTest extends CrewApiTestBase {
     @Severity(SeverityLevel.CRITICAL)
     public void crewWriteCanOpenInventorySessionReadCannot() {
         inventoryFixture.ensureClosed(crewId);
+        var access = new AccessFixture(testContext, apiExecutor);
+        var grants = access.ensureGrants(crewInventoryOperator.userId(), List.of(),
+                List.of("inventory.read", "inventory.status"), GrantScopeKind.LOCATION, crewId);
         refreshRoleSessions(UserRole.CREW_READ, UserRole.CREW_WRITE);
 
-        Response readOpen = inventoryFixture.putStatus(crewId, UserRole.CREW_READ, true);
-        assertThat(readOpen.statusCode())
-                .as("Crew-Read не може відкрити inventory session")
-                .isEqualTo(403);
+        try {
+            Response readOpen = inventoryFixture.putStatus(crewId, UserRole.CREW_READ, true);
+            assertThat(readOpen.statusCode())
+                    .as("Crew-Read не може відкрити inventory session")
+                    .isEqualTo(403);
 
-        Response writeOpen = inventoryFixture.putStatus(crewId, UserRole.CREW_WRITE, true);
-        assertThat(writeOpen.statusCode())
-                .as("Crew-Write може відкрити inventory session на CREW у CREWS region")
-                .isBetween(200, 299);
-
-        inventoryFixture.ensureClosed(crewId);
+            Response writeOpen = inventoryFixture.putStatus(crewId, UserRole.CREW_WRITE, true);
+            assertThat(writeOpen.statusCode())
+                    .as("Crew-Write із правом inventory.status може відкрити сесію свого екіпажу")
+                    .isBetween(200, 299);
+            assertThat(inventoryFixture.getInventoryState(crewId, UserRole.ADMIN).getState())
+                    .isEqualTo("OPEN");
+        } finally {
+            try {
+                inventoryFixture.ensureClosed(crewId);
+            } finally {
+                grants.forEach(grant -> access.revoke(grant.getId(), "Crew inventory scenario finished"));
+            }
+        }
     }
 
     private static Set<Long> crewIds(List<CrewResourceCategoryStockResponse> rows) {

@@ -241,13 +241,20 @@ public class AlertStockHighlightUiTest extends BaseUITest {
                 .isFalse();
 
         Response saveResponse = inventory.saveChangesRaw();
-        String requestBody = saveResponse.request().postData();
-        assertThat(requestBody)
-                .as("PUT snapshot не містить вилучений resourceId")
-                .doesNotContain("\"resourceId\":" + resourceId);
         assertThat(saveResponse.status())
                 .as("UI-видалення нульового ресурсу зі сповіщенням не повинно повертати HTTP 500")
                 .isBetween(200, 299);
+        var snapshot = new io.restassured.path.json.JsonPath(saveResponse.request().postData());
+        var removed = snapshot.getList("resources", com.erp.models.request.ResourceUsageRequest.class).stream()
+                .filter(item -> java.util.Objects.equals(item.getResourceId(), resourceId))
+                .toList();
+        assertThat(removed).singleElement().satisfies(item -> {
+            assertThat(item.getRemoved()).isTrue();
+            assertThat(item.getAmount()).isZero();
+            assertThat(item.getVersion()).isEqualTo(zeroItem.getVersion());
+        });
+        assertThat(snapshot.<Number>getList("knownResourceIds").stream().map(Number::longValue))
+                .contains(resourceId);
 
         PollUtils.waitUntilTrue(
                 () -> inventoryFixture.findItemIncludingZero(storageId, resourceId, UserRole.ADMIN) != null,

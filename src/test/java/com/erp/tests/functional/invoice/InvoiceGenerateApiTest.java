@@ -6,8 +6,6 @@ import com.erp.fixtures.InvoiceFixture;
 import com.erp.fixtures.RelocationFixture;
 import com.erp.models.request.InvoiceDataRequest;
 import com.erp.models.response.RelocationResponse;
-import com.erp.models.response.ResourceResponse;
-import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.Allure;
@@ -23,7 +21,6 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.time.LocalDate;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -42,12 +39,9 @@ public class InvoiceGenerateApiTest extends BaseFunctionalTest {
     public void setupInvoiceTests() {
         invoiceFixture = new InvoiceFixture(testContext, apiExecutor);
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
-        relocationFixture.prepareContext();
         senderId = ConfigProvider.getPrimaryTestLocationId();
         receiverId = ConfigProvider.getSecondaryTestLocationId();
-        List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
-        resourceId = resources.getFirst().getId();
-        relocationFixture.ensureStock(senderId, resourceId, 20.0);
+        resourceId = relocationFixture.createResourceWithStock("invoice-fifo-", senderId, 20);
     }
 
     @Test(priority = 10)

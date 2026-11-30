@@ -9,11 +9,50 @@ from unittest.mock import Mock, patch
 import uuid
 import xml.etree.ElementTree as etree
 
-from run_local_parallel import (REPOSITORY, REGRESSION_SUITE, Run, historical_class_durations,
-                                main, plan_regression, write_json)
+from run_local_parallel import (REPOSITORY, REGRESSION_SUITE, Run, allow_nameless_worker_profiles,
+                                historical_class_durations, main, plan_regression, write_json)
 
 
 class WorkerPreparationTest(unittest.TestCase):
+    def test_worker_user_profile_preserves_custom_fields_and_verification(self):
+        provider_type = "org.keycloak.userprofile.UserProfileProvider"
+        config_key = "kc.user.profile.config"
+        profile = {
+            "attributes": [
+                {"name": "firstName", "required": {"roles": ["user"]},
+                 "validations": {"length": {"max": 255}}},
+                {"name": "lastName", "required": {"roles": ["user"]}},
+                {"name": "email", "required": {"roles": ["user"]}, "validations": {"email": {}}},
+                {"name": "team", "required": {"roles": ["admin"]}},
+            ],
+            "groups": [{"name": "custom"}],
+        }
+        config = {config_key: [json.dumps(profile)], "custom-setting": ["on"]}
+        action = {"alias": "VERIFY_PROFILE", "enabled": True}
+        realm = {"components": {provider_type: [
+            {"providerId": "declarative-user-profile", "config": config},
+        ]}, "requiredActions": [action]}
+
+        allow_nameless_worker_profiles(realm)
+
+        for attribute in profile["attributes"][:2]:
+            del attribute["required"]
+        self.assertEqual(json.loads(config[config_key][0]), profile)
+        self.assertEqual(config["custom-setting"], ["on"])
+        self.assertEqual(realm["requiredActions"], [action])
+
+    def test_minimal_realm_keeps_required_email_and_name_validators(self):
+        realm = {}
+        allow_nameless_worker_profiles(realm)
+        profile, = realm["components"]["org.keycloak.userprofile.UserProfileProvider"]
+        self.assertEqual(profile["providerId"], "declarative-user-profile")
+        attributes = json.loads(profile["config"]["kc.user.profile.config"][0])["attributes"]
+        by_name = {attribute["name"]: attribute for attribute in attributes}
+        self.assertEqual(by_name["email"]["required"], {"roles": ["user"]})
+        for name in ("firstName", "lastName"):
+            self.assertNotIn("required", by_name[name])
+            self.assertIn("person-name-prohibited-characters", by_name[name]["validations"])
+
     def test_retries_atomic_json_replace_on_windows_sharing_error(self):
         with TemporaryDirectory() as folder:
             destination = Path(folder) / "progress.json"

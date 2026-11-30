@@ -103,26 +103,12 @@ public class SendEquipmentDialog extends BasePage {
     }
 
     private void pickRecipientOption(String storageName) {
-        Locator inPopup = page.locator("[data-slot='combobox-content']")
+        Locator option = page.locator("[data-slot='combobox-content']")
                 .locator("[data-slot='combobox-item']")
-                .filter(new Locator.FilterOptions().setHasText(storageName));
-        try {
-            inPopup.first().waitFor(new Locator.WaitForOptions()
-                    .setState(WaitForSelectorState.VISIBLE)
-                    .setTimeout(uiTimeoutMs()));
-            inPopup.first().click(new Locator.ClickOptions().setForce(true));
-        } catch (Exception e) {
-            log.debug("Recipient option not in popup: {}", e.getMessage());
-            Locator option = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(storageName));
-            if (option.count() > 0) {
-                option.first().click(new Locator.ClickOptions().setForce(true));
-            } else {
-                page.keyboard().press("Enter");
-            }
-        }
-        if (recipientListOpen()) {
-            page.keyboard().press("Enter");
-        }
+                .filter(new Locator.FilterOptions().setHasText(storageName))
+                .or(page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(storageName).setExact(true)))
+                .first();
+        option.click();
     }
 
     /** Options still on screen means the click did not commit a selection. */

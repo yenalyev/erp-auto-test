@@ -5,8 +5,10 @@ import com.erp.enums.UserRole;
 import com.erp.models.response.OrderResponse;
 import com.erp.pages.OrderListPage;
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -140,16 +142,17 @@ public class OrderDetailUiTest extends OrderUiTestBase {
                 USERNAME_ONLY_AUTHOR, requesterStorageId, username -> {
             OrderResponse order = orderFixture.createOrder(REQUESTER);
             String text = "ui username fallback " + order.getId();
-            orderFixture.addComment(USERNAME_ONLY_AUTHOR, order.getId(), text);
+            var comment = orderFixture.addComment(USERNAME_ONLY_AUTHOR, order.getId(), text);
+            assertThat(comment.getAuthorName()).isEqualTo(username);
 
             OrderListPage ordersPage = new OrderListPage(page).openDeepLink(order.getId());
+            var card = ordersPage.commentCard(comment.getId());
+            PlaywrightAssertions.assertThat(card.getByText(text,
+                    new Locator.GetByTextOptions().setExact(true))).isVisible();
+            PlaywrightAssertions.assertThat(card).containsText(username);
+            PlaywrightAssertions.assertThat(card.getByText("Невідомо",
+                    new Locator.GetByTextOptions().setExact(true))).hasCount(0);
             ordersPage.attachScreenshot("TC-ORD-UI-018 — username shown as comment author");
-
-            assertThat(ordersPage.commentShowsAuthor(text, username))
-                    .as("Коментар автора без ПІБ має показувати username %s", username)
-                    .isTrue();
-            assertThat(page.getByText("Невідомо", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true)).count())
-                    .isZero();
         });
     }
 

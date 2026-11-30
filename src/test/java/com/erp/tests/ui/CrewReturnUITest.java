@@ -186,7 +186,7 @@ public class CrewReturnUITest extends BaseUITest {
         assertThat(form.isSubmitDisabled()).isFalse();
         form.attachScreenshot("TC-UI-CREW-RET-002 — form before submit");
         form.submitAndWaitForJournal();
-        Allure.step("GET: повернення збережене без готівкової оплати", () -> {
+        long returnId = Allure.step("GET: повернення збережене без готівкової оплати", () -> {
             var saved = relocationFixture.findHistoryByDescription(UserRole.ADMIN, memberStorageId,
                     RelocationJournalQuery.Perspective.RECEIVED, marker);
             assertThat(saved).isNotNull();
@@ -198,12 +198,11 @@ public class CrewReturnUITest extends BaseUITest {
                 assertThat(item.getResource().getId()).isEqualTo(resourceId);
                 assertThat(item.getAmount()).isEqualByComparingTo(java.math.BigDecimal.valueOf(RETURN_AMOUNT));
             });
+            return saved.getId();
         });
 
         relocationPage.openReceivedTab();
-        assertThat(relocationPage.isRowWithTextVisible(marker))
-                .as("Після повернення рядок з marker у вкладці «Отримано»")
-                .isTrue();
+        PlaywrightAssertions.assertThat(page.getByTestId("relocation-row-" + returnId)).isVisible();
         relocationPage.attachScreenshot("TC-UI-CREW-RET-002 — received tab");
 
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(
@@ -266,7 +265,7 @@ public class CrewReturnUITest extends BaseUITest {
         assertThat(form.isSubmitDisabled()).isFalse();
         form.attachScreenshot("TC-UI-CREW-RET-003 — form before submit");
         form.submitAndWaitForJournal();
-        Allure.step("GET: повернення збережене без готівкової оплати", () -> {
+        long returnId = Allure.step("GET: повернення збережене без готівкової оплати", () -> {
             var saved = relocationFixture.findHistoryByDescription(UserRole.ADMIN, memberStorageId,
                     RelocationJournalQuery.Perspective.RECEIVED, marker);
             assertThat(saved).isNotNull();
@@ -278,12 +277,11 @@ public class CrewReturnUITest extends BaseUITest {
                 assertThat(item.getResource().getId()).isEqualTo(resourceId);
                 assertThat(item.getAmount()).isEqualByComparingTo(java.math.BigDecimal.valueOf(RETURN_AMOUNT));
             });
+            return saved.getId();
         });
 
         relocationPage.openReceivedTab();
-        assertThat(relocationPage.isRowWithTextVisible(marker))
-                .as("Після повернення рядок з marker у вкладці «Отримано»")
-                .isTrue();
+        PlaywrightAssertions.assertThat(page.getByTestId("relocation-row-" + returnId)).isVisible();
         relocationPage.attachScreenshot("TC-UI-CREW-RET-003 — received tab");
 
         ProductionStockAssertions.StockSnapshot afterFp = RelocationStockAssertions.capture(

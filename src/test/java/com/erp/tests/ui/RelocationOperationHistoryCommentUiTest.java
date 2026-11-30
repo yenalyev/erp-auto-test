@@ -11,6 +11,7 @@ import com.erp.models.response.ResourceResponse;
 import com.erp.pages.OperationHistoryPage;
 import com.erp.test_context.ContextKey;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.BusinessCalendar;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeClass;
@@ -23,6 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Relocation")
 @Feature("Notes in operation history UI")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RelocationOperationHistoryCommentUiTest extends BaseUITest {
 
     private RelocationFixture relocations;
@@ -50,9 +52,10 @@ public class RelocationOperationHistoryCommentUiTest extends BaseUITest {
         String beforeNote = "Примітка до редагування " + UUID.randomUUID();
         String afterNote = "Оновлена примітка " + UUID.randomUUID();
         String batch = RelocationDataFactory.uniqueBatchNumber();
+        var today = BusinessCalendar.today();
         RelocationInputRequest request = RelocationDataFactory.buildReceiveRequest(
                 supplierId, storageId, resource.getId(), 3.0, batch)
-                .toBuilder().description(beforeNote).build();
+                .toBuilder().date(today).description(beforeNote).build();
         Response response = apiExecutor.executeRelocationReceive(request, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(response.statusCode()).isBetween(200, 299);
         RelocationResponse received = response.as(RelocationResponse.class);
@@ -65,7 +68,7 @@ public class RelocationOperationHistoryCommentUiTest extends BaseUITest {
 
         relocations.editExternalReceive(UserRole.ADMIN, received.getId(), storageId,
                 RelocationDataFactory.buildReceiveEditRequest(
-                        resource.getId(), 3.0, batch, afterNote));
+                        resource.getId(), 3.0, batch, afterNote).toBuilder().date(today).build());
         history.open();
         assertThat(history.resourceOperationHasComment(resource.getName(), "Отримано", afterNote))
                 .as("Updated note in the Comment column")

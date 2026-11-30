@@ -8,6 +8,7 @@ import com.erp.models.response.EquipmentResponse;
 import com.erp.models.response.EquipmentHistoryResponse;
 import com.erp.pages.*;
 import com.microsoft.playwright.*;
+import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.*;
 import org.assertj.core.api.SoftAssertions;
@@ -360,9 +361,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
         if (item.getStatus() == EquipmentStatus.RETIRED) list.includeStatus("Списане");
         if (item.getStatus() == EquipmentStatus.IN_TRANSIT) list.includeStatus("В дорозі");
         list.openUnitDialog(item.getName());
-        Locator table = page.getByRole(AriaRole.DIALOG).locator("table").filter(new Locator.FilterOptions()
-                .setHas(page.locator("thead th").filter(new Locator.FilterOptions().setHasText(
-                        java.util.regex.Pattern.compile("^Коментар$")))));
+        Locator table = new EquipmentRestoreHistoryPage(page).unitTable();
         waitForHistoryRows(table, expectedRows);
         return hasExactOperationComment(table, null, label, text);
     }
@@ -370,8 +369,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
     private boolean operationHistoryComment(EquipmentResponse item, String label, String text, int expectedRows) {
         new OperationHistoryPage(page).open();
         if (item.getStorage().getId().equals(fixture.target)) {
-            page.waitForResponse(r -> r.url().contains("/equipment/history") && r.status() == 200,
-                    () -> new AppSidebarPage(page).selectWorkspaceByName(fixture.targetName));
+            new AppSidebarPage(page).selectWorkspaceByName(fixture.targetName);
         }
         var tabs = new OperationHistoryTabsPage(page).select(OperationHistoryTabsPage.EQUIPMENT);
         tabs.equipmentTable().or(tabs.emptyMessage()).first().waitFor();
@@ -382,27 +380,26 @@ public class EquipmentCommentUiTest extends BaseUITest {
     private void waitForHistoryRows(Locator table, int expectedRows) {
         Allure.addAttachment("Equipment history table before wait", "tables=" + table.count() + "; expectedRows=" + expectedRows
                 + "; candidates=" + page.getByRole(AriaRole.DIALOG).locator("table").count());
-        page.waitForCondition(() -> {
-            if (table.count() != 1) return expectedRows == 0;
-            Locator rows = table.locator("tbody tr");
-            int dataRows = 0;
-            for (int index = 0; index < rows.count(); index++) if (rows.nth(index).locator("td").count() == 5) dataRows++;
-            return dataRows == expectedRows;
-        }, new Page.WaitForConditionOptions().setTimeout(15_000));
+        assertThat(historyRows(table)).hasCount(expectedRows, new LocatorAssertions.HasCountOptions().setTimeout(15_000));
         if (table.count() == 1) table.scrollIntoViewIfNeeded();
     }
 
     private boolean hasExactOperationComment(Locator table, String name, String label, String text) {
         if (table.count() == 0) return false;
         Allure.addAttachment("Equipment rendered " + (name == null ? "unit" : "global") + " history", table.innerHTML());
-        Locator rows = table.locator("tbody tr");
+        Locator rows = historyRows(table);
         for (int index = 0; index < rows.count(); index++) {
             Locator row = rows.nth(index); Locator cells = row.locator("td");
-            if (cells.count() == 5 && (name == null || cells.first().innerText().contains(name))
+            if ((name == null || cells.first().innerText().contains(name))
                     && row.getByText(label, new Locator.GetByTextOptions().setExact(true)).count() > 0
-                    && cells.last().innerText().strip().equals(text)) return true;
+                    && cells.last().getByText(text, new Locator.GetByTextOptions().setExact(true)).count() > 0) return true;
         }
         return false;
+    }
+
+    private Locator historyRows(Locator table) {
+        return table.locator("tbody tr").filter(new Locator.FilterOptions()
+                .setHas(page.getByTestId("equipment-history-message")));
     }
 
     private EquipmentDetailDialog open(EquipmentResponse item) {

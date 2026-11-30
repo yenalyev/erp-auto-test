@@ -1,6 +1,7 @@
 package com.erp.pages;
 
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -87,9 +88,15 @@ public class LogisticsPage extends BasePage {
         return locationControl(label).innerText().trim();
     }
 
-    public LogisticsPage searchProduct(String name) {
-        page.locator("input[placeholder='Пошук по назві...']").fill(name);
-        return this;
+    public LogisticsPage selectProduct(String name) {
+        page.locator("label").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Виріб$")))
+                .locator("..").getByRole(AriaRole.COMBOBOX).click();
+        Locator popup = page.locator("[data-radix-popper-content-wrapper] [data-state='open']")
+                .filter(new Locator.FilterOptions().setHas(page.locator("[cmdk-input]")));
+        popup.getByPlaceholder("Пошук...").fill(name);
+        popup.getByRole(AriaRole.OPTION, new Locator.GetByRoleOptions().setName(name).setExact(true)).click();
+        page.keyboard().press("Escape");
+        return waitForTable();
     }
 
     public LogisticsPage clearFilters() {
@@ -153,7 +160,9 @@ public class LogisticsPage extends BasePage {
                 () -> page.getByRole(AriaRole.BUTTON,
                         new Page.GetByRoleOptions().setName("Експорт").setExact(true)).click());
         try {
-            return new ExportedFile(download.suggestedFilename(), Files.size(download.path()));
+            long size = Files.size(download.path());
+            UiDownloadAssertions.assertNonEmptyXlsx(download.path(), size, "Logistics journal export");
+            return new ExportedFile(download.suggestedFilename(), size);
         } catch (IOException e) {
             throw new IllegalStateException("Cannot read logistics export", e);
         }

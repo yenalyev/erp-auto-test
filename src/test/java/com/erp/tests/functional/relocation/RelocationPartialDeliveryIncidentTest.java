@@ -13,8 +13,6 @@ import com.erp.models.request.IncidentResourceRequest;
 import com.erp.models.request.RelocationUpdateRequest;
 import com.erp.models.response.RelocationIncidentResponse;
 import com.erp.models.response.RelocationResponse;
-import com.erp.models.response.ResourceResponse;
-import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionStockAssertions;
@@ -59,15 +57,10 @@ public class RelocationPartialDeliveryIncidentTest extends BaseFunctionalTest {
     public void setupPartialDeliveryIncidentTests() {
         incidentFixture = new IncidentFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
-        incidentFixture.prepareContext();
         primaryTestLocation = ConfigProvider.getPrimaryTestLocationId();
         secondaryTestLocation = ConfigProvider.getSecondaryTestLocationId();
-        resourceId = testContext.get(ContextKey.RELOCATION_RESOURCE_ID);
-        List<ResourceResponse> resources = testContext.get(ContextKey.SHARED_AVAILABLE_RESOURCES);
-        resourceId2 = resources.size() > 1 ? resources.get(1).getId() : null;
-        if (resourceId2 != null) {
-            incidentFixture.relocation().ensureStock(primaryTestLocation, resourceId2, 200.0);
-        }
+        resourceId = incidentFixture.relocation().createResourceWithStock("incident-partial-fifo-", primaryTestLocation, 200);
+        resourceId2 = incidentFixture.relocation().createResourceWithStock("incident-partial-second-", primaryTestLocation, 200);
     }
 
     @Test

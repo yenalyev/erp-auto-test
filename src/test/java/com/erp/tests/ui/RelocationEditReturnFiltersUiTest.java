@@ -20,6 +20,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @Epic("Relocation")
 @Feature("REQ-REL-EDIT-RETURN — фільтри після редагування")
 @Severity(SeverityLevel.CRITICAL)
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RelocationEditReturnFiltersUiTest extends BaseUITest {
     private RelocationEditReturnFixture data;
     private final List<Response> lists = new ArrayList<>();
@@ -130,6 +131,7 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         var expectedIds = data.rows(toQuery(query)).stream().map(RelocationResponse::getId).toList();
         assertThat(expectedIds).contains(id);
         String note = data.marker + "-saved-" + UUID.randomUUID();
+        waitForFilteredTable(filterParameters(query), id);
         openEditor(tab, id);
         page.locator("#description").fill(note);
         if (changeDate) page.locator("input[type='date']").first().fill(data.today.minusDays(1).toString());
@@ -148,15 +150,7 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         var returnedQuery = parameters(returned.url());
         var wanted = new ArrayList<>(expectedIds);
         if (changeDate) wanted.remove(id);
-        List<Long> renderedIds = new ArrayList<>();
-        {
-            var response = returned;
-            assertThat(response.status()).isEqualTo(200);
-            try {
-                var body = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body());
-                body.path("content").forEach(r -> renderedIds.add(r.path("id").asLong()));
-            } catch (java.io.IOException e) { throw new IllegalStateException(e); }
-        }
+        List<Long> renderedIds = responseIds(returned);
         var panel = page.getByRole(AriaRole.TABPANEL);
         var updatedRow = panel.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(note));
         page.waitForCondition(() -> updatedRow.count() == (changeDate ? 0 : 1),
@@ -192,17 +186,36 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         String marker = record.getInvoiceNumber() == null || record.getInvoiceNumber().isBlank()
                 ? record.getDescription() : record.getInvoiceNumber();
         assertThat(marker).as("Fixture row has an invoice or unique description").isNotBlank();
-        var row = page.getByRole(AriaRole.TABPANEL).locator("tbody tr")
-                .filter(new Locator.FilterOptions().setHasText(marker));
-        row.waitFor();
-        var edit = page.getByTestId("relocation-row-" + id + "-edit");
-        var menu = row.getByTestId("relocation-row-" + id + "-more");
-        if (menu.isVisible()) {
-            menu.click();
+        var journal = new RelocationPage(page);
+        if (tab.equals("sent")) journal.clickEditSendInRow(id, marker).ensureIssuerFilled();
+        else journal.clickEditInRow(id, marker);
+    }
+
+    private void waitForFilteredTable(Map<String, List<String>> expectedFilters, Long id) {
+        page.waitForCondition(() -> lists.stream().anyMatch(response -> hasFilters(response, expectedFilters)));
+        var filtered = lists.reversed().stream()
+                .filter(response -> hasFilters(response, expectedFilters)).findFirst().orElseThrow();
+        List<Long> ids = responseIds(filtered);
+        assertThat(ids).as("Filtered list contains the chosen relocation").contains(id);
+        var journal = new RelocationPage(page);
+        page.waitForCondition(() -> journal.getDisplayedRelocationIds().equals(ids));
+    }
+
+    private boolean hasFilters(Response response, Map<String, List<String>> expectedFilters) {
+        return filterParameters(parameters(response.url())).equals(expectedFilters);
+    }
+
+    private List<Long> responseIds(Response response) {
+        assertThat(response.status()).isEqualTo(200);
+        response.finished();
+        List<Long> ids = new ArrayList<>();
+        try {
+            var body = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body());
+            body.path("content").forEach(row -> ids.add(row.path("id").asLong()));
+            return ids;
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
         }
-        edit.click();
-        if (tab.equals("sent")) new RelocationUpdateOutputPage(page).waitForLoaded().ensureIssuerFilled();
-        else new RelocationUpdateInputPage(page).waitForLoaded();
     }
     private boolean isHistoryList(Response response) {
         var states = parameters(response.url()).getOrDefault("states", List.of());

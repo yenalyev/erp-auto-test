@@ -86,14 +86,22 @@ public class OrderFixture extends BaseFixture {
         UserFixture users = new UserFixture(testContext, apiExecutor);
         try {
             var storage = new StorageFixture(testContext, apiExecutor).getById(UserRole.ADMIN, storageId);
-            var actor = users.createBusinessActor(playwright, BusinessRole.BUSINESS_UNIT_OWNER, List.of(storage));
-            // Establish the session before changing the profile so this case does not test fresh login.
-            apiExecutor.setSessionForRole(role, actor.username(), actor.password());
+            UserFixture.BusinessActor actor;
+            var locations = List.of(storage);
+            if (ConfigProvider.isIsolatedLocalWorker()) {
+                // The profile bootstrap fills the synthetic email once, before the first API login.
+                actor = users.createBusinessActorWithoutName(playwright, BusinessRole.BUSINESS_UNIT_OWNER, locations);
+            } else {
+                actor = users.createBusinessActor(playwright, BusinessRole.BUSINESS_UNIT_OWNER, locations);
+                var profile = users.getUser(UserRole.ADMIN, actor.userId());
+                users.updateUser(UserRole.ADMIN, actor.userId(),
+                        UserDataFactory.fromExisting(profile).toBuilder().firstName(null).lastName(null).build());
+            }
             var profile = users.getUser(UserRole.ADMIN, actor.userId());
-            var updated = users.updateUser(UserRole.ADMIN, actor.userId(),
-                    UserDataFactory.fromExisting(profile).toBuilder().firstName(null).lastName(null).build());
-            assertThat(updated.getFirstName() == null || updated.getFirstName().isBlank()).isTrue();
-            assertThat(updated.getLastName() == null || updated.getLastName().isBlank()).isTrue();
+            assertThat(profile.getFirstName() == null || profile.getFirstName().isBlank()).isTrue();
+            assertThat(profile.getLastName() == null || profile.getLastName().isBlank()).isTrue();
+            // Names in the OIDC principal are captured at login.
+            apiExecutor.setSessionForRole(role, actor.username(), actor.password());
             var sessionUser = users.getMe(role);
             assertThat(sessionUser.getUsername()).isEqualTo(actor.username());
             assertThat(sessionUser.getName() == null || sessionUser.getName().isBlank())

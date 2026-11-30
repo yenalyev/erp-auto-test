@@ -8,6 +8,7 @@ import com.erp.models.request.StorageRequest;
 import com.erp.models.response.*;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.pages.InventoryRequestHelpPage;
+import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.*;
 import org.testng.annotations.*;
 import org.assertj.core.api.SoftAssertions;
@@ -61,40 +62,43 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
         var form = open();
         form.visibleHelp("TC-INV-HELP-UI-001");
         String[][] reasons = {
-                {"Плановий перерахунок", "Перерахували склад або точку повністю"},
-                {"Частковий переоблік", "Проведено переоблік ресурсу на складі"},
-                {"Первинна інвентаризація", "Новий склад або точка, залишків у системі ще немає"},
-                {"Необліковані ресурси", "Знайшли ресурс, який раніше не внесли"},
-                {"Пересорт", "Переплутали ресурси при видачі, отриманні або обліку"},
-                {"Неточність в техкарті", "Виробництво списало не ту кількість через неточну техкарту"},
-                {"Виправлення помилки", "Попередня інвентаризація або переміщення внесені невірно"}
+                {"PLANNED_RECOUNT", "Плановий перерахунок", "Перерахували склад або точку повністю"},
+                {"PARTIAL_RECOUNT", "Частковий переоблік", "Проведено переоблік ресурсу на складі"},
+                {"INITIAL_INVENTORY", "Первинна інвентаризація", "Новий склад або точка, залишків у системі ще немає"},
+                {"UNRECORDED_RESOURCES", "Необліковані ресурси", "Знайшли ресурс, який раніше не внесли"},
+                {"MIXED_UP_RESOURCES", "Пересорт", "Переплутали ресурси при видачі, отриманні або обліку"},
+                {"TECH_MAP_INACCURACY", "Неточність в техкарті", "Виробництво списало не ту кількість через неточну техкарту"},
+                {"ERROR_CORRECTION", "Виправлення помилки", "Попередня інвентаризація або переміщення внесені невірно"}
         };
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.dialog().locator("tbody tr")).hasCount(7);
-        for (int i = 0; i < reasons.length; i++) {
-            var row = page.getByTestId("inventory-request-reason-row-" + i);
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).containsText(reasons[i][0]);
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).containsText(reasons[i][1]);
+        form.reason().click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByRole(com.microsoft.playwright.options.AriaRole.OPTION)).hasCount(reasons.length);
+        for (String[] reason : reasons) {
+            var option = form.reasonOption(reason[0]);
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(option).containsText(reason[1]);
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(option).containsText(reason[2]);
         }
+        page.keyboard().press("Escape");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue("");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-reason-example"))
-                .hasText("Оберіть причину в таблиці, щоб побачити приклад.");
+                .isHidden();
         form.cancel();
     }
 
     @Test(priority = 20) @TestCaseId("TC-INV-HELP-UI-002")
-    @Description("Коротка інструкція запиту та чотири надані приклади за вибором причини. Заміна префікса зберігає чернетку; повторний клік не дублює причину.")
+    @Description("Коротка інструкція запиту та чотири надані приклади за вибором причини. Зміна причини або її повторний вибір зберігають чернетку.")
     public void helpShowsRequestGuidance() {
         var form = open();
         String text = form.visibleHelp("TC-INV-HELP-UI-002");
         var softly = new SoftAssertions();
         for (String rule : List.of("Вкажіть, що саме потрібно перерахувати і чому",
                 "[Причина]. [Що зробити з ресурсом]. [Чому виникла розбіжність]. Перерахував [хто].",
-                "Запит без причини буде відхилено.")) softly.assertThat(text).as("Request guidance: %s", rule).contains(rule);
+                "Запит без пояснення буде відхилено.")) softly.assertThat(text).as("Request guidance: %s", rule).contains(rule);
         String[][] examples = {
-                {"Плановий перерахунок", "Плановий перерахунок. Повний перерахунок складу Ромашка, залишки надав Вітя."},
-                {"Необліковані ресурси", "Необліковані ресурси. Додати Ящик N — 200 шт. Приїхали разом зі шрапнеллю, не були внесені. Перерахував Пірнач."},
-                {"Неточність в техкарті", "Неточність в техкарті. Додати Труба ПВХ 32 мм — 26 м. Виріб \"назва виробу\" виготовляли без труби, а техкарта її списувала. Перерахував Фуга."},
-                {"Пересорт", "Пересорт. Списати 100 ЕДП (ЕД-8-Ж), додати 100 ЕДП (КД-8С). Списували не ті БЧ. Перерахувано на точці."}
+                {"PLANNED_RECOUNT", "Плановий перерахунок. Повний перерахунок складу Ромашка, залишки надав Вітя."},
+                {"UNRECORDED_RESOURCES", "Необліковані ресурси. Додати Ящик N — 200 шт. Приїхали разом зі шрапнеллю, не були внесені. Перерахував Пірнач."},
+                {"TECH_MAP_INACCURACY", "Неточність в техкарті. Додати Труба ПВХ 32 мм — 26 м. Виріб \"назва виробу\" виготовляли без труби, а техкарта її списувала. Перерахував Фуга."},
+                {"MIXED_UP_RESOURCES", "Пересорт. Списати 100 ЕДП (ЕД-8-Ж), додати 100 ЕДП (КД-8С). Списували не ті БЧ. Перерахувано на точці."}
         };
         checkExamples(form, "TC-INV-HELP-UI-002", examples);
         form.cancel();
@@ -105,14 +109,12 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
         String draft = "Перерахувати ресурс. Розбіжність під час звірки. Перерахував тестувальник.";
         form.comment().fill(draft);
         for (String[] example : examples) Allure.step("Вибрати причину «" + example[0] + "» і перевірити приклад", () -> {
-            var choice = form.dialog().getByRole(com.microsoft.playwright.options.AriaRole.BUTTON,
-                    new com.microsoft.playwright.Locator.GetByRoleOptions().setName(example[0]).setExact(true));
-            choice.click();
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(example[0] + ". " + draft);
+            form.chooseReason(example[0]);
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(draft);
             com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-reason-example"))
                     .containsText(example[1]);
-            choice.click();
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(example[0] + ". " + draft);
+            form.chooseReason(example[0]);
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(draft);
             form.attachScreenshot(testId + " — " + example[0]);
         });
     }
@@ -122,9 +124,9 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
     public void helpShowsAdditionalReasonExamples() {
         var form = open();
         checkExamples(form, "TC-INV-HELP-UI-003", new String[][] {
-                {"Частковий переоблік", "Частковий переоблік. Змінити залишок Болт М8 на 480 шт. Перерахували лише цей ресурс, в системі було 520. Перерахував Іван."},
-                {"Первинна інвентаризація", "Первинна інвентаризація. Внести залишки по новому складу Липа. Залишків у системі ще немає. Перерахував Петро."},
-                {"Виправлення помилки", "Виправлення помилки. Списати 50 шт. Ящик N, додати 50 шт. Ящик M. Минулу інвентаризацію внесли на інший ресурс. Перерахував Олег."}
+                {"PARTIAL_RECOUNT", "Частковий переоблік. Змінити залишок Болт М8 на 480 шт. Перерахували лише цей ресурс, в системі було 520. Перерахував Іван."},
+                {"INITIAL_INVENTORY", "Первинна інвентаризація. Внести залишки по новому складу Липа. Залишків у системі ще немає. Перерахував Петро."},
+                {"ERROR_CORRECTION", "Виправлення помилки. Списати 50 шт. Ящик N, додати 50 шт. Ящик M. Минулу інвентаризацію внесли на інший ресурс. Перерахував Олег."}
         });
         form.cancel();
     }
@@ -155,15 +157,16 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
         var form = open();
         String draft = "Частковий переоблік. Повторно перерахувати ресурс. Звірка. Перерахував тестувальник.";
         form.comment().fill(draft);
+        form.chooseReason("PLANNED_RECOUNT");
         String help = form.visibleHelp("TC-INV-HELP-UI-005");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(draft);
         form.cancel();
         assertThat(history(subject)).isEqualTo(historyBefore);
-        assertThat(help).as("Help must actually be available, preserving draft alone is insufficient").contains("Плановий перерахунок");
+        assertThat(help).contains("Приклад коментаря:", "Повний перерахунок складу Ромашка");
     }
 
     @Test(priority = 60) @TestCaseId("TC-INV-HELP-UI-006")
-    @Description("Реальні UI-дії: POST request {storageId, comment: trim(text)}. Повторний API GET і reload підтверджують єдиний запит; контрольна локація без змін.")
+    @Description("Реальні UI-дії: POST request {storageId, reason, comment: trim(text)}. Повторний API GET і reload підтверджують єдиний запит; контрольна локація без змін.")
     public void requestValidationAndPersistence() {
         var form = open();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit()).isDisabled();
@@ -172,12 +175,19 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
         assertThat(history(subject)).isEqualTo(historyBefore);
         String comment = "Плановий перерахунок. Повний перерахунок " + subject.getName() + ". Перерахував тестувальник.";
         form.comment().fill(" " + comment + " ");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit()).isDisabled();
+        form.chooseReason("PLANNED_RECOUNT");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit()).isEnabled();
         form.attachScreenshot("TC-INV-HELP-UI-006 — valid request");
         form.send();
         var saved = history(subject);
         assertThat(saved).hasSize(historyBefore.size() + 1);
         assertThat(saved).filteredOn(p -> comment.equals(p.getRequestedComment())).singleElement()
-                .satisfies(p -> { assertThat(p.getStorage().getId()).isEqualTo(subject.getId()); assertThat(p.getState()).isEqualTo("REQUESTED"); });
+                .satisfies(p -> {
+                    assertThat(p.getStorage().getId()).isEqualTo(subject.getId());
+                    assertThat(p.getReason()).isEqualTo("PLANNED_RECOUNT");
+                    assertThat(p.getState()).isEqualTo("REQUESTED");
+                });
         assertThat(inventory.getInventoryState(subject.getId(), UserRole.ADMIN).getState()).isEqualTo("REQUESTED");
         page.reload();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-pending")).isVisible();
@@ -205,7 +215,7 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
 
     @AfterClass(alwaysRun = true)
     public void cleanupOwnedLocations() {
-        if (storages == null) return;
+        if (storages == null || ConfigProvider.isIsolatedLocalWorker()) return;
         var softly = new SoftAssertions();
         for (var storage : owned.reversed()) {
             try {

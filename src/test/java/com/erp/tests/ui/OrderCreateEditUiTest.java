@@ -1,9 +1,11 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.data.factories.storage.StorageDataFactory;
+import com.erp.enums.LocationFeature;
+import com.erp.enums.StorageKind;
 import com.erp.enums.StorageRelation;
 import com.erp.enums.UnitType;
-import com.erp.enums.StorageKind;
 import com.erp.fixtures.StorageFixture;
 import com.erp.models.response.OrderResponse;
 import com.erp.models.response.StorageResponse;
@@ -17,6 +19,7 @@ import io.qameta.allure.Story;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.util.EnumSet;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -72,11 +75,10 @@ public class OrderCreateEditUiTest extends OrderUiTestBase {
             """)
     public void deliverySelectorContainsOnlySupportedLocationTypes() {
         try {
-            StorageResponse unit = storageFixture.createUnitStorage(requesterStorageId, "ord-delivery-unit-");
-            StorageResponse storage = storageFixture.createChildStorage(
-                    requesterStorageId, "ord-delivery-storage-", UnitType.STORAGE, StorageRelation.INTERNAL);
-            StorageResponse production = storageFixture.createChildStorage(
-                    requesterStorageId, "ord-delivery-production-", UnitType.PRODUCTION, StorageRelation.INTERNAL);
+            StorageResponse unit = createOrderDestination(storageFixture, "ord-delivery-unit-", UnitType.UNIT);
+            StorageResponse storage = createOrderDestination(storageFixture, "ord-delivery-storage-", UnitType.STORAGE);
+            StorageResponse production = createOrderDestination(
+                    storageFixture, "ord-delivery-production-", UnitType.PRODUCTION);
             StorageResponse crew = storageFixture.createCrewStorage(requesterStorageId, "ord-delivery-crew-");
             StorageResponse flyPoint = storageFixture.createFlyPointStorage(requesterStorageId, "ord-delivery-fly-");
 
@@ -122,8 +124,8 @@ public class OrderCreateEditUiTest extends OrderUiTestBase {
         try {
             // The form is scoped to the current requester UNIT; a sibling under the
             // availability root is not a valid delivery option for this workspace.
-            StorageResponse destination = destinations.createChildStorage(
-                    requesterStorageId, "ord-delivery-storage-");
+            StorageResponse destination = createOrderDestination(
+                    destinations, "ord-delivery-storage-", UnitType.STORAGE);
             assertThat(destination.getKind()).isEqualTo(StorageKind.LOCATION);
             loginAsAdmin();
             OrderListPage ordersPage = new OrderListPage(page).open().clickCreateOrder();
@@ -137,22 +139,29 @@ public class OrderCreateEditUiTest extends OrderUiTestBase {
         }
     }
 
+    private StorageResponse createOrderDestination(StorageFixture fixture, String prefix, UnitType type) {
+        var builder = StorageDataFactory.childStorage(requesterStorageId, prefix, type, StorageRelation.INTERNAL);
+        var features = EnumSet.copyOf(builder.build().getFeatures());
+        features.add(LocationFeature.ORDERS);
+        return fixture.createStorage(builder.features(features).build());
+    }
+
     @Test(priority = 4)
     @TestCaseId("TC-ORD-UI-006")
     @Story("Edit NEW order")
     @Description("Редагувати NEW (update): Зберегти видима; після take-to-work edit зникає.")
     public void saveVisibleOnNewThenHiddenAfterTakeToWork() {
         OrderResponse order = orderFixture.createOrder(REQUESTER);
-        OrderListPage ordersPage = new OrderListPage(page).openDeepLink(order.getId());
-        if (!ordersPage.isSaveButtonVisible()) {
-            throw new AssertionError("«Зберегти» not visible for NEW order — check order::update for requester");
-        }
-        assertThat(ordersPage.isSaveButtonVisible()).isTrue();
+        new OrderListPage(page).openDeepLink(order.getId());
+        page.getByTestId("order-detail-edit").click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByTestId("order-detail-edit-save")).isVisible();
 
         loginAsAdmin();
         orderFixture.takeToWork(MANAGER, order.getId(), requesterStorageId);
         loginAsOwner();
-        ordersPage = new OrderListPage(page).openDeepLink(order.getId());
+        OrderListPage ordersPage = new OrderListPage(page).openDeepLink(order.getId()).waitForOrderState("В роботі");
+        assertThat(ordersPage.isEditOrderVisible()).isFalse();
         assertThat(ordersPage.isSaveButtonVisible())
                 .as("Після take-to-work редагування має зникнути")
                 .isFalse();

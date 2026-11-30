@@ -92,9 +92,10 @@ public class InventoryHierarchyUiTest extends BaseUITest {
         assertThat(stock.isHierarchyCheckboxVisible())
                 .as("Чекбокс «По всій ієрархії» прибрано з /inventory")
                 .isFalse();
-        assertThat(stock.isMultiLocationTableVisible())
-                .as("Обрана parent-локація: таблиця ієрархії (колонка «Локація»)")
-                .isTrue();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByTestId("inventory-location-column-" + parent.getId() + "-link")).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByTestId("inventory-location-column-" + child.getId() + "-link")).isVisible();
         assertThat(stock.isConductInventoryButtonEnabled())
                 .as("Conduct disabled while inventory session is closed")
                 .isFalse();
@@ -106,7 +107,8 @@ public class InventoryHierarchyUiTest extends BaseUITest {
         assertThat(allLocs.isHierarchyCheckboxVisible())
                 .as("Hierarchy checkbox must stay hidden for «Всі локації»")
                 .isFalse();
-        assertThat(allLocs.isMultiLocationTableVisible()).isTrue();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.locator("[data-testid^='inventory-location-column-'][data-testid$='-link']").first()).isVisible();
         allLocs.attachScreenshot("TC-WMS-007-013 — all locations no checkbox");
     }
 
@@ -115,29 +117,30 @@ public class InventoryHierarchyUiTest extends BaseUITest {
     @Story("EXTERNAL forces hierarchy and blocks conduct")
     @Severity(SeverityLevel.NORMAL)
     @Description("""
-            EXTERNAL: tk-ui завжди ієрархічна таблиця (колонка «Локація»);
-            чекбокса немає; conduct blocked (supported=false).
+            EXTERNAL: сторінка відкриває вибірку для вказаної зовнішньої локації;
+            чекбокса ієрархії немає; для закритої сесії проведення недоступне.
             """)
     public void externalForcesHierarchyAndBlocksConduct() {
         StorageResponse external = storageFixture.createExternalChildStorage(
                 storageFixture.resolveParentUnit().getId(), "ui-hier-ext-");
 
-        assertThat(inventoryFixture.getStatus(external.getId(), UserRole.ADMIN).isSupported())
-                .isFalse();
+        assertThat(external.getRelation()).isEqualTo(com.erp.enums.StorageRelation.EXTERNAL);
+        assertThat(inventoryFixture.getInventoryState(external.getId(), UserRole.ADMIN).getState())
+                .isEqualTo("CLOSED");
 
         injectRoleSession(UserRole.ADMIN, external.getId());
         page = browserContext.newPage();
         UnitManagementPage stock = new UnitManagementPage(page)
-                .openForStorage(external.getId())
-                .waitForLoaded();
+                .openWithStorageIdQuery(external.getId(), false);
 
         assertThat(stock.isHierarchyCheckboxVisible())
                 .as("Чекбокс «По всій ієрархії» прибрано з /inventory")
                 .isFalse();
-        assertThat(stock.isMultiLocationTableVisible()).isTrue();
-        assertThat(stock.isConductInventoryButtonEnabled())
-                .as("Conduct must be disabled when supported=false")
-                .isFalse();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByRole(
+                com.microsoft.playwright.options.AriaRole.COLUMNHEADER,
+                new com.microsoft.playwright.Page.GetByRoleOptions().setName("Всього"))).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByTestId("inventory-start")).isHidden();
         stock.attachScreenshot("TC-WMS-007-015 — EXTERNAL hierarchy table");
     }
 
