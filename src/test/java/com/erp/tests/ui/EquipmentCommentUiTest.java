@@ -170,7 +170,11 @@ public class EquipmentCommentUiTest extends BaseUITest {
             var response = page.waitForResponse(r -> r.url().endsWith("/equipment") && r.request().method().equals("POST") && r.ok(),
                     () -> create.submitAll(1));
             try {
-                var items = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body());
+                var payload = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body());
+                assertThat(payload.path("kitSpecifications").isArray()).isTrue();
+                var items = payload.path("equipments");
+                assertThat(items.isArray()).isTrue();
+                assertThat(items.size()).isEqualTo(1);
                 for (var node : items) fixture.trackItem(node.get("id").asLong());
                 Long id = items.get(0).get("id").asLong();
                 assertThat(fixture.item(id).getStorage().getId()).isEqualTo(fixture.source);

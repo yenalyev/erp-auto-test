@@ -117,8 +117,8 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
 
         reopenWithSession(UserRole.SECONDARY_LOCATION_OWNER, secondaryTestLocationId);
         Allure.step("UI: отримувач приймає видачу на «В дорозі»", () ->
-                new RelocationPage(page).open().openInTransitTab()
-                        .acceptInTransitAsRecipient(name));
+                new RelocationPage(page).open().openInTransitTab().selectEquipmentType()
+                        .openAcceptDialog(name).confirmAcceptDialog());
 
         EquipmentDetailDialog dialog = Allure.step("Відкрити діалог одиниці на складі отримувача", () ->
                 new EquipmentListPage(page)
@@ -144,7 +144,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Після UI-закріплення обладнання за співробітником діалог показує
-            рядок у «Історія закріплень» з позивним.
+            операцію «Закріплено» з позивним у загальній історії (CPMA-1235).
             """)
     public void assignmentHistoryShowsEmployeeAfterAssign() {
         String callSign = "ui-eq-hist-emp-" + (System.currentTimeMillis() % 1_000_000);
@@ -171,14 +171,15 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
             return opened;
         });
 
-        Allure.step("Перевірити «Історія закріплень»", () -> {
+        Allure.step("Перевірити операцію закріплення та поточного співробітника", () -> {
             dialog.attachScreenshot("TC-UI-EQ-HIST-003 — assignment history");
-            assertThat(dialog.isAssignmentHistorySectionVisible())
-                    .as("Секція «Історія закріплень» має бути видима")
+            assertThat(dialog.isHistorySectionVisible())
+                    .as("Загальна історія операцій має бути видима")
                     .isTrue();
-            assertThat(dialog.assignmentHistoryContains(callSign))
-                    .as("У «Історія закріплень» має бути позивний співробітника")
+            assertThat(dialog.operationContains(EquipmentDetailDialog.OP_ASSIGNED, callSign))
+                    .as("Операція «Закріплено» має містити позивний співробітника")
                     .isTrue();
+            assertThat(dialog.currentAssignee()).isEqualTo(callSign);
         });
     }
 
@@ -188,7 +189,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Після UI-повернення закріпленого обладнання діалог одиниці показує «Повернено»
-            у «Історія», а рядок у «Історія закріплень» більше не позначений як «Поточний».
+            у «Історія», зберігає операцію закріплення та більше не має поточного співробітника.
             """)
     public void unitHistoryShowsReturnedAfterAssignmentReturn() {
         String callSign = "ui-eq-hist-ret-" + (System.currentTimeMillis() % 1_000_000);
@@ -224,12 +225,11 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
             assertThat(dialog.hasOperation(EquipmentDetailDialog.OP_RETURNED))
                     .as("Після повернення в «Історія» має бути «Повернено»")
                     .isTrue();
-            assertThat(dialog.assignmentHistoryContains(callSign))
-                    .as("Закріплення за співробітником має лишитися в «Історія закріплень»")
+            assertThat(dialog.operationContains(EquipmentDetailDialog.OP_ASSIGNED, callSign))
+                    .as("Операція закріплення за співробітником має лишитися в історії")
                     .isTrue();
-            assertThat(dialog.assignmentHistoryHasOpenAssignment())
-                    .as("Після повернення не має лишатися активного закріплення «Поточний»")
-                    .isFalse();
+            assertThat(dialog.currentAssignee())
+                    .as("Після повернення поточний співробітник відсутній").isEqualTo("—");
         });
     }
 
@@ -259,10 +259,10 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
         Allure.parameter("editMarker", marker);
 
         Allure.step("UI: редагувати видачу на «В дорозі» — примітки з актуальним version", () -> {
-            relocationFixture.waitUntilInTransitReadyForEditByEquipment(
+            var relocation = relocationFixture.waitUntilInTransitReadyForEditByEquipment(
                     UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocationId, name);
-            RelocationPage journal = new RelocationPage(page).open().openInTransitTab();
-            RelocationUpdateOutputPage form = journal.clickEditSendInRow(name);
+            RelocationPage journal = new RelocationPage(page).open().openInTransitTab().selectEquipmentType();
+            RelocationUpdateOutputPage form = journal.clickEditSendInRow(relocation.getId(), name);
             form.attachScreenshot("TC-UI-EQ-HIST-005 — edit send form");
             form.fillDescription(marker).submitVersionedEquipmentSend();
         });

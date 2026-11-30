@@ -119,12 +119,15 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
             var own = rows.stream().skip(1).filter(r -> ids.contains(r.getFirst())).toList();
             softly.assertThat(own).hasSize(batches ? 12 : 8);
             var totals = new java.util.TreeMap<String, java.math.BigDecimal>();
+            var batchAmounts = new java.util.TreeMap<String, java.math.BigDecimal>();
             for (var row : own) {
                 var product = row.get(header.indexOf("Назва"));
                 var amount = new java.math.BigDecimal(row.get(header.indexOf("Кількість")).replace(',', '.'));
                 totals.merge(row.getFirst() + ":" + product, amount, java.math.BigDecimal::add);
                 if (batches) {
-                    softly.assertThat(row.get(header.indexOf("Партія"))).startsWith("rel-col-");
+                    String batch = row.get(header.indexOf("Партія"));
+                    softly.assertThat(batchAmounts.put(row.getFirst() + ":" + product + ":" + batch, amount))
+                            .as("No duplicate batch rows in export").isNull();
                     softly.assertThat(row.get(header.indexOf("Тех карта"))).isBlank();
                     softly.assertThat(amount).isIn(new java.math.BigDecimal("1.25"),new java.math.BigDecimal("2.5"),new java.math.BigDecimal("4.75"));
                 }
@@ -133,6 +136,18 @@ public class RelocationExportColumnsUiTest extends BaseUITest {
             for (var transfer : data.transfers()) for (var product : data.products()) {
                 var expected = product.getId().equals(data.products().getFirst().getId()) ? "3.75" : "4.75";
                 softly.assertThat(totals.get(transfer.relocation().getId() + ":" + product.getName())).isEqualByComparingTo(expected);
+                if (batches) {
+                    var expectedBatches = data.expectedBatchAmounts(transfer.relocation().getId(), product.getName());
+                    String prefix = transfer.relocation().getId() + ":" + product.getName() + ":";
+                    var actualBatches = new java.util.TreeMap<String, java.math.BigDecimal>();
+                    batchAmounts.forEach((key, value) -> {
+                        if (key.startsWith(prefix)) actualBatches.put(key.substring(prefix.length()), value);
+                    });
+                    softly.assertThat(actualBatches.keySet()).as("Exact batch numbers for %s", prefix)
+                            .containsExactlyInAnyOrderElementsOf(expectedBatches.keySet());
+                    expectedBatches.forEach((batch, amount) -> softly.assertThat(actualBatches.get(batch))
+                            .as("Batch quantity for %s%s", prefix, batch).isEqualByComparingTo(amount));
+                }
             }
             if (aggregate == null) aggregate = totals;
             else softly.assertThat(totals).as("Quantities survive mode change").isEqualTo(aggregate);

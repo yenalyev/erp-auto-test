@@ -53,7 +53,8 @@ public class EmployeeListPage extends BasePage {
         selectStorageIfNeeded(dialog, storageName);
         callSignInput.click();
         dismissComboboxOverlay();
-        Locator save = dialog.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Зберегти"));
+        Locator save = dialog.getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Створити").setExact(true));
         save.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));

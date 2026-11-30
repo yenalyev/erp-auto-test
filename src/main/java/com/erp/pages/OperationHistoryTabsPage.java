@@ -66,6 +66,16 @@ public class OperationHistoryTabsPage extends BasePage {
         return resourceTable().locator("tbody tr").filter(new Locator.FilterOptions().setHasText(name));
     }
 
+    public Locator resourceCell(Locator row, String column) {
+        List<String> headers = resourceTable().locator("thead th").allInnerTexts().stream()
+                .map(String::strip).toList();
+        int index = headers.indexOf(column);
+        if (index < 0) {
+            throw new AssertionError("Resource history column '" + column + "' is missing: " + headers);
+        }
+        return row.locator("td").nth(index);
+    }
+
     public Locator equipmentRow(String name) {
         return equipmentTable().locator("tbody tr").filter(new Locator.FilterOptions().setHasText(name));
     }

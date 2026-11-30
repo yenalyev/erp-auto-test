@@ -15,6 +15,7 @@ import com.erp.models.request.EquipmentStatusUpdateRequest;
 import com.erp.models.request.RelocationUpdateRequest;
 import com.erp.enums.RelocationState;
 import com.erp.models.response.EquipmentCategoryResponse;
+import com.erp.models.response.EquipmentCreateResponse;
 import com.erp.models.response.EquipmentGroupResponse;
 import com.erp.models.response.EquipmentResponse;
 import com.erp.models.response.EquipmentSimpleResponse;
@@ -113,8 +114,7 @@ public class EquipmentFixture extends BaseFixture {
                 .build();
         Response response = apiExecutor.executeEquipmentCreate(request, role);
         validateSuccess(response, "Create equipment group");
-        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.EQUIPMENT_POST_CREATE);
-        List<EquipmentResponse> created = response.jsonPath().getList(".", EquipmentResponse.class);
+        List<EquipmentResponse> created = createdEquipment(response);
         if (created == null || created.size() != inventoryNumbers.size()) {
             throw new IllegalStateException(
                     "Create equipment group: expected " + inventoryNumbers.size()
@@ -153,7 +153,6 @@ public class EquipmentFixture extends BaseFixture {
                 .build();
         Response response = apiExecutor.executeEquipmentCreate(request, role);
         validateSuccess(response, "Create equipment without supplier");
-        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.EQUIPMENT_POST_CREATE);
         return firstCreatedEquipment(response);
     }
 
@@ -175,7 +174,6 @@ public class EquipmentFixture extends BaseFixture {
                 .build();
         Response response = apiExecutor.executeEquipmentCreate(request, role);
         validateSuccess(response, "Create equipment");
-        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.EQUIPMENT_POST_CREATE);
         return firstCreatedEquipment(response);
     }
 
@@ -250,7 +248,6 @@ public class EquipmentFixture extends BaseFixture {
                 .build();
         Response response = apiExecutor.executeEquipmentCreate(request, role);
         validateSuccess(response, "Create equipment from supplier");
-        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.EQUIPMENT_POST_CREATE);
         return firstCreatedEquipment(response);
     }
 
@@ -520,12 +517,18 @@ public class EquipmentFixture extends BaseFixture {
                 "No equipment categories on env — create at least one category for equipment relocation tests");
     }
 
-    /** POST /equipment returns HTTP 201 + {@code List<EquipmentResponse>}. */
+    /** Reads the created units after validating the equipment and kit specification envelope. */
+    public static List<EquipmentResponse> createdEquipment(Response response) {
+        SchemaRegistry.validate(response, ApiEndpointDefinition.EQUIPMENT_POST_CREATE);
+        return response.as(EquipmentCreateResponse.class).getEquipments();
+    }
+
+    /** POST /equipment returns HTTP 201 with units in {@code equipments}. */
     private static EquipmentResponse firstCreatedEquipment(Response response) {
-        List<EquipmentResponse> created = response.jsonPath().getList(".", EquipmentResponse.class);
+        List<EquipmentResponse> created = createdEquipment(response);
         if (created == null || created.isEmpty() || created.getFirst() == null) {
             throw new IllegalStateException(
-                    "Create equipment: expected non-empty EquipmentResponse list, body="
+                    "Create equipment: expected non-empty equipments list, body="
                             + response.body().asString());
         }
         return created.getFirst();

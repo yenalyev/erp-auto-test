@@ -98,7 +98,7 @@ public class EquipmentQuantityFixture extends BaseFixture {
     @Step("Звірити результат створення з повторним GET кожної одиниці")
     public List<EquipmentResponse> assertCreated(Response response, EquipmentRequest expected, Long storage, int count) {
         validateSuccess(response, "Create equipment");
-        var items = response.jsonPath().getList(".", EquipmentResponse.class);
+        var items = EquipmentFixture.createdEquipment(response);
         assertThat(items).hasSize(count);
         assertThat(items).extracting(EquipmentResponse::getId).doesNotContainNull().doesNotHaveDuplicates();
         for (var summary : items) {

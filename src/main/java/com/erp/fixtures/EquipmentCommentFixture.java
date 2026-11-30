@@ -69,7 +69,7 @@ public class EquipmentCommentFixture extends BaseFixture {
     public EquipmentResponse receive(String name, String comment) {
         Response response = apiExecutor.executeEquipmentCreate(receiptRequest(name, comment), UserRole.ADMIN);
         validateSuccess(response, "Create equipment receipt");
-        EquipmentResponse item = response.jsonPath().getList(".", EquipmentResponse.class).getFirst();
+        EquipmentResponse item = EquipmentFixture.createdEquipment(response).getFirst();
         trackItem(item.getId());
         return item;
     }

@@ -3078,7 +3078,7 @@ public enum ApiEndpointDefinition {
             "schemas/equipment/equipment-create-list-schema.json",
             "Create equipment",
             new TypeReference<EquipmentCreateRequest>() {},
-            new TypeReference<List<EquipmentResponse>>() {},
+            new TypeReference<EquipmentCreateResponse>() {},
             null
     ),
 

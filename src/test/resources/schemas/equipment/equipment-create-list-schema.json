@@ -1,16 +1,78 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "EquipmentCreateResponseList",
-  "type": "array",
-  "minItems": 1,
-  "items": {
-    "type": "object",
-    "properties": {
-      "id": { "type": "integer" },
-      "name": { "type": "string" },
-      "status": { "type": "string" }
+  "title": "EquipmentCreateResponse",
+  "type": "object",
+  "properties": {
+    "equipments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      }
     },
-    "required": ["id"],
-    "additionalProperties": true
-  }
+    "kitSpecifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "equipmentModelId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "latest": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array"
+          },
+          "stats": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "equipmentModelId"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "equipments",
+    "kitSpecifications"
+  ],
+  "additionalProperties": true
 }

@@ -89,10 +89,11 @@ public class LogisticsPage extends BasePage {
     }
 
     public LogisticsPage selectProduct(String name) {
-        page.locator("label").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Виріб$")))
-                .locator("..").getByRole(AriaRole.COMBOBOX).click();
-        Locator popup = page.locator("[data-radix-popper-content-wrapper] [data-state='open']")
-                .filter(new Locator.FilterOptions().setHas(page.locator("[cmdk-input]")));
+        Locator control = page.getByText("Виріб", new Page.GetByTextOptions().setExact(true))
+                .and(page.locator("[data-slot='label']"))
+                .locator("..").getByRole(AriaRole.COMBOBOX);
+        control.click();
+        Locator popup = page.locator("[id='" + control.getAttribute("aria-controls") + "']");
         popup.getByPlaceholder("Пошук...").fill(name);
         popup.getByRole(AriaRole.OPTION, new Locator.GetByRoleOptions().setName(name).setExact(true)).click();
         page.keyboard().press("Escape");
