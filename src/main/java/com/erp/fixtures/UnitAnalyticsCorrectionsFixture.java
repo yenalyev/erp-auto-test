@@ -9,6 +9,8 @@ import com.erp.models.request.InventoryRequest;
 import com.erp.models.request.ResourceUsageRequest;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
+import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.DatabaseHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Allure;
@@ -19,11 +21,12 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Own locations and movements only; never changes app configuration or refreshes SUT views. */
+/** Own locations and movements, with explicit publication in the disposable worker database. */
 public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
     private static final ObjectMapper JSON = new ObjectMapper();
     private final StorageFixture storages;
@@ -155,6 +158,7 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
         Allure.addAttachment("Own source-filter data", "resource=" + resourceId + "; cuk=" + cukSource
                 + "; foreign=" + foreignSource + "; movements="
                 + movements.stream().map(Arrays::toString).toList());
+        refreshWorkerAnalytics();
     }
 
     @Step("Підготувати обороти одного ресурсу у власному та сторонньому батальйонах")
@@ -171,7 +175,23 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
         Allure.addAttachment("Scope controls", "owner=" + ownerBattalionId + "; outsider=" + outsider.getId()
                 + "; resource=" + resourceId + "; movements="
                 + movements.stream().map(Arrays::toString).toList());
+        refreshWorkerAnalytics();
         return outsider;
+    }
+
+    @Step("Опублікувати підготовлені обороти в БД ізольованого воркера")
+    private void refreshWorkerAnalytics() {
+        if (!ConfigProvider.isIsolatedLocalWorker()) return;
+
+        DatabaseHelper database = new DatabaseHelper();
+        try (var statement = database.getValidatedConnection().createStatement()) {
+            statement.setQueryTimeout(60);
+            statement.execute("REFRESH MATERIALIZED VIEW analytics.vw_relocation_by_batalions");
+        } catch (SQLException failure) {
+            throw new IllegalStateException("Cannot refresh unit relocation analytics on the isolated worker", failure);
+        } finally {
+            database.closeConnection();
+        }
     }
 
     private void prepareCukrarniaSourceAndResource() {
@@ -304,6 +324,7 @@ public class UnitAnalyticsCorrectionsFixture extends BaseFixture {
             }
             return;
         }
+        if (ConfigProvider.isIsolatedLocalWorker()) return;
         // FINISHED internal relocations remain in the immutable history.
         // Zero stock rows also block resource deactivation: remove versioned rows explicitly.
         InventoryFixture inventory = new InventoryFixture(testContext, apiExecutor);

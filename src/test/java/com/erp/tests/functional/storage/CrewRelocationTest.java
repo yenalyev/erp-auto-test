@@ -1,12 +1,14 @@
 package com.erp.tests.functional.storage;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.RelocationState;
 import com.erp.enums.StorageRelation;
 import com.erp.enums.UnitType;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.AccessFixture;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.query.RelocationJournalQuery;
@@ -17,6 +19,7 @@ import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.utils.helpers.ProductionStockAssertions;
 import com.erp.utils.helpers.RelocationStockAssertions;
+import com.erp.validators.SchemaRegistry;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -421,8 +424,17 @@ public class CrewRelocationTest extends CrewApiTestBase {
         UserRole recipientRole = UserRole.DYNAMIC_LOCATION_OWNER;
         UserFixture users = new UserFixture(testContext, apiExecutor);
         try {
-            UserFixture.BusinessActor recipient = users.createBusinessActor(
+            UserFixture.BusinessActor recipient = users.createLowPrivilegeBusinessActor(
                     getPlaywrightSessionProvider(), BusinessRole.CREW_STOCK_READER, List.of(scenario.crew()));
+            AccessFixture access = new AccessFixture(testContext, apiExecutor);
+            assertThat(access.hasEffectivePermission(recipient.userId(), "crews.read", scenario.crew().getId()))
+                    .as("Отримувач має право перегляду свого екіпажу").isTrue();
+            assertThat(access.hasEffectivePermission(recipient.userId(), "relocation.read", scenario.crew().getId()))
+                    .as("Отримувач має право перегляду переміщень свого екіпажу").isTrue();
+            assertThat(access.hasEffectivePermission(recipient.userId(), "relocation.create", scenario.crew().getId()))
+                    .as("Перегляд екіпажу не дає отримувачу права підтверджувати переміщення").isFalse();
+            assertThat(access.hasEffectivePermission(recipient.userId(), "relocation.create", scenario.memberStorageId()))
+                    .as("Отримувач не має права оформлювати видачу зі складу відправника").isFalse();
             apiExecutor.setSessionForRole(recipientRole, recipient.username(), recipient.password());
 
             RelocationResponse sent = relocationFixture.createSend(
@@ -438,12 +450,19 @@ public class CrewRelocationTest extends CrewApiTestBase {
                         recipientRole, sent.getId(), scenario.crew().getId(), RelocationState.FINISHED);
                 assertThat(denied.statusCode())
                         .as("Прийняти на CREW може лише відправник")
-                        .isBetween(400, 499);
+                        .isEqualTo(403);
+                assertThat(relocationFixture.findInTransitById(UserRole.ADMIN, scenario.memberStorageId(), sent.getId()))
+                        .as("Відхилене підтвердження не змінює стан переміщення")
+                        .isNotNull();
 
-                RelocationResponse finished = relocationFixture.resolve(
+                Response accepted = relocationFixture.resolveRaw(
                         UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(),
                         RelocationState.FINISHED);
-                assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
+                assertThat(accepted.statusCode())
+                        .as("Відправник підтверджує власну видачу на екіпаж: %s", accepted.asString())
+                        .isEqualTo(200);
+                SchemaRegistry.validateIfSuccess(accepted, ApiEndpointDefinition.RELOCATION_PUT_RESOLVE);
+                assertThat(accepted.as(RelocationResponse.class).getState()).isEqualTo(RelocationState.FINISHED);
             } finally {
                 returnIfInTransit(sent.getId());
             }

@@ -4,6 +4,7 @@ import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.fixtures.UnitAnalyticsCorrectionsFixture;
 import com.erp.tests.functional.BaseFunctionalTest;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.PollUtils;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.qameta.allure.*;
@@ -48,8 +49,8 @@ public class UnitAnalyticsCorrectionsApiTest extends BaseFunctionalTest {
             storageIds + категорії + дати; by-resource використовує resourceCategoryId/fromDate/toDate.
             Власний ресурс: 7 од. з нащадка cukrarnia_storage + 5 од. з окремого кореня.
             Отримано має бути 7, фізичний залишок 12, використано 0; сусідні батальйони не змінено.
-            Матеріалізоване подання оновлюється SUT, тест його не змінює. Відсутність позитивного
-            контролю за бюджет очікування — SKIP/BLOCKED, без твердження про правильність фільтра.
+            Ізольований воркер публікує обороти після підготовки. На спільному стенді тест очікує
+            штатного оновлення. Якщо воно не встигає опублікувати контрольні дані, результат — SKIP.
             Replay після оновлення: unit.analytics.replay.snapshot перевіряє збережені 7+5 через API,
             архівацію та нульові поточні залишки. Нових даних не створює; відсутність 7 у replay — FAIL.
             """)
@@ -97,6 +98,9 @@ public class UnitAnalyticsCorrectionsApiTest extends BaseFunctionalTest {
             }
             freshnessChecked = true;
         }
-        if (freshnessBlock != null) throw new SkipException(freshnessBlock);
+        if (freshnessBlock != null) {
+            if (ConfigProvider.isIsolatedLocalWorker()) throw new AssertionError(freshnessBlock);
+            throw new SkipException(freshnessBlock);
+        }
     }
 }

@@ -24,9 +24,11 @@ import com.erp.pages.PlanExecutionPage;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.erp.utils.helpers.XlsxWorkbookReader;
+import com.microsoft.playwright.Request;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import com.microsoft.playwright.Route;
@@ -35,12 +37,16 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.net.URI;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 @Slf4j
 @Epic("Plans")
@@ -253,25 +259,129 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
     }
 
     @Test(priority = 30)
-    @TestCaseId({"TC-UI-PLANEXEC-017", "TC-UI-PLANEXEC-018"})
-    @Story("Manage selected resources bulk actions respect current filtering and archived state")
+    @TestCaseId("TC-UI-PLANEXEC-017")
+    @Story("Bulk selection respects the current filter even when an older request completes later")
     public void manageSelectedResourcesBulkActionsRespectFilters() {
-        var context = product(units().getFirst().getId(), categories().getFirst().getId(), 1);
-        previousFavourites = fixture.snapshotFavouriteResourceIds(ACTOR_SESSION, activeStorageId);
-        favouritesChanged = true;
-        fixture.saveFavouriteResources(ACTOR_SESSION, activeStorageId, List.of());
+        BulkFavouriteProducts products = prepareBulkFavouriteProducts(false);
+        injectDynamicActorSession();
+        PlanExecutionPage pageObject = new PlanExecutionPage(page).open();
+        String catalogRoute = "**/api/v1/resources/with-technological-map?**";
+        AtomicReference<Route> initialRequest = new AtomicReference<>();
+        page.route(catalogRoute, route -> {
+            if (isFavouriteCatalogRequest(route.request(), "") && initialRequest.compareAndSet(null, route)) return;
+            route.resume();
+        });
+        boolean resumed = false;
+        try {
+            pageObject.showManageFavouritesDialog();
+            page.waitForCondition(() -> initialRequest.get() != null);
+            applyBulkFavouriteFilter(pageObject, products);
+            var older = page.waitForResponse(response -> isFavouriteCatalogRequest(response.request(), ""),
+                    () -> initialRequest.get().resume());
+            resumed = true;
+            assertThat(older.status()).isEqualTo(200);
+            assertThat(older.text()).contains(products.outside().getName(), products.control().getName());
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
+            List<String> visibleNames = pageObject.getManageDialogProductNames();
+            pageObject.clickManageDialogBulkAction("Обрати все");
+            assertSoftly(softly -> {
+                softly.assertThat(visibleNames).as("Filtered products after the older response completes")
+                        .containsExactlyInAnyOrderElementsOf(products.matchingNames());
+                softly.assertThat(pageObject.getManageDialogSaveButtonText()).isEqualTo("Зберегти (3)");
+            });
+        } finally {
+            if (!resumed && initialRequest.get() != null) initialRequest.get().resume();
+            page.unroute(catalogRoute);
+        }
+        saveAndVerifyBulkFavourites(pageObject, products, products.selectedIds());
 
+        pageObject.openManageFavouritesDialog();
+        pageObject.selectManageDialogResourceState("Архівні");
+        assertThat(pageObject.isProductListedInManageDialog(products.first().getName())).isFalse();
+        pageObject.cancelManageFavouritesDialog();
+    }
+
+    @Test(priority = 31)
+    @TestCaseId("TC-UI-PLANEXEC-018")
+    @Story("Clearing filtered favourites preserves selected resources outside the filter")
+    public void clearFilteredFavouritesPreservesOutsideSelection() {
+        BulkFavouriteProducts products = prepareBulkFavouriteProducts(true);
         injectDynamicActorSession();
         PlanExecutionPage pageObject = new PlanExecutionPage(page).open().openManageFavouritesDialog();
-        pageObject.filterManageDialogByName(context.getProduct().getName())
-                .clickManageDialogBulkAction("Обрати все");
-        assertThat(pageObject.getManageDialogSaveButtonText()).isEqualTo("Зберегти (1)");
-        pageObject.clickManageDialogBulkAction("Зняти все");
-        assertThat(pageObject.getManageDialogSaveButtonText()).isEqualTo("Зберегти (0)");
+        assertThat(pageObject.getManageDialogSaveButtonText()).isEqualTo("Зберегти (3)");
 
-        // Active is the default and the explicit Archived switch must be operable.
-        pageObject.selectManageDialogResourceState("Архівні");
-        assertThat(pageObject.isProductListedInManageDialog(context.getProduct().getName())).isFalse();
+        applyBulkFavouriteFilter(pageObject, products);
+        assertThat(pageObject.isProductFavouritedInManageDialog(products.first().getName())).isTrue();
+        assertThat(pageObject.isProductFavouritedInManageDialog(products.second().getName())).isTrue();
+        pageObject.clickManageDialogBulkAction("Зняти все");
+        assertThat(pageObject.getManageDialogSaveButtonText()).isEqualTo("Зберегти (1)");
+        assertThat(pageObject.isProductFavouritedInManageDialog(products.first().getName())).isFalse();
+        assertThat(pageObject.isProductFavouritedInManageDialog(products.second().getName())).isFalse();
+        saveAndVerifyBulkFavourites(pageObject, products, List.of(products.outside().getId()));
+    }
+
+    private BulkFavouriteProducts prepareBulkFavouriteProducts(boolean preselectMatching) {
+        Long unitId = units().getFirst().getId();
+        Long categoryId = categories().getFirst().getId();
+        String suffix = Long.toString(System.nanoTime());
+        String prefix = "PE-bulk-match-" + suffix;
+        ResourceResponse first = renameProduct(product(unitId, categoryId, 1).getProduct(), prefix + "-1", unitId, categoryId);
+        ResourceResponse second = renameProduct(product(unitId, categoryId, 1).getProduct(), prefix + "-2", unitId, categoryId);
+        ResourceResponse outside = renameProduct(product(unitId, categoryId, 1).getProduct(),
+                "PE-bulk-outside-" + suffix, unitId, categoryId);
+        ResourceResponse control = renameProduct(product(unitId, categoryId, 1).getProduct(),
+                "PE-bulk-control-" + suffix, unitId, categoryId);
+        BulkFavouriteProducts products = new BulkFavouriteProducts(prefix, first, second, outside, control);
+
+        previousFavourites = fixture.snapshotFavouriteResourceIds(ACTOR_SESSION, activeStorageId);
+        favouritesChanged = true;
+        fixture.saveFavouriteResources(ACTOR_SESSION, activeStorageId,
+                preselectMatching ? products.selectedIds() : List.of(outside.getId()));
+        return products;
+    }
+
+    private ResourceResponse renameProduct(ResourceResponse resource, String name, Long unitId, Long categoryId) {
+        return resourceFixture.update(UserRole.ADMIN, resource.getId(),
+                ResourceRequest.builder().name(name).measurementUnitId(unitId).categoryId(categoryId).build());
+    }
+
+    private static boolean isFavouriteCatalogRequest(Request request, String name) {
+        URI url = URI.create(request.url());
+        return "GET".equals(request.method()) && url.getPath().endsWith("/api/v1/resources/with-technological-map")
+                && url.getQuery() != null && Arrays.asList(url.getQuery().split("&")).contains("name=" + name);
+    }
+
+    private void applyBulkFavouriteFilter(PlanExecutionPage pageObject, BulkFavouriteProducts products) {
+        pageObject.filterManageDialogByNameAndCaptureRequestUrl(products.filter());
+        page.waitForCondition(() -> Set.copyOf(pageObject.getManageDialogProductNames())
+                .equals(Set.copyOf(products.matchingNames())));
+        assertThat(pageObject.getManageDialogProductNames())
+                .containsExactlyInAnyOrderElementsOf(products.matchingNames());
+    }
+
+    private void saveAndVerifyBulkFavourites(PlanExecutionPage pageObject, BulkFavouriteProducts products, List<Long> expectedIds) {
+        var saved = page.waitForRequest(request -> "PUT".equals(request.method()) && URI.create(request.url()).getPath()
+                .equals("/api/v1/storages/" + activeStorageId + "/favourite-resources"), pageObject::saveManageFavouritesDialog);
+        assertThat(JsonPath.from(saved.postData()).getList("resourcesId", Long.class))
+                .containsExactlyInAnyOrderElementsOf(expectedIds);
+        assertThat(fixture.snapshotFavouriteResourceIds(ACTOR_SESSION, activeStorageId))
+                .containsExactlyInAnyOrderElementsOf(expectedIds);
+
+        List<String> names = products.all().stream().filter(resource -> expectedIds.contains(resource.getId()))
+                .map(ResourceResponse::getName).toList();
+        pageObject.openManageFavouritesDialog().setManageDialogOnlyFavourites(true);
+        assertThat(pageObject.getManageDialogProductNames()).containsExactlyInAnyOrderElementsOf(names);
+        pageObject.cancelManageFavouritesDialog().clickFavouritesOnly().expandOutOfPlanSection();
+        for (ResourceResponse resource : products.all()) {
+            pageObject.waitForOutOfPlanProductVisibility(resource.getName(), expectedIds.contains(resource.getId()));
+        }
+    }
+
+    private record BulkFavouriteProducts(String filter, ResourceResponse first, ResourceResponse second,
+                                         ResourceResponse outside, ResourceResponse control) {
+        List<String> matchingNames() { return List.of(first.getName(), second.getName()); }
+        List<ResourceResponse> all() { return List.of(first, second, outside, control); }
+        List<Long> selectedIds() { return List.of(first.getId(), second.getId(), outside.getId()); }
     }
 
     @Test(priority = 40)

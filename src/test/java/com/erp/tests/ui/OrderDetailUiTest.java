@@ -1,6 +1,7 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.OrderState;
 import com.erp.enums.UserRole;
 import com.erp.models.response.OrderResponse;
 import com.erp.pages.OrderListPage;
@@ -61,11 +62,16 @@ public class OrderDetailUiTest extends OrderUiTestBase {
     @Description("CANCELLED: лише перегляд + comments.")
     public void cancelledOrderIsViewOnlyWithComments() {
         OrderResponse order = orderFixture.createOrder(REQUESTER);
-        orderFixture.cancel(REQUESTER, order.getId(), requesterStorageId);
-        OrderListPage ordersPage = new OrderListPage(page).openDeepLink(order.getId());
+        String text = "Коментар до скасування " + order.getId();
+        var comment = orderFixture.addComment(REQUESTER, order.getId(), text);
+        var cancelled = orderFixture.cancel(UserRole.ADMIN, order.getId(), requesterStorageId);
+        assertThat(cancelled.getState()).isEqualTo(OrderState.CANCELLED);
+
+        OrderListPage ordersPage = new OrderListPage(page).openDeepLink(order.getId()).waitForOrderState("Скасовано");
         assertThat(ordersPage.isTakeToWorkVisible()).isFalse();
-        assertThat(ordersPage.isCommentComposerVisible() || ordersPage.isOrderDialogVisible(order.getId()))
-                .isTrue();
+        assertThat(ordersPage.isEditOrderVisible()).isFalse();
+        assertThat(ordersPage.isCancelOrderVisible()).isFalse();
+        PlaywrightAssertions.assertThat(ordersPage.commentCard(comment.getId())).containsText(text);
     }
 
     @Test(priority = 3)

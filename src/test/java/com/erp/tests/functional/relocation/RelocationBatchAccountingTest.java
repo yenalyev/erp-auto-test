@@ -36,6 +36,7 @@ import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
@@ -470,7 +471,8 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
     @Story("Changing the receipt date on an existing receive updates the received journal")
     @Severity(SeverityLevel.CRITICAL)
     public void editingReceiveChangesReceiptDate() {
-        LocalDate initialDate = LocalDate.now(ZoneId.of("Europe/Kyiv")).minusDays(2);
+        ZoneId businessZone = ZoneId.of("Europe/Kyiv");
+        LocalDate initialDate = LocalDate.now(businessZone).minusDays(2);
         LocalDate editedDate = initialDate.plusDays(1);
         RelocationInputRequest request = receiveRequest(List.of(accountingUsage(
                 resourceId, 2.0, accountingIdA, new BigDecimal("25.50"))))
@@ -481,11 +483,25 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
         relocationIds.add(created.getId());
         RelocationItemBatchResponse original = requireBatch(created, accountingIdA);
         Map<String, Object> batchBefore = storedBatch(original.getBatchUuid());
+        ResourceUsageRequest unchangedBatch = ResourceUsageRequest.builder()
+                .resourceId(resourceId)
+                .amount(original.getAmount())
+                .batches(List.of(RelocationItemBatchRequest.builder()
+                        .batchUuid(original.getBatchUuid())
+                        .batchNumber(original.getBatchNumber())
+                        .amount(original.getAmount())
+                        .isProduced(original.getIsProduced())
+                        .accResourceId(original.getAccResourceId())
+                        .paidAmount(original.getPaidAmount())
+                        .build()))
+                .build();
         RelocationInputEditRequest edit = RelocationInputEditRequest.builder()
                 .description("changed receipt date " + created.getId())
                 .date(editedDate)
-                .items(List.of(RelocationDataFactory.usageWithBatch(
-                        resourceId, 2.0, original.getBatchUuid(), original.getBatchNumber(), false)))
+                .invoiceNumber(created.getInvoiceNumber())
+                .isPaidByCash(created.getIsPaidByCash())
+                .paidAmount(created.getPaidAmount())
+                .items(List.of(unchangedBatch))
                 .build();
 
         RelocationResponse updated = relocationFixture.editExternalReceive(
@@ -497,16 +513,19 @@ public class RelocationBatchAccountingTest extends BaseFunctionalTest {
 
         assertThat(journal).as("Edited receive in journal").isNotNull();
         SoftAssertions.assertSoftly(softly -> {
+            softly.assertThat(journal.getId()).as("Journal relocation ID").isEqualTo(created.getId());
             softly.assertThat(updated.getDate()).as("PUT date").isEqualTo(editedDate);
             softly.assertThat(journal.getDate()).as("Journal date").isEqualTo(editedDate);
-            softly.assertThat(updated.getReceivedAt().atZone(ZoneId.of("Europe/Kyiv")).toLocalDate())
+            softly.assertThat(updated.getReceivedAt().atZone(businessZone).toLocalDate())
                     .as("PUT receivedAt").isEqualTo(editedDate);
-            softly.assertThat(journal.getReceivedAt().atZone(ZoneId.of("Europe/Kyiv")).toLocalDate())
+            softly.assertThat(journal.getReceivedAt().atZone(businessZone).toLocalDate())
                     .as("Journal receivedAt").isEqualTo(editedDate);
-            softly.assertThat(String.valueOf(batchBefore.get("date")))
-                    .as("Initial stored batch date").startsWith(initialDate.toString());
-            softly.assertThat(String.valueOf(batchAfter.get("date")))
-                    .as("Edited stored batch date").startsWith(editedDate.toString());
+            softly.assertThat(OffsetDateTime.parse((String) batchBefore.get("date"))
+                            .atZoneSameInstant(businessZone).toLocalDate())
+                    .as("Initial stored batch date in Europe/Kyiv").isEqualTo(initialDate);
+            softly.assertThat(OffsetDateTime.parse((String) batchAfter.get("date"))
+                            .atZoneSameInstant(businessZone).toLocalDate())
+                    .as("Edited stored batch date in Europe/Kyiv").isEqualTo(editedDate);
         });
     }
 

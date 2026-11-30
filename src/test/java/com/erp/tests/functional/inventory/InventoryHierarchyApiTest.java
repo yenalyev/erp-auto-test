@@ -326,7 +326,7 @@ public class InventoryHierarchyApiTest extends StorageApiTestBase {
         StorageResponse external = storageFixture.createExternalChildStorage(
                 storageFixture.resolveParentUnit().getId(), "hier-ext-");
 
-        assertThat(external.getRelation()).isEqualTo(com.erp.enums.StorageRelation.EXTERNAL);
+        assertThat(external.getRelation()).isEqualTo(com.erp.enums.StorageRelation.EXTERNAL.name());
         var state = inventoryFixture.getInventoryState(external.getId(), UserRole.ADMIN);
         assertThat(state.getStorageId()).isEqualTo(external.getId());
         assertThat(state.getState()).isEqualTo("CLOSED");
