@@ -135,7 +135,8 @@ public class PageObjectContractTest {
                 <div role="dialog">
                   <h2>Обладнання</h2>
                   <button onclick="document.getElementById('assign').hidden = false">Закріпити за користувачем</button>
-                  <section><h3>Історія закріплень</h3><p id="assignment-history"></p></section>
+                  <p>QA Employee</p>
+                  <section><h3>Історія</h3><table><tbody id="assignment-history"></tbody></table></section>
                 </div>
                 <div id="assign" role="dialog" hidden>
                   <h2>Закріпити обладнання</h2>
@@ -167,16 +168,21 @@ public class PageObjectContractTest {
                     });
                     if (result.ok) {
                       document.getElementById('assign').hidden = true;
-                      document.getElementById('assignment-history').textContent = employee.name;
+                      setTimeout(() => {
+                        document.getElementById('assignment-history').innerHTML =
+                          '<tr><td>Закріплено</td><td>' + employee.name + '</td></tr>';
+                      }, 150);
                     }
                   }
                 </script>
                 """);
 
-        var dialog = new EquipmentDetailDialog(page).assignTo("QA Employee");
+        var dialog = new EquipmentDetailDialog(page);
+        assertThat(dialog.operationContains(EquipmentDetailDialog.OP_ASSIGNED, "QA Employee")).isFalse();
+        dialog.assignTo("QA Employee");
 
         assertThat(assignment.get()).isEqualTo("{\"assigneeId\":73}");
-        assertThat(dialog.assignmentHistoryContains("QA Employee")).isTrue();
+        assertThat(dialog.operationContains(EquipmentDetailDialog.OP_ASSIGNED, "QA Employee")).isTrue();
     }
 
     @Test

@@ -39,6 +39,7 @@ public class RelocationExportColumnsFixture {
     private final List<RelocationResponse> created = new ArrayList<>();
     private final List<ResourceResponse> products = new ArrayList<>();
     private final List<Transfer> transfers = new ArrayList<>();
+    private final Map<Long, List<ResourceUsageRequest>> sentItems = new LinkedHashMap<>();
 
     public RelocationExportColumnsFixture(TestContext context, ApiExecutor executor) {
         this.executor = executor;
@@ -154,6 +155,7 @@ public class RelocationExportColumnsFixture {
                 cargo(sender.getId(), second, List.of(4.75)));
         var sent = relocations.createSendMultiItem(UserRole.ADMIN, sender.getId(), recipient.getId(), items,
                 "rel-columns-" + UUID.randomUUID(), today);
+        sentItems.put(sent.getId(), items);
         created.add(sent);
         if (sent.getState() == RelocationState.CREATED) {
             sent = relocations.resolve(UserRole.ADMIN, sent.getId(),
@@ -170,6 +172,19 @@ public class RelocationExportColumnsFixture {
 
     public List<Transfer> transfers() { return List.copyOf(transfers); }
     public List<ResourceResponse> products() { return List.copyOf(products); }
+
+    public Map<String, BigDecimal> expectedBatchAmounts(long relocationId, String resourceName) {
+        var resourceId = products.stream().filter(product -> product.getName().equals(resourceName))
+                .findFirst().orElseThrow().getId();
+        var item = sentItems.get(relocationId).stream()
+                .filter(entry -> entry.getResourceId().equals(resourceId)).findFirst().orElseThrow();
+        var amounts = new LinkedHashMap<String, BigDecimal>();
+        for (var batch : item.getBatches()) {
+            assertThat(amounts.put(batch.getBatchNumber(), batch.getAmount()))
+                    .as("Each selected batch has a unique number").isNull();
+        }
+        return Map.copyOf(amounts);
+    }
 
     /** Follow all pages in BOTH journal perspectives and compare IDs before flattening items. */
     public List<RelocationResponse> journalOracle() {

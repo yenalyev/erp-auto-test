@@ -133,7 +133,8 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
         RelocationResponse saved = relocationFixture.findInTransitById(MANAGER, gatheringStorageId, sent.getId());
         assertThat(saved).isNotNull();
         assertThat(saved.getItems()).singleElement()
-                .satisfies(item -> assertThat(item.getAmount()).isEqualTo(FREE_SEND_QTY));
+                .satisfies(item -> assertThat(item.getAmount())
+                        .isEqualByComparingTo(java.math.BigDecimal.valueOf(FREE_SEND_QTY)));
     }
 
     private void inventoryFixtureOpenIfNeeded() {

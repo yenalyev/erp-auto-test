@@ -101,9 +101,9 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
                 .as("create without supplier allowed when equipment inventory open; body=%s",
                         response.asString())
                 .isBetween(200, 299);
-        assertThat(response.jsonPath().getList(".").size())
+        assertThat(EquipmentFixture.createdEquipment(response))
                 .as("response should contain created equipment")
-                .isGreaterThanOrEqualTo(1);
+                .hasSize(1);
     }
 
     @Test(priority = 20)

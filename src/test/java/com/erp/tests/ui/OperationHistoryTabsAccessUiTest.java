@@ -507,11 +507,11 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             for (var entry : expected.entrySet()) {
                 var row = history.resourceRow(entry.getKey());
                 assertThat(row).hasCount(1);
-                assertThat(row.locator("td").nth(1)).containsText(entry.getValue().get(0));
-                assertThat(row.locator("td").nth(2)).hasText(entry.getValue().get(1));
-                String quantity = row.locator("td").nth(3).innerText().strip().split("\\s+")[0].replace(',', '.');
+                assertThat(history.resourceCell(row, "Підрозділ")).containsText(entry.getValue().get(0));
+                assertThat(history.resourceCell(row, "Операція")).hasText(entry.getValue().get(1));
+                String quantity = history.resourceCell(row, "Кількість").innerText().strip().split("\\s+")[0].replace(',', '.');
                 org.assertj.core.api.Assertions.assertThat(new BigDecimal(quantity)).isEqualByComparingTo(new BigDecimal(entry.getValue().get(2)));
-                assertThat(row.locator("td").nth(4)).hasText(entry.getValue().get(3));
+                assertThat(history.resourceCell(row, "Коментар")).hasText(entry.getValue().get(3));
             }
             assertThat(history.resourceRow(data.resourceItems.get(2).getName())).hasCount(0);
             history.attachScreenshot("TC-HIST-TABS-UI-022 — SUBTREE parent table includes P+A+B+D");

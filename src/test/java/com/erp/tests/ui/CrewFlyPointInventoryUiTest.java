@@ -480,7 +480,9 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         page.navigate(ConfigProvider.getBaseUrl() + "/inventory?mode=crews");
         new UnitManagementPage(page).waitForLoaded();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
-                page.getByText("Ресурси та залишки", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true)))
+                page.locator("[data-slot='card-title']").filter(
+                        new com.microsoft.playwright.Locator.FilterOptions()
+                                .setHasText(java.util.regex.Pattern.compile("^\\s*Ресурси та залишки(?:\\s*[—–-]\\s*.+)?\\s*$"))))
                 .isVisible();
     }
 

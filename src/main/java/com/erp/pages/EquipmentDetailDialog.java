@@ -10,13 +10,12 @@ import java.util.regex.Pattern;
 
 /**
  * Detail dialog for a single equipment unit on {@code /equipment}:
- * sections «Історія» and «Історія закріплень».
+ * Assignment and return events share the «Історія» table (CPMA-1235).
  */
 @Slf4j
 public class EquipmentDetailDialog extends BasePage {
 
     public static final String HISTORY_HEADING = "Історія";
-    public static final String ASSIGNMENT_HISTORY_HEADING = "Історія закріплень";
     public static final String EMPTY_HISTORY = "Історії ще немає";
 
     public static final String OP_ADDED = "Додано";
@@ -27,7 +26,6 @@ public class EquipmentDetailDialog extends BasePage {
 
     private static final String RETURN_ACTION = "Повернути";
     private static final String RETURN_DIALOG_TITLE = "Повернути обладнання";
-    private static final String CURRENT_ASSIGNMENT_BADGE = "Поточний";
     private static final String ASSIGNEE_PICKER = "equipment-assign-person";
 
     public EquipmentDetailDialog(Page page) {
@@ -57,11 +55,6 @@ public class EquipmentDetailDialog extends BasePage {
         return label.count() > 0 && label.first().isVisible();
     }
 
-    public boolean isAssignmentHistorySectionVisible() {
-        Locator heading = dialog().getByText(ASSIGNMENT_HISTORY_HEADING, new Locator.GetByTextOptions().setExact(true));
-        return heading.count() > 0 && heading.first().isVisible();
-    }
-
     public boolean hasOperation(String operationLabel) {
         return operationCount(operationLabel) > 0;
     }
@@ -72,8 +65,17 @@ public class EquipmentDetailDialog extends BasePage {
                 .count();
     }
 
-    public boolean assignmentHistoryContains(String text) {
-        return assignmentHistorySection().getByText(text).count() > 0;
+    public boolean operationContains(String operationLabel, String text) {
+        return historySection().locator("tbody tr")
+                .filter(new Locator.FilterOptions().setHas(page.getByText(operationLabel,
+                        new Page.GetByTextOptions().setExact(true))))
+                .filter(new Locator.FilterOptions().setHasText(text)).count() > 0;
+    }
+
+    public String currentAssignee() {
+        return dialog().locator("dl > div").filter(new Locator.FilterOptions().setHas(
+                page.getByText("Закріплене за:", new Page.GetByTextOptions().setExact(true))))
+                .locator("dd").innerText().strip();
     }
 
     public boolean historyContains(String text) {
@@ -117,13 +119,13 @@ public class EquipmentDetailDialog extends BasePage {
                     "POST /equipment/{id}/assignments failed with status " + response.status());
         }
         // Radix hides the parent dialog from the a11y tree while the assign dialog is open, so
-        // getByRole(DIALOG) resolves to the overlay and the history cards look absent. Wait for the
-        // overlay to detach before reading «Історія закріплень».
+        // getByRole(DIALOG) resolves to the overlay and the history card looks absent. Wait for the
+        // overlay to detach and the operation history to refresh.
         assignDialog.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.HIDDEN)
                 .setTimeout(uiTimeoutMs()));
-        waitForConditionTolerant(() -> assignmentHistoryContains(callSign),
-                "assignment row for " + callSign);
+        waitForConditionTolerant(() -> operationContains(OP_ASSIGNED, callSign),
+                "assignment operation for " + callSign);
         return this;
     }
 
@@ -161,15 +163,10 @@ public class EquipmentDetailDialog extends BasePage {
         return this;
     }
 
-    /** «Повернено» date cell is filled only once the assignment is closed. */
-    public boolean assignmentHistoryHasOpenAssignment() {
-        return assignmentHistorySection().getByText(CURRENT_ASSIGNMENT_BADGE).count() > 0;
-    }
-
     /**
      * The unit dialog renders nested dialogs («Закріпити обладнання», «Повернути», image zoom) as
      * siblings in the portal, so {@code getByRole(DIALOG).first()} can resolve to a child dialog and
-     * hide the history cards. Prefer the one that actually owns «Історія закріплень».
+     * hide the history card. Prefer the one that actually owns «Історія».
      */
     private Locator dialog() {
         Locator dialogs = page.getByRole(AriaRole.DIALOG);
@@ -177,7 +174,7 @@ public class EquipmentDetailDialog extends BasePage {
             return page.locator("body");
         }
         Locator detail = dialogs.filter(new Locator.FilterOptions().setHas(
-                page.getByText(ASSIGNMENT_HISTORY_HEADING, new Page.GetByTextOptions().setExact(true))));
+                page.getByText(HISTORY_HEADING, new Page.GetByTextOptions().setExact(true))));
         if (detail.count() > 0) {
             return detail.first();
         }
@@ -197,15 +194,8 @@ public class EquipmentDetailDialog extends BasePage {
         return cardAround(historyLabel());
     }
 
-    private Locator assignmentHistorySection() {
-        return cardAround(dialog().getByText(ASSIGNMENT_HISTORY_HEADING,
-                new Locator.GetByTextOptions().setExact(true)));
-    }
-
     /**
-     * Both sections are shadcn cards. Scoping to the owning card matters: «Повернено» is both an
-     * operation label in «Історія» and a column header in «Історія закріплень», so a dialog-wide
-     * text search would conflate them.
+     * Scope history lookups to the card so current unit details cannot satisfy an event assertion.
      */
     private Locator cardAround(Locator heading) {
         if (heading.count() == 0) {
