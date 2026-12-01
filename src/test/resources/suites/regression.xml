@@ -163,6 +163,7 @@
             <class name="com.erp.tests.functional.production.ProductionRawBatchValidationApiTest"/>
             <class name="com.erp.tests.functional.production.ProductionEmptyInputsApiTest"/>
             <class name="com.erp.tests.functional.production.ManualInputBatchAccountingApiTest"/>
+            <class name="com.erp.tests.functional.resource.ResourceBatchScopeApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionOrderApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionGroupApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest"/>
@@ -348,6 +349,7 @@
             <class name="com.erp.tests.ui.ProductionRawBatchValidationUiTest"/>
             <class name="com.erp.tests.ui.ProductionEmptyInputsUiTest"/>
             <class name="com.erp.tests.ui.ManualInputBatchAccountingUiTest"/>
+            <class name="com.erp.tests.ui.ResourceBatchScopeUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleJournalUiTest"/>
             <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>

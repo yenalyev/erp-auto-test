@@ -10,7 +10,9 @@
     <test name="Manual batch API and UI">
         <classes>
             <class name="com.erp.tests.functional.production.ManualInputBatchAccountingApiTest"/>
+            <class name="com.erp.tests.functional.resource.ResourceBatchScopeApiTest"/>
             <class name="com.erp.tests.ui.ManualInputBatchAccountingUiTest"/>
+            <class name="com.erp.tests.ui.ResourceBatchScopeUiTest"/>
         </classes>
     </test>
 </suite>
