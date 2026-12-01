@@ -113,6 +113,63 @@ public class TechMapMultiOutputFixture {
                 new ResourceUsageRequest(second.getId(), 3.0)));
     }
 
+    @Step("Підготувати трубу в метрах, заготовки в штуках і брухт у кілограмах")
+    public TechnologicalMapRequest pipeCuttingRequest(boolean adjustableScrap) {
+        raw = resourceWithUnit("pipe", "м", "m");
+        first = resourceWithUnit("housing", "шт", "шт.", "pcs");
+        second = resourceWithUnit("scrap", "кг", "kg");
+        var scrap = new ResourceUsageRequest(second.getId(), 0.25);
+        scrap.setAdjustableAmount(adjustableScrap);
+        return mapRequest("pipe-cutting", raw, List.of(new ResourceUsageRequest(first.getId(), 3.0), scrap));
+    }
+
+    private ResourceResponse resourceWithUnit(String suffix, String... unitNames) {
+        Long unitId = resources.resolveMeasurementUnitId(unitNames);
+        return trackResource(resources.createUniqueResource(marker + "-" + suffix + "-", unitId,
+                unused.getCategory().getId()));
+    }
+
+    public ManufacturingRunRequest pipeCuttingRun(String suffix, int runs, BigDecimal scrapTotal) {
+        var draft = request(suffix, runs).items().getFirst();
+        var scrap = draft.outputs().getLast();
+        return new ManufacturingRunRequest(null, List.of(new ManufacturingRunRequest.Item(draft.techMapId(),
+                draft.amountOfTechMapRuns(), draft.date(), List.of(draft.outputs().getFirst(),
+                new ManufacturingRunRequest.Output(scrap.resourceId(), scrap.batchNumber(), scrapTotal)),
+                List.of(ResourceUsageRequest.builder().resourceId(raw.getId()).build()), draft.alternativeInputs())));
+    }
+
+    @Step("GET виготовлення і звірка норм, фактичного випуску та списання труби")
+    public Response assertPipeCutting(long id, int runs, BigDecimal scrap, boolean adjustableScrap) {
+        var response = api.execute(ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.ADMIN, null, id, location.getId());
+        assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+        Allure.addAttachment("Збережене виготовлення", response.asString());
+        var json = response.jsonPath();
+        assertThat(json.getLong("technologicalMap.id")).isEqualTo(source.getId());
+        assertThat(json.getDouble("techMapRuns")).isEqualTo((double) runs);
+        assertThat(json.getList("outputs")).hasSize(2);
+        String housing = "outputs.find { it.resource.id == " + first.getId() + " }";
+        String scrapRow = "outputs.find { it.resource.id == " + second.getId() + " }";
+        assertThat(json.getDouble(housing + ".amount")).isEqualTo(3.0);
+        assertThat(json.getDouble(housing + ".totalAmount")).isEqualTo(3.0 * runs);
+        assertThat(json.getBoolean(housing + ".adjustableAmount")).isFalse();
+        assertThat(json.getDouble(scrapRow + ".amount")).isEqualTo(0.25);
+        assertThat(json.getDouble(scrapRow + ".totalAmount")).isEqualTo(scrap.doubleValue());
+        assertThat(json.getBoolean(scrapRow + ".adjustableAmount")).isEqualTo(adjustableScrap);
+        assertThat(json.getList("input.resource.id", Long.class)).containsExactly(raw.getId());
+        assertThat(json.getDouble("input[0].totalAmount")).isEqualTo((double) runs);
+        return response;
+    }
+
+    public void assertPipeStock(ProductionStockAssertions.StockSnapshot before, int runs, double scrap) {
+        var after = stock(location.getId());
+        var expected = new LinkedHashMap<Long, Double>();
+        for (Long id : resourceIds) expected.put(id, 0.0);
+        expected.put(raw.getId(), (double) -runs);
+        expected.put(first.getId(), 3.0 * runs);
+        expected.put(second.getId(), scrap);
+        ProductionStockAssertions.assertDelta(before, after, expected, first.getId());
+    }
+
     @Step("Створити техкарту й відразу відстежити id для cleanup")
     public TechnologicalMapResponse create(TechnologicalMapRequest request) {
         Response response = api.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.ADMIN, request);
@@ -269,10 +326,14 @@ public class TechMapMultiOutputFixture {
     }
 
     public StorageItemBatchResponse batch(ManufacturingRunRequest.Output output) {
-        var matches = ProductionStockAssertions.queryBatches(api, location.getId(), UserRole.ADMIN,
-                output.resourceId(), true, output.batchNumber());
+        var matches = producedBatches(output);
         assertThat(matches).hasSize(1);
         return matches.getFirst();
+    }
+
+    public List<StorageItemBatchResponse> producedBatches(ManufacturingRunRequest.Output output) {
+        return ProductionStockAssertions.queryBatches(api, location.getId(), UserRole.ADMIN,
+                output.resourceId(), true, output.batchNumber());
     }
 
     @Step("Multipart POST: брак з ID виробництва і вибраним вихідним ресурсом")

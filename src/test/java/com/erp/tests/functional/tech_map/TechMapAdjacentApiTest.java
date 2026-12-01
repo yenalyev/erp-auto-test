@@ -157,7 +157,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         var saved = data.post(request, UserRole.ADMIN, storage);
         assertThat(saved.statusCode()).as(saved.asString()).isEqualTo(200);
         long id = saved.jsonPath().getLong("[0].id");
-        assertSingleProduction(id, output, 6.0);
+        var snapshot = assertSingleProduction(id, output, 6.0);
         var batchUuid = data.batch(output).getBatchUuid();
         assertThat(batchUuid).isNotNull();
         assertThat(data.stock(storage).amounts()).containsAllEntriesOf(Map.of(data.raw.getId(), 27.0,
@@ -171,8 +171,11 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         assertThat(data.stock(storage).amounts()).isEqualTo(afterCreate);
         assertThat(data.journalIds(storage)).containsExactly(id);
 
+        var updateInputs = snapshot.jsonPath().getList("input.resource.id", Long.class).stream()
+                .map(resourceId -> new ManufacturingRunRequest.EditInput(resourceId, null)).toList();
         var edit = new ManufacturingRunRequest.Update(null, List.of(new ManufacturingRunRequest.EditItem(
-                String.valueOf(id), String.valueOf(map.getId()), BigDecimal.valueOf(2), date, null, List.of(output))));
+                String.valueOf(id), String.valueOf(map.getId()), BigDecimal.valueOf(2), date, null,
+                List.of(output), updateInputs)));
         var edited = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_PUT_UPDATE, UserRole.ADMIN, edit, id, storage);
         assertThat(edited.statusCode()).as(edited.asString()).isEqualTo(200);
         assertSingleProduction(id, output, 4.0);
@@ -184,7 +187,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         assertThat(data.stock(storage).amounts()).isEqualTo(before.amounts());
     }
 
-    private void assertSingleProduction(long id, ManufacturingRunRequest.Output expected, double amount) {
+    private io.restassured.response.Response assertSingleProduction(long id, ManufacturingRunRequest.Output expected, double amount) {
         var response = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.ADMIN, null,
                 id, data.location.getId());
         assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
@@ -196,6 +199,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
             assertThat(output.batchNumber()).isEqualTo(expected.batchNumber());
         });
         assertThat(data.batch(expected).getAmount()).isEqualTo(amount);
+        return response;
     }
 
     @Test @TestCaseId("TC-TM-ADJ-API-005")

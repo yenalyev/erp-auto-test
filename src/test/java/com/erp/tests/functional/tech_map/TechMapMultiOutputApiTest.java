@@ -44,6 +44,177 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
     @AfterMethod(alwaysRun = true)
     public void cleanupOwnArtifacts() { if (data != null) data.cleanup(); }
 
+    @Test @TestCaseId("TC-MFG-ADJ-API-001") @Issue("CPMA-1212")
+    @Description("1 м труби → 3 заготовки і фактичні 0.18 кг брухту. POST приймає outputs[].totalAmount для позначеного виходу. PUT із GET snapshot змінює запуски та фактичний брухт, зберігаючи партії і прапорець запису після зміни карти.")
+    public void saveAndEditActualScrap() {
+        data.source = data.create(data.pipeCuttingRequest(true));
+        assertScrapFlagOnMap(true);
+        data.seedStock();
+        var before = data.stock(data.location.getId());
+        var control = data.stock(data.control.getId());
+        var original = data.pipeCuttingRun("actual", 1, new BigDecimal("0.18"));
+        long id = createRecord(original);
+        var snapshot = data.assertPipeCutting(id, 1, new BigDecimal("0.18"), true);
+        var outputs = readOutputPairs(snapshot);
+        assertThat(outputs).containsExactlyInAnyOrderElementsOf(original.items().getFirst().outputs().stream()
+                .map(o -> new ManufacturingRunRequest.Output(o.resourceId(), o.batchNumber())).toList());
+        var identities = outputs.stream().map(output -> data.batch(output).getBatchUuid()).toList();
+        assertThat(identities).doesNotContainNull().doesNotHaveDuplicates();
+        data.assertPipeStock(before, 1, 0.18);
+
+        var update = TechnologicalMapDataFactory.fromExisting(data.source).build();
+        update.getOutput().stream().filter(row -> row.getResourceId().equals(data.second.getId()))
+                .findFirst().orElseThrow().setAdjustableAmount(false);
+        var changed = Allure.step("Вимкнути ознаку для майбутніх записів", () -> apiExecutor.execute(
+                ApiEndpointDefinition.TECH_MAP_UPDATE_NAME, UserRole.ADMIN, update, data.source.getId()));
+        data.trackMap(changed);
+        assertThat(changed.statusCode()).as(changed.asString()).isEqualTo(200);
+        assertThat(changed.jsonPath().getLong("id")).isEqualTo(data.source.getId());
+        assertScrapFlagOnMap(false);
+
+        var editedOutputs = outputs.stream().map(output -> new ManufacturingRunRequest.Output(output.resourceId(),
+                output.batchNumber(), output.resourceId().equals(data.second.getId()) ? new BigDecimal("0.18") : null)).toList();
+        assertEditAccepted(id, snapshot, 2, editedOutputs);
+        snapshot = data.assertPipeCutting(id, 2, new BigDecimal("0.18"), true);
+        data.assertPipeStock(before, 2, 0.18);
+        var correctedOutputs = editedOutputs.stream().map(output -> new ManufacturingRunRequest.Output(output.resourceId(),
+                output.batchNumber(), output.totalAmount() == null ? null : new BigDecimal("0.32"))).toList();
+        assertEditAccepted(id, snapshot, 2, correctedOutputs);
+        var saved = data.assertPipeCutting(id, 2, new BigDecimal("0.32"), true);
+        assertThat(readOutputPairs(saved)).containsExactlyInAnyOrderElementsOf(outputs);
+        assertThat(outputs.stream().map(output -> data.batch(output).getBatchUuid()).toList()).isEqualTo(identities);
+        data.assertPipeStock(before, 2, 0.32);
+        assertThat(data.stock(data.control.getId())).isEqualTo(control);
+        data.assertSiblingUnchanged();
+        data.cleanupProductions();
+        assertThat(data.stock(data.location.getId())).isEqualTo(before);
+
+        long laterId = createRecord(data.pipeCuttingRun("after-flag-off", 1, null));
+        data.assertPipeCutting(laterId, 1, new BigDecimal("0.25"), false);
+        data.assertPipeStock(before, 1, 0.25);
+        data.cleanupProductions();
+        assertThat(data.stock(data.location.getId())).isEqualTo(before);
+    }
+
+    @Test @TestCaseId("TC-MFG-ADJ-API-002") @Issue("CPMA-1212")
+    @Description("POST outputs[].totalAmount: відсутнє та від'ємне значення позначеного виходу дають 400 без запису, партії чи зміни залишків. Нуль зберігається з повною витратою труби та трьома заготовками.")
+    public void validateActualScrapAndAcceptZero() {
+        data.source = data.create(data.pipeCuttingRequest(true));
+        data.seedStock();
+        var before = data.stock(data.location.getId());
+        var control = data.stock(data.control.getId());
+        var journal = journalIds();
+        for (var value : Arrays.asList(null, new BigDecimal("-0.01"))) {
+            var request = data.pipeCuttingRun("invalid", 1, value);
+            var rejected = data.post(request, UserRole.ADMIN, data.location.getId());
+            assertThat(rejected.statusCode()).as(rejected.asString()).isEqualTo(400);
+            assertThat(rejected.asString()).contains("outputs[1].totalAmount");
+            assertThat(data.stock(data.location.getId())).isEqualTo(before);
+            assertThat(journalIds()).isEqualTo(journal);
+            for (var output : request.items().getFirst().outputs()) {
+                assertThat(data.producedBatches(output)).isEmpty();
+            }
+        }
+        long id = createRecord(data.pipeCuttingRun("zero", 1, BigDecimal.ZERO));
+        data.assertPipeCutting(id, 1, BigDecimal.ZERO, true);
+        data.assertPipeStock(before, 1, 0);
+        assertThat(data.stock(data.control.getId())).isEqualTo(control);
+    }
+
+    @Test @TestCaseId("TC-MFG-ADJ-API-003") @Issue("CPMA-1212")
+    @Description("Власник динамічної робочої локації передає outputs[].totalAmount без ознаки у карті. Інша локація відмовляє, а своя зберігає нормативний вихід за запусками, попри передане значення.")
+    public void fixedScrapAndLocationPermissions() {
+        data.source = data.create(data.pipeCuttingRequest(false));
+        data.seedStock();
+        data.bindOwner(getPlaywrightSessionProvider());
+        var before = data.stock(data.location.getId());
+        var control = data.stock(data.control.getId());
+        var request = data.pipeCuttingRun("fixed", 2, new BigDecimal("0.18"));
+        var denied = data.post(request, UserRole.DYNAMIC_LOCATION_OWNER, data.control.getId());
+        assertThat(denied.statusCode()).as(denied.asString()).isEqualTo(403);
+        assertThat(data.stock(data.location.getId())).isEqualTo(before);
+        assertThat(data.journalIds(data.control.getId())).isEmpty();
+        var accepted = data.post(request, UserRole.DYNAMIC_LOCATION_OWNER, data.location.getId());
+        assertThat(accepted.statusCode()).as(accepted.asString()).isEqualTo(200);
+        data.assertPipeCutting(accepted.jsonPath().getList("id", Long.class).getFirst(), 2, new BigDecimal("0.50"), false);
+        data.assertPipeStock(before, 2, 0.50);
+        assertThat(data.stock(data.control.getId())).isEqualTo(control);
+    }
+
+    @Test @TestCaseId("TC-MFG-ADJ-API-004") @Issue("CPMA-1212")
+    @Description("Дві пари POST зі спільного snapshot і різними фактичними outputs[].totalAmount. Для сумісної пари контрольований 409 може вимагати одного повтору після GET; обидва результати мають зберегтися без дублювання. За нестачі труби зберігається один повний результат.")
+    public void concurrentActualScrapStaysWithItsProduction() throws Exception {
+        data.source = data.create(data.pipeCuttingRequest(true));
+        data.seedStock();
+        var before = data.stock(data.location.getId());
+        var control = data.stock(data.control.getId());
+        for (int runs : List.of(1, 20)) {
+            var totals = List.of(new BigDecimal("0.18"), new BigDecimal("0.31"));
+            var requests = List.of(data.pipeCuttingRun("race-" + runs + "-first", runs, totals.getFirst()),
+                    data.pipeCuttingRun("race-" + runs + "-second", runs, totals.getLast()));
+            var outcomes = race(requests.getFirst(), requests.getLast());
+            var savedIds = new ArrayList<Long>();
+            var conflicts = new ArrayList<Integer>();
+            BigDecimal stocked = BigDecimal.ZERO;
+            for (int i = 0; i < outcomes.size(); i++) {
+                var response = outcomes.get(i).response();
+                if (response.statusCode() == 200) {
+                    savedIds.add(assertConcurrentScrap(response, requests.get(i), runs, totals.get(i)));
+                    stocked = stocked.add(totals.get(i));
+                } else {
+                    Allure.addAttachment("Concurrent POST HTTP " + response.statusCode(), response.asString());
+                    if (runs == 1) {
+                        assertThat(response.statusCode()).as(response.asString()).isEqualTo(409);
+                        conflicts.add(i);
+                    } else {
+                        assertThat(response.statusCode()).as(response.asString()).isIn(400, 409);
+                    }
+                }
+            }
+            assertThat(savedIds).isNotEmpty().doesNotHaveDuplicates();
+            assertThat(journalIds()).containsExactlyInAnyOrderElementsOf(savedIds);
+            data.assertPipeStock(before, runs * savedIds.size(), stocked.doubleValue());
+            for (int i : conflicts) {
+                var replay = Allure.step("Один повтор після контрольованого конфлікту та звірки складу", () ->
+                        data.post(requests.get(i), UserRole.ADMIN, data.location.getId()));
+                assertThat(replay.statusCode()).as(replay.asString()).isEqualTo(200);
+                savedIds.add(assertConcurrentScrap(replay, requests.get(i), runs, totals.get(i)));
+                stocked = stocked.add(totals.get(i));
+            }
+            assertThat(savedIds).hasSize(runs == 1 ? 2 : 1).doesNotHaveDuplicates();
+            assertThat(journalIds()).containsExactlyInAnyOrderElementsOf(savedIds);
+            data.assertPipeStock(before, runs * savedIds.size(), stocked.doubleValue());
+            assertThat(data.stock(data.control.getId())).isEqualTo(control);
+            data.cleanupProductions();
+            assertThat(data.stock(data.location.getId())).isEqualTo(before);
+        }
+    }
+
+    private long assertConcurrentScrap(Response response, ManufacturingRunRequest request, int runs, BigDecimal scrap) {
+        long id = response.jsonPath().getList("id", Long.class).getFirst();
+        var saved = data.assertPipeCutting(id, runs, scrap, true);
+        var outputs = request.items().getFirst().outputs();
+        assertThat(saved.jsonPath().getList("outputs.batchNumber", String.class)).containsExactlyInAnyOrderElementsOf(
+                outputs.stream().map(ManufacturingRunRequest.Output::batchNumber).toList());
+        assertThat(data.batch(outputs.getFirst()).getAmount()).isEqualTo(3.0 * runs);
+        assertThat(data.batch(outputs.getLast()).getAmount()).isEqualTo(scrap.doubleValue());
+        return id;
+    }
+
+    private void assertScrapFlagOnMap(boolean expected) {
+        var saved = data.maps.getById(UserRole.ADMIN, data.source.getId(), data.location.getId());
+        assertThat(saved.getOutput()).filteredOn(row -> row.getResource().getId().equals(data.second.getId()))
+                .singleElement().satisfies(row -> {
+                    assertThat(row.getAdjustableAmount()).isEqualTo(expected);
+                    assertThat(row.getAmount()).isEqualTo(0.25);
+                });
+    }
+
+    private void assertEditAccepted(long id, Response snapshot, int runs, List<ManufacturingRunRequest.Output> outputs) {
+        var response = Allure.step("Зберегти редагування виготовлення", () -> updateRecord(id, snapshot, runs, outputs));
+        assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+    }
+
     @Test @TestCaseId("TC-TM-MO-API-012")
     @Description("10 різних виходів із різними дробовими min/max, норма кожного 1. POST/GET; PUT повного snapshot із зворотним порядком та зміною ваги останнього ресурсу. Вага прив'язана до resourceId, сусідня карта та запаси незмінні.")
     public void tenOutputWeightsSurviveReorderAndEdit() {
@@ -711,8 +882,10 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
     }
 
     private Response updateRecord(long id, Response snapshot, int runs, List<ManufacturingRunRequest.Output> outputs) {
+        var inputs = snapshot.jsonPath().getList("input.findAll { it.groupId == null }.resource.id", Long.class)
+                .stream().map(resourceId -> new ManufacturingRunRequest.EditInput(resourceId, null)).toList();
         var item = new ManufacturingRunRequest.EditItem(Long.toString(id), snapshot.jsonPath().getString("technologicalMap.id"),
-                BigDecimal.valueOf(runs), java.time.LocalDate.parse(snapshot.jsonPath().getString("date")), null, outputs);
+                BigDecimal.valueOf(runs), LocalDate.parse(snapshot.jsonPath().getString("date").split("T")[0]), null, outputs, inputs);
         return apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_PUT_UPDATE, UserRole.ADMIN,
                 new ManufacturingRunRequest.Update(null, List.of(item)), id, data.location.getId());
     }

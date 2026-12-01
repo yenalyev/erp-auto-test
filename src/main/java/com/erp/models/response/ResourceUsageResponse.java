@@ -15,5 +15,6 @@ public class ResourceUsageResponse {
     private ResourceResponse resource;
     private Double amount;
     private Double totalAmount;
+    private Boolean adjustableAmount;
     private com.erp.models.request.WeightSpec weightSpec;
 }
