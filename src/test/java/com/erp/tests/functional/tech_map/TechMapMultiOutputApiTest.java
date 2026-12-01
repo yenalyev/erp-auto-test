@@ -440,9 +440,26 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-TM-MO-API-002")
-    @Description("Arrange лист → A+B, B → C. Mutate: C → лист замкне цикл через другий вихід. POST і PUT повного snapshot мають відхилитися; GET усіх карт та версії незмінні.")
+    @Description("POST і PUT відхиляють прямий цикл лист → A+лист і непрямий цикл через B у лист → A+B, B → C. Збережені карти та версії незмінні.")
     public void rejectCyclesThroughSecondOutput() {
         data.ensureSource();
+        Allure.step("Відхилити прямий цикл через другий вихід під час створення й редагування", () -> {
+            var outputs = List.of(new ResourceUsageRequest(data.first.getId(), 2.0),
+                    new ResourceUsageRequest(data.raw.getId(), 1.0));
+            var loop = data.mapRequest("direct-cycle", data.raw, outputs);
+            var create = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_CREATE, UserRole.ADMIN, loop);
+            data.trackMap(create);
+            assertThat(create.statusCode()).as("POST direct cycle: %s", create.asString()).isEqualTo(400);
+            assertThat(data.maps.getActiveTechMapsByName(data.location.getId(), UserRole.ADMIN, loop.getName())).isEmpty();
+
+            var change = TechnologicalMapDataFactory.fromExisting(data.source).build();
+            change.setOutput(outputs);
+            var edit = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_UPDATE_NAME, UserRole.ADMIN, change, data.source.getId());
+            data.trackMap(edit);
+            assertThat(edit.statusCode()).as("PUT direct cycle: %s", edit.asString()).isEqualTo(400);
+            assertThat(data.maps.getById(UserRole.ADMIN, data.source.getId(), data.location.getId()))
+                    .usingRecursiveComparison().isEqualTo(data.source);
+        });
         var step = data.create(data.mapRequest("B-to-C", data.second,
                 List.of(new ResourceUsageRequest(data.bridge.getId(), 1.0))));
         var cyclic = data.mapRequest("C-to-sheet", data.bridge,

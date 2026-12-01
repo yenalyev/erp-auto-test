@@ -7,6 +7,7 @@ import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.PlanNeededResourcesFixture;
 import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.ResourceCalculatorFixture;
 import com.erp.fixtures.TechMapMultiOutputFixture;
 import com.erp.models.request.DecompositionRequest;
 import com.erp.models.request.GlobalPlanRequest;
@@ -16,6 +17,7 @@ import com.erp.models.response.DecompositionResponse;
 import com.erp.models.response.GlobalPlanResponse;
 import com.erp.models.response.ManufacturingItemResponse;
 import com.erp.models.response.PlanNeededResourcesResponse;
+import com.erp.models.response.TechnologicalMapResourceUsageResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
@@ -135,6 +137,43 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         Allure.addAttachment("Plan raw requirement", response.toString());
         assertThat(response.getNeededResources()).filteredOn(row -> row.getResource().getId().equals(data.raw.getId()))
                 .singleElement().satisfies(raw -> assertThat(raw.getNeeded()).isEqualTo(expected));
+    }
+
+    @Test @TestCaseId("TC-TM-ADJ-API-007")
+    @Description("Калькулятор показує обидва виходи й одну потребу в листах. У вкладеній карті він знаходить рецепт за другим виходом і використовує норму саме цього виробу.")
+    public void resourceCalculatorExpandsSecondOutputUsingItsOwnRate() {
+        data.ensureSource();
+        var next = data.mapRequest("consume-second-output", data.second,
+                List.of(new ResourceUsageRequest(data.bridge.getId(), 1.0)));
+        next.setInput(List.of(new ResourceUsageRequest(data.second.getId(), 3.0)));
+        var downstream = data.create(next);
+        var calculator = new ResourceCalculatorFixture(testContext, apiExecutor);
+        long storage = data.location.getId();
+
+        Allure.step("Три запуски дають A=6 і B=9 та потребують 3 листи", () -> {
+            var root = calculator.calculate(UserRole.ADMIN, storage, data.source.getId(), "3");
+            assertThat(root.getOutputs())
+                    .extracting(row -> row.resource().getId(), TechnologicalMapResourceUsageResponse.Output::amount)
+                    .containsExactlyInAnyOrder(tuple(data.first.getId(), 6.0), tuple(data.second.getId(), 9.0));
+            assertThat(root.getComponents()).singleElement().satisfies(sheet -> {
+                assertThat(sheet.getResource().getId()).isEqualTo(data.raw.getId());
+                assertThat(sheet.getAmount()).isEqualTo(3.0);
+            });
+        });
+
+        Allure.step("Для 2 одиниць C потрібно 6 B, тобто 2 запуски спільної карти й 2 листи", () -> {
+            var root = calculator.calculate(UserRole.ADMIN, storage, downstream.getId(), "2");
+            assertThat(root.getComponents()).singleElement().satisfies(secondOutput -> {
+                assertThat(secondOutput.getResource().getId()).isEqualTo(data.second.getId());
+                assertThat(secondOutput.getAmount()).isEqualTo(6.0);
+                assertThat(secondOutput.getSelectedTmId()).isEqualTo(data.source.getId());
+                assertThat(secondOutput.getComponents()).singleElement().satisfies(sheet -> {
+                    assertThat(sheet.getResource().getId()).isEqualTo(data.raw.getId());
+                    assertThat(sheet.getAmount()).isEqualTo(2.0);
+                });
+            });
+        });
+        data.assertSiblingUnchanged();
     }
 
     @Test @TestCaseId("TC-TM-ADJ-API-004")
