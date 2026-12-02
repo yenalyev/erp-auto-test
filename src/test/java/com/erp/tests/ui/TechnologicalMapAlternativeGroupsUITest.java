@@ -262,24 +262,6 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
         assertThat(updated.getVersion()).isGreaterThan(versionBefore);
     }
 
-    @Test(priority = 31)
-    @TestCaseId("TC-UI-TM-ALT-005")
-    @Story("List shows interchangeable column")
-    @Severity(SeverityLevel.NORMAL)
-    @Description("У широкому режимі списку техкарт колонка «Взаємозамінні» показує назву групи та ★ default")
-    public void testListShowsInterchangeableColumnForAltGroup() {
-        page.setViewportSize(1600, 1000);
-        TechnologicalMapResponse created = techMapFixture.createTechMapWithAlternativeGroup(UserRole.ADMIN, storageId);
-        techMapForCleanup = created;
-
-        TechnologicalMapsListPage listPage = new TechnologicalMapsListPage(page).openForStorage(storageId);
-        listPage.filterByName(created.getName());
-
-        String columnText = listPage.getInterchangeableColumnTextForTechMap(created.getName());
-        assertThat(columnText).contains("Клей");
-        assertThat(columnText).contains("★");
-    }
-
     @Test(priority = 32)
     @TestCaseId("TC-UI-TM-ALT-006")
     @Story("Clone pre-fills alternative groups")

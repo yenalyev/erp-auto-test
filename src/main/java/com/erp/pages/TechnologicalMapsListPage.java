@@ -31,7 +31,6 @@ public class TechnologicalMapsListPage extends BasePage {
     private static final String LOADING_TEXT = "Завантаження...";
     private static final String EMPTY_TEXT = "Немає даних";
     private static final String NOTES_COLUMN_HEADER = "Примітки";
-    private static final String INTERCHANGEABLE_COLUMN_HEADER = "Взаємозамінні";
     private static final String NOTES_EDIT_BUTTON_LABEL = "Редагувати примітки";
     private static final String NOTES_DIALOG_PLACEHOLDER = "Введіть примітки...";
     private static final String NOTES_SAVE_BUTTON = "Зберегти";
@@ -470,13 +469,10 @@ public class TechnologicalMapsListPage extends BasePage {
         }
     }
 
-    public String getInterchangeableColumnTextForTechMap(String techMapName) {
-        int rowIndex = findRowIndexByTechMapName(techMapName);
-        int columnIndex = columnIndexByHeader(INTERCHANGEABLE_COLUMN_HEADER);
-        return textContent(page.locator("table tbody tr")
-                .nth(rowIndex)
-                .locator("td")
-                .nth(columnIndex));
+    public Locator ingredientCell(long techMapId) {
+        int columnIndex = columnIndexByHeader("Сировина");
+        return page.getByTestId("technological-map-row-" + techMapId)
+                .getByRole(AriaRole.CELL).nth(columnIndex);
     }
 
     private int columnIndexByHeader(String headerText) {
