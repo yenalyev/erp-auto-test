@@ -2487,6 +2487,26 @@ public enum ApiEndpointDefinition {
             null, "Export filtered disassembly journal XLSX", null, null, null
     ),
 
+    EXPORT_PRODUCTION_GET(
+            "/api/v1/export-analytics/production", Method.GET,
+            null, "Export filtered production journal XLSX", null, null, null
+    ),
+
+    EXPORT_ANALYTICS_PRODUCTION_GET(
+            "/api/v1/export-analytics/export-production", Method.GET,
+            null, "Export produced resources XLSX", null, null, null
+    ),
+
+    EXPORT_ANALYTICS_DISASSEMBLE_GET(
+            "/api/v1/export-analytics/export-disassemble", Method.GET,
+            null, "Export disassembled resources XLSX", null, null, null
+    ),
+
+    EXPORT_ANALYTICS_ALL_GET(
+            "/api/v1/export-analytics/export-all", Method.GET,
+            null, "Export all analytics worksheets XLSX", null, null, null
+    ),
+
     DISASSEMBLE_PATCH_NOTES(
             "/api/v1/disassemble/{id}/notes?storageId={storageId}", Method.PATCH,
             null, "Update disassembly notes",

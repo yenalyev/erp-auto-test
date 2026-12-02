@@ -14,7 +14,7 @@ public class DisassembleExcelExportPage extends BasePage {
 
     @Step("Відкрити Виробництво та вибрати тип робіт Розбір")
     public DisassembleExcelExportPage open() {
-        page.navigate(ConfigProvider.getBaseUrl() + "/production");
+        openProduction();
         var type = page.locator("label").filter(new Locator.FilterOptions().setHasText("Тип робіт"))
                 .locator("xpath=following-sibling::button[1]").first();
         assertThat(type).isVisible();
@@ -24,18 +24,29 @@ public class DisassembleExcelExportPage extends BasePage {
         return this;
     }
 
+    @Step("Відкрити журнал Виробництво")
+    public DisassembleExcelExportPage openProduction() {
+        page.navigate(ConfigProvider.getBaseUrl() + "/production");
+        return this;
+    }
+
     @Step("Відфільтрувати журнал розбору за ресурсом {resource}")
     public DisassembleExcelExportPage search(String resource, String expectedBatch) {
+        return search(resource, expectedBatch, "disassemble");
+    }
+
+    @Step("Застосувати пошук продукту {resource} у журналі {journal}")
+    public DisassembleExcelExportPage search(String resource, String expectedBatch, String journal) {
         var response = page.waitForResponse(r -> {
                     var uri = java.net.URI.create(r.url());
-                    return uri.getPath().endsWith("/api/v1/disassemble") && "GET".equals(r.request().method())
+                    return uri.getPath().endsWith("/api/v1/" + journal) && "GET".equals(r.request().method())
                             && uri.getRawQuery() != null
                             && java.util.Arrays.stream(uri.getRawQuery().split("&"))
                             .map(p -> java.net.URLDecoder.decode(p, java.nio.charset.StandardCharsets.UTF_8))
                             .anyMatch(p -> p.equals("product=" + resource));
                 },
                 () -> page.getByPlaceholder("Пошук...").fill(resource));
-        org.assertj.core.api.Assertions.assertThat(response.status()).as("Disassemble search response").isEqualTo(200);
+        org.assertj.core.api.Assertions.assertThat(response.status()).as("Journal search response").isEqualTo(200);
         assertThat(page.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(expectedBatch)))
                 .hasCount(1);
         assertThat(page.locator("tbody tr").filter(new Locator.FilterOptions().setHasNotText(resource)))
