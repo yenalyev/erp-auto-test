@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -24,12 +25,14 @@ public class InventoryProcessResponse {
     private String requestedComment;
     private Instant openedAt;
     private Instant closedAt;
-    private String resolutionComment;
     private String resolutionBy;
     private String completedBy;
-    private String completedComment;
     private JsonNode diff;
-    private Instant revertedAt;
-    private String revertedBy;
-    private String revertComment;
+    private JsonNode requestedChanges;
+    private List<InventoryEventResponse> events;
+
+    public InventoryEventResponse lastEvent(InventoryEventResponse.Type type) {
+        return events.reversed().stream().filter(event -> event.type() == type).findFirst()
+                .orElseThrow(() -> new AssertionError("Inventory " + id + " lacks event " + type));
+    }
 }

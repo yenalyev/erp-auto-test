@@ -120,13 +120,18 @@ public class NonSeriesProductionListPage extends BasePage {
             return this; // Empty state intentionally has no table or column headers.
         }
         page.waitForCondition(() -> {
-            int productIndex = page.locator("thead th").allTextContents().stream()
-                    .map(String::trim).toList().indexOf("Продукт");
+            int productIndex = ((Number) page.locator("thead th").evaluateAll("""
+                    headers => headers.findIndex(header => header.innerText.trim() === 'Продукт'
+                        || [...header.querySelectorAll('span')].some(span => span.innerText.trim() === 'Продукт'))
+                    """)).intValue();
             if (productIndex < 0) return false;
-            // Product text is a direct text node; its child div contains the batch label.
             var names = (List<?>) page.locator("tbody tr td:nth-child(" + (productIndex + 1) + ")")
-                    .evaluateAll("cells => cells.map(cell => Array.from(cell.childNodes)"
-                            + ".filter(node => node.nodeType === 3).map(node => node.textContent).join('').trim())");
+                    .evaluateAll("""
+                        cells => cells.map(cell => cell.colSpan > 1
+                            ? cell.querySelector(':scope > div > div > div')?.textContent.trim()
+                            : [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE)
+                                .map(node => node.textContent).join('').trim())
+                        """);
             List<String> actual = names.stream().map(Object::toString).sorted().toList();
             return actual.equals(products.stream().sorted().toList());
         }, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));

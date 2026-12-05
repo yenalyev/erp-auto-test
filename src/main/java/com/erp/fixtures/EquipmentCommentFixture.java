@@ -19,8 +19,9 @@ public class EquipmentCommentFixture extends BaseFixture {
     private final StorageFixture locations;
     private final EquipmentFixture equipment;
     private final EmployeeFixture employees;
-    private final List<Long> locationIds = new ArrayList<>(), receipts = new ArrayList<>();
+    private final List<Long> locationIds = new ArrayList<>();
     private final List<Long> itemIds = new ArrayList<>(), sends = new ArrayList<>();
+    private final Map<Long, Long> receiptsByItem = new HashMap<>();
     private final Set<Long> moved = new HashSet<>();
     private final Set<Long> sendsGeneratingInvoice = new HashSet<>();
     public final String marker = "eqcomment-" + UUID.randomUUID().toString().substring(0, 8);
@@ -69,7 +70,10 @@ public class EquipmentCommentFixture extends BaseFixture {
     public EquipmentResponse receive(String name, String comment) {
         Response response = apiExecutor.executeEquipmentCreate(receiptRequest(name, comment), UserRole.ADMIN);
         validateSuccess(response, "Create equipment receipt");
-        EquipmentResponse item = EquipmentFixture.createdEquipment(response).getFirst();
+        // This fixture needs the unit and its receipt. The create response schema is covered separately.
+        var units = response.as(EquipmentCreateResponse.class).getEquipments();
+        assertThat(units).hasSize(1);
+        EquipmentResponse item = units.getFirst();
         trackItem(item.getId());
         return item;
     }
@@ -78,8 +82,16 @@ public class EquipmentCommentFixture extends BaseFixture {
     public void trackItem(Long id) {
         if (!itemIds.contains(id)) {
             itemIds.add(id);
-            receipts.add(equipment.findEquipmentReceiveRelocationId(UserRole.ADMIN, source, id));
         }
+        receiptsByItem.computeIfAbsent(id, this::findReceipt);
+    }
+
+    private Long findReceipt(Long itemId) {
+        return equipment.findEquipmentReceiveRelocationId(UserRole.ADMIN, source, itemId);
+    }
+
+    public RelocationResponse receiptForItem(Long itemId) {
+        return equipment.findEquipmentReceive(UserRole.ADMIN, source, itemId);
     }
 
     @Step("Змінити статус {id} на {status} з коментарем")
@@ -186,10 +198,12 @@ public class EquipmentCommentFixture extends BaseFixture {
                 validateSuccess(status(id, EquipmentStatus.RETIRED, marker + " cleanup"), "Retire cleanup");
             assertThat(item(id).getStatus()).isEqualTo(EquipmentStatus.RETIRED);
         });
-        for (int i = 0; i < itemIds.size(); i++) {
-            int index = i;
-            if (!moved.contains(itemIds.get(i))) attempt(errors,
-                    () -> equipment.deleteRelocation(UserRole.ADMIN, receipts.get(index), source));
+        for (Long id : itemIds) {
+            if (!moved.contains(id)) attempt(errors, () -> {
+                equipment.deleteRelocation(UserRole.ADMIN, receiptsByItem.computeIfAbsent(id, this::findReceipt), source);
+                assertThat(apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_GET_BY_ID,
+                        UserRole.ADMIN, null, id).statusCode()).isEqualTo(404);
+            });
         }
         attempt(errors, () -> {
             var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.EQUIPMENT_MODELS_GET_PAGE,

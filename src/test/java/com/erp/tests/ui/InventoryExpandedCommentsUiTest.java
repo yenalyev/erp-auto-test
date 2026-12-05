@@ -4,6 +4,7 @@ import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.inventory.InventoryDataFactory;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.*;
+import com.erp.models.response.InventoryEventResponse;
 import com.erp.models.response.InventoryProcessResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.pages.InventoryNameFilterPage;
@@ -16,11 +17,13 @@ import org.testng.annotations.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-/** REQ-INV-COMMENTS: real history rows; pointer stays outside the table throughout assertions. */
+/** Real journal rows and the full inventory history card. */
 @Epic("Inventory")
 @Feature("REQ-INV-COMMENTS")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTestBase {
     private StorageFixture storages;
     private InventoryFixture inventory;
@@ -63,8 +66,12 @@ public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTes
         }
         var saved = readProcess(process.getId());
         org.assertj.core.api.Assertions.assertThat(saved.getRequestedComment()).isEqualTo(reason);
-        org.assertj.core.api.Assertions.assertThat(saved.getResolutionComment()).isEqualTo(resolution);
-        org.assertj.core.api.Assertions.assertThat(saved.getCompletedComment()).isEqualTo(completed);
+        org.assertj.core.api.Assertions.assertThat(saved.lastEvent(key.equals("rejected") ? REJECTED : OPENED).comment()).isEqualTo(resolution);
+        if (key.equals("manual") || key.equals("rejected")) {
+            org.assertj.core.api.Assertions.assertThat(saved.getEvents()).noneMatch(event -> event.type() == COMPLETED);
+        } else {
+            org.assertj.core.api.Assertions.assertThat(saved.lastEvent(COMPLETED).comment()).isEqualTo(completed);
+        }
         org.assertj.core.api.Assertions.assertThat(saved.getState()).isEqualTo(key.equals("rejected") ? "REJECTED" : "CLOSED");
         if (key.equals("manual") || key.equals("rejected")) org.assertj.core.api.Assertions.assertThat(saved.getCompletedBy()).isNull();
         else org.assertj.core.api.Assertions.assertThat(saved.getCompletedBy()).isNotBlank();
@@ -80,13 +87,17 @@ public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTes
     public void cleanup() {
         if (storage != null) {
             try { inventory.ensureClosed(storage.getId()); }
-            finally { org.assertj.core.api.Assertions.assertThat(storages.archiveStorage(UserRole.ADMIN, storage.getId())).isTrue(); }
+            finally {
+                org.assertj.core.api.Assertions.assertThat(storages.archiveStorage(UserRole.ADMIN, storage.getId())).isTrue();
+                org.assertj.core.api.Assertions.assertThat(storages.getById(UserRole.ADMIN, storage.getId()).getActive()).isFalse();
+                Allure.addAttachment("cleanup verified", "Archived location " + storage.getId());
+            }
         }
     }
 
     @Test
     @TestCaseId("TC-INV-COMMENTS-UI-001")
-    @Description("Причина запиту, рішення і коментар проведення видимі у відповідних клітинках без hover; автори відповідають API.")
+    @Description("Клік по рядку відкриває повну історію; автори, час і коментарі відповідають API.")
     public void completedCommentsAreVisibleWithoutHover() {
         open();
         expectRecord("complete");
@@ -95,11 +106,10 @@ public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTes
 
     @Test
     @TestCaseId("TC-INV-COMMENTS-UI-002")
-    @Description("Відхилений запит: причину запиту й відхилення видно без іконок; відсутні чужі дані проведення.")
+    @Description("Відхилений запит: причину запиту й відхилення видно в картці; відсутні чужі дані проведення.")
     public void rejectedReasonIsVisibleWithoutHover() {
         open();
         expectRecord("rejected");
-        assertThat(cell("rejected", "Закрито")).containsText("Відхилена");
         screenshot("002");
     }
 
@@ -118,31 +128,31 @@ public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTes
     public void missingOptionalCommentsLeaveNoStaleText() {
         open();
         expectRecord("empty");
-        assertThat(cell("empty", "Проведено користувачем")).hasText(records.get("empty").getCompletedBy());
-        assertThat(row("empty")).not().containsText("null");
-        assertThat(row("empty")).not().containsText("undefined");
+        var history = page.getByTestId("inventory-process-row-" + records.get("empty").getId() + "-history");
+        assertThat(history).not().containsText("null");
+        assertThat(history).not().containsText("undefined");
         screenshot("004");
     }
 
     @Test
     @TestCaseId("TC-INV-COMMENTS-UI-005")
-    @Description("Довгі багаторядкові українські коментарі показані повністю у трьох клітинках без line-clamp, обрізання чи tooltip.")
+    @Description("Довгі багаторядкові українські коментарі показані повністю в картці без обрізання.")
     public void longMultilineCommentsAreFullyExpanded() {
         open();
-        expectRecord("long");
-        for (String header : List.of("Запит створено", "Закрито", "Проведено користувачем")) {
-            String expected = header.equals("Запит створено") ? records.get("long").getRequestedComment() : longText;
-            Locator text = cell("long", header).getByText(expected, new Locator.GetByTextOptions().setExact(true));
+        var history = openRecord("long");
+        for (var event : List.of(REQUESTED, OPENED, COMPLETED)) {
+            Locator text = history.locator("[data-type='" + event + "']").getByTestId("inventory-process-details-history-comment");
             assertThat(text).isVisible();
             org.assertj.core.api.Assertions.assertThat(text.evaluate("el => { const s = getComputedStyle(el); return el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1 && (!s.webkitLineClamp || s.webkitLineClamp === 'none') && ['pre-wrap','pre-line','break-spaces'].includes(s.whiteSpace); }"))
-                    .as("Full wrapped comment in %s", header).isEqualTo(true);
+                    .as("Full wrapped comment for %s", event).isEqualTo(true);
         }
         screenshot("005");
+        page.keyboard().press("Escape");
     }
 
     @Test
     @TestCaseId("TC-INV-COMMENTS-UI-006")
-    @Description("Після фільтра без збігів, очищення та reload усі коментарі лишаються у своїх записах і колонках без hover.")
+    @Description("Після фільтра без збігів, очищення та reload усі коментарі лишаються у картках своїх записів.")
     public void filteringAndReloadKeepCommentsWithTheirProcess() {
         open();
         var filter = new InventoryNameFilterPage(page);
@@ -157,6 +167,7 @@ public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTes
     }
 
     private void open() {
+        page.setViewportSize(2048, 1080);
         enterHistoryWorkspace(storage.getId());
         new InventoryProcessesPage(page).open().showClosed();
         new InventoryNameFilterPage(page).expectProcesses(ids());
@@ -164,30 +175,42 @@ public class InventoryExpandedCommentsUiTest extends ScopedInventoryHistoryUiTes
     }
 
     private void expectRecord(String key) {
-        var p = records.get(key);
-        expectText(cell(key, "Запит створено"), p.getRequestedComment());
-        assertThat(cell(key, "Запит створено")).containsText(p.getRequestedBy());
-        expectText(cell(key, "Закрито"), p.getResolutionComment());
-        if (p.getResolutionBy() != null) assertThat(cell(key, "Закрито")).containsText(p.getResolutionBy());
-        expectText(cell(key, "Проведено користувачем"), p.getCompletedComment());
-        assertThat(cell(key, "Проведено користувачем")).containsText(p.getCompletedBy() == null ? "—" : p.getCompletedBy());
-        if (p.getCompletedBy() == null) assertThat(cell(key, "Проведено користувачем")).hasText("—");
-        for (var other : records.entrySet()) if (!other.getKey().equals(key))
-            assertThat(row(key)).not().containsText(marker + " " + other.getKey());
+        openRecord(key);
         assertThat(page.getByRole(AriaRole.TOOLTIP)).hasCount(0);
+        screenshot(key);
+        page.keyboard().press("Escape");
+        assertThat(page.getByTestId("inventory-process-details-dialog")).hasCount(0);
     }
 
-    private void expectText(Locator cell, String value) {
-        if (value != null && !value.isEmpty()) assertThat(cell.getByText(value, new Locator.GetByTextOptions().setExact(true))).isVisible();
+    private Locator openRecord(String key) {
+        var process = records.get(key);
+        var header = page.locator("thead").getByText("Історія", new Locator.GetByTextOptions().setExact(true));
+        assertThat(header).hasCount(1);
+        header.scrollIntoViewIfNeeded();
+        assertThat(header).isVisible();
+        var history = new InventoryProcessesPage(page).openHistory(process.getId());
+        var dialog = page.getByTestId("inventory-process-details-dialog");
+        assertThat(dialog.getByRole(AriaRole.HEADING).first()).containsText("№" + process.getId());
+        var uiEvents = history.getByTestId("inventory-process-details-history-event");
+        assertThat(uiEvents).hasCount(process.getEvents().size());
+        int index = 0;
+        for (InventoryEventResponse event : process.getEvents()) {
+            var uiEvent = uiEvents.nth(index++);
+            assertThat(uiEvent).hasAttribute("data-type", event.type().name());
+            assertThat(uiEvent).containsText(event.createdBy());
+            String time = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
+                    .withZone(java.time.ZoneId.of("Europe/Kyiv")).format(event.createdAt());
+            assertThat(uiEvent).containsText(time);
+            var comment = uiEvent.getByTestId("inventory-process-details-history-comment");
+            if (event.comment() == null) assertThat(comment).hasCount(0);
+            else assertThat(comment).hasText(event.comment());
+        }
+        for (var other : records.keySet()) {
+            if (!other.equals(key)) assertThat(history).not().containsText(marker + " " + other);
+        }
+        return history;
     }
 
-    private Locator row(String key) { return page.getByTestId("inventory-process-row-" + records.get(key).getId()); }
-    private Locator cell(String key, String header) {
-        Locator row = row(key);
-        int index = row.locator("xpath=ancestor::table").locator("thead th").allInnerTexts().stream().map(String::trim).toList().indexOf(header);
-        if (index < 0) throw new AssertionError("History column missing: " + header);
-        return row.locator("td").nth(index);
-    }
     private Long[] ids() { return records.values().stream().map(InventoryProcessResponse::getId).toArray(Long[]::new); }
     private Map<Long, InventoryProcessResponse> history() {
         return records.values().stream().map(p -> readProcess(p.getId()))

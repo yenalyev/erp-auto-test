@@ -123,6 +123,8 @@ public class ProductionLocationColumnUiTest extends BaseUITest {
     }
 
     private ProductionLocationColumnPage start() {
+        // These cases verify individual, ungrouped table columns in the desktop layout.
+        page.setViewportSize(2048, 900);
         page.navigate(ConfigProvider.getBaseUrl());
         page.evaluate("localStorage.clear()");
         page.evaluate("u => {localStorage.setItem('selectedStorageId','all');localStorage.setItem('selectedStorageId:'+u,'all')}", UserRole.ADMIN.getUsername());

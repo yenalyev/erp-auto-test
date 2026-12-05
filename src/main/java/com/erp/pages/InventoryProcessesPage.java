@@ -95,7 +95,14 @@ public class InventoryProcessesPage extends BasePage {
     }
 
     public String completionCellText(long processId) {
-        return processCell(processId, "Проведено користувачем").innerText();
+        return processCell(processId, "Проведено").innerText();
+    }
+
+    public Locator openHistory(long processId) {
+        page.getByTestId("inventory-process-row-" + processId).getByRole(AriaRole.CELL).first().click();
+        Locator history = page.getByTestId("inventory-process-details-history");
+        assertThat(history).isVisible();
+        return history;
     }
 
     public void expectRequestComment(long processId, String comment) {
@@ -105,6 +112,10 @@ public class InventoryProcessesPage extends BasePage {
 
     public String resolutionCellText(long processId) {
         return processCell(processId, "Закрито").innerText();
+    }
+
+    public Locator compactHistory(long processId) {
+        return page.getByTestId("inventory-process-row-" + processId + "-history");
     }
 
     public void expectRequestedActions(long processId) {

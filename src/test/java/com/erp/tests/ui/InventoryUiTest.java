@@ -51,6 +51,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
@@ -315,6 +316,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Completed inventory shows changed resource and delta in closed history")
     @Severity(SeverityLevel.CRITICAL)
     public void adminCompletedInventoryHistoryShowsResultUi(String comment) {
+        page.setViewportSize(2048, 1080);
         String reason = "Звірка фактичного залишку";
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
                 storageId, UserRole.PRIMARY_LOCATION_OWNER, reason);
@@ -336,12 +338,14 @@ public class InventoryUiTest extends BaseUITest {
         String row = processes.processRowText(requested.getId());
         assertThat(row).contains(requested.getRequestedBy(), locationName);
         processes.expectRequestComment(requested.getId(), reason);
-        assertThat(processes.resolutionCellText(requested.getId())).contains(opened.getResolutionBy(), "Дозволено");
-        String expectedCell = UserRole.ADMIN.getUsername() + (comment.isEmpty() ? "" : "\n" + comment);
+        assertThat(processes.resolutionCellText(requested.getId())).contains(opened.getResolutionBy());
+        assertThat(processes.compactHistory(requested.getId()).innerText()).contains("Дозволено");
+        if (!comment.isEmpty()) assertThat(processes.compactHistory(requested.getId()).innerText()).contains(comment);
+        String expectedCell = UserRole.ADMIN.getUsername();
         assertThat(processes.completionCellText(requested.getId())).isEqualTo(expectedCell);
         assertThat(processes.completionCellText(requested.getId())).doesNotContain(reason, "Дозволено");
         InventoryProcessResponse completed = inventoryFixture.requireInventoryProcess(requested.getId(), UserRole.ADMIN);
-        assertThat(completed.getCompletedComment()).isEqualTo(comment.isEmpty() ? null : comment);
+        assertThat(completed.lastEvent(COMPLETED).comment()).isEqualTo(comment.isEmpty() ? null : comment);
         assertThat(completed.getCompletedBy()).isEqualTo(UserRole.ADMIN.getUsername());
         assertThat(java.util.regex.Pattern.compile("\\d{2}\\.\\d{2}\\.\\d{4}")
                 .matcher(row).results().count()).isGreaterThanOrEqualTo(2);
@@ -367,7 +371,7 @@ public class InventoryUiTest extends BaseUITest {
         InventoryProcessResponse opened = inventoryFixture.requireInventoryProcess(
                 requested.getId(), UserRole.ADMIN);
         assertThat(opened.getState()).isEqualTo("OPEN");
-        assertThat(opened.getResolutionComment()).isNull();
+        assertThat(opened.lastEvent(OPENED).comment()).isNull();
     }
 
     @Test(priority = 30)
@@ -407,6 +411,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Rejected request remains visible in the closed admin tab")
     @Severity(SeverityLevel.NORMAL)
     public void adminClosedInventoryTabIncludesRejectedRequestUi() {
+        page.setViewportSize(2048, 1080);
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
                 storageId, UserRole.PRIMARY_LOCATION_OWNER, "Звірка для відхилення");
         inventoryFixture.rejectInventory(storageId, UserRole.ADMIN, "Проведення відкладено");
@@ -414,7 +419,7 @@ public class InventoryUiTest extends BaseUITest {
         InventoryProcessesPage processes = new InventoryProcessesPage(page).open().showClosed();
         assertThat(processes.processRowText(requested.getId())).contains("Відхилена");
         processes.expectRequestComment(requested.getId(), "Звірка для відхилення");
-        assertThat(processes.resolutionCellText(requested.getId())).contains("Проведення відкладено");
+        assertThat(processes.compactHistory(requested.getId()).innerText()).contains("Проведення відкладено");
         assertThat(processes.completionCellText(requested.getId())).isEqualTo("—");
         processes.attachScreenshot("TC-INV-PROC-UI-007 — rejected process has no completion comment");
     }
@@ -424,6 +429,7 @@ public class InventoryUiTest extends BaseUITest {
     @Story("Manual closure has no completion author or comment")
     @Severity(SeverityLevel.NORMAL)
     public void manuallyClosedInventoryHasNoCompletionCommentUi() {
+        page.setViewportSize(2048, 1080);
         InventoryProcessResponse requested = inventoryFixture.requestInventory(
                 storageId, UserRole.PRIMARY_LOCATION_OWNER, "Ручне закриття без проведення");
         inventoryFixture.approveInventory(storageId, UserRole.ADMIN, "Погоджено без проведення");

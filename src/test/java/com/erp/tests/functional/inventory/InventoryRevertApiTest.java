@@ -12,6 +12,7 @@ import org.testng.annotations.*;
 import java.util.*;
 import java.util.concurrent.*;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Inventory")
@@ -111,7 +112,7 @@ public class InventoryRevertApiTest extends BaseFunctionalTest {
         assertThat(data.revert(data.control.getId(), control.getId(), UserRole.DYNAMIC_LOCATION_OWNER, null).statusCode()).isEqualTo(403);
         assertThat(data.revert(data.source.getId(), data.process.getId(), UserRole.DYNAMIC_LOCATION_OWNER, null).statusCode()).isEqualTo(200);
         data.assertRestored(); data.assertRequested(null);
-        assertThat(data.read(data.process.getId()).getRevertedBy()).isEqualTo(actor.username());
+        assertThat(data.read(data.process.getId()).lastEvent(REVERTED).createdBy()).isEqualTo(actor.username());
     }
 
     private record Timed(long start, long end, int status) {}

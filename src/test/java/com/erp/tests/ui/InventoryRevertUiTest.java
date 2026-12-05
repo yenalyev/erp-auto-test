@@ -10,6 +10,7 @@ import org.testng.annotations.*;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 @Epic("Inventory")
@@ -66,9 +67,9 @@ public class InventoryRevertUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(response.request().postData()).contains("Помилковий підрахунок");
         data.assertRestored(); data.assertRequested("Помилковий підрахунок");
         journal.showRequested();
-        var audit = page.getByTestId("inventory-process-row-" + data.process.getId() + "-revert-info");
-        assertThat(audit).containsText("Скасовано:"); assertThat(audit).containsText("Помилковий підрахунок");
-        assertThat(audit).containsText(data.read(data.process.getId()).getRevertedBy());
+        var audit = page.getByTestId("inventory-process-row-" + data.process.getId() + "-history");
+        assertThat(audit).containsText("Скасовано"); assertThat(audit).containsText("Помилковий підрахунок");
+        assertThat(audit).containsText(data.read(data.process.getId()).lastEvent(REVERTED).createdBy());
         journal.attachScreenshot("TC-INV-REVERT-UI-002 — requested with audit");
         page.reload(); new InventoryProcessesPage(page).waitForLoaded().showRequested();
         assertThat(audit).containsText("Помилковий підрахунок");
