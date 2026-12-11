@@ -28,6 +28,10 @@ public class ResourceUsageRequest {
     private WeightSpec weightSpec;
     private UUID batchUuid;
     private Long version;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Long invoiceLineId;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Integer invoiceLineIndex;
     /** Inventory row explicitly removed by the user; retain its snapshot version for conflict detection. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Boolean removed;

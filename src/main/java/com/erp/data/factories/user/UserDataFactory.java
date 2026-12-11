@@ -15,15 +15,17 @@ public final class UserDataFactory {
     }
 
     public static UserRequest createNamed(String username, String firstName, String lastName) {
+        return testProfile(username).firstName(firstName).lastName(lastName).build();
+    }
+
+    public static UserRequest.UserRequestBuilder testProfile(String username) {
         return UserRequest.builder()
                 .username(username)
-                .firstName(firstName)
-                .lastName(lastName)
-                .businessUnit(TEST_BUSINESS_UNIT)
-                .notes(TEST_NOTES)
+                .firstName("Auto")
+                .lastName("Test")
                 .rank("")
-                .enabled(true)
-                .build();
+                .businessUnit(TEST_BUSINESS_UNIT)
+                .notes(TEST_NOTES);
     }
 
     public static UserRequest fromExisting(UserModelResponse existing) {

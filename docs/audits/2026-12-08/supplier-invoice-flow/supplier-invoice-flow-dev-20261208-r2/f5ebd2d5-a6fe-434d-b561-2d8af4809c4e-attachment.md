@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":23,"supplier":{"id":15556,"name":"invoice-import-control-loc_1796718411194_T1"},"number":"IP263974b4dda3-duplicate","documentDate":"2026-12-05","status":"DRAFT","comment":null,"services":[{"id":15557,"name":"IP263974b4dda3-service-loc_1796718415243_T1"}],"lines":[{"id":23,"position":0,"kind":"RESOURCE","resourceId":17642,"equipmentModelId":null,"itemName":"IP263974b4dda3 Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":5,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:26:55.421529Z","createdBy":"vector"}],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:26:55.411577Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

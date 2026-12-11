@@ -21,13 +21,16 @@
             <class name="com.erp.tests.functional.inventory.InventoryProcessExportApiTest"/>
             <class name="com.erp.tests.ui.InventoryNameFilterUiTest"/>
             <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
+            <class name="com.erp.tests.ui.InventoryEventUiTest"/>
             <class name="com.erp.tests.ui.InventoryProcessExportUiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryCommentMigrationTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryEventMigrationTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryRevertApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventorySessionApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConductApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryConcurrentIssueApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryCommentApiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryEventApiTest"/>
             <class name="com.erp.tests.functional.inventory.StorageRelationInventoryTest">
                 <methods>
                     <include name="testConductInventoryOnExternalStorageViaSession"/>

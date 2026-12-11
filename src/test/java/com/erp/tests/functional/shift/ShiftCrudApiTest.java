@@ -69,22 +69,15 @@ public class ShiftCrudApiTest extends BaseFunctionalTest {
     @TestCaseId("TC-SHIFT-001")
     @Story("Shift CRUD")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Admin GET/POST/PUT/DELETE shifts на локації.")
-    public void adminCanCreateUpdateDeleteShift() {
+    @Description("Адміністратор створює, читає та видаляє виробничу зміну на локації. Редагування за доступного планування перевіряє TC-SHIFT-SYNC-API-001.")
+    public void adminCanCreateReadDeleteShift() {
         ShiftRequest create = fixture.uniqueRequest("erp-shift-");
         ShiftResponse created = fixture.create(UserRole.ADMIN, storageId, create);
         createdShiftId = created.getId();
         assertThat(created.getName()).isEqualTo(create.getName());
 
         List<ShiftResponse> listed = fixture.getAll(UserRole.ADMIN, storageId);
-        assertThat(listed.stream().anyMatch(s -> created.getId().equals(s.getId()))).isTrue();
-
-        ShiftRequest update = create.toBuilder().description("updated").workerQty(6).build();
-        ShiftResponse updated = fixture.update(UserRole.ADMIN, created.getId(), storageId, update);
-        createdShiftId = updated.getId();
-        assertThat(updated.getWorkerQty()).isEqualTo(6);
-        assertThat(fixture.getAll(UserRole.ADMIN, storageId))
-                .extracting(ShiftResponse::getId).contains(updated.getId());
+        assertThat(listed).contains(created);
 
         deleteCurrentShift();
     }

@@ -180,7 +180,7 @@ public class EquipmentKindHintUiTest extends BaseUITest {
         List<String> writes = recordWrites();
         hint.expand();
         expectExpanded(hint);
-        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Скасувати").setExact(true)).click();
+        new EquipmentCreatePage(page).cancel();
         assertThat(page).hasURL(Pattern.compile(".*/equipment(?:\\?.*)?$"));
         org.assertj.core.api.Assertions.assertThat(writes).isEmpty();
         new EquipmentCreatePage(page).openForStorage(null);

@@ -25,7 +25,7 @@ public class TechnologicalMapListQuery {
     /** Exact output-resource categories; the UI expands a selected parent into its subtree. */
     List<Long> categoryIds;
     Boolean isActive;
-    /** PRODUCTION / DISASSEMBLE — required for tag-statistics (backend SpEL calls type.name()). */
+    /** PRODUCTION, DISASSEMBLE or CUTTING. Tag statistics require a type. */
     String type;
     List<String> tags;
     @Builder.Default

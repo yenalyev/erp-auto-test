@@ -32,6 +32,11 @@ public class RequestBodyFactory {
             new EnumMap<>(ApiEndpointDefinition.class);
 
     static {
+        for (ApiEndpointDefinition endpoint : List.of(ApiEndpointDefinition.EXPENSE_WRITE_OFF_CREATE,
+                ApiEndpointDefinition.EXPENSE_WRITE_OFF_UPDATE)) {
+            register(endpoint, context -> { throw new IllegalStateException(
+                    "Expense write-offs require the scenario-owned payload from ExpenseWriteOffFixture"); });
+        }
         // Proposals must replay a scenario-owned full client snapshot, never global/shared data.
         for (ApiEndpointDefinition endpoint : List.of(
                 ApiEndpointDefinition.RESOURCE_CHANGE_CREATE, ApiEndpointDefinition.TECH_MAP_CHANGE_CREATE,

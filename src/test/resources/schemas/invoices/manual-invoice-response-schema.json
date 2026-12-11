@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "status", "date", "storage", "returnRequired", "items"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["DRAFT", "GENERATED"]},
+    "date": {"type": "string", "format": "date"},
+    "number": {"type": ["string", "null"]},
+    "issuedBy": {"type": ["string", "null"]},
+    "returnRequired": {"type": "boolean"},
+    "returnDate": {"type": ["string", "null"], "format": "date"},
+    "returnResponsible": {"type": ["string", "null"]},
+    "returnNumber": {"type": ["string", "null"]},
+    "storage": {"type": "object", "required": ["id", "name"]},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["resourceId", "name", "amount"],
+        "properties": {
+          "resourceId": {"type": "integer"},
+          "name": {"type": "string"},
+          "amount": {"type": "number"},
+          "unit": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

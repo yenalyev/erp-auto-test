@@ -26,4 +26,5 @@ public class UserModelResponse {
     @Builder.Default
     private List<AccessGrantSummaryResponse> grants = new ArrayList<>();
     private String createdTimestamp;
+    private String lastActivityAt;
 }

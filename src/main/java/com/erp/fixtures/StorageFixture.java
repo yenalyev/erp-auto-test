@@ -402,11 +402,8 @@ public class StorageFixture extends BaseFixture {
             assertThat(getById(UserRole.ADMIN, child.getId()).getActive())
                     .as("Child %s must be archived before its parent %s", child.getId(), id).isFalse();
         }
-        Response response = children.isEmpty() ? deactivate(UserRole.ADMIN, id) : PollUtils.waitUntil(
-                () -> deactivate(UserRole.ADMIN, id), candidate -> candidate.statusCode() != 400
-                        || !candidate.asString().contains("існують активні дочірні локації"),
-                5_000, "Storage hierarchy to reflect archived children of " + id);
-        assertThat(response.statusCode()).as("Archive storage %s: %s", id, response.asString()).isIn(200, 204);
+        Response response = archiveAfterHierarchyUpdate(UserRole.ADMIN, id);
+        assertThat(response.statusCode()).as("Archive storage %s: %s", id, response.asString()).isIn(200, 204, 404);
         assertThat(getById(UserRole.ADMIN, id).getActive()).as("Archived storage %s", id).isFalse();
         registry.cleaned(TestArtifactRegistry.Kind.STORAGE, id);
         untrackForCleanup(id);

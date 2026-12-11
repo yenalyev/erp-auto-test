@@ -167,6 +167,43 @@ public class UsersAdminPage extends BasePage {
         return waitForUserDetailLoaded(username);
     }
 
+    public String mfaResetButtonText() {
+        return page.getByTestId("user-reset-mfa").innerText().trim();
+    }
+
+    public boolean isMfaResetButtonVisible() {
+        return page.getByTestId("user-reset-mfa").isVisible();
+    }
+
+    public UsersAdminPage requestMfaReset() {
+        page.getByTestId("user-reset-mfa").click();
+        page.getByTestId("user-reset-mfa-confirm-dialog").waitFor();
+        return this;
+    }
+
+    public String mfaResetConfirmationText() {
+        return page.getByTestId("user-reset-mfa-confirm-dialog").innerText();
+    }
+
+    public void cancelMfaReset() {
+        page.getByTestId("user-reset-mfa-cancel").click();
+        page.getByTestId("user-reset-mfa-confirm-dialog")
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+    }
+
+    public com.microsoft.playwright.Response confirmMfaReset(String id) {
+        String path = com.erp.api.endpoints.ApiEndpointDefinition.USER_POST_RESET_MFA.getPath(id);
+        return page.waitForResponse(response -> response.url().endsWith(path)
+                        && response.request().method().equals("POST"),
+                () -> page.getByTestId("user-reset-mfa-confirm").click());
+    }
+
+    public void waitForMfaResetSuccess() {
+        page.getByText("Двофакторну автентифікацію скинуто", new Page.GetByTextOptions().setExact(true)).waitFor();
+        page.getByTestId("user-reset-mfa-confirm-dialog")
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+    }
+
     public UsersAdminPage requestPasswordReset() {
         page.getByTestId("user-reset-password").click();
         page.getByTestId("user-reset-password-confirm-dialog").waitFor();
@@ -268,7 +305,7 @@ public class UsersAdminPage extends BasePage {
             return false;
         }
         for (String header : USER_TABLE_HEADERS) {
-            if (!thead.getByText(header, new Locator.GetByTextOptions().setExact(true)).isVisible()) {
+            if (thead.locator("th").filter(new Locator.FilterOptions().setHasText(header)).count() == 0) {
                 return false;
             }
         }
@@ -340,6 +377,81 @@ public class UsersAdminPage extends BasePage {
             return true;
         }
         return page.locator("table tbody").getByText(username, new Locator.GetByTextOptions().setExact(true)).isVisible();
+    }
+
+    public Locator profileLink(String username) {
+        return page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(username).setExact(true));
+    }
+
+    public Locator userListRow(String userId) {
+        return page.getByTestId("user-row-" + userId);
+    }
+
+    public Locator userTableHeaders() {
+        return userListTable().locator("thead th");
+    }
+
+    public Locator userListTable() {
+        return page.locator("table").filter(new Locator.FilterOptions()
+                .setHas(page.locator("thead th").filter(new Locator.FilterOptions().setHasText("Логін"))));
+    }
+
+    public Locator userSortButton(String column) {
+        return userTableHeaders().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName(column).setExact(true));
+    }
+
+    public com.microsoft.playwright.Response waitForUserSort(String search, Runnable action) {
+        var response = page.waitForResponse(r -> isUsersPageResponse(r)
+                && r.url().contains("username=" + search), action);
+        waitForLoadingFinished();
+        return response;
+    }
+
+    public List<String> visibleUserListIds() {
+        var ids = (List<?>) page.locator("[data-testid^='user-row-']:not([data-testid$='-open'])")
+                .evaluateAll("rows => rows.map(row => row.dataset.testid.slice('user-row-'.length))");
+        return ids.stream().map(String.class::cast).toList();
+    }
+
+    public record TextLayout(int lines, boolean insideCell) {}
+
+    public TextLayout textLayout(Locator value) {
+        var result = (List<?>) value.evaluate("""
+                element => {
+                  const cell = element.closest('td').getBoundingClientRect();
+                  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+                  const rects = [];
+                  while (walker.nextNode()) {
+                    if (!walker.currentNode.textContent.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(walker.currentNode);
+                    rects.push(...Array.from(range.getClientRects()).filter(rect => rect.width > 0));
+                  }
+                  return [new Set(rects.map(rect => Math.round(rect.top))).size,
+                    rects.every(rect => rect.left >= cell.left - 1 && rect.right <= cell.right + 1
+                      && rect.top >= cell.top - 1 && rect.bottom <= cell.bottom + 1)];
+                }
+                """);
+        return new TextLayout(((Number) result.getFirst()).intValue(), (Boolean) result.getLast());
+    }
+
+    public record ListLayout(double width, boolean insideViewport, int horizontalOverflow) {}
+
+    public ListLayout listLayout(Locator content) {
+        var result = (List<?>) content.evaluate("""
+                element => {
+                  const rect = element.getBoundingClientRect();
+                  let overflow = 0;
+                  for (let node = element; node && node !== document.body; node = node.parentElement) {
+                    if (node.clientWidth > 0) overflow = Math.max(overflow, node.scrollWidth - node.clientWidth);
+                  }
+                  const viewport = document.documentElement;
+                  return [rect.width, rect.left >= -1 && rect.right <= viewport.clientWidth + 1, overflow];
+                }
+                """);
+        return new ListLayout(((Number) result.get(0)).doubleValue(), (Boolean) result.get(1),
+                ((Number) result.get(2)).intValue());
     }
 
     public UsersAdminPage clickNewUser() {

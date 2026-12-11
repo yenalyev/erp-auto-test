@@ -8,6 +8,9 @@
         <listener class-name="com.erp.listeners.TestCaseIdListener"/>
     </listeners>
     <test name="Request help and submission">
-        <classes><class name="com.erp.tests.ui.InventoryRequestHelpUiTest"/></classes>
+        <classes>
+            <class name="com.erp.tests.functional.inventory.InventoryRequestConfigApiTest"/>
+            <class name="com.erp.tests.ui.InventoryRequestHelpUiTest"/>
+        </classes>
     </test>
 </suite>

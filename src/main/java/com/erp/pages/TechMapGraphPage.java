@@ -18,6 +18,48 @@ public class TechMapGraphPage extends BasePage {
     public Locator resourceNodes() { return dialog().locator(".react-flow__node-resource"); }
     public Locator edges() { return dialog().locator(".react-flow__edge"); }
 
+    @Step("Відкрити граф техкарти {map.name} з її рядка у списку")
+    public TechMapGraphPage openGraphFromList(TechnologicalMapResponse map, long storageId) {
+        new TechnologicalMapsListPage(page).openForStorage(storageId).filterByName(map.getName());
+        var row = page.locator("table tbody tr").filter(new Locator.FilterOptions()
+                .setHas(page.getByText(map.getName(), new Page.GetByTextOptions().setExact(true))));
+        assertThat(row).isVisible();
+        row.getByTestId("tech-map-graph-open-" + map.getId()).click();
+        assertThat(dialog()).isVisible();
+        assertThat(dialog().getByRole(AriaRole.HEADING)).hasText(map.getName());
+        assertThat(nodes().first()).isVisible();
+        return this;
+    }
+
+    @Step("Перевірити вузол {resource.name} і норму {amount}")
+    public void assertResourceAmount(String nodeId, ResourceResponse resource, String amount) {
+        var node = resourceNodes().and(dialog().locator("[data-id='" + nodeId + "']"));
+        assertThat(node).isVisible();
+        assertThat(node.locator("[title]")).hasText(resource.getName());
+        assertThat(node.getByText(amount + " " + resource.getUnit().getShortName(),
+                new Locator.GetByTextOptions().setExact(true))).isVisible();
+    }
+
+    @Step("Звірити, що легенда не перекриває назви вихідних виробів")
+    public void assertOutputLabelsClearOfLegend(TechnologicalMapResponse map) {
+        var legend = dialog().locator(".react-flow__panel");
+        assertThat(legend).isVisible();
+        var legendBounds = legend.boundingBox();
+        java.util.List<String> obscured = new java.util.ArrayList<>();
+        for (var output : map.getOutput()) {
+            var label = resourceNodes().and(dialog().locator("[data-id='" + output.getResource().getId() + "']"))
+                    .locator("[title]");
+            assertThat(label).isVisible();
+            var bounds = label.boundingBox();
+            if (bounds.x < legendBounds.x + legendBounds.width && bounds.x + bounds.width > legendBounds.x
+                    && bounds.y < legendBounds.y + legendBounds.height && bounds.y + bounds.height > legendBounds.y) {
+                obscured.add(output.getResource().getName());
+            }
+        }
+        Allure.addAttachment("Виходи, назви яких перекриває легенда", obscured.toString());
+        org.assertj.core.api.Assertions.assertThat(obscured).as("Output labels obscured by the graph legend").isEmpty();
+    }
+
     @Step("Знайти карту {map.name}, відкрити історію версій і граф")
     public TechMapGraphPage openVersionsGraphFromList(TechnologicalMapResponse map, long storageId) {
         new TechnologicalMapsListPage(page).openForStorage(storageId).filterByName(map.getName());

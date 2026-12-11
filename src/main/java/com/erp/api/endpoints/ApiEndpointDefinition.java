@@ -26,6 +26,43 @@ import java.util.Optional;
 @Getter
 public enum ApiEndpointDefinition {
 
+    SUPPLIER_INVOICE_LIST("/api/v1/supplier-invoices", Method.GET, null, "Supplier invoice registry", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_CREATE("/api/v1/supplier-invoices", Method.POST, null, "Create supplier invoice multipart", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_GET("/api/v1/supplier-invoices/{id}", Method.GET, null, "Read supplier invoice", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_DELETE("/api/v1/supplier-invoices/{id}", Method.DELETE, null, "Delete draft", null, null, null),
+    SUPPLIER_INVOICE_DUPLICATE("/api/v1/supplier-invoices/duplicate", Method.GET, null, "Find duplicate supplier and number", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_ENTER("/api/v1/supplier-invoices/{id}/enter", Method.POST, null, "Enter draft", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_CLOSE("/api/v1/supplier-invoices/{id}/close", Method.POST, null, "Close invoice", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_REOPEN("/api/v1/supplier-invoices/{id}/reopen", Method.POST, null, "Reopen with reason", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_CANCEL("/api/v1/supplier-invoices/{id}/cancel", Method.POST, null, "Cancel invoice", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_POSITIONS("/api/v1/supplier-invoices/{id}/positions", Method.PUT, null, "Edit reopened positions", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_IDENTIFY("/api/v1/supplier-invoices/{id}/lines/{lineId}/item", Method.PUT, null, "Identify original document line", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_CANDIDATES("/api/v1/supplier-invoices/{id}/lines/{lineId}/candidates", Method.GET, null, "Uncovered receipt candidates", null, new TypeReference<List<Map<String,Object>>>() {}, null),
+    SUPPLIER_INVOICE_MATCH("/api/v1/supplier-invoices/{id}/lines/{lineId}/matches", Method.PUT, null, "Match invoice line", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_UNLINK("/api/v1/supplier-invoices/{id}/matches/{matchId}", Method.DELETE, null, "Release matched amount", null, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_INVOICE_HISTORY("/api/v1/supplier-invoices/{id}/history", Method.GET, null, "Invoice audit events", null, new TypeReference<List<Map<String,Object>>>() {}, null),
+    SUPPLIER_INVOICE_SUGGESTIONS("/api/v1/supplier-invoices/suggestions", Method.POST, null, "Suggest same supplier receipts", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    SUPPLIER_RECEIPT_DOCUMENTS("/api/v1/relocations/{id}/documents", Method.GET, null, "Receipt coverage and invoice links", null, new TypeReference<Map<String,Object>>() {}, null),
+    KIT_SPECIFICATION_CREATE_VERSION("/api/v1/equipment/kits/specifications", Method.POST, null, "Save kit template version", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    KIT_SPECIFICATION_VERSION("/api/v1/equipment/kits/specifications/{id}/versions/{version}", Method.GET, null, "Read kit template version", null, new TypeReference<Map<String,Object>>() {}, null),
+    KIT_SPECIFICATION_ARCHIVE("/api/v1/equipment/kits/specifications/archive", Method.POST, null, "Archive owned kit template", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+    KIT_RECEIVE_PENDING_PART("/api/v1/equipment/kits/{id}/pending-parts/{partId}/receive", Method.POST, null, "Receive pending part into the same kit", new TypeReference<Map<String,Object>>() {}, new TypeReference<Map<String,Object>>() {}, null),
+
+    EXPENSE_WRITE_OFF_LIST("/api/v1/expense-write-offs", Method.GET, null,
+            "Expense write-off journal and filtered totals", null, new TypeReference<Map<String, Object>>() {}, null),
+    EXPENSE_WRITE_OFF_CREATE("/api/v1/expense-write-offs", Method.POST, null,
+            "Create expense write-off (multipart request + files)", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    EXPENSE_WRITE_OFF_GET("/api/v1/expense-write-offs/{id}", Method.GET, null,
+            "Read expense write-off in location", null, new TypeReference<Map<String, Object>>() {}, null),
+    EXPENSE_WRITE_OFF_UPDATE("/api/v1/expense-write-offs/{id}", Method.PUT, null,
+            "Replace expense write-off and stock movement", new TypeReference<Map<String, Object>>() {}, new TypeReference<Map<String, Object>>() {}, null),
+    EXPENSE_WRITE_OFF_DELETE("/api/v1/expense-write-offs/{id}", Method.DELETE, null,
+            "Delete expense write-off and restore stock", null, null, null),
+    EXPENSE_WRITE_OFF_EXPORT("/api/v1/expense-write-offs/export", Method.GET, null,
+            "Export filtered expense write-offs", null, null, null),
+    EXPENSE_WRITE_OFF_FILE("/api/v1/expense-write-offs/{id}/files/{fileId}", Method.GET, null,
+            "Read expense attachment", null, null, null),
+
     LOCATION_REQUEST_GROUPS("/api/v1/location-requests/groups", Method.GET, null,
             "Internal request groups", null, new TypeReference<List<Map<String, Object>>>() {}, null),
     LOCATION_REQUEST_SUPPLIERS("/api/v1/location-requests/suppliers", Method.GET, null,
@@ -122,6 +159,55 @@ public enum ApiEndpointDefinition {
     PLANNING_RESOURCE_FINISHED_PRODUCTS_UPDATE("/api/v1/planning/resources/finished-products?storageId={storageId}",
             Method.PUT, null, "Set finished products for a location", new TypeReference<Map<String, Object>>() {},
             new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_OPERATION_LIST("/api/v1/planning/production-operations?storageId={storageId}", Method.GET, null,
+            "List active planning operations", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_OPERATION_SAVE("/api/v1/planning/production-operations?storageId={storageId}", Method.POST, null,
+            "Save a planning operation version", new TypeReference<Map<String, Object>>() {},
+            new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_OPERATION_DELETE("/api/v1/planning/production-operations/{id}?storageId={storageId}", Method.DELETE,
+            null, "Delete a planning operation", null, null, null),
+    PLANNING_EQUIPMENT_CONFIGURE("/api/v1/planning/equipment/configurations?storageId={storageId}", Method.POST,
+            null, "Save planning equipment configurations", new TypeReference<List<Map<String, Object>>>() {},
+            new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_EQUIPMENT_CONFIGURATION_DELETE(
+            "/api/v1/planning/equipment/{id}/configurations?storageId={storageId}", Method.DELETE,
+            null, "Delete planning equipment configuration", null, null, null),
+    PLANNING_SHIFT_LIST("/api/v1/planning/shifts?storageId={storageId}", Method.GET, null,
+            "List active planning shifts", null, new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_SHIFT_DAY("/api/v1/planning/shifts/{id}/day?storageId={storageId}&shiftKey={date}", Method.GET,
+            null, "Read planning shift hours and staff for a date", null,
+            new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_SHIFT_SAVE("/api/v1/planning/shifts?storageId={storageId}", Method.POST, null,
+            "Save a planning shift", new TypeReference<Map<String, Object>>() {},
+            new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_SHIFT_DELETE("/api/v1/planning/shifts/{id}?storageId={storageId}", Method.DELETE,
+            null, "Delete a planning shift", new TypeReference<Map<String, Object>>() {}, null, null),
+    PLANNING_SHIFT_ASSIGN("/api/v1/planning/shifts/{id}/assignment?storageId={storageId}", Method.POST,
+            null, "Save planning shift staff assignments", new TypeReference<Map<String, Object>>() {},
+            new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_SHIFT_SCHEDULE_SAVE("/api/v1/planning/shifts/schedules?storageId={storageId}&month={month}",
+            Method.POST, null, "Save the month shift schedule", new TypeReference<List<Map<String, Object>>>() {},
+            new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_STAFF_SCHEDULE_SAVE("/api/v1/planning/staff/schedules?storageId={storageId}&month={month}",
+            Method.POST, null, "Save staff schedules for the month", new TypeReference<List<Map<String, Object>>>() {},
+            new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_TARGET_SAVE("/api/v1/planning/production-target-metrics?storageId={storageId}&month={month}",
+            Method.POST, null, "Save monthly planning targets", new TypeReference<Map<String, Object>>() {},
+            new TypeReference<List<Map<String, Object>>>() {}, null),
+    PLANNING_PLAN_CREATE("/api/v1/planning/plans?storageId={storageId}", Method.POST, null,
+            "Create a production schedule plan", new TypeReference<Map<String, Object>>() {},
+            new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_PLAN_READ("/api/v1/planning/plans/{id}?storageId={storageId}", Method.GET, null,
+            "Read the latest version of a production schedule plan", null,
+            new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_PLAN_SOLVE("/api/v1/planning/plans/{id}/solve?storageId={storageId}", Method.POST, null,
+            "Start solving a production schedule plan", null, new TypeReference<Map<String, Object>>() {}, null),
+    PLANNING_PLAN_CANCEL("/api/v1/planning/plans/{id}/cancel?storageId={storageId}", Method.POST, null,
+            "Cancel an active production schedule solve", null, null, null),
+    PLANNING_PLAN_EXPORT("/api/v1/planning/plans/{id}/export?storageId={storageId}", Method.GET, null,
+            "Export the production schedule to Excel", null, null, null),
+    PLANNING_PLAN_DELETE("/api/v1/planning/plans/{id}?storageId={storageId}", Method.DELETE, null,
+            "Delete a production schedule plan", null, null, null),
 
     // ========================================
     // ORDER ENDPOINTS
@@ -1287,6 +1373,16 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    FLY_POINT_GET_OPERATION_HISTORY(
+            "/api/v1/fly-points/{id}/operation-history",
+            Method.GET,
+            null,
+            "Get resource operation history for the selected fly point",
+            null,
+            new TypeReference<Map<String, Object>>() {},
+            null
+    ),
+
     STORAGE_POST_CREATE(
             "/api/v1/storages",
             Method.POST,
@@ -2382,6 +2478,26 @@ public enum ApiEndpointDefinition {
             "OPEN_INVENTORY_SESSION"
     ),
 
+    STORAGE_INVENTORY_REQUESTED_CHANGES_PUT(
+            "/api/v1/storages/{id}/inventory/requested-changes",
+            Method.PUT,
+            "schemas/inventory/inventory-process-response-schema.json",
+            "Edit requested material inventory changes",
+            new TypeReference<Map<String, Object>>() {},
+            new TypeReference<InventoryProcessResponse>() {},
+            null
+    ),
+
+    STORAGE_INVENTORY_APPLY_CHANGES_PUT(
+            "/api/v1/storages/inventory/changes",
+            Method.PUT,
+            "schemas/inventory/inventory-process-response-schema.json",
+            "Apply requested material inventory changes",
+            new TypeReference<InventoryProcessRequest>() {},
+            new TypeReference<InventoryProcessResponse>() {},
+            null
+    ),
+
     STORAGE_INVENTORY_REJECT_DELETE(
             "/api/v1/storages/inventory",
             Method.DELETE,
@@ -2397,7 +2513,7 @@ public enum ApiEndpointDefinition {
             Method.DELETE,
             "schemas/inventory/inventory-process-response-schema.json",
             "Close material inventory process",
-            null,
+            new TypeReference<Map<String, String>>() {},
             new TypeReference<InventoryProcessResponse>() {},
             "CLOSE_INVENTORY_SESSION"
     ),
@@ -2513,6 +2629,12 @@ public enum ApiEndpointDefinition {
             new TypeReference<UpdateNotesRequest>() {},
             new TypeReference<DisassembleItemResponse>() {}, "PATCH_DISASSEMBLE_NOTES"
     ),
+
+    EXPORT_TECH_MAPS_GET("/api/v1/export-analytics/export-technological-map", Method.GET,
+            null, "Export all technological maps XLSX", null, null, null),
+
+    EXPORT_FILTERED_TECH_MAPS_GET("/api/v1/export-analytics/technological-maps", Method.GET,
+            null, "Export filtered technological maps XLSX", null, null, null),
 
     EXPORT_RESOURCES_GET(
             "/api/v1/export-analytics/export-resource", Method.GET,
@@ -2805,6 +2927,12 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    EXPORT_EQUIPMENT_GET("/api/v1/export-analytics/equipment", Method.GET, null,
+            "Export equipment to Excel", null, new TypeReference<byte[]>() {}, null),
+    EQUIPMENT_POST_RECEIPTS("/api/v1/equipment/receipts", Method.POST, null,
+            "Receive equipment through the current UI delivery endpoint",
+            new TypeReference<EquipmentCreateRequest>() {}, new TypeReference<EquipmentCreateResponse>() {}, null),
+
     RELOCATION_GET_EXPORT(
             "/api/v1/relocations/export",
             Method.GET,
@@ -2834,6 +2962,25 @@ public enum ApiEndpointDefinition {
             new TypeReference<RelocationResponse>() {},
             "CREATE_RELOCATIONS"
     ),
+
+    MANUAL_INVOICE_LIST("/api/v1/relocation-invoices", Method.GET, null,
+            "List standalone invoices", null, null, null),
+    MANUAL_INVOICE_CREATE("/api/v1/relocation-invoices", Method.POST,
+            "schemas/invoices/manual-invoice-response-schema.json", "Create invoice draft", null, null, null),
+    MANUAL_INVOICE_GET("/api/v1/relocation-invoices/{id}?storageId={storageId}", Method.GET,
+            "schemas/invoices/manual-invoice-response-schema.json", "Get standalone invoice", null, null, null),
+    MANUAL_INVOICE_UPDATE("/api/v1/relocation-invoices/{id}", Method.PUT,
+            "schemas/invoices/manual-invoice-response-schema.json", "Update invoice draft", null, null, null),
+    MANUAL_INVOICE_DELETE("/api/v1/relocation-invoices/{id}?storageId={storageId}", Method.DELETE, null,
+            "Delete invoice draft", null, null, null),
+    MANUAL_INVOICE_GENERATE("/api/v1/relocation-invoices/{id}/generate?storageId={storageId}", Method.POST,
+            "schemas/invoices/manual-invoice-response-schema.json", "Generate standalone invoice", null, null, null),
+    MANUAL_INVOICE_RETURN("/api/v1/relocation-invoices/{id}/return?storageId={storageId}", Method.POST,
+            "schemas/invoices/manual-invoice-response-schema.json", "Generate return invoice", null, null, null),
+    MANUAL_INVOICE_PDF("/api/v1/relocation-invoices/{id}/pdf?storageId={storageId}", Method.GET, null,
+            "Download standalone invoice PDF", null, null, null),
+    MANUAL_INVOICE_RETURN_PDF("/api/v1/relocation-invoices/{id}/return/pdf?storageId={storageId}", Method.GET, null,
+            "Download return invoice PDF", null, null, null),
 
     INVOICE_GET_EXISTS(
             "/api/v1/invoice/{id}/exists",
@@ -2946,6 +3093,21 @@ public enum ApiEndpointDefinition {
             null
     ),
 
+    INCIDENT_STORAGE_CREATE(
+            "/api/v1/incidents/storages", Method.POST, null,
+            "Create an incident at a fly point",
+            new TypeReference<Map<String, Object>>() {}, new TypeReference<Void>() {}, null
+    ),
+    INCIDENT_STORAGE_LIST(
+            "/api/v1/incidents/storages/{id}", Method.GET, null,
+            "List incidents at a fly point",
+            null, new TypeReference<List<Map<String, Object>>>() {}, null
+    ),
+    INCIDENT_STORAGE_DELETE(
+            "/api/v1/incidents/{id}", Method.DELETE, null,
+            "Cancel a storage incident", null, new TypeReference<Void>() {}, null
+    ),
+
     INCIDENT_GET_BY_RELOCATION(
             "/api/v1/incidents/relocations/{id}",
             Method.GET,
@@ -3040,6 +3202,21 @@ public enum ApiEndpointDefinition {
             null,
             new TypeReference<EquipmentResponse>() {},
             null
+    ),
+
+    EQUIPMENT_KIT_CREATE(
+            "/api/v1/equipment/kits", Method.POST, null,
+            "Create equipment kit", null, new TypeReference<Map<String, Object>>() {}, null
+    ),
+
+    EQUIPMENT_KIT_GET_BY_ID(
+            "/api/v1/equipment/kits/{id}", Method.GET, null,
+            "Get equipment kit by id", null, new TypeReference<Map<String, Object>>() {}, null
+    ),
+
+    EQUIPMENT_KIT_UNGROUP(
+            "/api/v1/equipment/kits/{id}/ungroup", Method.POST, null,
+            "Ungroup equipment kit", null, new TypeReference<Map<String, Object>>() {}, null
     ),
 
     EQUIPMENT_CATEGORY_GET_ALL(
@@ -3745,6 +3922,16 @@ public enum ApiEndpointDefinition {
             new TypeReference<UserRequest>() {},
             new TypeReference<OneTimeUserCredentialsResponse>() {},
             "CREATE"
+    ),
+
+    USER_POST_RESET_MFA(
+            "/api/v1/users/{id}/reset-mfa",
+            Method.POST,
+            null,
+            "Reset user two-factor authentication",
+            null,
+            null,
+            "RESET_MFA"
     ),
 
     USER_POST_RESET_PASSWORD(

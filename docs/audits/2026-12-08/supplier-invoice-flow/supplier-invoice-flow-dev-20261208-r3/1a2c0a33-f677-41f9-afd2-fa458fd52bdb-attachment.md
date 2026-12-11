@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":44,"supplier":{"id":15662,"name":"invoice-import-control-loc_1796719067787_T1"},"number":"IPdf7deb876234-unknown","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15663,"name":"IPdf7deb876234-service-loc_1796719075107_T1"}],"lines":[{"id":47,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"Оригінальна назва № IPdf7deb876234","unit":"шт.","accResourceId":"Оригінальна назва № IPdf7deb876234","amount":4,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":16,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:37:56.423191150Z","createdBy":"vector"}],"declared":4,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:37:56.415977832Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"NEEDS_IDENTIFICATION","lineIds":[47]}],"incompleteKits":[]}}
+```

@@ -282,7 +282,7 @@ public class RelocationBatchTechMapExportTest extends BaseFunctionalTest {
             var journalRows = XlsxWorkbookReader.firstSheet(attachWorkbook(journal));
             var globalRows = XlsxWorkbookReader.firstSheet(attachWorkbook(global));
             var local = dataRows(journalRows).stream().filter(r -> r.contains(productName) || r.contains(otherResource.getName())).toList();
-            int baseCount = batches ? 18 : 16;
+            int baseCount = RelocationExportColumnsAssertions.headers(batches, false).size();
             var comparable = dataRows(globalRows).stream()
                     .filter(r -> local.stream().anyMatch(l -> l.getFirst().equals(r.getFirst())))
                     .map(r -> r.subList(0, baseCount)).toList();

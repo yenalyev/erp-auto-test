@@ -1,7 +1,13 @@
 package com.erp.utils.helpers;
 
+import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import io.qameta.allure.Allure;
+
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -22,6 +28,22 @@ public final class UiDownloadAssertions {
     private static final byte[] ZIP_MAGIC = {'P', 'K', 0x03, 0x04};
 
     private UiDownloadAssertions() {
+    }
+
+    public static byte[] downloadXlsx(Page page, Locator button, ApiEndpointDefinition endpoint) throws IOException {
+        var download = page.waitForDownload(() -> {
+            var response = page.waitForResponse(r -> URI.create(r.url()).getPath().endsWith(endpoint.getPath()),
+                    button::click);
+            URI uri = URI.create(response.url());
+            String path = uri.getPath();
+            String query = uri.getRawQuery();
+            Allure.addAttachment("Запит експорту", response.request().method() + " " + path
+                    + (query == null ? "" : "?" + query) + " → " + response.status());
+            assertThat(response.request().method()).isEqualTo("GET");
+            assertThat(response.status()).as("Excel export %s", path).isEqualTo(200);
+        });
+        assertXlsxSuggestedName(download.suggestedFilename());
+        return Files.readAllBytes(download.path());
     }
 
     /** Chromium can report its placeholder for blob downloads with a non-ASCII filename. */

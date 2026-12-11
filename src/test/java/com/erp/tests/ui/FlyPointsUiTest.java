@@ -1,16 +1,23 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.data.LocationProfileCatalog;
+import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.BusinessRole;
 import com.erp.enums.LocationProfile;
+import com.erp.enums.MilUnitType;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.LocationProfileFixture;
+import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.ResourceFixture;
 import com.erp.fixtures.StorageFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.response.StorageResponse;
+import com.erp.models.response.ResourceResponse;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.FlyPointDetailPage;
 import com.erp.pages.FlyPointsPage;
+import com.erp.test_context.ContextKey;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.Locator;
@@ -18,12 +25,15 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
 import com.microsoft.playwright.Route;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import org.assertj.core.api.SoftAssertions;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -31,6 +41,9 @@ import org.testng.annotations.Test;
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -50,9 +63,11 @@ public class FlyPointsUiTest extends BaseUITest {
     private static final Pattern UNASSIGNED_CREWS_ROUTE =
             Pattern.compile(".*/api/v1/fly-points/unassigned-crews(?:\\?.*)?$");
 
-    private LocationProfileFixture locationProfiles;
     private StorageFixture storages;
     private UserFixture users;
+    private ResourceFixture resources;
+    private final List<ResourceResponse> historyResources = new ArrayList<>();
+    private final List<StorageResponse> historyLocations = new ArrayList<>();
     private StorageResponse warehouse;
     private StorageResponse pointAlpha;
     private StorageResponse pointZulu;
@@ -64,17 +79,25 @@ public class FlyPointsUiTest extends BaseUITest {
     @Override
     public void baseTestClassSetup() {
         super.baseTestClassSetup();
-        locationProfiles = new LocationProfileFixture(testContext, apiExecutor);
         storages = new StorageFixture(testContext, apiExecutor);
         users = new UserFixture(testContext, apiExecutor);
+        resources = new ResourceFixture(testContext, apiExecutor);
 
-        LocationProfileFixture.LocationSet battalion =
-                locationProfiles.create(LocationProfile.BATTALION_WARENHAUSE_UNIT, 1);
-        warehouse = battalion.locations().getFirst();
+        var parent = storages.createRootStorage("fp-page-root-");
+        historyLocations.add(parent);
+        var battalion = storages.createStorage(StorageDataFactory.unitStorage(parent.getId(), "fp-page-battalion-")
+                .milUnitType(MilUnitType.BATALION).build());
+        historyLocations.add(battalion);
+        assertThat(storages.getById(UserRole.ADMIN, battalion.getId()).getMilUnitType())
+                .as("Ізольований батальйон для списку точок").isEqualTo(MilUnitType.BATALION.name());
+        warehouse = storages.createStorage(LocationProfileFixture.buildRequest(
+                LocationProfileCatalog.definition(LocationProfile.BATTALION_WARENHAUSE_UNIT), battalion.getId()));
+        historyLocations.add(warehouse);
         pointAlpha = storages.createFlyPointStorage(warehouse.getId(), "fp-page-alpha-");
         pointZulu = storages.createFlyPointStorage(warehouse.getId(), "fp-page-zulu-");
         attachedCrew = storages.createCrewStorage(pointAlpha.getId(), "fp-page-attached-");
         unassignedCrew = storages.createCrewStorage(warehouse.getId(), "fp-page-unassigned-");
+        historyLocations.addAll(List.of(pointAlpha, pointZulu, attachedCrew, unassignedCrew));
         keeper = users.createBusinessActor(
                 getPlaywrightSessionProvider(), BusinessRole.UNIT_KOMIRNIK, List.of(warehouse));
 
@@ -92,9 +115,17 @@ public class FlyPointsUiTest extends BaseUITest {
         if (storages != null) {
             storages.deactivateTrackedStorages(UserRole.ADMIN);
         }
-        if (locationProfiles != null) {
-            locationProfiles.cleanup();
-        }
+        SoftAssertions.assertSoftly(softly -> {
+            for (var location : historyLocations) {
+                softly.check(() -> assertThat(storages.getById(UserRole.ADMIN, location.getId()).getActive()).isFalse());
+            }
+            for (var resource : historyResources) {
+                softly.check(() -> {
+                    assertThat(resources.deactivate(UserRole.ADMIN, resource.getId()).statusCode()).isIn(200, 204);
+                    assertThat(resources.getById(UserRole.ADMIN, resource.getId()).getActive()).isFalse();
+                });
+            }
+        });
     }
 
     @Test(priority = 10)
@@ -196,20 +227,23 @@ public class FlyPointsUiTest extends BaseUITest {
     @Description("Клік по картці відкриває сторінку точки з заголовком і вкладками; "
             + "«Залишки» є дефолтною вкладкою.")
     public void pointCardOpensDetailWithStocksAsDefaultTab() {
-        mockFlyPoints();
-
         FlyPointsPage flyPoints = new FlyPointsPage(page).open();
-        flyPoints.waitForPointCards(2);
         FlyPointDetailPage detail = flyPoints.openPoint(pointAlpha.getId())
                 .waitForHeading(pointAlpha.getName());
 
+        detail.attachScreenshot("Вкладки картки точки вильоту");
         assertThat(detail.heading()).isEqualTo("Точка вильоту " + pointAlpha.getName());
         assertThat(detail.isTabVisible(FlyPointDetailPage.STOCKS_TAB)).isTrue();
-        assertThat(detail.isTabVisible(FlyPointDetailPage.INCOMING_TAB)).isTrue();
-        assertThat(detail.isTabVisible(FlyPointDetailPage.USAGE_TAB)).isTrue();
+        assertThat(detail.isTabVisible(FlyPointDetailPage.HISTORY_TAB)).isTrue();
+        assertThat(detail.isTabVisible(FlyPointDetailPage.INCOMING_TAB)).isFalse();
+        assertThat(detail.isTabVisible(FlyPointDetailPage.USAGE_TAB)).isFalse();
         assertThat(detail.isTabSelected(FlyPointDetailPage.STOCKS_TAB))
                 .as("«Залишки» мають бути дефолтною вкладкою сторінки точки")
                 .isTrue();
+        detail.openTab(FlyPointDetailPage.HISTORY_TAB);
+        PlaywrightAssertions.assertThat(page.getByText("Нічого не знайдено.",
+                new Page.GetByTextOptions().setExact(true))).isVisible();
+        detail.attachScreenshot("Історія точки без операцій");
     }
 
     @Test(priority = 60)
@@ -223,7 +257,7 @@ public class FlyPointsUiTest extends BaseUITest {
         FlyPointsPage flyPoints = new FlyPointsPage(page).open();
         flyPoints.waitForPointCards(2);
         FlyPointDetailPage detail = flyPoints.openPoint(pointAlpha.getId())
-                .openTab(FlyPointDetailPage.INCOMING_TAB);
+                .openTab(FlyPointDetailPage.HISTORY_TAB);
         Response stock = page.waitForResponse(
                 response -> "GET".equals(response.request().method())
                         && URI.create(response.url()).getPath().endsWith("/api/v1/storages/inventory")
@@ -235,6 +269,173 @@ public class FlyPointsUiTest extends BaseUITest {
                 .filter(new Locator.FilterOptions().setHas(page.getByText(pointAlpha.getName(),
                         new Page.GetByTextOptions().setExact(true))));
         PlaywrightAssertions.assertThat(stockTitle).isVisible();
+    }
+
+    @Test
+    @TestCaseId("TC-FP-HIST-UI-002")
+    @Description("Заголовки таблиці, поля відбору та сортування за операцією на картці точки.")
+    public void operationHistoryTableExposesRequestedColumnsFiltersAndSort() {
+        var location = storages.createFlyPointStorage(warehouse.getId(), "fp-history-ui-columns-");
+        historyLocations.add(location);
+        resources.fetchSharedUnit(3);
+        resources.fetchSharedResourceCategory();
+        var resource = resources.createUniqueResource("fp-history-ui-columns-");
+        historyResources.add(resource);
+        var supplier = storages.createSupplierStorage("fp-history-ui-columns-supplier-");
+        historyLocations.add(supplier);
+        testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, supplier.getId());
+        var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+        new RelocationFixture(testContext, apiExecutor).createExternalReceive(UserRole.ADMIN,
+                location.getId(), resource.getId(), 9, "history-columns-" + resource.getId(), false, today);
+        FlyPointDetailPage detail = new FlyPointsPage(page).open()
+                .openPoint(location.getId()).waitForHeading(location.getName())
+                .openTab(FlyPointDetailPage.HISTORY_TAB);
+        var table = page.getByRole(AriaRole.TABLE).filter(new Locator.FilterOptions().setHasText(resource.getName()));
+        PlaywrightAssertions.assertThat(table.getByText(resource.getName())).isVisible();
+        for (String filter : List.of("Період", "Ресурс", "Категорія", "Склад / Точка", "Постачальник", "Тип ресурсу")) {
+            PlaywrightAssertions.assertThat(page.getByText(filter,
+                    new Page.GetByTextOptions().setExact(true)).first()).isVisible();
+        }
+        detail.attachScreenshot("Колонки та фільтри історії точки");
+        var headers = table.locator("thead th");
+        SoftAssertions.assertSoftly(softly -> {
+            softly.assertThat(headers.allInnerTexts().stream().map(String::trim).filter(s -> !s.isEmpty()).toList())
+                    .as("Колонки операцій")
+                    .containsExactly("Дата операції", "Ресурс", "Операція", "Кількість по операції",
+                            "Залишок після операції");
+            var operationSort = table.locator("thead").getByRole(
+                    AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Операція").setExact(true));
+            softly.assertThat(operationSort.count()).as("Доступне UI-сортування за операцією").isOne();
+        });
+        assertThat(page.waitForResponse(response -> isHistoryResponse(response, location.getId())
+                        && query(response.url(), "sort") != null
+                        && query(response.url(), "sort").startsWith("operation,"),
+                () -> table.locator("thead").getByRole(
+                        AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Операція").setExact(true)).click())
+                .status()).isEqualTo(200);
+    }
+
+    @Test
+    @TestCaseId("TC-FP-HIST-UI-003")
+    @Description("Реальні операції, знаки та кольори кількості, залишок, сортування й відбори в історії точки.")
+    public void historyFiltersAndSortsRealMovementsAndShowsSignedAmounts() {
+        var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));
+        var earlier = today.minusDays(2);
+        String supplierName = "fp-history-ui-" + pointZulu.getId();
+        resources.fetchSharedUnit(3);
+        resources.fetchSharedResourceCategory();
+        Long categoryId = testContext.get(ContextKey.SHARED_RESOURCE_CATEGORY_ID);
+        var alpha = resources.createUniqueResourceWithSupplier("fp-history-ui-alpha-", supplierName);
+        historyResources.add(alpha);
+        var zulu = resources.createUniqueResource("fp-history-ui-zulu-");
+        historyResources.add(zulu);
+        var supplier = storages.createSupplierStorage("fp-history-ui-supplier-");
+        historyLocations.add(supplier);
+        var receiver = storages.createFlyPointStorage(warehouse.getId(), "fp-history-ui-recipient-");
+        historyLocations.add(receiver);
+        testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, supplier.getId());
+        var relocation = new RelocationFixture(testContext, apiExecutor);
+        relocation.createExternalReceive(UserRole.ADMIN, pointZulu.getId(), alpha.getId(), 11,
+                "history-alpha-" + alpha.getId(), false, earlier);
+        relocation.createExternalReceive(UserRole.ADMIN, pointZulu.getId(), zulu.getId(), 4,
+                "history-zulu-" + zulu.getId(), false, today);
+        relocation.createSendAndFinishBySender(UserRole.ADMIN, pointZulu.getId(), receiver.getId(), alpha.getId(), 3);
+
+        var detail = new FlyPointsPage(page).open().openPoint(pointZulu.getId()).waitForHeading(pointZulu.getName());
+        assertThat(page.waitForResponse(response -> isHistoryResponse(response, pointZulu.getId()),
+                () -> detail.openTab(FlyPointDetailPage.HISTORY_TAB)).status()).isEqualTo(200);
+        var oldGroup = historyGroup(earlier, alpha.getId());
+        var issueGroup = historyGroup(today, alpha.getId());
+        var controlGroup = historyGroup(today, zulu.getId());
+        var groups = page.locator("[data-testid^='fly-point-history-row-']:not([data-testid$='-toggle'])");
+        PlaywrightAssertions.assertThat(groups).hasCount(3);
+        assertThat(groups.last().getAttribute("data-testid")).isEqualTo(oldGroup.getAttribute("data-testid"));
+        oldGroup.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Розгорнути")).click();
+        issueGroup.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Розгорнути")).click();
+        var operationRows = page.locator("[data-testid^='fly-point-history-operation-']");
+        var inbound = operationRows.filter(new Locator.FilterOptions().setHasText("Надходження"));
+        var outbound = operationRows.filter(new Locator.FilterOptions().setHasText("Передача"));
+        PlaywrightAssertions.assertThat(inbound.getByText(Pattern.compile("^\\+11 "))).hasClass(Pattern.compile("bg-green-"));
+        PlaywrightAssertions.assertThat(outbound.getByText(Pattern.compile("^[−-]3 "))).hasClass(Pattern.compile("bg-red-"));
+        PlaywrightAssertions.assertThat(outbound.getByText(receiver.getName(), new Locator.GetByTextOptions().setExact(false))).isVisible();
+        PlaywrightAssertions.assertThat(outbound.getByRole(AriaRole.CELL).last()).hasText(Pattern.compile("^8 "));
+        detail.attachScreenshot("Надходження +11, передача −3, залишок 8");
+
+        Allure.step("Відбір за ресурсом, категорією, отримувачем, постачальником, типом і періодом", () -> {
+            selectHistoryFilter("resource", alpha.getId(), alpha.getName(), "resourceIds");
+            PlaywrightAssertions.assertThat(groups).hasCount(2);
+            PlaywrightAssertions.assertThat(controlGroup).hasCount(0);
+            resetHistoryFilters();
+            selectHistoryFilter("category", categoryId, null, "resourceCategoryIds");
+            PlaywrightAssertions.assertThat(groups).hasCount(3);
+            resetHistoryFilters();
+            selectHistoryFilter("storage", receiver.getId(), receiver.getName(), "storageIds");
+            PlaywrightAssertions.assertThat(groups).hasCount(1);
+            PlaywrightAssertions.assertThat(issueGroup).isVisible();
+            resetHistoryFilters();
+            selectHistoryFilter("supplier", supplierName, supplierName, "suppliers");
+            PlaywrightAssertions.assertThat(groups).hasCount(2);
+            PlaywrightAssertions.assertThat(controlGroup).hasCount(0);
+            resetHistoryFilters();
+            selectHistoryFilter("asset", "NON_SERIES_PRODUCT", null, "assetCategories");
+            PlaywrightAssertions.assertThat(groups).hasCount(0);
+            resetHistoryFilters();
+            page.getByTestId("fly-point-history-filter-period").click();
+            assertThat(page.waitForResponse(response -> isHistoryResponse(response, pointZulu.getId())
+                            && today.toString().equals(query(response.url(), "fromDate"))
+                            && today.toString().equals(query(response.url(), "toDate")),
+                    () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("1 день").setExact(true)).click())
+                    .status()).isEqualTo(200);
+            PlaywrightAssertions.assertThat(oldGroup).hasCount(0);
+            PlaywrightAssertions.assertThat(groups).hasCount(2);
+            detail.attachScreenshot("Період один день");
+            resetHistoryFilters();
+        });
+
+        detail.attachScreenshot("Заголовки для сортування історії точки");
+        SoftAssertions.assertSoftly(softly -> {
+            var header = page.getByRole(AriaRole.TABLE).filter(new Locator.FilterOptions().setHas(oldGroup))
+                    .locator("thead");
+            for (var sort : Map.of("Дата", "dateTime", "Ресурс", "resource").entrySet()) {
+                softly.check(() -> {
+                    var button = header.getByRole(AriaRole.BUTTON,
+                            new Locator.GetByRoleOptions().setName(sort.getKey()).setExact(true));
+                    assertThat(button.count()).as("Кнопка сортування «%s»", sort.getKey()).isOne();
+                    var response = page.waitForResponse(result -> isHistoryResponse(result, pointZulu.getId())
+                                    && query(result.url(), "sort") != null
+                                    && query(result.url(), "sort").startsWith(sort.getValue() + ","),
+                            button::click);
+                    assertThat(response.status()).isEqualTo(200);
+                });
+            }
+        });
+    }
+
+    private void selectHistoryFilter(String filter, Object option, String search, String queryKey) {
+        var prefix = "fly-point-history-filter-" + filter;
+        page.getByTestId(prefix).click();
+        if (search != null) {
+            page.getByTestId(prefix + "-search").fill(search);
+        }
+        var response = page.waitForResponse(result -> isHistoryResponse(result, pointZulu.getId())
+                        && String.valueOf(option).equals(query(result.url(), queryKey)),
+                () -> page.getByTestId(prefix + "-option-" + option).click());
+        assertThat(response.status()).isEqualTo(200);
+        page.keyboard().press("Escape");
+    }
+
+    private void resetHistoryFilters() {
+        assertThat(page.waitForResponse(result -> isHistoryResponse(result, pointZulu.getId()),
+                () -> page.getByTestId("fly-point-history-filter-reset").click()).status()).isEqualTo(200);
+    }
+
+    private Locator historyGroup(LocalDate date, long resourceId) {
+        return page.getByTestId("fly-point-history-row-" + date + "-" + resourceId);
+    }
+
+    private static boolean isHistoryResponse(Response response, long id) {
+        return "GET".equals(response.request().method())
+                && URI.create(response.url()).getPath().endsWith("/fly-points/" + id + "/operation-history");
     }
 
     private void mockFlyPoints() {

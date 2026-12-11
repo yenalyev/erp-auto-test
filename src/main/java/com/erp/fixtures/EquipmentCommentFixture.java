@@ -61,7 +61,7 @@ public class EquipmentCommentFixture extends BaseFixture {
         return EquipmentCreateRequest.builder().storageId(source).senderStorageId(supplier)
                 .invoiceNumber(marker + "-invoice").description(comment).isPaidByCash(false)
                 .items(List.of(EquipmentRequest.builder().name(name).inventoryNumber("INV-" + UUID.randomUUID())
-                        .categoryId(category).build())).build();
+                        .categoryId(category).provider(EquipmentProvider.VOLUNTEER).build())).build();
     }
 
     @Step("Створити ізольовану одиницю обладнання")
