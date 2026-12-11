@@ -40,7 +40,7 @@ public class ManualInvoiceApiTest extends BaseFunctionalTest {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void arrangeInvoiceStock() {
         data = new ManualInvoiceFixture(testContext, apiExecutor);
-        data.arrange(1);
+        data.arrange(2);
     }
 
     @AfterClass(alwaysRun = true)
@@ -212,6 +212,220 @@ public class ManualInvoiceApiTest extends BaseFunctionalTest {
         assertThat(saved.number()).matches("НК-\\d{4,}").isNotIn(data.get(first).number(), data.get(second).number());
         assertThat(saved.items().getFirst().amount()).isEqualByComparingTo("8");
         data.assertStockUnchanged();
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-API-007")
+    @Description("Редагування GENERATED через клієнтський PUT: дата, особи та заміна ресурсу/кількості. Той самий id/номер/статус; обидва PDF містять нові дані. Сусідня накладна й запаси незмінні.")
+    public void generatedEditKeepsNumberAndRegeneratesBothDocuments() throws IOException {
+        var original = data.request("Видавець до редагування", true, "Відповідальний до редагування", 1.125);
+        var issued = data.read(generate(data.create(UserRole.ADMIN, original).id()), MANUAL_INVOICE_GENERATE);
+        var sibling = data.get(data.create(UserRole.ADMIN, original).id());
+        String oldResource = issued.items().getFirst().name();
+        assertThat(pdf(issued.id(), false)).contains(oldResource, original.issuedBy(), "1.125");
+        assertThat(pdf(issued.id(), true)).contains(oldResource, original.returnResponsible());
+
+        var changed = new ManualInvoiceRequest(original.storageId(), original.date().minusDays(1),
+                "Новий видавець Ж-27", true, original.date().plusDays(2), "Новий відповідальний Ф-38",
+                List.of(new ManualInvoiceRequest.Item(data.resources().get(1).getId(), new java.math.BigDecimal("3.625"))));
+        var updated = update(issued.id(), changed);
+        assertThat(updated.id()).isEqualTo(issued.id());
+        assertThat(updated.number()).isEqualTo(issued.number());
+        assertThat(updated.returnNumber()).isEqualTo(issued.returnNumber());
+        assertThat(updated.status()).isEqualTo("GENERATED");
+        assertPayload(updated, changed);
+        assertSameInvoice(data.get(issued.id()), updated);
+        assertThat(data.journalIds(Map.of("issuedBy", changed.issuedBy()))).contains(issued.id());
+        String resource = data.resources().get(1).getName();
+        String issue = pdf(issued.id(), false);
+        String returned = pdf(issued.id(), true);
+        var documentDate = java.time.format.DateTimeFormatter.ofPattern("«dd» MMMM yyyy", java.util.Locale.forLanguageTag("uk-UA"));
+        assertThat(issue).contains(resource, changed.issuedBy(), "3.625", changed.date().format(documentDate))
+                .doesNotContain(oldResource, original.issuedBy(), "1.125");
+        assertThat(returned).contains(resource, changed.returnResponsible(), changed.returnDate().format(documentDate))
+                .doesNotContain(oldResource, original.returnResponsible(), "3.625");
+        assertThat(data.get(sibling.id())).isEqualTo(sibling);
+        data.assertStockUnchanged();
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-API-008")
+    @Description("GENERATED: PUT вимикає повернення, GET і return PDF підтверджують видалення; повторний PUT додає нове повернення з тим самим номером -П. Запаси й номер видачі незмінні.")
+    public void generatedEditRemovesAndRecreatesReturnDocument() throws IOException {
+        var original = data.request("Видавець Е-19", true, "Повернення до зміни", 2);
+        var issued = data.read(generate(data.create(UserRole.ADMIN, original).id()), MANUAL_INVOICE_GENERATE);
+        assertThat(pdf(issued.id(), true)).contains(original.returnResponsible());
+        var without = data.request(original.issuedBy(), false, null, 2);
+        var cleared = update(issued.id(), without);
+        assertThat(cleared.returnRequired()).isFalse();
+        assertThat(cleared.returnDate()).isNull();
+        assertThat(cleared.returnResponsible()).isNull();
+        assertThat(cleared.returnNumber()).isNull();
+        assertThat(cleared.number()).isEqualTo(issued.number());
+        assertSameInvoice(data.get(issued.id()), cleared);
+        assertThat(apiExecutor.execute(MANUAL_INVOICE_RETURN_PDF, UserRole.ADMIN, null, issued.id(), original.storageId()).statusCode()).isEqualTo(404);
+        assertThat(pdf(issued.id(), false)).contains(original.issuedBy());
+        var restored = update(issued.id(), data.request(original.issuedBy(), true, "Нове повернення М-52", 2));
+        assertThat(restored.returnNumber()).isEqualTo(issued.returnNumber());
+        assertThat(restored.number()).isEqualTo(issued.number());
+        assertSameInvoice(data.get(issued.id()), restored);
+        assertThat(pdf(issued.id(), true)).contains("Нове повернення М-52").doesNotContain(original.returnResponsible());
+        data.assertStockUnchanged();
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-API-009")
+    @Description("Невалідний PUT GENERATED: перевищення запасу, нуль, порожні/дубльовані рядки, порожня дата, особа >255. Після кожної відмови GET, обидва PDF та сусідня чернетка незмінні. Рівно запас 8 дозволено.")
+    public void invalidEditsPreserveSnapshotDocumentsAndSibling() throws IOException {
+        var original = data.request("Незмінний видавець", true, "Незмінне повернення", 1.75);
+        var issued = data.read(generate(data.create(UserRole.ADMIN, original).id()), MANUAL_INVOICE_GENERATE);
+        var sibling = data.get(data.create(UserRole.ADMIN, original).id());
+        byte[] issue = document(issued.id(), false).asByteArray();
+        byte[] returned = document(issued.id(), true).asByteArray();
+        var empty = new ManualInvoiceRequest(original.storageId(), original.date(), "Зміна", true, null, "Зміна", List.of());
+        var duplicate = new ManualInvoiceRequest(original.storageId(), original.date(), "Зміна", true, null, "Зміна",
+                List.of(original.items().getFirst(), original.items().getFirst()));
+        var noDate = new ManualInvoiceRequest(original.storageId(), null, "Зміна", true, null, "Зміна", original.items());
+        for (var invalid : List.of(data.request("Зміна", true, "Зміна", 9), data.request("Зміна", true, "Зміна", 0),
+                empty, duplicate, noDate, data.request("X".repeat(256), true, "Зміна", 1))) {
+            Response rejected = Allure.step("Відхилити невалідний PUT без часткового збереження",
+                    () -> apiExecutor.execute(MANUAL_INVOICE_UPDATE, UserRole.ADMIN, invalid, issued.id()));
+            assertThat(rejected.statusCode()).as(rejected.asString()).isEqualTo(400);
+            assertThat(data.get(issued.id())).isEqualTo(issued);
+            assertThat(document(issued.id(), false).asByteArray()).isEqualTo(issue);
+            assertThat(document(issued.id(), true).asByteArray()).isEqualTo(returned);
+            assertThat(data.get(sibling.id())).isEqualTo(sibling);
+            data.assertStockUnchanged();
+        }
+        var exact = update(issued.id(), data.request(original.issuedBy(), true, original.returnResponsible(), ManualInvoiceFixture.STOCK));
+        assertThat(exact.items().getFirst().amount()).isEqualByComparingTo("8");
+        assertThat(exact.number()).isEqualTo(issued.number());
+        assertSameInvoice(data.get(issued.id()), exact);
+        data.assertStockUnchanged();
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-API-010")
+    @Description("Оператор із update на власну динамічну локацію редагує свій DRAFT. Чужий invoice ID зі своїм storageId та чужий storageId відхилені; обидві накладні й запаси незмінні після відмов.")
+    public void editingCannotCrossAssignedLocationScope() {
+        var users = new UserFixture(testContext, apiExecutor);
+        UserRole role = UserRole.DYNAMIC_LOCATION_OWNER;
+        var original = data.request("Власний документ", false, null, 1);
+        var own = data.create(UserRole.ADMIN, original);
+        var foreignStorage = data.createInvoiceLocation("manual-invoice-foreign");
+        var foreignRequest = new ManualInvoiceRequest(foreignStorage.getId(), original.date(), "Чужий документ", false, null, null, original.items());
+        var sibling = data.get(data.create(UserRole.ADMIN, original).id());
+        var actualForeign = data.create(UserRole.ADMIN, foreignRequest);
+        try {
+            var actor = users.createBusinessActor(getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
+                    List.of(data.storage()), List.of("relocation-invoice.read", "relocation-invoice.update"));
+            apiExecutor.setSessionForRole(role, actor.username(), actor.password());
+            var changed = data.request("Оновлений власний документ", false, null, 3);
+            var saved = data.read(apiExecutor.execute(MANUAL_INVOICE_UPDATE, role, changed, own.id()), MANUAL_INVOICE_UPDATE);
+            assertPayload(saved, changed);
+            assertSameInvoice(data.get(own.id()), saved);
+            assertThat(apiExecutor.execute(MANUAL_INVOICE_UPDATE, role, changed, actualForeign.id()).statusCode()).isIn(403, 404);
+            assertThat(apiExecutor.execute(MANUAL_INVOICE_UPDATE, role, foreignRequest, actualForeign.id()).statusCode()).isEqualTo(403);
+            assertSameInvoice(data.read(apiExecutor.execute(MANUAL_INVOICE_GET, UserRole.ADMIN, null, actualForeign.id(), foreignStorage.getId()), MANUAL_INVOICE_GET), actualForeign);
+            assertSameInvoice(data.get(own.id()), saved);
+            assertThat(data.get(sibling.id())).isEqualTo(sibling);
+            data.assertStockUnchanged();
+        } finally {
+            apiExecutor.restoreDefaultSessionForRole(role);
+            users.deactivateTrackedUsers();
+        }
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-API-011")
+    @Description("Два прогріті клієнти змінюють один GENERATED зі спільного snapshot через barrier; дозволено контрольований конфлікт або цілісний останній запис. GET і обидва PDF відповідають одному успішному payload; різні накладні також редагуються незалежно. Клієнтське overlap не доводить overlap транзакцій БД.")
+    public void concurrentEditsKeepOneCompleteSnapshotAndMatchingDocuments() throws Exception {
+        var original = data.request("Початковий видавець", true, "Початкове повернення", 1);
+        var first = data.read(generate(data.create(UserRole.ADMIN, original).id()), MANUAL_INVOICE_GENERATE);
+        var second = data.read(generate(data.create(UserRole.ADMIN, original).id()), MANUAL_INVOICE_GENERATE);
+        var a = data.request("Конкурентний видавець А-17", true, "Конкурентне повернення А-17", 2.125);
+        var b = data.request("Конкурентний видавець Б-39", true, "Конкурентне повернення Б-39", 3.375);
+        var distinct = concurrentUpdate(first.id(), a, second.id(), b);
+        assertThat(distinct).allSatisfy(attempt -> assertThat(attempt.response().statusCode()).isEqualTo(200));
+        assertPayload(data.get(first.id()), a);
+        assertPayload(data.get(second.id()), b);
+        var sibling = data.get(second.id());
+        var same = concurrentUpdate(first.id(), a, first.id(), b);
+        assertThat(same).anySatisfy(attempt -> assertThat(attempt.response().statusCode()).isEqualTo(200));
+        assertThat(same).allSatisfy(attempt -> assertThat(attempt.response().statusCode()).isIn(200, 409));
+        var saved = data.get(first.id());
+        var winner = saved.issuedBy().equals(a.issuedBy()) ? a : b;
+        assertPayload(saved, winner);
+        int winnerIndex = winner == a ? 0 : 1;
+        assertThat(same.get(winnerIndex).response().statusCode()).isEqualTo(200);
+        assertThat(saved.number()).isEqualTo(first.number());
+        assertThat(saved.returnNumber()).isEqualTo(first.returnNumber());
+        assertThat(pdf(first.id(), false)).contains(winner.issuedBy(), winner.items().getFirst().amount().toPlainString());
+        assertThat(pdf(first.id(), true)).contains(winner.returnResponsible());
+        assertThat(data.get(second.id())).isEqualTo(sibling);
+        data.assertStockUnchanged();
+    }
+
+    private List<Attempt> concurrentUpdate(long first, ManualInvoiceRequest a, long second, ManualInvoiceRequest b) throws Exception {
+        data.get(first);
+        data.get(second);
+        var barrier = new CyclicBarrier(2);
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            var one = pool.submit(() -> timedUpdate(first, a, barrier));
+            var two = pool.submit(() -> timedUpdate(second, b, barrier));
+            var attempts = List.of(one.get(90, TimeUnit.SECONDS), two.get(90, TimeUnit.SECONDS));
+            Allure.addAttachment("Concurrent PUT intervals", "text/plain", attempts.stream()
+                    .map(attempt -> attempt.start() + "-" + attempt.finish() + " HTTP " + attempt.response().statusCode())
+                    .collect(java.util.stream.Collectors.joining("\n")));
+            assertThat(Math.min(attempts.getFirst().finish(), attempts.getLast().finish())
+                    - Math.max(attempts.getFirst().start(), attempts.getLast().start())).as("Client PUT overlap").isPositive();
+            return attempts;
+        }
+    }
+
+    private Attempt timedUpdate(long id, ManualInvoiceRequest payload, CyclicBarrier barrier) throws Exception {
+        barrier.await(15, TimeUnit.SECONDS);
+        long start = System.nanoTime();
+        Response response = apiExecutor.execute(MANUAL_INVOICE_UPDATE, UserRole.ADMIN, payload, id);
+        return new Attempt(response, start, System.nanoTime());
+    }
+
+    private com.erp.models.response.ManualInvoiceResponse update(long id, ManualInvoiceRequest payload) {
+        return Allure.step("Зберегти зміни накладної через PUT",
+                () -> data.read(apiExecutor.execute(MANUAL_INVOICE_UPDATE, UserRole.ADMIN, payload, id), MANUAL_INVOICE_UPDATE));
+    }
+
+    private void assertSameInvoice(com.erp.models.response.ManualInvoiceResponse actual,
+                                   com.erp.models.response.ManualInvoiceResponse expected) {
+        assertThat(actual).usingRecursiveComparison()
+                .withComparatorForType(java.math.BigDecimal::compareTo, java.math.BigDecimal.class)
+                .isEqualTo(expected);
+    }
+
+    private void assertPayload(com.erp.models.response.ManualInvoiceResponse saved, ManualInvoiceRequest payload) {
+        assertThat(saved.storage().getId()).isEqualTo(payload.storageId());
+        assertThat(saved.date()).isEqualTo(payload.date().toString());
+        assertThat(saved.issuedBy()).isEqualTo(payload.issuedBy());
+        assertThat(saved.returnRequired()).isEqualTo(payload.returnRequired());
+        assertThat(saved.returnResponsible()).isEqualTo(payload.returnResponsible());
+        assertThat(saved.returnDate()).isEqualTo(payload.returnRequired()
+                ? (payload.returnDate() == null ? payload.date() : payload.returnDate()).toString() : null);
+        assertThat(saved.items()).hasSize(payload.items().size());
+        for (int i = 0; i < payload.items().size(); i++) {
+            assertThat(saved.items().get(i).resourceId()).isEqualTo(payload.items().get(i).resourceId());
+            assertThat(saved.items().get(i).amount()).isEqualByComparingTo(payload.items().get(i).amount());
+        }
+    }
+
+    private Response document(long id, boolean returned) {
+        Response response = apiExecutor.execute(returned ? MANUAL_INVOICE_RETURN_PDF : MANUAL_INVOICE_PDF,
+                UserRole.ADMIN, null, id, data.storage().getId());
+        assertThat(response.statusCode()).isEqualTo(200);
+        return response;
+    }
+
+    private String pdf(long id, boolean returned) throws IOException {
+        return readA4(document(id, returned), returned ? "Зворотня після редагування" : "Накладна після редагування");
     }
 
     private Response generate(long id) {

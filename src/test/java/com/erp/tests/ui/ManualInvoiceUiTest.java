@@ -5,6 +5,7 @@ import com.erp.enums.UserRole;
 import com.erp.fixtures.ManualInvoiceFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.request.ManualInvoiceRequest;
+import com.erp.models.response.ManualInvoiceResponse;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.ManualInvoicePage;
 import com.erp.pages.components.DateRangePickerComponent;
@@ -13,8 +14,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
+import com.microsoft.playwright.Request;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Description;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import org.testng.annotations.AfterClass;
@@ -26,10 +29,13 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.function.Consumer;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -272,6 +278,241 @@ public class ManualInvoiceUiTest extends BaseUITest {
         new AppSidebarPage(page).selectWorkspaceByName(data.control().getName());
         assertThat(journal.createButton()).hasCount(0);
         assertThat(journal.navLink()).hasCount(0);
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-UI-006")
+    @Description("Журнал → Редагувати GENERATED: поля зі snapshot, скасування без збереження; повторне відкриття, зміна видавця/повернення/ресурсу/кількості, PUT, GET, reload. Номер і сусід незмінні; перевищення запасу блокує Save.")
+    public void generatedInvoiceCanBeEditedAndCancelledWithoutChangingNumber() {
+        var payload = data.request("До UI редагування", true, "До UI повернення", 1.125);
+        var draft = data.create(UserRole.ADMIN, payload);
+        var issued = data.read(apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.MANUAL_INVOICE_GENERATE,
+                UserRole.ADMIN, null, draft.id(), data.storage().getId()), com.erp.api.endpoints.ApiEndpointDefinition.MANUAL_INVOICE_GENERATE);
+        var sibling = data.get(data.create(UserRole.ADMIN, payload).id());
+        var baseline = Set.copyOf(data.journalIds(Map.of()));
+        var form = open();
+        assertThat(form.action(issued.id(), "edit")).isEnabled();
+        form.action(issued.id(), "edit").click();
+        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Редагування накладної " + issued.number()).setExact(true))).isVisible();
+        assertThat(form.field("issued-by")).hasValue(payload.issuedBy());
+        assertThat(form.field("return-responsible")).hasValue(payload.returnResponsible());
+        assertThat(form.firstAmount()).hasValue("1.125");
+        assertThat(form.field("save-draft")).hasCount(0);
+        assertThat(form.field("generate")).hasCount(0);
+        form.field("issued-by").fill("Не зберігати цей текст");
+        form.firstAmount().fill("9");
+        assertThat(form.field("save")).isDisabled();
+        form.attachScreenshot("TC-MAN-INV-UI-006 — редагування GENERATED і перевищення запасу");
+        form.field("cancel").click();
+        assertThat(form.row(issued.id())).isVisible();
+        org.assertj.core.api.Assertions.assertThat(data.get(issued.id())).isEqualTo(issued);
+
+        form.action(issued.id(), "edit").click();
+        assertThat(form.field("issued-by")).hasValue(payload.issuedBy());
+        form.field("issued-by").fill("Новий UI видавець С-61");
+        form.field("return-responsible").fill("Нове UI повернення Л-73");
+        form.chooseFirstResource(data.resources().get(1).getId(), "3.625");
+        form.attachScreenshot("TC-MAN-INV-UI-006 — нові дані перед PUT");
+        org.assertj.core.api.Assertions.assertThat(form.saveEdit(issued.id(), true).status()).isEqualTo(200);
+        assertThat(form.row(issued.id())).containsText(issued.number());
+        var saved = data.get(issued.id());
+        org.assertj.core.api.Assertions.assertThat(saved.number()).isEqualTo(issued.number());
+        org.assertj.core.api.Assertions.assertThat(saved.status()).isEqualTo("GENERATED");
+        org.assertj.core.api.Assertions.assertThat(saved.issuedBy()).isEqualTo("Новий UI видавець С-61");
+        org.assertj.core.api.Assertions.assertThat(saved.returnResponsible()).isEqualTo("Нове UI повернення Л-73");
+        org.assertj.core.api.Assertions.assertThat(saved.items()).singleElement().satisfies(item -> {
+            org.assertj.core.api.Assertions.assertThat(item.resourceId()).isEqualTo(data.resources().get(1).getId());
+            org.assertj.core.api.Assertions.assertThat(item.amount()).isEqualByComparingTo("3.625");
+        });
+        page.reload();
+        assertThat(form.row(issued.id())).containsText("Новий UI видавець С-61");
+        form.action(issued.id(), "edit").click();
+        assertThat(form.firstAmount()).hasValue("3.625");
+        assertThat(form.field("issued-by")).hasValue(saved.issuedBy());
+        form.attachScreenshot("TC-MAN-INV-UI-006 — збережені дані після reload");
+        org.assertj.core.api.Assertions.assertThat(data.journalIds(Map.of())).containsExactlyInAnyOrderElementsOf(baseline);
+        org.assertj.core.api.Assertions.assertThat(data.get(sibling.id())).isEqualTo(sibling);
+        data.assertStockUnchanged();
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-UI-007")
+    @Description("Журнал → Редагувати DRAFT: змінити ресурс і кількість, додати другий рядок, зберегти та повторно відкрити. Зберігається id, статус DRAFT без номера; початковий ресурс видалено, сусід і запаси незмінні.")
+    public void draftEditReplacesAndAddsResourcesWithoutCreatingAnotherInvoice() {
+        var payload = data.request("Чернетка до змін", false, null, 1);
+        var source = data.create(UserRole.ADMIN, payload);
+        var sibling = data.get(data.create(UserRole.ADMIN, payload).id());
+        var ids = Set.copyOf(data.journalIds(Map.of()));
+        var form = open();
+        form.action(source.id(), "edit").click();
+        assertThat(form.firstAmount()).hasValue("1");
+        form.field("issued-by").fill("Чернетка після UI змін");
+        form.chooseFirstResource(data.resources().get(1).getId(), "2.5");
+        form.field("add-row").click();
+        page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-resource")).last().click();
+        page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-resource-option-" + data.resources().get(2).getId())).click();
+        page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-amount")).last().fill("4.75");
+        form.attachScreenshot("TC-MAN-INV-UI-007 — заміна й додавання ресурсу");
+        org.assertj.core.api.Assertions.assertThat(form.saveEdit(source.id(), false).status()).isEqualTo(200);
+        assertThat(form.row(source.id())).containsText("Чернетка після UI змін");
+        var saved = data.get(source.id());
+        org.assertj.core.api.Assertions.assertThat(saved.status()).isEqualTo("DRAFT");
+        org.assertj.core.api.Assertions.assertThat(saved.number()).isNull();
+        org.assertj.core.api.Assertions.assertThat(saved.items()).extracting(item -> item.resourceId())
+                .containsExactlyInAnyOrder(data.resources().get(1).getId(), data.resources().get(2).getId());
+        org.assertj.core.api.Assertions.assertThat(saved.items()).extracting(item -> item.amount())
+                .usingElementComparator(BigDecimal::compareTo).containsExactlyInAnyOrder(new BigDecimal("2.5"), new BigDecimal("4.75"));
+        page.reload();
+        form.action(source.id(), "edit").click();
+        assertThat(page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-amount"))).hasCount(2);
+        assertThat(form.field("issued-by")).hasValue(saved.issuedBy());
+        form.attachScreenshot("TC-MAN-INV-UI-007 — повторне відкриття чернетки");
+        org.assertj.core.api.Assertions.assertThat(data.journalIds(Map.of())).containsExactlyInAnyOrderElementsOf(ids);
+        org.assertj.core.api.Assertions.assertThat(data.get(sibling.id())).isEqualTo(sibling);
+        data.assertStockUnchanged();
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-UI-008")
+    @Description("DRAFT і GENERATED: журнал → edit → видалити середній із трьох рядків кнопкою → Save. GET/reload/edit містять лише два незмінні сусідні рядки; той самий id/номер/статус, сусідня накладна й запаси незмінні. Видалення останніх рядків блокує порожнє збереження.")
+    public void deletingInvoiceRowPersistsOnlyRemainingResources() {
+        for (boolean generated : List.of(false, true)) {
+            var source = prepareThreeLineInvoice(generated);
+            var sibling = prepareThreeLineInvoice(false);
+            var ids = Set.copyOf(data.journalIds(Map.of()));
+            var form = open();
+            form.action(source.id(), "edit").click();
+            assertThat(form.formRows()).hasCount(3);
+            form.removeRow(1);
+            assertThat(form.formRows()).hasCount(2);
+            form.attachScreenshot("TC-MAN-INV-UI-008 — " + source.status() + " середній рядок видалено");
+            org.assertj.core.api.Assertions.assertThat(form.saveEdit(source.id(), generated).status()).isEqualTo(200);
+            assertThat(form.row(source.id())).isVisible();
+            var saved = data.get(source.id());
+            org.assertj.core.api.Assertions.assertThat(saved).usingRecursiveComparison().ignoringFields("items").isEqualTo(source);
+            org.assertj.core.api.Assertions.assertThat(saved.items()).usingRecursiveFieldByFieldElementComparator()
+                    .containsExactly(source.items().get(0), source.items().get(2));
+            page.reload();
+            form.action(source.id(), "edit").click();
+            assertThat(form.formRows()).hasCount(2);
+            assertThat(form.firstAmount()).hasValue("1.125");
+            assertThat(form.formRows().last().getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-amount"))).hasValue("4.75");
+            form.attachScreenshot("TC-MAN-INV-UI-008 — " + source.status() + " два рядки після reload");
+            form.removeRow(1);
+            form.removeRow(0);
+            assertThat(form.formRows()).hasCount(0);
+            assertThat(form.field(generated ? "save" : "save-draft")).isDisabled();
+            form.field("cancel").click();
+            assertThat(form.row(source.id())).isVisible();
+            org.assertj.core.api.Assertions.assertThat(data.get(source.id())).isEqualTo(saved);
+            assertInvoiceIsolation(sibling, ids);
+        }
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-UI-009")
+    @Description("Редагування DRAFT змінює видавця, кількість, повернення й видаляє рядок. Cancel → журнал → reload → edit відновлює початковий snapshot; жодного POST/PUT/PATCH/DELETE накладних, без нового id; сусід і запаси незмінні.")
+    public void cancellingDraftEditDiscardsAllUnsavedChanges() {
+        var source = prepareThreeLineInvoice(false);
+        var sibling = prepareThreeLineInvoice(false);
+        var ids = Set.copyOf(data.journalIds(Map.of()));
+        var form = open();
+        form.action(source.id(), "edit").click();
+        assertThat(form.formRows()).hasCount(3);
+        List<String> mutations = new ArrayList<>();
+        Consumer<Request> listener = request -> {
+            if (request.url().contains("/api/v1/relocation-invoices")
+                    && List.of("POST", "PUT", "PATCH", "DELETE").contains(request.method())) {
+                mutations.add(request.method() + " " + request.url());
+            }
+        };
+        page.onRequest(listener);
+        try {
+            form.field("issued-by").fill("Незбережені зміни чернетки");
+            form.firstAmount().fill("7.25");
+            form.field("return-required").uncheck();
+            form.removeRow(1);
+            form.attachScreenshot("TC-MAN-INV-UI-009 — змінена чернетка до скасування");
+            form.field("cancel").click();
+            assertThat(form.row(source.id())).isVisible();
+            org.assertj.core.api.Assertions.assertThat(data.get(source.id())).isEqualTo(source);
+            page.reload();
+            form.action(source.id(), "edit").click();
+            assertThat(form.field("issued-by")).hasValue(source.issuedBy());
+            assertThat(form.field("return-required")).isChecked();
+            assertThat(form.field("return-responsible")).hasValue(source.returnResponsible());
+            assertThat(form.formRows()).hasCount(3);
+            assertThat(form.firstAmount()).hasValue("1.125");
+            form.attachScreenshot("TC-MAN-INV-UI-009 — початковий snapshot після повторного відкриття");
+            org.assertj.core.api.Assertions.assertThat(data.get(source.id())).isEqualTo(source);
+            org.assertj.core.api.Assertions.assertThat(mutations).as("Cancel performs no invoice mutation").isEmpty();
+            Allure.addAttachment("TC-MAN-INV-UI-009 — invoice mutation requests", "text/plain", mutations.toString());
+            assertInvoiceIsolation(sibling, ids);
+        } finally {
+            page.offRequest(listener);
+        }
+    }
+
+    @Test
+    @TestCaseId("TC-MAN-INV-UI-010")
+    @Description("DRAFT і GENERATED: обрати дату видачі попереднього місяця та окрему дату повернення через реальні calendar dropdown/day clicks. Типове повернення спершу слідує даті видачі. PUT містить точні ISO дати; GET/reload/edit зберігають їх без зміни номера, рядків, сусіда й запасу.")
+    public void calendarEditsPersistIssueAndReturnDates() throws IOException {
+        LocalDate today = LocalDate.now(ManualInvoiceFixture.KYIV);
+        LocalDate issueDate = today.withDayOfMonth(1).minusDays(1);
+        LocalDate returnDate = today.plusDays(2);
+        for (boolean generated : List.of(false, true)) {
+            var source = prepareThreeLineInvoice(generated);
+            var sibling = prepareThreeLineInvoice(false);
+            var ids = Set.copyOf(data.journalIds(Map.of()));
+            var form = open();
+            form.action(source.id(), "edit").click();
+            assertThat(form.field("date")).hasText(today.format(UI_DATE));
+            form.selectDate("date", issueDate, "TC-MAN-INV-UI-010 — " + source.status() + " календар дати видачі");
+            assertThat(form.field("return-date")).hasText(issueDate.format(UI_DATE));
+            form.selectDate("return-date", returnDate, "TC-MAN-INV-UI-010 — " + source.status() + " календар дати повернення");
+            form.attachScreenshot("TC-MAN-INV-UI-010 — " + source.status() + " обидві дати до збереження");
+            Response response = form.saveEdit(source.id(), generated);
+            org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
+            var payload = JSON.readTree(response.request().postData());
+            org.assertj.core.api.Assertions.assertThat(payload.path("date").asText()).isEqualTo(issueDate.toString());
+            org.assertj.core.api.Assertions.assertThat(payload.path("returnDate").asText()).isEqualTo(returnDate.toString());
+            var saved = data.get(source.id());
+            org.assertj.core.api.Assertions.assertThat(saved.date()).isEqualTo(issueDate.toString());
+            org.assertj.core.api.Assertions.assertThat(saved.returnDate()).isEqualTo(returnDate.toString());
+            org.assertj.core.api.Assertions.assertThat(saved).usingRecursiveComparison()
+                    .ignoringFields("date", "returnDate").isEqualTo(source);
+            page.reload();
+            form.action(source.id(), "edit").click();
+            assertThat(form.field("date")).hasText(issueDate.format(UI_DATE));
+            assertThat(form.field("return-date")).hasText(returnDate.format(UI_DATE));
+            form.attachScreenshot("TC-MAN-INV-UI-010 — " + source.status() + " дати після reload");
+            org.assertj.core.api.Assertions.assertThat(data.get(source.id())).isEqualTo(saved);
+            assertInvoiceIsolation(sibling, ids);
+        }
+    }
+
+    private ManualInvoiceResponse prepareThreeLineInvoice(boolean generated) {
+        return Allure.step("Підготувати власну " + (generated ? "GENERATED" : "DRAFT") + " накладну з трьома рядками", () -> {
+            var base = data.request("Видавець UI додаткові сценарії", true, "Відповідальний UI додаткові сценарії", 1.125);
+            var request = new ManualInvoiceRequest(base.storageId(), base.date(), base.issuedBy(), true, base.date(),
+                    base.returnResponsible(), List.of(base.items().getFirst(),
+                    new ManualInvoiceRequest.Item(data.resources().get(1).getId(), new BigDecimal("2.5")),
+                    new ManualInvoiceRequest.Item(data.resources().get(2).getId(), new BigDecimal("4.75"))));
+            long id = data.create(UserRole.ADMIN, request).id();
+            if (generated) {
+                data.read(apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.MANUAL_INVOICE_GENERATE,
+                        UserRole.ADMIN, null, id, data.storage().getId()), com.erp.api.endpoints.ApiEndpointDefinition.MANUAL_INVOICE_GENERATE);
+            }
+            return data.get(id);
+        });
+    }
+
+    private void assertInvoiceIsolation(ManualInvoiceResponse sibling, Set<Long> invoiceIds) {
+        Allure.step("Звірити сусідню накладну, відсутність дублів і незмінні запаси", () -> {
+            org.assertj.core.api.Assertions.assertThat(data.get(sibling.id())).isEqualTo(sibling);
+            org.assertj.core.api.Assertions.assertThat(data.journalIds(Map.of())).containsExactlyInAnyOrderElementsOf(invoiceIds);
+            data.assertStockUnchanged();
+        });
     }
 
     private long trackCreated(Response response) throws IOException {

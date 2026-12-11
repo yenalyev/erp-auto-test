@@ -1,0 +1,550 @@
+# TestNG summaries archived for merge
+
+Recorded results copied from the original completed runs; no execution is inferred.
+
+## invoice-edit-framework
+
+Passed=191; failed=0; skipped=0; ignored=0.
+
+SHA-256 of original TestNG XML: `f49d29a894357ed4c62c5b6f1773e81903e85b3646c7fef713c8943a3529fd5c`.
+
+- com.erp.tests.framework.TcmReportListenerTest#startLocalTcm: **PASS** (configuration).
+- com.erp.tests.framework.TcmReportListenerTest#emptyNewSuiteDoesNotImportOldPass: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#preservesExplicitRunnerId: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#scopedEmptySuiteStillFailsEvenWithForeignOutbox: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#sequentialSuitesUseDistinctIdsAndOnlyCurrentResults: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#stopLocalTcm: **PASS** (configuration).
+- com.erp.tests.framework.BusinessRoleCatalogTest#businessUnitOwnerNeedsNoAdditionalGrant: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#catalogDefinesEveryBusinessRole: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#orderAdminMappingUsesExactDevRoleName: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#productionGroupDirectorUsesExactRole: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#projectOwnerMappingUsesGranularPermissions: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#regularActorsReceiveLocationHeadBeforeAdditionalRoles: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#resourceViewerMappingUsesGlobalTrackerRoleOnly: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#testCaseMetadataCarriesBusinessRoles: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#unitKomirnikMappingIsCentralized: **PASS**.
+- com.erp.tests.framework.ForBossReportContractTest#deltaRejectsCancelledContributionAndChangesToUnrelatedGroups: **PASS**.
+- com.erp.tests.framework.ForBossReportContractTest#excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas: **PASS**.
+- com.erp.tests.framework.ForBossReportContractTest#snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#startLocalServer: **PASS** (configuration).
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#enforcesBotGzipLimitOnDecodedBytes: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#masksEscapedJsonAndCaseInsensitiveHeaders: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#readsBotGzipResponseLargerThanTwentyMiB: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#readsBotRelocationsUsingPagedEndpointContract: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#redactsArtifactsAndLogsWithoutChangingTheWire: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#redactsArtifactsAndLogsWithoutChangingTheWire: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#stopLocalServer: **PASS** (configuration).
+- com.erp.tests.framework.IntegrationPrerequisitesTest#connectionFailureKeepsItsOriginalCause: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledHealthyIntegrationRuns: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#explicitlyDisabledIntegrationDoesNotProbe: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#htmlLoginPageIsAFailureForEveryJsonConsumer: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#acceptsCorrectRowsWithReorderedColumns: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#acceptsDecimalsAndHeaderOnlyEmptyResult: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#acceptsGlobalExportAndChecksOwnedSubset: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#rejectsMissingDuplicateForeignOrStaleRows: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#rejectsUnfilteredRowsInEmptyExport: **PASS**.
+- com.erp.tests.framework.ProductionRunContractTest#existingSingleOutputRequestUsesCurrentWireFields: **PASS**.
+- com.erp.tests.framework.ProductionRunContractTest#outputProjectionPreservesRunCountForExistingSingleOutputChecks: **PASS**.
+- com.erp.tests.framework.UserMeResponsePermissionTest#aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations: **PASS**.
+- com.erp.tests.framework.UserMeResponsePermissionTest#explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind: **PASS**.
+- com.erp.tests.framework.UserMeResponsePermissionTest#legacyPerLocationPermissionsRemainSupported: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#repeatedStockSeedingUsesDistinctNewExternalBatches: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#sendPreservesExistingBatchUuidAndRejectsMissingIdentity: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#writeOffPreservesDistinctUuidsForBatchesWithTheSameName: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#writeOffRejectsResponseThatLostBatchIdentity: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#createForExplicitLocationEnablesAndBindsOnlyThatLocation: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mapRequestsSerializeUsageWithoutInventoryFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#readsStillRequirePopulatedMetadata: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#updateAcceptsResourceReferences: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#doesNotRetryFastCallbackRejection: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#preservesOAuthErrorWhenSecondCallbackAlsoFails: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#endpointMappingPreservesKitSpecifications: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureReadsUnitsFromTheCreationEnvelope: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureReadsUnitsFromTheCreationEnvelope: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureReadsUnitsFromTheCreationEnvelope: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureStillChecksTheRequestedCount: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#singleFixtureReadsTheCreatedUnit: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#explicitActorBindingSurvives401WithoutProvisioningDefaultUsers: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#failedCreationIsNotCachedAsAUsableIdentity: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#legacyOverridesCannotSelectStandUsersOrLocations: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#missingSetupFailsBeforeAnyStandFallback: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#newSuiteDoesNotReusePreviousUsersOrLocationIds: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#packagedProfilesContainOnlyAdminApplicationCredentials: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#repeatedAndConcurrentAccessCreatesOneIdentityPerSlot: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.NonSeriesExportContractTest#acceptsExactWorkbook: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsForeignMaterials: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsForeignProducts: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsMissingPerUnitHeader: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsTextInsteadOfNumber: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsUnmultipliedQuantity: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsWrongDescription: **PASS**.
+- com.erp.tests.framework.LocationProfileCatalogTest#battalionParentPoolUsesGeneratedLocations: **PASS**.
+- com.erp.tests.framework.LocationProfileCatalogTest#battalionUnitProfileDefinesLocationWithoutMilitaryType: **PASS**.
+- com.erp.tests.framework.LocationProfileCatalogTest#tsukProfilesUseSharedParentPool: **PASS**.
+- com.erp.tests.framework.RegressionSuiteCompletenessTest#allRunnableErpTestsAreRegisteredInRegressionSuite: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#compositeUsesEachPartMultiplierAndOneInitiator: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#pmTakesPriorityOverItsSbsParent: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#simpleUsesIdMappingAndIgnoresNameOnlyAliases: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#utcBoundaryUsesKyivCalendarDateInSummerAndWinter: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#zeroAndNullResourceMappingsDoNotCreatePhantomUsage: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#acceptsDecimalsZeroesAndSeparateUnits: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageIsIndependentOfLiveStock: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#validEmptyPageRepresentsZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#missingResponseIsAnError: **PASS**.
+- com.erp.tests.framework.XlsxColumnContractTest#numericCountCannotHideTextAmountInAnyRow: **PASS**.
+- com.erp.tests.framework.XlsxColumnContractTest#readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered: **PASS**.
+- com.erp.tests.framework.XlsxColumnContractTest#selectsNamedColumnAndChecksEveryAmount: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#acceptsAgreedSixColumnsWithoutBatchOrTechMap: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#acceptsOptionalColumnsAlongsideRequiredBusinessData: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.utils.config.DotEnvLoaderTest#mapsContainerEnvironmentWithoutOverridingCliProperties: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#firstTestCreatesTwoStoragesThatCannotBeArchivedYet: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#secondTestCreatesTwoStoragesThatCanBeArchived: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#cleanupAfterMethod: **PASS** (configuration).
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#cleanupAfterMethod: **PASS** (configuration).
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#retryAfterClass: **PASS** (configuration).
+- com.erp.tests.framework.CleanupIsolationTest#cleanupCannotClaimAnExistingStorageOrTouchItsStock: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#onlySuccessfulCreatesConferOwnershipAcrossExecutors: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#queryParameterExecutionAlsoTracksSuccessfulCreates: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#storageSweepUsesRegisteredIdsAndRetriesFailures: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#trackedCleanupArchivesChildBeforeItsParent: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#concurrentAppendsProduceCompleteRecords: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#defaultPathsAreIsolatedByRunId: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#deliveryMarkerBelongsToItsRun: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#roundTripsControlCharactersAndRecoversCompleteRecords: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#runnerCanForwardResultRowsToStrictTcmDto: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#acceptsExactDecimalAndEmptyWorkbooks: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#comparesReasonAndOptionalNotesIndependently: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#rejectsMissingAndDuplicateOperations: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#rejectsTextInsteadOfNumericAmount: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#rejectsWrongDecimalAndForeignResource: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#requiresExactColumnNamesAndOrder: **PASS**.
+
+## invoice-edit-framework-final
+
+Passed=191; failed=0; skipped=0; ignored=0.
+
+SHA-256 of original TestNG XML: `9b750e86b0276ffe79f62ffec31e9ab153a87d44927b3236b84c4e366535396c`.
+
+- com.erp.tests.framework.TcmReportListenerTest#startLocalTcm: **PASS** (configuration).
+- com.erp.tests.framework.TcmReportListenerTest#emptyNewSuiteDoesNotImportOldPass: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#preservesExplicitRunnerId: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#scopedEmptySuiteStillFailsEvenWithForeignOutbox: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#sequentialSuitesUseDistinctIdsAndOnlyCurrentResults: **PASS**.
+- com.erp.tests.framework.TcmReportListenerTest#stopLocalTcm: **PASS** (configuration).
+- com.erp.tests.framework.BusinessRoleCatalogTest#businessUnitOwnerNeedsNoAdditionalGrant: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#catalogDefinesEveryBusinessRole: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#orderAdminMappingUsesExactDevRoleName: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#productionGroupDirectorUsesExactRole: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#projectOwnerMappingUsesGranularPermissions: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#regularActorsReceiveLocationHeadBeforeAdditionalRoles: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#resourceViewerMappingUsesGlobalTrackerRoleOnly: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#testCaseMetadataCarriesBusinessRoles: **PASS**.
+- com.erp.tests.framework.BusinessRoleCatalogTest#unitKomirnikMappingIsCentralized: **PASS**.
+- com.erp.tests.framework.ForBossReportContractTest#deltaRejectsCancelledContributionAndChangesToUnrelatedGroups: **PASS**.
+- com.erp.tests.framework.ForBossReportContractTest#excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas: **PASS**.
+- com.erp.tests.framework.ForBossReportContractTest#snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#startLocalServer: **PASS** (configuration).
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#allRequestTypesRespectTheConfiguredTimeout: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#enforcesBotGzipLimitOnDecodedBytes: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#masksEscapedJsonAndCaseInsensitiveHeaders: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#preservesJsonAndMultipartPayloads: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#readsBotGzipResponseLargerThanTwentyMiB: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#readsBotRelocationsUsingPagedEndpointContract: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#redactsArtifactsAndLogsWithoutChangingTheWire: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#redactsArtifactsAndLogsWithoutChangingTheWire: **PASS**.
+- com.erp.tests.framework.HttpClientInfrastructureTest#stopLocalServer: **PASS** (configuration).
+- com.erp.tests.framework.IntegrationPrerequisitesTest#connectionFailureKeepsItsOriginalCause: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledHealthyIntegrationRuns: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#enabledIntegrationFailuresNeverBecomeSkips: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#htmlLoginPageIsAFailureForEveryJsonConsumer: **PASS**.
+- com.erp.tests.framework.IntegrationPrerequisitesTest#explicitlyDisabledIntegrationDoesNotProbe: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#acceptsCorrectRowsWithReorderedColumns: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.RemainderExportContractTest#rejectsCorruptedExport: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#acceptsDecimalsAndHeaderOnlyEmptyResult: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#acceptsGlobalExportAndChecksOwnedSubset: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#rejectsMissingDuplicateForeignOrStaleRows: **PASS**.
+- com.erp.tests.framework.DefectExportContractTest#rejectsUnfilteredRowsInEmptyExport: **PASS**.
+- com.erp.tests.framework.ProductionRunContractTest#existingSingleOutputRequestUsesCurrentWireFields: **PASS**.
+- com.erp.tests.framework.ProductionRunContractTest#outputProjectionPreservesRunCountForExistingSingleOutputChecks: **PASS**.
+- com.erp.tests.framework.UserMeResponsePermissionTest#aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations: **PASS**.
+- com.erp.tests.framework.UserMeResponsePermissionTest#explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind: **PASS**.
+- com.erp.tests.framework.UserMeResponsePermissionTest#legacyPerLocationPermissionsRemainSupported: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#repeatedStockSeedingUsesDistinctNewExternalBatches: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#sendPreservesExistingBatchUuidAndRejectsMissingIdentity: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#writeOffPreservesDistinctUuidsForBatchesWithTheSameName: **PASS**.
+- com.erp.tests.framework.BatchIdentityContractTest#writeOffRejectsResponseThatLostBatchIdentity: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#createForExplicitLocationEnablesAndBindsOnlyThatLocation: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mapRequestsSerializeUsageWithoutInventoryFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#mutationStillRejectsBrokenBusinessFields: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#readsStillRequirePopulatedMetadata: **PASS**.
+- com.erp.tests.framework.TechMapUpdateContractTest#updateAcceptsResourceReferences: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#doesNotRetryFastCallbackRejection: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#preservesOAuthErrorWhenSecondCallbackAlsoFails: **PASS**.
+- com.erp.tests.framework.LocalParallelOAuthRecoveryTest#restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#endpointMappingPreservesKitSpecifications: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureReadsUnitsFromTheCreationEnvelope: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureReadsUnitsFromTheCreationEnvelope: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureReadsUnitsFromTheCreationEnvelope: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#groupFixtureStillChecksTheRequestedCount: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#rejectsMalformedCreationResponses: **PASS**.
+- com.erp.tests.framework.EquipmentCreateContractTest#singleFixtureReadsTheCreatedUnit: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#explicitActorBindingSurvives401WithoutProvisioningDefaultUsers: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#failedCreationIsNotCachedAsAUsableIdentity: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#legacyOverridesCannotSelectStandUsersOrLocations: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#missingSetupFailsBeforeAnyStandFallback: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#newSuiteDoesNotReusePreviousUsersOrLocationIds: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#repeatedAndConcurrentAccessCreatesOneIdentityPerSlot: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#packagedProfilesContainOnlyAdminApplicationCredentials: **PASS**.
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.RuntimeTestDataTest#reset: **PASS** (configuration).
+- com.erp.tests.framework.NonSeriesExportContractTest#acceptsExactWorkbook: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsForeignMaterials: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsForeignProducts: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsMissingPerUnitHeader: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsTextInsteadOfNumber: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsUnmultipliedQuantity: **PASS**.
+- com.erp.tests.framework.NonSeriesExportContractTest#rejectsWrongDescription: **PASS**.
+- com.erp.tests.framework.LocationProfileCatalogTest#battalionParentPoolUsesGeneratedLocations: **PASS**.
+- com.erp.tests.framework.LocationProfileCatalogTest#battalionUnitProfileDefinesLocationWithoutMilitaryType: **PASS**.
+- com.erp.tests.framework.LocationProfileCatalogTest#tsukProfilesUseSharedParentPool: **PASS**.
+- com.erp.tests.framework.RegressionSuiteCompletenessTest#allRunnableErpTestsAreRegisteredInRegressionSuite: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#compositeUsesEachPartMultiplierAndOneInitiator: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#pmTakesPriorityOverItsSbsParent: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#simpleUsesIdMappingAndIgnoresNameOnlyAliases: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#utcBoundaryUsesKyivCalendarDateInSummerAndWinter: **PASS**.
+- com.erp.tests.framework.FaitaUsageOracleTest#zeroAndNullResourceMappingsDoNotCreatePhantomUsage: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#acceptsDecimalsZeroesAndSeparateUnits: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageIsIndependentOfLiveStock: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#primaryUsageRejectsIncorrectCells: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.tests.framework.PlanAnalyticsExportContractTest#rejectsBrokenExport: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#failuresCannotBecomeZeroStock: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#missingResponseIsAnError: **PASS**.
+- com.erp.utils.helpers.InventorySnapshotContractTest#validEmptyPageRepresentsZeroStock: **PASS**.
+- com.erp.tests.framework.XlsxColumnContractTest#numericCountCannotHideTextAmountInAnyRow: **PASS**.
+- com.erp.tests.framework.XlsxColumnContractTest#readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered: **PASS**.
+- com.erp.tests.framework.XlsxColumnContractTest#selectsNamedColumnAndChecksEveryAmount: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#acceptsAgreedSixColumnsWithoutBatchOrTechMap: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#acceptsOptionalColumnsAlongsideRequiredBusinessData: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.tests.framework.DisassembleExportContractTest#rejectsCorruptOrUnfilteredExport: **PASS**.
+- com.erp.utils.config.DotEnvLoaderTest#mapsContainerEnvironmentWithoutOverridingCliProperties: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#firstTestCreatesTwoStoragesThatCannotBeArchivedYet: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#cleanupAfterMethod: **PASS** (configuration).
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#secondTestCreatesTwoStoragesThatCanBeArchived: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#cleanupAfterMethod: **PASS** (configuration).
+- com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases#retryAfterClass: **PASS** (configuration).
+- com.erp.tests.framework.CleanupIsolationTest#cleanupCannotClaimAnExistingStorageOrTouchItsStock: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#onlySuccessfulCreatesConferOwnershipAcrossExecutors: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#queryParameterExecutionAlsoTracksSuccessfulCreates: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#storageSweepUsesRegisteredIdsAndRetriesFailures: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#trackedCleanupArchivesChildBeforeItsParent: **PASS**.
+- com.erp.tests.framework.CleanupIsolationTest#visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#concurrentAppendsProduceCompleteRecords: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#defaultPathsAreIsolatedByRunId: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#deliveryMarkerBelongsToItsRun: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#roundTripsControlCharactersAndRecoversCompleteRecords: **PASS**.
+- com.erp.tests.framework.TcmResultOutboxTest#runnerCanForwardResultRowsToStrictTcmDto: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#acceptsExactDecimalAndEmptyWorkbooks: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#comparesReasonAndOptionalNotesIndependently: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#rejectsMissingAndDuplicateOperations: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#rejectsTextInsteadOfNumericAmount: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#rejectsWrongDecimalAndForeignResource: **PASS**.
+- com.erp.tests.framework.LowValueWriteOffExportContractTest#requiresExactColumnNamesAndOrder: **PASS**.
+
+## invoice-edit-dev-r1
+
+Passed=14; failed=4; skipped=0; ignored=0.
+
+SHA-256 of original TestNG XML: `9533542018b47e2f9712eb3b8b823548a3351ce4734fd0e1b5eaac7b09ef7e13`.
+
+- com.erp.tests.ui.ManualInvoiceUiTest#baseTestClassSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#copyDraftRebuildsDefaultsAndValidatesAvailableStock: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#draftEditReplacesAndAddsResourcesWithoutCreatingAnotherInvoice: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#draftFormSupportsFreeTextAndEmptyPeople: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#emptyPeopleAllowGenerationAndBothPrintActions: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#generatedInvoiceCanBeEditedAndCancelledWithoutChangingNumber: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#journalFiltersAndExpandsResources: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#overstockShowsValidationAndStillSavesDraft: **PASS**.
+- com.erp.tests.ui.ManualInvoiceUiTest#uiTestTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#cleanupInvoiceStock: **PASS** (configuration).
+- com.erp.tests.ui.ManualInvoiceUiTest#classTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#globalSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#baseTestClassSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#setupFunctionalContext: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#arrangeInvoiceStock: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#concurrentEditsKeepOneCompleteSnapshotAndMatchingDocuments: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#concurrentGenerationUsesUniqueNumbersAndRejectsDoubleSubmit: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#draftPersistsOptionalFreeTextAndAllowsClearing: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#editingCannotCrossAssignedLocationScope: **FAIL**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#generatedEditKeepsNumberAndRegeneratesBothDocuments: **FAIL**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#generatedEditRemovesAndRecreatesReturnDocument: **FAIL**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#generationRechecksStockAndKeepsInvoiceAtExactBalance: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#invalidEditsPreserveSnapshotDocumentsAndSibling: **FAIL**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#invoicePermissionFollowsLocationScope: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#lateReturnPersistsFreeTextAndPrintsA4WithoutQuantity: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#overstockDraftIsListedWithoutNumberOrPrint: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#cleanupInvoiceStock: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#classTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#globalTeardown: **PASS** (configuration).
+
+## invoice-edit-dev-r2
+
+Passed=3; failed=1; skipped=0; ignored=0.
+
+SHA-256 of original TestNG XML: `ffe3824a2470b7ed840d16d5b0198cbd21eff7393f6afb9bbc9972ce7c266ec6`.
+
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#globalSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#baseTestClassSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#setupFunctionalContext: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#arrangeInvoiceStock: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#editingCannotCrossAssignedLocationScope: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#generatedEditKeepsNumberAndRegeneratesBothDocuments: **FAIL**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#generatedEditRemovesAndRecreatesReturnDocument: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#invalidEditsPreserveSnapshotDocumentsAndSibling: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#cleanupInvoiceStock: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#classTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#globalTeardown: **PASS** (configuration).
+
+## invoice-edit-dev-r3
+
+Passed=1; failed=0; skipped=0; ignored=0.
+
+SHA-256 of original TestNG XML: `a4d3217392fd4a75561d0527287ee05f93cc3f955856f2b78dac768f8812fa00`.
+
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#globalSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#baseTestClassSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#setupFunctionalContext: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#arrangeInvoiceStock: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testSetup: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#generatedEditKeepsNumberAndRegeneratesBothDocuments: **PASS**.
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#testTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#cleanupInvoiceStock: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#classTeardown: **PASS** (configuration).
+- com.erp.tests.functional.invoice.ManualInvoiceApiTest#globalTeardown: **PASS** (configuration).

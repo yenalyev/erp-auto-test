@@ -9,6 +9,8 @@ import io.qameta.allure.Step;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -45,6 +47,33 @@ public final class ManualInvoicePage extends BasePage {
 
     public Locator firstAmount() { return page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-amount")).first(); }
 
+    public Locator formRows() { return page.getByTestId(Pattern.compile("^relocation-invoice-form-row-\\d+$")); }
+
+    @Step("Видалити рядок ресурсу {index} через кнопку у формі")
+    public void removeRow(int index) {
+        formRows().nth(index).getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Видалити рядок").setExact(true)).click();
+    }
+
+    @Step("Обрати {date} у календарі поля {name}")
+    public void selectDate(String name, LocalDate date, String screenshotLabel) {
+        field(name).click();
+        Locator calendar = page.locator("[data-radix-popper-content-wrapper] [data-slot='calendar']");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(calendar).hasCount(1);
+        Locator dropdowns = calendar.locator("select");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dropdowns).hasCount(2);
+        dropdowns.nth(1).selectOption(String.valueOf(date.getYear()));
+        dropdowns.nth(0).selectOption(String.valueOf(date.getMonthValue() - 1));
+        Locator day = calendar.locator("button[data-day='" + date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+                + "'], button[data-day='" + date.getDayOfMonth() + "." + date.getMonthValue() + "." + date.getYear() + "']").first();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(day).isVisible();
+        attachScreenshot(screenshotLabel);
+        day.click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(calendar).hasCount(0);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(field(name))
+                .hasText(date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+    }
+
     @Step("Вибрати ресурс із запасу і вказати кількість")
     public void chooseFirstResource(long resourceId, String amount) {
         page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-resource")).first().click();
@@ -55,6 +84,13 @@ public final class ManualInvoicePage extends BasePage {
     public Response submitNew(String action) {
         return page.waitForResponse(response -> response.url().endsWith(API) && response.request().method().equals("POST"),
                 () -> field(action).click());
+    }
+
+    @Step("Зберегти редагування накладної {id}")
+    public Response saveEdit(long id, boolean generated) {
+        return page.waitForResponse(response -> response.url().endsWith(API + "/" + id)
+                        && response.request().method().equals("PUT"),
+                () -> field(generated ? "save" : "save-draft").click());
     }
 
     public Response waitForDocument(long id, boolean returned) {

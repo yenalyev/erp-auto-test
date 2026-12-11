@@ -96,6 +96,17 @@ public final class ManualInvoiceFixture {
 
     public StorageResponse control() { return control; }
 
+    @Step("Створити окрему локацію з функцією накладних для перевірки ізоляції")
+    public StorageResponse createInvoiceLocation(String prefix) {
+        return own(storages.createStorage(StorageRequest.builder()
+                .name(StorageDataFactory.uniqueName(prefix))
+                .parentId(storage.getParent().getId())
+                .kind(StorageKind.LOCATION).relation(StorageRelation.INTERNAL)
+                .accessMode(StorageAccessMode.FULL_ACCESS)
+                .features(Set.of(LocationFeature.RELOCATIONS, LocationFeature.RELOCATION_INVOICES))
+                .build()));
+    }
+
     public List<ResourceResponse> resources() { return List.copyOf(ownedResources); }
 
     public ManualInvoiceRequest request(String issuer, boolean withReturn, String responsible, double amount) {
