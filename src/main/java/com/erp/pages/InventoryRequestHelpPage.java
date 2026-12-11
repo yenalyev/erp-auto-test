@@ -3,6 +3,7 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
@@ -39,6 +40,14 @@ public class InventoryRequestHelpPage extends BasePage {
     }
     public void cancel() { page.getByTestId("inventory-request-cancel").click(); }
 
+    @Step("UI: перевірити відсутність кнопки й редактора ресурсів")
+    public void expectNoResourceSelection() {
+        assertThat(dialog().getByTestId("inventory-request-specify-resources")).hasCount(0);
+        assertThat(dialog().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Вказати ресурси").setExact(true))).hasCount(0);
+        assertThat(dialog().getByTestId("inventory-request-changes")).hasCount(0);
+    }
+
     @Step("UI: зберегти видимий текст і скріншот довідки")
     public String visibleHelp(String testId) {
         revealHelp();
@@ -50,10 +59,11 @@ public class InventoryRequestHelpPage extends BasePage {
     }
 
     @Step("UI: явно надіслати запит інвентаризації")
-    public void send() {
-        page.waitForResponse(r -> r.url().contains("/storages/inventory")
+    public Response send() {
+        Response response = page.waitForResponse(r -> r.url().endsWith("/storages/inventory")
                 && r.request().method().equals("POST") && r.ok(), () -> submit().click());
         assertThat(dialog()).isHidden();
         assertThat(page.getByTestId("inventory-request-pending")).isVisible();
+        return response;
     }
 }

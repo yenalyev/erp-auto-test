@@ -39,7 +39,7 @@ public class EquipmentDictionaryUiTest extends BaseUITest {
     public void opensEquipmentTabFromResourceDictionaries() {
         page.navigate(ConfigProvider.getBaseUrl() + "/resources");
         var dictionary = new EquipmentDictionaryPage(page);
-        dictionary.awaitData(() -> new AppSidebarPage(page).openPageTab("Обладнання"));
+        dictionary.awaitData(() -> new AppSidebarPage(page).openPageTab("Майно"));
         assertThat(page).hasURL(java.util.regex.Pattern.compile(".*/equipment-models(?:\\?.*)?$"));
         dictionary.search(fixture.marker);
         dictionary.expectNames(fixture.ascendingNames());

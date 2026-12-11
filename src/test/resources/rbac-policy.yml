@@ -758,6 +758,13 @@ rules:
     bodyType: "CREATE"
     description: "Створити користувача Keycloak — лише ADMIN"
 
+  - endpointName: "USER_POST_RESET_MFA"
+    contextKey: "SHARED_USER_ID"
+    allowedRoles: [ ADMIN ]
+    deniedRoles: [ ANONYMOUS ]
+    bodyType: null
+    description: "Скидання 2FA власного fixture-профілю; users.read без users.update перевіряється в UserMfaResetApiTest"
+
   - endpointName: "USER_PUT_UPDATE"
     contextKey: "SHARED_USER_ID"
     allowedRoles: [ ADMIN ]

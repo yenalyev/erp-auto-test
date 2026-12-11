@@ -4,6 +4,7 @@ import com.erp.annotations.TestCaseId;
 import com.erp.models.access.GrantScopeKind;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.TechMapGraphFixture;
+import com.erp.models.response.ResourceUsageResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
 import io.qameta.allure.*;
@@ -44,6 +45,25 @@ public class TechMapGraphApiTest extends BaseFunctionalTest {
                             .collect(java.util.stream.Collectors.joining("\n")));
             assertThat(chain.getElements()).extracting(TechnologicalMapResponse::getId)
                     .containsExactlyInAnyOrder(data.grouped.getId(), data.middle.getId(), data.bottom.getId());
+        } finally {
+            data.assertUnchanged();
+        }
+    }
+
+    @Test @TestCaseId("TC-TM-GRAPH-API-005")
+    @Description("CPMA-1237: GET /technological-maps/{id}/chain без body повертає обидва виходи з окремими нормами, спільний вхід і вкладені рецепти. Повторний GET перевіряє незмінність карт і версій.")
+    public void multiOutputChainPreservesBothOutputsAndRecipe() {
+        var map = data.createMultiOutputGraph(2);
+        try {
+            var chain = data.chain(UserRole.ADMIN, map.getId());
+            Allure.step("Звірити точний склад chain із власними картами", () -> {
+                assertThat(chain.getElements()).usingRecursiveFieldByFieldElementComparator()
+                        .containsExactlyInAnyOrder(map, data.middle, data.bottom);
+                var selected = chain.getElements().stream()
+                        .filter(element -> element.getId().equals(map.getId())).findFirst().orElseThrow();
+                assertThat(selected.getOutput()).extracting(ResourceUsageResponse::getAmount)
+                        .containsExactlyInAnyOrder(2.0, 3.0);
+            });
         } finally {
             data.assertUnchanged();
         }

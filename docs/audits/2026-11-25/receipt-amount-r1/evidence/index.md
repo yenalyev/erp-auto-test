@@ -1,0 +1,19 @@
+# Докази UI-прогону r1
+
+ERP dev. 15 PASS; configuration failures наведено окремо у звіті.
+
+- TC-REL-AMOUNT-UI-007, invalidPastePreservesValidAmount, значення суміжна регресія: **PASSED**. [скріншот 1](21a81a8c-60e8-472f-a98e-642b20cc4f00-attachment.png) [скріншот 2](5cb7c682-e395-486a-ae47-ca3e3b0e3fdb-attachment.png)
+- TC-REL-AMOUNT-UI-005, mixedSeparatorsRecalculateAndClearTotal, значення суміжна регресія: **PASSED**. [скріншот 1](b9bfdb24-d929-4d06-b104-a9ec16a24aac-attachment.png) [скріншот 2](dc5b1fa9-0078-4d92-8c4f-29f5b80255ce-attachment.png)
+- TC-REL-AMOUNT-UI-004, pasteComma, значення 1234.56: **PASSED**. [скріншот 1](88cf0081-6a59-4b4f-9e66-84a2a201d2d5-attachment.png) [скріншот 2](119385b7-8a69-4aee-be8b-36f0037faa8d-attachment.png) [скріншот 3](54ed5c3b-1237-461b-acfc-c111e7e3232b-attachment.png)
+- TC-REL-AMOUNT-UI-004, pasteComma, значення 0.01: **PASSED**. [скріншот 1](9c2ba7de-992b-4422-8eb5-0f3f65081cbf-attachment.png) [скріншот 2](52f6280b-d0db-4d26-b499-87aea88d6d61-attachment.png) [скріншот 3](bb65b312-bf05-42eb-9a05-f547989a7e4f-attachment.png)
+- TC-REL-AMOUNT-UI-004, pasteComma, значення 0.00: **PASSED**. [скріншот 1](8e17feea-b937-46a3-863f-ad19c2c75e45-attachment.png) [скріншот 2](4bd2303e-97c8-4d79-9fc8-e309cfea8aa6-attachment.png) [скріншот 3](e7c7a62a-9611-4560-9aa8-5295391b2a15-attachment.png)
+- TC-REL-AMOUNT-UI-003, pasteDot, значення 1234.56: **PASSED**. [скріншот 1](bc553355-7787-4957-9f1f-0dca75610319-attachment.png) [скріншот 2](cadf1c68-29ad-43f0-a0ac-d8f3d6e48f85-attachment.png) [скріншот 3](5fe011cf-4ef6-43bf-9f28-8474607c5186-attachment.png)
+- TC-REL-AMOUNT-UI-003, pasteDot, значення 0.01: **PASSED**. [скріншот 1](32477af7-13e4-4dd1-a917-7ada234ed3e5-attachment.png) [скріншот 2](260254ea-4790-4acc-aa25-413165215c9b-attachment.png) [скріншот 3](77d984df-6a7a-4d14-a15b-4a69e9bf7bd6-attachment.png)
+- TC-REL-AMOUNT-UI-003, pasteDot, значення 0.00: **PASSED**. [скріншот 1](20ae5c10-381c-450c-b434-7ec421435c2b-attachment.png) [скріншот 2](c1d2429d-5add-4e83-9b10-1f33e555818e-attachment.png) [скріншот 3](4a3a667d-597f-4b71-a8ca-941699b8dce2-attachment.png)
+- TC-REL-AMOUNT-UI-006, pasteReplacesSelectionAndAppendsFraction, значення суміжна регресія: **PASSED**. [скріншот 1](b2c41ad8-0980-478c-b5c3-92d90770e5ac-attachment.png) [скріншот 2](732fa0da-4402-4eb7-8888-b147356ef9bd-attachment.png)
+- TC-REL-AMOUNT-UI-002, typeComma, значення 1234.56: **PASSED**. [скріншот 1](f89e26ae-5750-4ce0-b890-c3704a04938a-attachment.png) [скріншот 2](1bd615f8-ae31-4040-988a-411c255697fa-attachment.png) [скріншот 3](74b25c12-bfde-4e0e-abb7-7463a8f5ca8c-attachment.png)
+- TC-REL-AMOUNT-UI-002, typeComma, значення 0.01: **PASSED**. [скріншот 1](39bf31f5-abfd-4063-80f3-9e42a83ceb07-attachment.png) [скріншот 2](ee3b2895-0787-414d-a8ef-829406697a79-attachment.png) [скріншот 3](bf38012a-6919-4c89-a42f-b822f1231654-attachment.png)
+- TC-REL-AMOUNT-UI-002, typeComma, значення 0.00: **PASSED**. [скріншот 1](2d4ef81c-c0e4-4e86-9f11-ad88e6db4ef2-attachment.png) [скріншот 2](3630c63e-8140-40d6-a877-6b19e17e1a21-attachment.png) [скріншот 3](d0c7807b-2871-4850-b5ca-23cc856d773b-attachment.png)
+- TC-REL-AMOUNT-UI-001, typeDot, значення 1234.56: **PASSED**. [скріншот 1](d48af180-0449-4666-a224-21ed8326f469-attachment.png) [скріншот 2](83021717-5f36-427c-8ed3-414485860934-attachment.png) [скріншот 3](71c48dcc-6a6e-4447-9855-951993e5460d-attachment.png)
+- TC-REL-AMOUNT-UI-001, typeDot, значення 0.01: **PASSED**. [скріншот 1](6e5e8efd-7526-44cf-b21b-505c14415ccc-attachment.png) [скріншот 2](0f037cc0-9853-45d7-8ef6-e3e40407c05b-attachment.png) [скріншот 3](94bb38cb-343d-477e-b686-0956bb2e564f-attachment.png)
+- TC-REL-AMOUNT-UI-001, typeDot, значення 0.00: **PASSED**. [скріншот 1](f1fe577f-c124-4a1c-a760-157d6423af95-attachment.png) [скріншот 2](0dbb7b4a-2fc6-46a1-a596-92e78d97ca19-attachment.png) [скріншот 3](fb878273-34a9-4231-9476-14e3899eed1a-attachment.png)

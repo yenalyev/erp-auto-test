@@ -89,7 +89,7 @@ public class InvoiceImportUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-REL-IP-UI-004")
-    @Description("Реальний user flow: XLSX → SUGGESTED → ручний candidate → remember → apply → submit multipart з оригінальним файлом. GET journal та залишків, replay того самого файлу за збереженим alias. Cleanup видаляє отримання й власні mappings.")
+    @Description("Реальний user flow: XLSX → SUGGESTED → ручний candidate → remember → apply → submit multipart з оригінальним файлом. GET journal та залишків, replay того самого файлу за збереженим alias. Cleanup видаляє отримання й власні mappings. Відомий дефект dev 2026-12-08: після імпорту оригінальний XLSX не зберігається, hasExternalInvoicePhoto=false; очікується збережений оригінал.")
     public void rememberedMappingAndReceiptPersist() {
         var ui=arrange();
         String externalId = data.marker + "-A";

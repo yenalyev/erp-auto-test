@@ -109,15 +109,13 @@ public class AlertStockHighlightUiTest extends BaseUITest {
 
     @Test(priority = 20)
     @TestCaseId("TC-UI-ALERT-002")
-    @Story("Pin to top by weight")
+    @Story("Default sorting: pin alerts to top")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
             Назви aaa-ok / bbb-plain / mmm-low / zzz-out — алфавітно green перший.
-            Очікування продукту: red і yellow вище green і plain (weight DESC перший ключ).
-
-            Відомий дефект (dev, 2026-09-05): InventoryPage.getPageByHierarchy(..., ['name,asc']).
-            Фактично green index=0, red index=3. Тест червоний до фіксу в tk-ui —
-            очікування навмисно не послаблюємо.
+            Без кліків заголовків red і yellow вище green і plain: алерти впливають лише на default.
+            Уточнення користувача 2026-12-08: кастомне сортування не має пріоритету алертів;
+            його перевіряє InventorySortingUiTest з ізольованими даними.
             """)
     public void alertedRowsPinnedAboveNameSort() {
         OpenedInventory opened = openHighlightedInventory();

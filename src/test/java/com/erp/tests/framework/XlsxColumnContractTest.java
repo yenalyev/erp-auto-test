@@ -5,6 +5,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.testng.annotations.Test;
 
 import java.io.ByteArrayOutputStream;
+import java.math.BigDecimal;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
@@ -28,6 +29,35 @@ public class XlsxColumnContractTest {
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> XlsxWorkbookReader.columnIndex(List.of("Count"), "Amount"))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    public void readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered() throws Exception {
+        byte[] bytes;
+        try (var workbook = new XSSFWorkbook(); var out = new ByteArrayOutputStream()) {
+            var sheet = workbook.createSheet("Office supplies");
+            var header = sheet.createRow(0);
+            header.createCell(0).setCellValue("Calendars");
+            header.createCell(1).setCellValue("Plan");
+            header.createCell(2).setCellValue("Notebooks");
+            var spring = sheet.createRow(1);
+            spring.createCell(0).setCellValue(31);
+            spring.createCell(1).setCellValue("Spring");
+            spring.createCell(2).setCellValue(17);
+            var autumn = sheet.createRow(2);
+            autumn.createCell(0).setCellValue(9);
+            autumn.createCell(1).setCellValue("Autumn");
+            autumn.createCell(2).setCellValue(0);
+            workbook.write(out);
+            bytes = out.toByteArray();
+        }
+
+        assertThat(XlsxWorkbookReader.numericColumnValues(bytes, "Office supplies", "Notebooks"))
+                .usingElementComparator(BigDecimal::compareTo)
+                .containsExactly(BigDecimal.valueOf(17), BigDecimal.ZERO);
+        assertThat(XlsxWorkbookReader.numericColumnValues(bytes, "Office supplies", "Calendars"))
+                .usingElementComparator(BigDecimal::compareTo)
+                .containsExactly(BigDecimal.valueOf(31), BigDecimal.valueOf(9));
     }
 
     private static byte[] workbook(boolean numericAmount) throws Exception {

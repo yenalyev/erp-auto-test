@@ -124,8 +124,10 @@ public class TechMapPlansUiTest extends BaseUITest {
         page.navigate(base + "/plans/edit/" + id);
         Locator products = page.getByPlaceholder("Оберіть зі списку...");
         assertThat(products).hasCount(2);
-        int secondRow = products.first().inputValue().contains(data.second.getName().trim()) ? 0 : 1;
-        assertThat(products.nth(secondRow).inputValue()).startsWith(data.second.getName().trim() + " (");
+        String secondProduct = data.second.getName().trim() + " (";
+        page.waitForCondition(() -> products.all().stream().anyMatch(product -> product.inputValue().startsWith(secondProduct)));
+        int secondRow = products.first().inputValue().startsWith(secondProduct) ? 0 : 1;
+        assertThat(products.nth(secondRow).inputValue()).startsWith(secondProduct);
         page.getByPlaceholder("Введіть кількість...").nth(secondRow).fill("12");
         var edited = page.waitForResponse(r -> r.url().endsWith("/api/v1/plans/" + id) && r.request().method().equals("PUT"),
                 this::savePlan);

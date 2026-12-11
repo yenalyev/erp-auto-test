@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":35,"supplier":{"id":15642,"name":"invoice-import-control-loc_1796718745621_T1"},"number":"IP8903468d8e43-remaining","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15643,"name":"IP8903468d8e43-service-loc_1796718750429_T1"}],"lines":[{"id":36,"position":0,"kind":"RESOURCE","resourceId":17690,"equipmentModelId":null,"itemName":"IP8903468d8e43 Alpha","unit":"шт","accResourceId":null,"amount":8.00000,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":9,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:32:30.808044Z","createdBy":"vector"}],"declared":8.00000,"matched":0,"unit":"шт","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:32:30.790333Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"AWAITING_GOODS","lineIds":[36]}],"incompleteKits":[]}}
+```

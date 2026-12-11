@@ -308,7 +308,11 @@ public class TechMapMultiOutputFixture {
     }
 
     public void bindOwner(PlaywrightSessionProvider playwright) {
-        var actor = users.createBusinessActor(playwright, BusinessRole.BUSINESS_UNIT_OWNER, List.of(location));
+        bindOwner(playwright, List.of());
+    }
+
+    public void bindOwner(PlaywrightSessionProvider playwright, List<String> permissionKeys) {
+        var actor = users.createBusinessActor(playwright, BusinessRole.BUSINESS_UNIT_OWNER, List.of(location), permissionKeys);
         actorBound = true;
         api.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, actor.username(), actor.password());
     }

@@ -1,0 +1,24 @@
+# AC → TC → автотест → результат
+
+> Історичне покриття попереднього контракту. Після цього прогону користувач
+> 07.12.2026 погодив CREATE після рішення та доступність чинної версії UPDATE.
+> Наведені FAIL збережено як історію; це більше не дефекти за чинною редакцією.
+> [Нове погодження й необхідні зміни асертів](../entity-change-contract-accepted/decision.md).
+
+ERP dev, повторна перевірка 07.12.2026. Очікування на момент прогону: [редакція до уточнення](../entity-change-contract-accepted/contract-before.md). Прочитані ревізії й endpoint: [source-revisions.md](source-revisions.md).
+
+Фактичний підсумок останніх виконань: **24 PASS / 6 FAIL / 0 SKIP** (30 параметризованих виконань, 25 унікальних TC). Це зведення трьох окремих прогонів, а не новий прогін. [Точний TC → метод → параметри → результат → джерело доказу](latest-results.md). [Основні докази](main/evidence-index.md), [рольові ресурси](reader-r1/evidence-index.md), [рольові техкарти](tech-map-reader-r1/evidence-index.md).
+
+- **AC-01 — 2 PASS / 4 FAIL: CREATE не створює об’єкт до погодження; apply PASS.** → TC-ECR-RES/TM-001,002,003 → EntityChangeRequestApiTest#resource/techMapPendingCreate, #resource/techMapRejectCreate, #resource/techMapApplyCreate. Факт: пошук каталогу до рішення повернув 0 об’єктів. pendingCreate зупинився на цьому assert; статус «Не затверджено» та недоступність саме існуючого нового об’єкта не перевірені. rejectCreate виконав відмову і перевірив REJECTED/причину/сусіда, але видалення попередньо створеного об’єкта підтвердити неможливо. applyCreate, повторний GET, replay та контрольний сусід PASS.
+- **AC-02 — 2 FAIL: чинний об’єкт залишається у виборі.** → TC-ECR-RES/TM-004 → #resource/techMapPendingUpdate. Перевірено: чинний snapshot, proposal, автор, diff та виключення з вибору. Прямі складські/виробничі операції та статус у UI каталогу не покриті цим методом.
+- **AC-03 — 4 PASS у заявлених межах.** → TC-ECR-RES/TM-005,006 → #resource/techMapRejectUpdate, #resource/techMapApplyUpdate. Перевірено: рішення, повторний GET, точна назва, збереження решти полів, повернення доступності, контрольний сусід та пізнє рішення. Структурна зміна рецепта й початково архівний об'єкт не виконуються.
+- **AC-04 — 4 PASS у заявлених межах.** → TC-ECR-RES/TM-007, RES/TM-UI-001 → #resource/techMapRequiredReasons, EntityChangeRequestUiTest#resource/techMapComparisonAndRejection. Перевірено: null/порожня/пробільна причина, незмінний повний snapshot, автор і порівняння старої/нової назви, реальна UI-відмова, reload та API readback. Фото й порівняння всіх структурних полів не покриті.
+- **AC-05 — 6 PASS (2 anonymous + 4 scoped); AC частково покрито.** → TC-ECR-RES/TM-009,010 → #resource/techMapAnonymousAccess, #resource/techMapScopedReaderCannotDecide. Перевірено: анонімний GET/APPLY/REJECT; окремі LOCATION/SUBTREE актори без прав рішення, власний/чужий/змішаний список, чужий GET, APPLY/REJECT двох запитів, snapshot та сусіди. TC-ECR-ROUTE-005 залишається DRAFT: призначення відповідальних і сповіщення не встановлені.
+- AC-06 → TC-ECR-ROUTE-001 → план EntityChangeRequestRoutingTest. Не виконано: у свіжих Forgejo refs не знайдено окремого контракту API/UI налаштувань ресурсів/техкарт; фактична відсутність на dev цим не доведена. Endpoint не вигадується. Права неадміністратора на такий екран також не перевірені.
+- AC-07 → TC-ECR-ROUTE-002 → план EntityChangeRequestRoutingTest. Не виконано: немає встановленого способу налаштувати кількох відповідальних у режимі АБО.
+- AC-08 → TC-ECR-ROUTE-003 → план EntityChangeRequestRoutingTest. Не виконано: немає встановленого контракту режиму І, зокрема остаточної відмови.
+- AC-09 → TC-ECR-ROUTE-004 → план EntityChangeRequestRoutingTest. Не виконано: немає встановленого контракту послідовного маршруту 1,2,3 і відмови на кожному кроці.
+- **AC-10 — 2 конкурентні PASS; replay у CREATE/REJECT також PASS.** → TC-ECR-RES/TM-008 та replay у 003/005 → #resource/techMapConcurrentDecision. Перевірено: три реальні конкурентні запити (два APPLY, REJECT) до одного UPDATE snapshot, прогріта сесія, barrier, перекриття інтервалів, один 200/інші409, повторний GET і незмінний сусід. Клієнтське перекриття не доводить перекриття транзакцій БД. Конкурентні різні відкриті запити та структурні рецепти не покриті.
+- **AC-11 (погоджена суміжна регресія) — 6 UI PASS: 2 відкриті / 3 закриті / 1 вибір запису.** → TC-ECR-RES-UI-002,003,004 → ResourceRequestRowUiTest#resourceOpenRequestWholeRowOpensDetails, #resourceClosedRequestWholeRowOpensDetails, #resourceRowSelectsCorrectRequestAndLinkStillWorks. Перевірено: CREATE/UPDATE, CANCELLED/REJECTED/APPLIED, усі комірки/вільне місце, вибір правильного запису й робота посилання без зміни даних.
+
+Ризик перегонів суттєвий: два відповідальні можуть одночасно завершити один запит. Тому AC-10 обов'язково виконується, а не замінюється послідовним replay.

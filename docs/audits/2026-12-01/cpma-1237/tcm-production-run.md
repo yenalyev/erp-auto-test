@@ -1,0 +1,16 @@
+# TCM production · прогін CPMA-1237
+
+Повторний GET підтвердив [прогін 441](http://tcm.local/test-runs/441) на ERP dev.
+
+- `TC-TM-GRAPH-API-001` · PASS
+- `TC-TM-GRAPH-API-002` · PASS
+- `TC-TM-GRAPH-API-003` · PASS
+- `TC-TM-GRAPH-API-004` · PASS
+- `TC-TM-GRAPH-API-005` · PASS
+- `TC-TM-GRAPH-UI-001` · PASS
+- `TC-TM-GRAPH-UI-002` · PASS
+- `TC-TM-GRAPH-UI-003` · PASS
+- `TC-TM-GRAPH-UI-004` · PASS
+- `TC-TM-GRAPH-UI-005` · FAIL
+- `TC-TM-GRAPH-UI-006` · PASS
+- `TC-TM-GRAPH-UI-007` · PASS
