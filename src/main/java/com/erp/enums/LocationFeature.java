@@ -3,6 +3,7 @@ package com.erp.enums;
 /** Capabilities accepted by the storage API. */
 public enum LocationFeature {
     RELOCATIONS,
+    EXPENSE_WRITE_OFF,
     ORDERS,
     PRODUCE,
     EQUIPMENT,
@@ -10,5 +11,7 @@ public enum LocationFeature {
     CREWS,
     ORDER_HUB,
     PRODUCTION_GROUP,
-    LOCATION_REQUESTS
+    LOCATION_REQUESTS,
+    SERVICE,
+    RELOCATION_INVOICES
 }

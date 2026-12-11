@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_ENTER
+
+```
+{"id":22,"supplier":{"id":15549,"name":"invoice-import-control-loc_1796718390432_T1"},"number":"IP83a2c89bac90-before","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15550,"name":"IP83a2c89bac90-service-loc_1796718395319_T1"}],"lines":[{"id":22,"position":0,"kind":"RESOURCE","resourceId":17638,"equipmentModelId":null,"itemName":"IP83a2c89bac90 Alpha","unit":"шт","accResourceId":null,"amount":8.00000,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":4,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:26:35.747185Z","createdBy":"vector"}],"declared":8.00000,"matched":0,"unit":"шт","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:26:35.715805Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"AWAITING_GOODS","lineIds":[22]}],"incompleteKits":[]}}
+```

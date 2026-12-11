@@ -389,10 +389,7 @@ public class StorageFixture extends BaseFixture {
             assertThat(getById(UserRole.ADMIN, child.getId()).getActive())
                     .as("Child %s must be archived before its parent %s", child.getId(), id).isFalse();
         }
-        Response response = children.isEmpty() ? deactivate(UserRole.ADMIN, id) : PollUtils.waitUntil(
-                () -> deactivate(UserRole.ADMIN, id), candidate -> candidate.statusCode() != 400
-                        || !candidate.asString().contains("існують активні дочірні локації"),
-                5_000, "Storage hierarchy to reflect archived children of " + id);
+        Response response = children.isEmpty() ? deactivate(UserRole.ADMIN, id) : deactivateAfterHierarchyRefresh(UserRole.ADMIN, id);
         assertThat(response.statusCode()).as("Archive storage %s: %s", id, response.asString()).isIn(200, 204);
         assertThat(getById(UserRole.ADMIN, id).getActive()).as("Archived storage %s", id).isFalse();
         registry.cleaned(TestArtifactRegistry.Kind.STORAGE, id);
@@ -419,7 +416,7 @@ public class StorageFixture extends BaseFixture {
             return false;
         }
         try {
-            Response response = deactivate(role, storageId);
+            Response response = deactivateAfterHierarchyRefresh(role, storageId);
             if (response.statusCode() == 200) {
                 log.debug("Archived storage id={}", storageId);
                 apiExecutor.getArtifactRegistry().cleaned(TestArtifactRegistry.Kind.STORAGE, storageId);
@@ -431,6 +428,13 @@ public class StorageFixture extends BaseFixture {
             log.warn("Archive storage id={}: deactivate failed: {}", storageId, e.getMessage());
             return false;
         }
+    }
+
+    private Response deactivateAfterHierarchyRefresh(UserRole role, Long storageId) {
+        // The backend refreshes its hierarchy asynchronously after each child archive.
+        return PollUtils.waitUntil(() -> deactivate(role, storageId), response -> response.statusCode() != 400
+                        || !response.asString().contains("існують активні дочірні локації"),
+                5_000, "Storage hierarchy to reflect archived children of " + storageId);
     }
 
     @Step("API: PUT розархівувати локацію id={storageId}")

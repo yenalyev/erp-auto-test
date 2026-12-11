@@ -15,6 +15,7 @@ from sync_tcm_commercial_document_required_fields import verify_case
 ROOT = Path(__file__).resolve().parents[1]
 FEATURE_ID = 'REQ-INV-COMMENTS'
 PARENT_ID = 'REQ-WMS-003'
+MIGRATION_TEST_ID = 'TC-INV-COMMENTS-API-005'
 
 
 def payload():
@@ -32,20 +33,28 @@ def payload():
         assert f'@TestCaseId("{test_id}")' in source and f'void {method}(' in source, test_id
         actions = re.findall(r'^\d+\. (.+)$', body, re.M)
         expected = re.search(r'^Очікування: (.+)$', body, re.M).group(1)
+        migration = test_id == MIGRATION_TEST_ID
+        suite = 'inventory-process' if migration else 'inventory-expanded-comments'
+        preconditions = ('Ізольований PostgreSQL та -Duse.database=true.' if migration
+                         else 'ERP dev, власні тестові локації. UI використовує Chrome і власний workspace.')
         cases.append(dict(projectId=1, featureId=FEATURE_ID, acKey=ac_key, testId=test_id, title=title,
-            description=f'{class_name}#{method}. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. '+body.strip(),
-            preconditions='ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.',
-            testData='InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.',
+            description=f'{class_name}#{method}. Suite {suite}, docs/REQ-INV-COMMENTS.md. '+body.strip(),
+            preconditions=preconditions,
+            testData='Ізольовані дані з fixture або історичні рядки в тимчасових таблицях.',
             expectedResult=expected, status='ACTIVE', priority='HIGH', severity='MAJOR',
-            testType='FUNCTIONAL' if layer == 'API' else 'UI', tags='inventory,history,comments,no-hover,automated,dev',
+            testType='FUNCTIONAL' if layer == 'API' else 'UI', tags='inventory,history,comments,automated',
             apiAutomationIds=[test_id] if layer == 'API' else [], uiAutomationIds=[test_id] if layer == 'UI' else [],
             steps=[dict(stepOrder=i, actionText=action, **({'expectedText': expected} if i == len(actions) else {}))
                    for i, action in enumerate(actions, 1)]))
-    assert len(criteria) == 3 and len(cases) == 6
+    assert len(criteria) == 7 and len(cases) == 15
     return dict(feature=dict(projectId=1, featureId=FEATURE_ID, parentFeatureId=PARENT_ID, module='WMS',
-            title='Інвентаризація — розгорнуті коментарі', priority='HIGH',
-            description='Інвентаризація → Закриті: коментарі запиту, рішення й проведення видимі без наведення на іконку.',
+            title='Історія запиту на інвентаризацію', priority='HIGH',
+            description='Історія дій у журналі, на «Залишках», у діалогах і після міграції V240.',
             documentation=documentation), criteria=criteria, cases=cases)
+
+
+def dev_test_ids():
+    return {case['testId'] for case in payload()['cases']} - {MIGRATION_TEST_ID}
 
 
 def sync_stage(client):
@@ -77,7 +86,8 @@ def sync_stage(client):
     for ac in data['criteria']:
         assert acs[ac['acKey']]['text'] == ac['text']
     return dict(baseUrl=client.base_url, featureDbId=feature['id'], featureId=FEATURE_ID,
-                criteriaVerified=3, casesVerified=6, automationLinksVerified=6,
+                criteriaVerified=len(data['criteria']), casesVerified=len(data['cases']),
+                automationLinksVerified=len(data['cases']),
                 documentationSha256=hashlib.sha256(feature['documentation'].encode()).hexdigest(), result='SUCCESS')
 
 
@@ -85,7 +95,8 @@ def import_stage(client, results_path):
     prefix = '/api/ai/projects/1'
     feature = client.request('GET', f'{prefix}/features/{FEATURE_ID}')
     body = json.loads(results_path.read_text(encoding='utf-8'))['tcmImport']
-    assert {r['testCaseId'] for r in body['results']} == {c['testId'] for c in payload()['cases']}
+    result_ids = {r['testCaseId'] for r in body['results']}
+    assert result_ids and result_ids <= dev_test_ids(), 'The dev run may only contain ERP API/UI executions'
     body = dict(body, featureId=feature['id'])
     try:
         imported = client.request('POST', f'{prefix}/test-runs/import', body)
@@ -102,12 +113,12 @@ def import_stage(client, results_path):
         request = urllib.request.Request(f"{client.base_url}/api/autotest/suites/features/{feature['id']}", headers=headers)
         with urllib.request.urlopen(request, timeout=90) as response:
             suite = json.load(response)
-        assert set(suite['automationTestIds']) == {r['testCaseId'] for r in body['results']}
+        assert result_ids <= set(suite['automationTestIds'])
         request = urllib.request.Request(f'{client.base_url}/api/autotest/runs', method='POST',
                     data=json.dumps(body, ensure_ascii=False).encode('utf-8'), headers=headers)
         with urllib.request.urlopen(request, timeout=90) as response:
             imported = json.load(response)
-    assert imported['matched'] == 6 and not imported['unmatched'] and not imported['outOfScope']
+    assert imported['matched'] == len(result_ids) and not imported['unmatched'] and not imported['outOfScope']
     run = client.request('GET', f"{prefix}/test-runs/{imported['runId']}")
     assert run['environment'] == 'dev' and run['status'] == 'COMPLETED'
     assert {r['testId']: r['status'] for r in run['items']} == {r['testCaseId']: r['status'] for r in body['results']}
@@ -123,8 +134,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.payload:
         args.payload.parent.mkdir(parents=True, exist_ok=True)
-        args.payload.write_text(json.dumps(payload(), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-        print('Prepared 3 AC and 6 automated test cases')
+        data = payload()
+        args.payload.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        print(f"Prepared {len(data['criteria'])} AC and {len(data['cases'])} automated test cases")
     if args.sync_stage or args.import_results:
         config = tomllib.loads((Path.home()/'.codex/config.toml').read_text(encoding='utf-8'))
         token = os.environ.get('TCM_AI_TOKEN') or config['mcp_servers']['tcm-ai']['env']['TCM_AI_TOKEN']

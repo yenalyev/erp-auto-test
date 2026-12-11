@@ -435,16 +435,25 @@ public class UserFixture extends BaseFixture {
     /** Creates a profile without access grants for user-admin and access-lifecycle tests. */
     @Step("API: створити тестового користувача «{prefix}»")
     public UserModelResponse createTestUser(String prefix) {
-        UserRequest request = UserDataFactory.createRandom(prefix);
+        OneTimeUserCredentialsResponse credentials = createTrackedUser(UserDataFactory.createRandom(prefix));
+        return waitForUser(UserRole.ADMIN, credentials.getUserId());
+    }
+
+    @Step("API: створити ізольований профіль {request.username}")
+    public UserModelResponse createTestUser(UserRequest request) {
+        return waitForUser(UserRole.ADMIN, createTrackedUser(request).getUserId());
+    }
+
+    private OneTimeUserCredentialsResponse createTrackedUser(UserRequest request) {
         Response response = apiExecutor.execute(ApiEndpointDefinition.USER_POST_CREATE, UserRole.ADMIN, request);
         validateSuccess(response, "Create user");
-        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.USER_POST_CREATE);
         OneTimeUserCredentialsResponse credentials = response.as(OneTimeUserCredentialsResponse.class);
         String userId = credentials.getUserId() != null
                 ? credentials.getUserId() : findUserIdByUsername(request.getUsername());
-        UserModelResponse user = waitForUser(UserRole.ADMIN, userId);
         trackForCleanup(userId);
-        return user;
+        credentials.setUserId(userId);
+        SchemaRegistry.validateIfSuccess(response, ApiEndpointDefinition.USER_POST_CREATE);
+        return credentials;
     }
 
     @Step("API: створити користувача «{prefix}» з кількома access roles")
@@ -540,15 +549,16 @@ public class UserFixture extends BaseFixture {
         if (playwright == null) {
             throw new IllegalStateException("Playwright is required before creating a login-capable test user");
         }
-        UserRequest request = UserRequest.builder().username(username).firstName(firstName).lastName(lastName)
-                .rank("").enabled(true).build();
-        Response response = apiExecutor.execute(ApiEndpointDefinition.USER_POST_CREATE, UserRole.ADMIN, request);
-        validateSuccess(response, "Create user " + username);
-        OneTimeUserCredentialsResponse credentials = response.as(OneTimeUserCredentialsResponse.class);
-        String userId = credentials.getUserId() != null ? credentials.getUserId() : findUserIdByUsername(username);
-        trackForCleanup(userId);
-        playwright.bootstrapPermanentPassword(username, credentials.getPassword(), permanentPassword);
-        return waitForUser(UserRole.ADMIN, userId);
+        UserRequest request = UserDataFactory.testProfile(username).firstName(firstName).lastName(lastName).build();
+        return createLoginCapableTestUser(request, playwright, permanentPassword);
+    }
+
+    public UserModelResponse createLoginCapableTestUser(UserRequest request,
+                                                       PlaywrightSessionProvider playwright,
+                                                       String permanentPassword) {
+        OneTimeUserCredentialsResponse credentials = createTrackedUser(request);
+        playwright.bootstrapPermanentPassword(request.getUsername(), credentials.getPassword(), permanentPassword);
+        return waitForUser(UserRole.ADMIN, credentials.getUserId());
     }
 
     private UserModelResponse waitForUser(UserRole role, String userId) {

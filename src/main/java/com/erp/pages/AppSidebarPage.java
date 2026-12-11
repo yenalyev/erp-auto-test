@@ -3,6 +3,8 @@ package com.erp.pages;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.LocatorAssertions;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -30,7 +32,7 @@ public class AppSidebarPage extends BasePage {
     public static final String GROUP_PRODUCTION = "Виробництво";
     public static final String GROUP_PLANS = "Виробничі плани";
     public static final String GROUP_RESOURCES = "Довідники ресурсів";
-    public static final String GROUP_EQUIPMENT = "Обладнання";
+    public static final String GROUP_EQUIPMENT = "Майно";
     public static final String GROUP_STORAGE = "Локації/Організми";
     public static final String GROUP_PROJECT_PRODUCTION = "Проєктне виробництво";
     public static final String GROUP_ORDERS = "Замовлення";
@@ -53,7 +55,7 @@ public class AppSidebarPage extends BasePage {
     public static final String TAB_PRICES = "Ціни";
     public static final String TAB_RESOURCE_CATEGORIES = "Категорії ресурсів";
     public static final String TAB_MEASUREMENT_UNITS = "Одиниці вимірювання";
-    public static final String TAB_EQUIPMENT_CATEGORIES = "Категорії обладнання";
+    public static final String TAB_EQUIPMENT_CATEGORIES = "Категорії майно";
     public static final String TAB_EMPLOYEES = "Співробітники";
     public static final String TAB_ORDERS = "Замовлення";
     public static final String TAB_PRODUCTION_ORDERS = "Виробничі замовлення";
@@ -194,6 +196,11 @@ public class AppSidebarPage extends BasePage {
     /** Visible label on the workspace selector trigger (selected storage name). */
     public String getSelectedLocationName() {
         return normalizeText(workspaceSelectorTrigger().innerText());
+    }
+
+    public void waitForSelectedLocation(String locationName) {
+        PlaywrightAssertions.assertThat(workspaceSelectorTrigger()).hasText(locationName,
+                new LocatorAssertions.HasTextOptions().setTimeout(uiTimeoutMs()));
     }
 
     /**

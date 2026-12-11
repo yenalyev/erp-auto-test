@@ -7,6 +7,7 @@ import com.erp.enums.RelocationState;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.PlanNeededResourcesFixture;
 import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.ResourceCalculatorFixture;
 import com.erp.fixtures.TechMapMultiOutputFixture;
 import com.erp.models.request.DecompositionRequest;
 import com.erp.models.request.GlobalPlanRequest;
@@ -16,6 +17,7 @@ import com.erp.models.response.DecompositionResponse;
 import com.erp.models.response.GlobalPlanResponse;
 import com.erp.models.response.ManufacturingItemResponse;
 import com.erp.models.response.PlanNeededResourcesResponse;
+import com.erp.models.response.TechnologicalMapResourceUsageResponse;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
@@ -137,6 +139,43 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
                 .singleElement().satisfies(raw -> assertThat(raw.getNeeded()).isEqualTo(expected));
     }
 
+    @Test @TestCaseId("TC-TM-ADJ-API-007")
+    @Description("Калькулятор показує обидва виходи й одну потребу в листах. У вкладеній карті він знаходить рецепт за другим виходом і використовує норму саме цього виробу.")
+    public void resourceCalculatorExpandsSecondOutputUsingItsOwnRate() {
+        data.ensureSource();
+        var next = data.mapRequest("consume-second-output", data.second,
+                List.of(new ResourceUsageRequest(data.bridge.getId(), 1.0)));
+        next.setInput(List.of(new ResourceUsageRequest(data.second.getId(), 3.0)));
+        var downstream = data.create(next);
+        var calculator = new ResourceCalculatorFixture(testContext, apiExecutor);
+        long storage = data.location.getId();
+
+        Allure.step("Три запуски дають A=6 і B=9 та потребують 3 листи", () -> {
+            var root = calculator.calculate(UserRole.ADMIN, storage, data.source.getId(), "3");
+            assertThat(root.getOutputs())
+                    .extracting(row -> row.resource().getId(), TechnologicalMapResourceUsageResponse.Output::amount)
+                    .containsExactlyInAnyOrder(tuple(data.first.getId(), 6.0), tuple(data.second.getId(), 9.0));
+            assertThat(root.getComponents()).singleElement().satisfies(sheet -> {
+                assertThat(sheet.getResource().getId()).isEqualTo(data.raw.getId());
+                assertThat(sheet.getAmount()).isEqualTo(3.0);
+            });
+        });
+
+        Allure.step("Для 2 одиниць C потрібно 6 B, тобто 2 запуски спільної карти й 2 листи", () -> {
+            var root = calculator.calculate(UserRole.ADMIN, storage, downstream.getId(), "2");
+            assertThat(root.getComponents()).singleElement().satisfies(secondOutput -> {
+                assertThat(secondOutput.getResource().getId()).isEqualTo(data.second.getId());
+                assertThat(secondOutput.getAmount()).isEqualTo(6.0);
+                assertThat(secondOutput.getSelectedTmId()).isEqualTo(data.source.getId());
+                assertThat(secondOutput.getComponents()).singleElement().satisfies(sheet -> {
+                    assertThat(sheet.getResource().getId()).isEqualTo(data.raw.getId());
+                    assertThat(sheet.getAmount()).isEqualTo(2.0);
+                });
+            });
+        });
+        data.assertSiblingUnchanged();
+    }
+
     @Test @TestCaseId("TC-TM-ADJ-API-004")
     @Description("Звичайна карта: одна партія A, три запуски дають A=6, списують 3 листи. Редагування дає A=4, UUID збережено. Зайвий B відхиляється; видалення відновлює запаси.")
     public void singleOutputMapPreservesProductionLifecycle() {
@@ -157,7 +196,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         var saved = data.post(request, UserRole.ADMIN, storage);
         assertThat(saved.statusCode()).as(saved.asString()).isEqualTo(200);
         long id = saved.jsonPath().getLong("[0].id");
-        assertSingleProduction(id, output, 6.0);
+        var snapshot = assertSingleProduction(id, output, 6.0);
         var batchUuid = data.batch(output).getBatchUuid();
         assertThat(batchUuid).isNotNull();
         assertThat(data.stock(storage).amounts()).containsAllEntriesOf(Map.of(data.raw.getId(), 27.0,
@@ -171,8 +210,11 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         assertThat(data.stock(storage).amounts()).isEqualTo(afterCreate);
         assertThat(data.journalIds(storage)).containsExactly(id);
 
+        var updateInputs = snapshot.jsonPath().getList("input.resource.id", Long.class).stream()
+                .map(resourceId -> new ManufacturingRunRequest.EditInput(resourceId, null)).toList();
         var edit = new ManufacturingRunRequest.Update(null, List.of(new ManufacturingRunRequest.EditItem(
-                String.valueOf(id), String.valueOf(map.getId()), BigDecimal.valueOf(2), date, null, List.of(output))));
+                String.valueOf(id), String.valueOf(map.getId()), BigDecimal.valueOf(2), date, null,
+                List.of(output), updateInputs)));
         var edited = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_PUT_UPDATE, UserRole.ADMIN, edit, id, storage);
         assertThat(edited.statusCode()).as(edited.asString()).isEqualTo(200);
         assertSingleProduction(id, output, 4.0);
@@ -184,7 +226,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         assertThat(data.stock(storage).amounts()).isEqualTo(before.amounts());
     }
 
-    private void assertSingleProduction(long id, ManufacturingRunRequest.Output expected, double amount) {
+    private io.restassured.response.Response assertSingleProduction(long id, ManufacturingRunRequest.Output expected, double amount) {
         var response = apiExecutor.execute(ApiEndpointDefinition.PRODUCTION_GET_BY_ID, UserRole.ADMIN, null,
                 id, data.location.getId());
         assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
@@ -196,6 +238,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
             assertThat(output.batchNumber()).isEqualTo(expected.batchNumber());
         });
         assertThat(data.batch(expected).getAmount()).isEqualTo(amount);
+        return response;
     }
 
     @Test @TestCaseId("TC-TM-ADJ-API-005")

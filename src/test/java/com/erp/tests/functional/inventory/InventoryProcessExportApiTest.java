@@ -11,6 +11,7 @@ import org.testng.annotations.*;
 import java.io.*;
 import java.time.*;
 import java.util.*;
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Inventory")
@@ -27,7 +28,7 @@ public class InventoryProcessExportApiTest extends BaseFunctionalTest {
         data.arrange();
         snapshot = data.processes(Map.of());
         assertThat(snapshot.stream().filter(p -> p.getId().equals(data.mixed.getId())).findFirst().orElseThrow()
-                .getCompletedComment()).isEqualTo(InventoryProcessExportAssertions.COMMENT);
+                .lastEvent(COMPLETED).comment()).isEqualTo(InventoryProcessExportAssertions.COMMENT);
     }
     @AfterMethod(alwaysRun = true)
     public void unchanged() { if (data != null) data.assertUnchanged(); }
@@ -35,7 +36,7 @@ public class InventoryProcessExportApiTest extends BaseFunctionalTest {
     public void cleanup() { if (data != null) data.cleanup(); }
 
     @Test @TestCaseId("TC-INV-EXPORT-API-001")
-    @Description("14 колонок, усі автори/коментарі/дати Kyiv, числові дельти, об'єднання 12 колонок; 1000 символів і формулоподібний текст збережені буквально.")
+    @Description("16 колонок, історія подій, автори, коментарі й дати за часом Києва, числові залишки та дельти; 1000 символів і формулоподібний текст збережені буквально.")
     public void completeWorkbookPreservesMetadataAndMergedDifferences() throws IOException {
         excel(Map.of(), snapshot);
     }

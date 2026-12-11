@@ -19,8 +19,8 @@ public class OperationHistoryPage extends BasePage {
         super(page);
     }
 
-    public static final String EQUIPMENT_SENT_CARD = "Відправлено (Обладнання)";
-    public static final String EQUIPMENT_RECEIVED_CARD = "Отримано (Обладнання)";
+    public static final String EQUIPMENT_SENT_CARD = "Відправлено (Майно)";
+    public static final String EQUIPMENT_RECEIVED_CARD = "Отримано (Майно)";
     public static final String EQUIPMENT_PRODUCED_CARD = "Виготовлено";
     public static final String EQUIPMENT_OP_SENT = "Відправлено";
     public static final String EQUIPMENT_OP_PRODUCED = "Виготовлено";
@@ -52,7 +52,7 @@ public class OperationHistoryPage extends BasePage {
      */
     public OperationHistoryPage waitForSummaryCardsRendered() {
         Locator resourceCardTitle = page.locator("[data-slot='card-title']")
-                .filter(new Locator.FilterOptions().setHasNotText("Обладнання"))
+                .filter(new Locator.FilterOptions().setHasNotText("Майно"))
                 .first();
         try {
             resourceCardTitle.waitFor(new Locator.WaitForOptions()
@@ -92,9 +92,9 @@ public class OperationHistoryPage extends BasePage {
     }
 
     /**
-     * Equipment summary cards («Відправлено/Отримано (Обладнання)»,
-     * «Обладнання (виготовлено)») — do not use
-     * {@link #isSummaryCardVisible} which excludes titles containing «Обладнання».
+     * Equipment summary cards («Відправлено/Отримано (Майно)»,
+     * «Майно (виготовлено)») — do not use
+     * {@link #isSummaryCardVisible} which excludes titles containing «Майно».
      */
     public boolean isEquipmentSummaryCardVisible(String cardTitle) {
         Locator title = equipmentSummaryCardTitle(cardTitle);
@@ -117,7 +117,7 @@ public class OperationHistoryPage extends BasePage {
 
     public boolean equipmentHistoryContains(String text) {
         Locator match = page.locator("[data-slot='table'], [data-slot='card']")
-                .filter(new Locator.FilterOptions().setHasText("Обладнання"))
+                .filter(new Locator.FilterOptions().setHasText("Майно"))
                 .filter(new Locator.FilterOptions().setHasText(text));
         if (match.count() > 0) {
             return true;
@@ -266,13 +266,13 @@ public class OperationHistoryPage extends BasePage {
     private Locator resourceTable() {
         Locator tables = page.locator("[data-slot='table']")
                 .filter(new Locator.FilterOptions().setHasText("Ресурс"));
-        Locator withoutEquipment = tables.filter(new Locator.FilterOptions().setHasNotText("Обладнання"));
+        Locator withoutEquipment = tables.filter(new Locator.FilterOptions().setHasNotText("Майно"));
         return withoutEquipment.count() > 0 ? withoutEquipment : tables;
     }
 
     private Locator resourceOperationRows() {
         return resourceTable().locator("tbody tr")
-                .filter(new Locator.FilterOptions().setHasNotText("Обладнання"));
+                .filter(new Locator.FilterOptions().setHasNotText("Майно"));
     }
 
     private boolean hasResourceOperationDataRows() {
@@ -348,7 +348,7 @@ public class OperationHistoryPage extends BasePage {
 
     private Locator summaryCardTitle(String cardTitle) {
         return page.locator("[data-slot='card-title']")
-                .filter(new Locator.FilterOptions().setHasNotText("Обладнання"))
+                .filter(new Locator.FilterOptions().setHasNotText("Майно"))
                 .filter(new Locator.FilterOptions().setHasText(cardTitle));
     }
 

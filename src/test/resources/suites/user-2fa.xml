@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained domain suite for user two-factor reset; no unrelated password/table tests. -->
+<suite name="User two-factor reset" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.GoogleSheetsReportListener"/>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Two-factor authentication reset API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.access.UserMfaResetApiTest"/>
+            <class name="com.erp.tests.ui.UserMfaResetUiTest"/>
+        </classes>
+    </test>
+</suite>

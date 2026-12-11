@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":36,"supplier":{"id":15646,"name":"invoice-import-control-loc_1796718795035_T1"},"number":"IPbe81cd2fc9af-draft-status","documentDate":"2026-12-08","status":"DRAFT","comment":null,"services":[{"id":15647,"name":"IPbe81cd2fc9af-service-loc_1796718800732_T1"}],"lines":[{"id":37,"position":0,"kind":"RESOURCE","resourceId":17692,"equipmentModelId":null,"itemName":"IPbe81cd2fc9af Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":10,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:33:21.171323497Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:33:21.161262087Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

@@ -133,13 +133,13 @@ public class PageObjectContractTest {
         });
         page.setContent("""
                 <div role="dialog">
-                  <h2>Обладнання</h2>
+                  <h2>Майно</h2>
                   <button onclick="document.getElementById('assign').hidden = false">Закріпити за користувачем</button>
                   <p>QA Employee</p>
                   <section><h3>Історія</h3><table><tbody id="assignment-history"></tbody></table></section>
                 </div>
                 <div id="assign" role="dialog" hidden>
-                  <h2>Закріпити обладнання</h2>
+                  <h2>Закріпити майно</h2>
                   <button data-testid="equipment-assign-person" role="combobox"
                           onclick="document.getElementById('portal').hidden = false">Оберіть співробітника</button>
                   <textarea placeholder="Примітка (необовʼязково)"></textarea>
@@ -192,12 +192,15 @@ public class PageObjectContractTest {
                   <div id="loading" role="status" aria-busy="true">Завантаження...</div>
                   <section id="request" hidden>
                     <button data-testid="inventory-request-open">Запит на інвентаризацію</button>
-                    <span>Попередній запит відхилено</span>
-                    <span data-testid="inventory-request-rejected-hint" onmouseenter="
-                      document.querySelector('[role=tooltip]').hidden=false;
-                    ">?</span>
+                    <button data-testid="inventory-request-rejected-hint" onclick="
+                      document.querySelector('[role=dialog]').hidden=false;
+                    ">Попередній запит відхилено</button>
                   </section>
-                  <p role="tooltip" hidden>Перевірку відкладено</p>
+                  <div role="dialog" data-testid="inventory-request-rejected-dialog" hidden>
+                    <div data-type="REJECTED">
+                      <p data-testid="inventory-request-rejected-history-comment">Перевірку відкладено</p>
+                    </div>
+                  </div>
                 </main>
                 <script>
                   setTimeout(() => document.querySelector('#loading').remove(), 150);
@@ -407,7 +410,7 @@ public class PageObjectContractTest {
                           <div><label>Від кого</label></div>
                           <div><label>Тип</label>
                             <button data-slot="toggle-group-item" onclick="change('type','RESOURCE')">Ресурси</button>
-                            <button data-slot="toggle-group-item" onclick="change('type','EQUIPMENT')">Обладнання</button>
+                            <button data-slot="toggle-group-item" onclick="change('type','EQUIPMENT')">Майно</button>
                           </div>
                           <div data-testid="relocation-list-category-filter">
                             <input data-testid="relocation-list-category-filter-input">
@@ -415,7 +418,7 @@ public class PageObjectContractTest {
                               onclick="change('category','42')">Категорія A</button>
                           </div>
                           <div><label>Виріб</label><button onclick="openPicker()">Пошук виробу</button></div>
-                          <div><label>Обладнання</label><button onclick="openPicker()">Пошук моделі</button></div>
+                          <div><label>Майно</label><button onclick="openPicker()">Пошук моделі</button></div>
                         </section>
                         <div data-radix-popper-content-wrapper><div id="picker" data-state="open" hidden>
                           <input role="combobox">
@@ -549,18 +552,18 @@ public class PageObjectContractTest {
                     document.querySelector('#equipment-details').hidden=false;
                     document.querySelector('#loading').hidden=true;
                   }, 100);
-                ">Обладнання</button>
+                ">Майно</button>
                 <section id="resources" role="tabpanel">
                   <table><thead><tr><th>Ресурс</th><th>Операція</th></tr></thead>
                     <tbody><tr><td>Тільки ресурс</td><td>Відправлено</td></tr></tbody></table>
                 </section>
                 <section id="equipment" role="tabpanel" hidden>
                   <div data-slot="card"><div data-slot="card-title">Відправлено</div><span>Прилад А</span></div>
-                  <table><thead><tr><th>Обладнання</th><th>Відправлено</th></tr></thead>
+                  <table><thead><tr><th>Майно</th><th>Відправлено</th></tr></thead>
                     <tbody><tr><td>Тільки підсумок</td><td>1</td></tr></tbody></table>
                   <div id="loading">Завантаження...</div>
                   <table id="equipment-details" hidden>
-                    <thead><tr><th>Обладнання</th><th>Операція</th><th>Повідомлення</th></tr></thead>
+                    <thead><tr><th>Майно</th><th>Операція</th><th>Повідомлення</th></tr></thead>
                     <tbody><tr><td>Прилад А</td><td>Відправлено</td><td>Інв. № 123-TEST</td></tr></tbody>
                   </table>
                   <p id="empty" hidden>Немає даних за вибраний період</p>
@@ -589,7 +592,7 @@ public class PageObjectContractTest {
                   this.setAttribute('data-state','on');
                   this.previousElementSibling.setAttribute('data-state','off');
                   document.querySelector('tbody td').textContent='Динамічна одиниця';
-                ">Обладнання</button>
+                ">Майно</button>
                 <table><tbody><tr><td>Немає записів</td></tr></tbody></table>
                 """);
         new RelocationPage(page).selectEquipmentType();

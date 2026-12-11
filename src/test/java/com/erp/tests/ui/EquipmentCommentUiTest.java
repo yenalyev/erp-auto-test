@@ -13,6 +13,7 @@ import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.*;
 import org.assertj.core.api.SoftAssertions;
 import org.testng.annotations.*;
+import java.net.URI;
 import java.util.*;
 import java.util.regex.Pattern;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -148,15 +149,15 @@ public class EquipmentCommentUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-EQC-UI-005")
-    @Description("Equipment initial receipt UI offers an optional description; cancel preserves a control; UI submit with and without text; re-read ADDED comment.")
+    @Description("Equipment initial receipt UI offers an optional receipt note; cancel preserves a control; UI submit with and without a note, then read the saved receipt and ADDED event.")
     public void receiptOffersOptionalComment() {
         var control = fixture.create("control");
         var before = fixture.history(control.getId());
         new EquipmentCreatePage(page).openForStorage(fixture.source).ensureSupplier(fixture.supplierName);
         attachScreenshot("TC-EQC-UI-005 — форма надходження");
-        Locator comment = page.locator("textarea");
-        assertThat(comment.first()).isVisible();
-        comment.first().fill(fixture.marker + " Отримано без пошкоджень");
+        Locator comment = page.getByTestId("equipment-create-receipt-note");
+        assertThat(comment).isVisible();
+        comment.fill(fixture.marker + " Отримано без пошкоджень");
         attachScreenshot("TC-EQC-UI-005 — коментар надходження");
         page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Скасувати").setExact(true)).click();
         assertThat(fixture.item(control.getId())).usingRecursiveComparison().isEqualTo(control);
@@ -165,22 +166,28 @@ public class EquipmentCommentUiTest extends BaseUITest {
             String name = fixture.marker + " ui-receipt-" + UUID.randomUUID();
             var create = new EquipmentCreatePage(page).openForStorage(fixture.source)
                     .ensureSupplier(fixture.supplierName).fillItem(0, name, fixture.marker);
-            page.locator("textarea").first().fill(text);
+            comment.fill(text);
             attachScreenshot("TC-EQC-UI-005 — надходження перед збереженням");
-            var response = page.waitForResponse(r -> r.url().endsWith("/equipment") && r.request().method().equals("POST") && r.ok(),
+            var response = page.waitForResponse(r -> URI.create(r.url()).getPath().endsWith("/api/v1/equipment/receipts")
+                            && r.request().method().equals("POST"),
                     () -> create.submitAll(1));
+            assertThat(response.status()).isEqualTo(201);
             try {
                 var payload = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body());
-                assertThat(payload.path("kitSpecifications").isArray()).isTrue();
                 var items = payload.path("equipments");
                 assertThat(items.isArray()).isTrue();
+                for (var node : items) {
+                    assertThat(node.path("id").isIntegralNumber()).isTrue();
+                    fixture.trackItem(node.get("id").asLong());
+                }
                 assertThat(items.size()).isEqualTo(1);
-                for (var node : items) fixture.trackItem(node.get("id").asLong());
                 Long id = items.get(0).get("id").asLong();
                 assertThat(fixture.item(id).getStorage().getId()).isEqualTo(fixture.source);
-                if (!text.isEmpty()) assertThat(fixture.history(id)).anySatisfy(h -> {
-                    assertThat(h.getOperation()).isEqualTo("ADDED"); assertThat(h.getComment()).isEqualTo(text);
-                });
+                var receipt = fixture.receiptForItem(id);
+                assertThat(receipt.getState()).isEqualTo(RelocationState.AUTO_FINISHED);
+                assertThat(receipt.getSender().getId()).isEqualTo(fixture.supplier);
+                assertThat(receipt.getDescription()).isEqualTo(text.isEmpty() ? null : text);
+                assertThat(fixture.history(id)).anySatisfy(entry -> assertThat(entry.getOperation()).isEqualTo("ADDED"));
             } catch (java.io.IOException e) { throw new IllegalStateException(e); }
         }
     }

@@ -263,6 +263,18 @@ public class ApiExecutor {
                 request));
     }
 
+    @Step("API Request: POST /equipment/receipts as {role}")
+    public Response executeEquipmentReceipt(EquipmentCreateRequest request, UserRole role) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartPost(
+                ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath(), cookies, "request", request));
+    }
+
+    @Step("API: receive equipment and kits with invoice as {role}")
+    public Response executeEquipmentReceipt(Map<String,Object> request, UserRole role) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartPost(
+                ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath(), cookies, "request", request));
+    }
+
     /**
      * {@code POST /api/v1/defects} — multipart with JSON part {@code request}
      * (backend also accepts an optional {@code attachment} part, not used by erp-auto-test).
@@ -299,6 +311,13 @@ public class ApiExecutor {
                 "file", content, filename, "application/octet-stream"));
     }
 
+    @Step("API: create supplier invoice as {role}")
+    public Response executeSupplierInvoiceCreate(UserRole role, Object request, byte[] file) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
+                ApiEndpointDefinition.SUPPLIER_INVOICE_CREATE.getPath(), cookies,
+                request, "files", file, "invoice.png", "image/png"));
+    }
+
     @Step("API: upload tech map attachment as {role}")
     public Response executeTechMapAttachmentUpload(UserRole role, Object request,
                                                    byte[] content, String filename, String mimeType) {
@@ -312,6 +331,14 @@ public class ApiExecutor {
         return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
                 ApiEndpointDefinition.COMMERCIAL_DOCUMENT_CREATE.getPath(), cookies,
                 request, "files", file, "commercial-document.pdf", "application/pdf"));
+    }
+
+    @Step("API: create expense write-off as {role}")
+    public Response executeExpenseWriteOffCreate(UserRole role, Object request,
+                                                  byte[] file, String filename, String mimeType) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
+                ApiEndpointDefinition.EXPENSE_WRITE_OFF_CREATE.getPath(), cookies,
+                request, "files", file, filename, mimeType));
     }
 
     @Step("API Request: POST /resources/{resourceId}/image as {role}")

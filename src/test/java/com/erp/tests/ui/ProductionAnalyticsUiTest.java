@@ -44,6 +44,7 @@ import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Step;
 import io.qameta.allure.Story;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
@@ -654,8 +655,9 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
     @Story("Statistics filters and Excel export")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            На вкладці «Статистика» перевіряються таби «За категоріями», «За тегами»,
-            «За виробами», «Витрати», «Продуктивність» та типи «Виготовлення», «Розбір»,
+            На вкладці «Статистика» «За виробами» є першим представленням для «Виготовлення»
+            та «Розбору». Перевіряються таби «За виробами», «За категоріями», «За тегами»,
+            «Витрати», «Продуктивність» та типи «Виготовлення», «Розбір»,
             «Несерійне виробництво». Перемикання активує потрібний таб, після фільтрації
             відображаються дані динамічно створеної локації.
             Для відфільтрованих витрат несерійного виробництва завантажується валідний XLSX
@@ -665,7 +667,10 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
         ProductionAnalyticsPage analytics = new ProductionAnalyticsPage(page).open();
         analytics.periodPicker().selectPreset(DateRangePickerComponent.PRESET_7_DAYS);
         analytics.openStatisticsTab();
-        page.waitForTimeout(500);
+
+        analytics.openStatisticsProductionType(ProductionAnalyticsPage.TAB_ASSEMBLY);
+        assertThat(analytics.isTabSelected(ProductionAnalyticsPage.TAB_ASSEMBLY)).isTrue();
+        assertProductsTabIsFirst(analytics, ProductionAnalyticsPage.TAB_ASSEMBLY);
 
         analytics.openStatisticsProductionType(ProductionAnalyticsPage.TAB_BY_TAGS);
         assertThat(analytics.isTabSelected(ProductionAnalyticsPage.TAB_BY_TAGS)).isTrue();
@@ -684,6 +689,7 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
 
         analytics.openStatisticsProductionType(ProductionAnalyticsPage.TAB_DISASSEMBLY);
         assertThat(analytics.isTabSelected(ProductionAnalyticsPage.TAB_DISASSEMBLY)).isTrue();
+        assertProductsTabIsFirst(analytics, ProductionAnalyticsPage.TAB_DISASSEMBLY);
 
         analytics.openStatisticsProductionType(ProductionAnalyticsPage.TAB_NON_SERIES);
         assertThat(analytics.isTabSelected(ProductionAnalyticsPage.TAB_NON_SERIES)).isTrue();
@@ -709,6 +715,15 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
             Files.deleteIfExists(export.path());
         }
         analytics.attachScreenshot("TC-ANL-UI-009 — statistics tabs and Excel export");
+    }
+
+    @Step("Перевірити, що «За виробами» є першим представленням для типу «{productionType}»")
+    private void assertProductsTabIsFirst(ProductionAnalyticsPage analytics, String productionType) {
+        List<String> viewTabs = analytics.statisticsViewTabLabels();
+        analytics.attachScreenshot("TC-ANL-UI-009 — порядок представлень — " + productionType);
+        assertThat(viewTabs)
+                .as("Порядок представлень статистики для типу «%s»", productionType)
+                .startsWith(ProductionAnalyticsPage.TAB_BY_PRODUCTS);
     }
 
     @Test(priority = 50)

@@ -9,6 +9,17 @@
         <listener class-name="com.erp.listeners.TestCaseIdListener"/>
     </listeners>
 
+    <test name="Supplier invoice document flow">
+        <classes>
+            <class name="com.erp.tests.ui.SupplierInvoiceFlowUiTest"/>
+        </classes>
+    </test>
+    <test name="Invoice names export UI">
+        <classes><class name="com.erp.tests.ui.InvoiceNameExportUiTest"/></classes>
+    </test>
+    <test name="Expense write-off UI">
+        <classes><class name="com.erp.tests.ui.ExpenseWriteOffUiTest"/></classes>
+    </test>
     <test name="Battalion internal requests UI">
         <classes><class name="com.erp.tests.ui.BattalionInternalRequestUiTest"/></classes>
     </test>
@@ -29,6 +40,7 @@
             <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest"/>
             <class name="com.erp.tests.ui.LowValueWriteOffEditTest"/>
             <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
+            <class name="com.erp.tests.ui.InventoryEventUiTest"/>
             <class name="com.erp.tests.ui.InventoryRequestHelpUiTest"/>
             <class name="com.erp.tests.ui.InventoryProcessExportUiTest"/>
         </classes>
@@ -86,8 +98,10 @@
             <class name="com.erp.tests.ui.ResourcePhotoUiTest"/>
             <class name="com.erp.tests.ui.ResourceModifiedSortUiTest"/>
             <class name="com.erp.tests.ui.ResourceInvoiceNamesUiTest"/>
+            <class name="com.erp.tests.ui.ManualInvoiceUiTest"/>
             <class name="com.erp.tests.ui.ResourceExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ProductWeightUiTest"/>
+            <class name="com.erp.tests.ui.ResourceBatchScopeUiTest"/>
             <class name="com.erp.tests.ui.UnitResourceDictionaryUiTest"/>
             <class name="com.erp.tests.ui.ResourceViewerUiTest"/>
             <class name="com.erp.tests.ui.FaitaResourcesUiTest"/>
@@ -98,6 +112,7 @@
         <classes>
             <class name="com.erp.tests.ui.RelocationUITest"/>
             <class name="com.erp.tests.ui.RelocationReceivedDateUiTest"/>
+            <class name="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
             <class name="com.erp.tests.ui.RelocationSendFormItemsUiTest"/>
             <class name="com.erp.tests.ui.RelocationLocationSelectorsUiTest"/>
             <class name="com.erp.tests.ui.RelocationRegionAliasFeatureUiTest"/>
@@ -134,9 +149,12 @@
             <class name="com.erp.tests.ui.EquipmentQuantityUiTest"/>
             <class name="com.erp.tests.ui.EquipmentKindHintUiTest"/>
             <class name="com.erp.tests.ui.EquipmentGroupSortUITest"/>
+            <class name="com.erp.tests.ui.EquipmentRowClickUiTest"/>
             <class name="com.erp.tests.ui.EquipmentDictionaryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentTerminologyUiTest"/>
             <class name="com.erp.tests.ui.EquipmentModelArchiveUiTest"/>
             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
         </classes>
     </test>
@@ -162,6 +180,7 @@
     <test name="Plan Execution UI">
         <classes>
             <class name="com.erp.tests.ui.PlanExecutionUiTest"/>
+            <class name="com.erp.tests.ui.GroupingPlanExecutionUiTest"/>
             <class name="com.erp.tests.ui.PlanDisassembleUiTest"/>
             <class name="com.erp.tests.ui.PlanNeededResourcesUiTest"/>
         </classes>
@@ -176,8 +195,10 @@
     <test name="Technological Maps UI">
         <classes>
             <class name="com.erp.tests.ui.TechnologicalMapValidationUITest"/>
+            <class name="com.erp.tests.ui.CuttingTechMapUiTest"/>
             <class name="com.erp.tests.ui.TechnologicalMapSearchUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapAlternativeGroupsUITest"/>
+            <class name="com.erp.tests.ui.TechMapAlternativeGroupsListUiTest"/>
             <class name="com.erp.tests.ui.ProductionAlternativeInputsUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapHierarchyUITest"/>
             <class name="com.erp.tests.ui.TechnologicalMapWorkspaceActionsUiTest"/>
@@ -185,6 +206,7 @@
             <class name="com.erp.tests.ui.TechMapPdfUiTest"/>
             <class name="com.erp.tests.ui.TechMapGraphUiTest"/>
             <class name="com.erp.tests.ui.TechMapCategoryFilterUiTest"/>
+            <class name="com.erp.tests.ui.TechMapExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ResourceCalculatorUiTest"/>
         </classes>
     </test>
@@ -205,6 +227,7 @@
         <classes>
             <class name="com.erp.tests.ui.UsersAdminUiTest"/>
             <class name="com.erp.tests.ui.UserPasswordResetUiTest"/>
+            <class name="com.erp.tests.ui.UserMfaResetUiTest"/>
             <class name="com.erp.tests.ui.UsersLocationPermissionsUiTest"/>
             <class name="com.erp.tests.ui.LocationPermissionsUiTest"/>
         </classes>
@@ -217,6 +240,7 @@
             <class name="com.erp.tests.ui.BatchInspectorUiTest"/>
             <class name="com.erp.tests.ui.BatchInspectorAccessTest"/>
             <class name="com.erp.tests.ui.InventoryLeafStockUiTest"/>
+            <class name="com.erp.tests.ui.InventorySortingUiTest"/>
             <class name="com.erp.tests.ui.InventoryHierarchyUiTest"/>
             <class name="com.erp.tests.ui.AlertStockHighlightUiTest"/>
             <class name="com.erp.tests.ui.AlertStorageTypeUiTest"/>
@@ -241,6 +265,7 @@
     <test name="Production Journal UI">
         <classes>
             <class name="com.erp.tests.ui.ProductionJournalDatePickerUiTest"/>
+            <class name="com.erp.tests.ui.ProductionResponsiveUiTest"/>
             <class name="com.erp.tests.ui.ProductionLocationColumnUiTest"/>
             <class name="com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest"/>
             <class name="com.erp.tests.ui.ProductionAlternativeBatchUiTest"/>
@@ -248,6 +273,8 @@
             <class name="com.erp.tests.ui.ProductionEmptyInputsUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
+            <class name="com.erp.tests.ui.ProductionShiftExportUiTest"/>
+            <class name="com.erp.tests.ui.PlanningShiftSyncUiTest"/>
         </classes>
     </test>
 

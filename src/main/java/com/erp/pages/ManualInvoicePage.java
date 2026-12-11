@@ -1,0 +1,78 @@
+package com.erp.pages;
+
+import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
+import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Step;
+
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.regex.Pattern;
+
+public final class ManualInvoicePage extends BasePage {
+    private static final String API = "/api/v1/relocation-invoices";
+    public static final String NAV_LABEL = "Генерація накладних";
+
+    public ManualInvoicePage(Page page) {
+        super(page);
+    }
+
+    @Step("Відкрити «Генерація накладних» із сайдбару")
+    public void openFromSidebar() {
+        page.navigate(ConfigProvider.getBaseUrl());
+        navLink().click();
+        createButton().waitFor();
+    }
+
+    public Locator navLink() {
+        return page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(NAV_LABEL).setExact(true));
+    }
+
+    public Locator createButton() { return page.getByTestId("relocation-invoices-create"); }
+
+    public Locator field(String name) { return page.getByTestId("relocation-invoice-form-" + name); }
+
+    public Locator dialogField(String name) { return page.getByTestId("relocation-invoice-return-dialog-" + name); }
+
+    public Locator journalFilter(String name) { return page.getByTestId("relocation-invoices-filter-" + name); }
+
+    public Locator action(long id, String name) { return page.getByTestId("relocation-invoice-row-" + id + "-" + name); }
+
+    public Locator row(long id) { return page.getByTestId("relocation-invoice-row-" + id); }
+
+    public Locator firstAmount() { return page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-amount")).first(); }
+
+    @Step("Вибрати ресурс із запасу і вказати кількість")
+    public void chooseFirstResource(long resourceId, String amount) {
+        page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-resource")).first().click();
+        page.getByTestId(Pattern.compile("relocation-invoice-form-row-\\d+-resource-option-" + resourceId)).click();
+        firstAmount().fill(amount);
+    }
+
+    public Response submitNew(String action) {
+        return page.waitForResponse(response -> response.url().endsWith(API) && response.request().method().equals("POST"),
+                () -> field(action).click());
+    }
+
+    public Response waitForDocument(long id, boolean returned) {
+        String action = returned ? "print-return" : "print";
+        String path = API + "/" + id + (returned ? "/return/pdf" : "/pdf");
+        return page.waitForResponse(response -> response.url().contains(path + "?"), () -> action(id, action).click());
+    }
+
+    @Step("Перемкнути журнал на сортування від ранньої дати до пізньої")
+    public boolean sortDateAscending() {
+        Locator date = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Дата").setExact(true));
+        for (int click = 0; click < 2; click++) {
+            Response list = page.waitForResponse(response -> response.url().contains(API + "?")
+                    && response.request().method().equals("GET"), date::click);
+            if (URLDecoder.decode(list.url(), StandardCharsets.UTF_8).toUpperCase(Locale.ROOT).contains("DATE,ASC")) {
+                return list.status() == 200;
+            }
+        }
+        return false;
+    }
+}

@@ -372,6 +372,15 @@ public class EquipmentFixture extends BaseFixture {
                                           Long storageId,
                                           Long equipmentId,
                                           boolean asReceiver) {
+        return findEquipmentRelocation(role, storageId, equipmentId, asReceiver).getId();
+    }
+
+    public RelocationResponse findEquipmentReceive(UserRole role, Long recipientStorageId, Long equipmentId) {
+        return findEquipmentRelocation(role, recipientStorageId, equipmentId, true);
+    }
+
+    private RelocationResponse findEquipmentRelocation(UserRole role, Long storageId, Long equipmentId,
+                                                        boolean asReceiver) {
         var params = asReceiver
                 ? java.util.Map.of("receiverIds", storageId, "size", 50)
                 : java.util.Map.of("senderIds", storageId, "size", 50);
@@ -381,7 +390,6 @@ public class EquipmentFixture extends BaseFixture {
         return page.getContent().stream()
                 .filter(r -> r.getEquipmentItems() != null && r.getEquipmentItems().stream()
                         .anyMatch(e -> equipmentId.equals(e.getId())))
-                .map(RelocationResponse::getId)
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException(
                         "Equipment relocation not found for equipment " + equipmentId));
@@ -517,7 +525,7 @@ public class EquipmentFixture extends BaseFixture {
                 "No equipment categories on env — create at least one category for equipment relocation tests");
     }
 
-    /** Reads the created units after validating the equipment and kit specification envelope. */
+    /** Reads the created units after validating the creation response. */
     public static List<EquipmentResponse> createdEquipment(Response response) {
         SchemaRegistry.validate(response, ApiEndpointDefinition.EQUIPMENT_POST_CREATE);
         return response.as(EquipmentCreateResponse.class).getEquipments();

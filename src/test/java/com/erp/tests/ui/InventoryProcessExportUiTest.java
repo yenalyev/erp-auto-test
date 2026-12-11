@@ -14,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Inventory") @Feature("REQ-INV-EXPORT")
 @Story("Інвентаризація — кнопка Excel у браузері")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class InventoryProcessExportUiTest extends ScopedInventoryHistoryUiTestBase {
     private InventoryNameFilterFixture data;
     private List<InventoryProcessResponse> snapshot;

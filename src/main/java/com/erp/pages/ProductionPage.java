@@ -143,11 +143,7 @@ public class ProductionPage extends BasePage {
     }
 
     public boolean isNotesEditVisibleForRow(int rowIndex) {
-        int notesColumnIndex = columnIndexByHeader(NOTES_COLUMN_HEADER);
-        Locator button = productionTableWrapper().locator("tbody tr")
-                .nth(rowIndex)
-                .locator("td")
-                .nth(notesColumnIndex)
+        Locator button = journalCell(journalRows().nth(rowIndex), columnIndexByHeader(NOTES_COLUMN_HEADER))
                 .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(NOTES_EDIT_BUTTON_LABEL));
         return button.count() > 0 && button.first().isVisible() && button.first().isEnabled();
     }
@@ -362,12 +358,17 @@ public class ProductionPage extends BasePage {
     }
 
     public int findRowIndexByBatchNumber(String batchNumber) {
-        Locator rows = productionTableWrapper().locator("tbody tr");
-        int batchColumnIndex = columnIndexByHeader("Номер партії");
+        Locator rows = journalRows();
+        int batchColumnIndex = findColumnIndex("Номер партії");
+        int productColumnIndex = findColumnIndex("Продукт");
         int count = rows.count();
         for (int i = 0; i < count; i++) {
-            String batch = textContent(rows.nth(i).locator("td").nth(batchColumnIndex));
-            if (batchNumber.equals(batch)) {
+            Locator row = rows.nth(i);
+            boolean matches = batchColumnIndex >= 0
+                    ? journalCell(row, batchColumnIndex).innerText().lines().map(String::strip).anyMatch(batchNumber::equals)
+                    : journalCell(row, productColumnIndex)
+                        .getByText("Партія: " + batchNumber, new Locator.GetByTextOptions().setExact(true)).count() > 0;
+            if (matches) {
                 return i;
             }
         }
@@ -375,24 +376,11 @@ public class ProductionPage extends BasePage {
     }
 
     public String getNotesTextForRow(int rowIndex) {
-        int notesColumnIndex = columnIndexByHeader(NOTES_COLUMN_HEADER);
-        Locator notesCell = productionTableWrapper().locator("tbody tr")
-                .nth(rowIndex)
-                .locator("td")
-                .nth(notesColumnIndex);
-        Locator taggedText = notesCell.locator("[data-slot='tagged-text']");
-        if (taggedText.count() > 0) {
-            return textContent(taggedText.first());
-        }
-        return textContent(notesCell);
+        return getNotesTextFromCell(journalCell(journalRows().nth(rowIndex), columnIndexByHeader(NOTES_COLUMN_HEADER)));
     }
 
     public List<String> getHighlightedTagsForRow(int rowIndex) {
-        int notesColumnIndex = columnIndexByHeader(NOTES_COLUMN_HEADER);
-        Locator tags = productionTableWrapper().locator("tbody tr")
-                .nth(rowIndex)
-                .locator("td")
-                .nth(notesColumnIndex)
+        Locator tags = journalCell(journalRows().nth(rowIndex), columnIndexByHeader(NOTES_COLUMN_HEADER))
                 .locator("[data-slot='tagged-text-tag']");
         List<String> result = new ArrayList<>();
         int count = tags.count();
@@ -403,11 +391,7 @@ public class ProductionPage extends BasePage {
     }
 
     public ProductionPage openNotesEditorForRow(int rowIndex) {
-        int notesColumnIndex = columnIndexByHeader(NOTES_COLUMN_HEADER);
-        productionTableWrapper().locator("tbody tr")
-                .nth(rowIndex)
-                .locator("td")
-                .nth(notesColumnIndex)
+        journalCell(journalRows().nth(rowIndex), columnIndexByHeader(NOTES_COLUMN_HEADER))
                 .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(NOTES_EDIT_BUTTON_LABEL))
                 .click();
         page.getByRole(AriaRole.DIALOG)
@@ -530,32 +514,28 @@ public class ProductionPage extends BasePage {
                                                LocalDate endDate) {}
 
     private ProductionJournalRow parseJournalRow(Locator row) {
-        Locator cells = row.locator("td");
-        int dateIndex = columnIndexByHeader("Дата");
-        int productIndex = columnIndexByHeader("Продукт");
-        int amountIndex = columnIndexByHeader("Об'єм");
-        int techMapIndex = columnIndexByHeader("Тех. карта");
-        int batchIndex = columnIndexByHeader("Номер партії");
-
-        String dateCellText = textContent(cells.nth(dateIndex));
-        ParsedDateTime parsedDateTime = parseDateTime(dateCellText);
-
-        String notes = null;
-        try {
-            int notesIndex = columnIndexByHeader(NOTES_COLUMN_HEADER);
-            notes = getNotesTextFromCell(cells.nth(notesIndex));
-        } catch (IllegalStateException ignored) {
-            // notes column may be absent in some layouts
-        }
+        ParsedDateTime parsedDateTime = parseDateTime(textContent(journalCell(row, columnIndexByHeader("Дата"))));
+        Locator productCell = journalCell(row, columnIndexByHeader("Продукт"));
+        int batchIndex = findColumnIndex("Номер партії");
+        int notesIndex = findColumnIndex(NOTES_COLUMN_HEADER);
+        boolean compact = batchIndex < 0;
+        Locator compactOutput = productCell.locator(":scope > div > div").first();
+        String product = compact ? textContent(compactOutput.locator(":scope > div:first-child > div:first-child"))
+                : textContent(productCell);
+        String amount = compact ? textContent(compactOutput.locator(":scope > div:nth-child(2)"))
+                : textContent(journalCell(row, columnIndexByHeader("Об'єм")));
+        Locator compactBatch = compactOutput.getByText(Pattern.compile("^Партія: "));
+        String batch = compact ? (compactBatch.count() == 0 ? "" : textContent(compactBatch).substring("Партія: ".length()))
+                : textContent(journalCell(row, batchIndex));
 
         return ProductionJournalRow.builder()
                 .date(parsedDateTime.date())
                 .time(parsedDateTime.time())
-                .productName(textContent(cells.nth(productIndex)))
-                .amount(parseAmount(textContent(cells.nth(amountIndex))))
-                .technologicalMapName(textContent(cells.nth(techMapIndex)))
-                .batchNumber(textContent(cells.nth(batchIndex)))
-                .notes(notes)
+                .productName(product)
+                .amount(parseAmount(amount))
+                .technologicalMapName(textContent(journalCell(row, columnIndexByHeader("Тех. карта"))))
+                .batchNumber(batch)
+                .notes(notesIndex >= 0 ? getNotesTextFromCell(journalCell(row, notesIndex)) : null)
                 .build();
     }
 
@@ -568,6 +548,14 @@ public class ProductionPage extends BasePage {
     }
 
     private int columnIndexByHeader(String headerText) {
+        int index = findColumnIndex(headerText);
+        if (index >= 0) {
+            return index;
+        }
+        throw new IllegalStateException("Column header not found: " + headerText);
+    }
+
+    private int findColumnIndex(String headerText) {
         Locator headers = productionTableWrapper().locator("thead th");
         int count = headers.count();
         for (int i = 0; i < count; i++) {
@@ -575,7 +563,29 @@ public class ProductionPage extends BasePage {
                 return i;
             }
         }
-        throw new IllegalStateException("Column header not found: " + headerText);
+        return -1;
+    }
+
+    private Locator journalRows() {
+        return productionTableWrapper().locator("tbody tr");
+    }
+
+    private static Locator journalCell(Locator row, int columnIndex) {
+        // One compact output cell spans both the product and amount header columns.
+        Locator cells = row.locator(":scope > td");
+        int cellIndex = ((Number) cells.evaluateAll("""
+                (cells, column) => {
+                    let start = 0;
+                    return cells.findIndex(cell => {
+                        start += cell.colSpan;
+                        return column < start;
+                    });
+                }
+                """, columnIndex)).intValue();
+        if (columnIndex < 0 || cellIndex < 0) {
+            throw new IllegalStateException("Journal row has no cell at column " + columnIndex);
+        }
+        return cells.nth(cellIndex);
     }
 
     private static String textContent(Locator cell) {

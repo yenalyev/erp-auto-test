@@ -13,6 +13,7 @@ public class FlyPointDetailPage extends BasePage {
     public static final String STOCKS_TAB = "Залишки";
     public static final String INCOMING_TAB = "Надходження";
     public static final String USAGE_TAB = "Використання";
+    public static final String HISTORY_TAB = "Історія операцій";
 
     public FlyPointDetailPage(Page page) {
         super(page);

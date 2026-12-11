@@ -1,0 +1,7 @@
+# Duplicate creation race
+
+```
+overlapMs=8175.2849
+{"errors":[{"field":"number","messages":["Така накладна вже є. Відкрити наявну: IP20a2db4cf2f6-duplicate-race"]}]}
+{"id":4,"supplier":{"id":15440,"name":"invoice-import-control-loc_1796717902207_T1"},"number":"IP20a2db4cf2f6-duplicate-race","documentDate":"2026-12-08","status":"CLOSED","comment":null,"services":[{"id":15441,"name":"IP20a2db4cf2f6-service-loc_1796717908545_T1"}],"lines":[{"id":4,"position":0,"kind":"RESOURCE","resourceId":17578,"equipmentModelId":null,"itemName":"IP20a2db4cf2f6 Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"matched":2.0,"matches":[{"id":2,"lineId":4,"relocationId":32357,"recipient":{"id":15439,"name":"invoice-import-recipient-loc_1796717901882_T1"},"date":"2026-12-08","batchId":"03cf2f4b-9444-4be8-bde8-c47dcbb5ca64","batchName":"IP20a2db4cf2f6-d86a1fb4-0baa-4f90-a089-369c3621e7c7","equipmentId":null,"inventoryNumber":null,"amount":2.0,"receiptReceived":2.00000,"receiptCovered":2.00000}],"units":[]}],"files":[],"declared":2.00000,"matched":2.0,"unit":"шт","awaitingGoods":false,"closedAt":"2026-12-08T08:18:39.449193024Z","closedBy":"vector","cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:18:31.804342Z","createdBy":"vector","version":3,"operations":["REOPEN"],"closeBlockedBy":null,"reopened":false,"sourceReceipt":{"relocationId":32357,"date":"2026-12-08","documentStatus":"COVERED"},"review":{"ready":true,"attention":[],"incompleteKits":[]}}
+```

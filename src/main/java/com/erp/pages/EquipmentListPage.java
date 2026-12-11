@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 public class EquipmentListPage extends BasePage {
 
     public static final String PATH = "/equipment";
-    private static final String PAGE_TITLE = "Обладнання";
+    private static final String PAGE_TITLE = "Майно";
     private static final String SEARCH_PLACEHOLDER = "Пошук за назвою, інв.№, S/N";
     private static final String ALL_EMPLOYEES_OPTION_PATTERN = "[УВ]сі співробітники";
     private static final String TABLE_CONTAINER_SELECTOR = "[data-slot='table-container']";
@@ -43,7 +43,7 @@ public class EquipmentListPage extends BasePage {
             page.evaluate("localStorage.setItem('selectedStorageId', '" + storageId + "');");
             waitForGroupedEquipmentDuring(() -> page.reload());
         } else {
-            waitForGroupedEquipmentDuring(() -> navigateTo(url, "Обладнання (/equipment)"));
+            waitForGroupedEquipmentDuring(() -> navigateTo(url, "Майно (/equipment)"));
         }
         return waitForLoaded();
     }
@@ -124,6 +124,9 @@ public class EquipmentListPage extends BasePage {
     }
 
     public EquipmentListPage filterBySearch(String searchTerm) {
+        if (page.getByPlaceholder(SEARCH_PLACEHOLDER).inputValue().equals(searchTerm)) {
+            return waitForTableSettled();
+        }
         runGroupedEquipmentFilterAction(() ->
                 page.getByPlaceholder(SEARCH_PLACEHOLDER).fill(searchTerm));
         return this;
@@ -190,6 +193,26 @@ public class EquipmentListPage extends BasePage {
         }
         waitForUnitHistoryDuring(() -> clickUnitOpener(groupName, inventoryNumber));
         return new EquipmentDetailDialog(page).waitForOpen();
+    }
+
+    public Locator groupInventoryCell(String groupName, String inventoryNumber) {
+        return groupRow(groupName).getByRole(AriaRole.CELL,
+                new Locator.GetByRoleOptions().setName(inventoryNumber).setExact(true));
+    }
+
+    public Locator groupNameLabel(String groupName) {
+        return groupRow(groupName).getByText(groupName, new Locator.GetByTextOptions().setExact(true));
+    }
+
+    public Locator groupSelection(String groupName) {
+        return groupRow(groupName).getByRole(AriaRole.CHECKBOX,
+                new Locator.GetByRoleOptions().setName("Вибрати"));
+    }
+
+    public Locator expandedUnitRow(String groupName, String inventoryNumber) {
+        return expandedGroupSubTable(groupName).getByRole(AriaRole.ROW)
+                .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName(inventoryNumber).setExact(true))));
     }
 
     private boolean hasExpandToggle(String groupName) {

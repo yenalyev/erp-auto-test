@@ -214,10 +214,14 @@ public class UnitManagementPage extends BasePage {
     }
 
     public String rejectedInventoryHintText() {
-        page.getByTestId("inventory-request-rejected-hint").hover();
-        Locator tooltip = page.getByRole(AriaRole.TOOLTIP);
-        tooltip.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        return tooltip.innerText().trim();
+        page.getByTestId("inventory-request-rejected-hint").click();
+        Locator dialog = page.getByTestId("inventory-request-rejected-dialog");
+        Locator rejection = dialog.locator("[data-type='REJECTED']")
+                .getByTestId("inventory-request-rejected-history-comment");
+        rejection.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        String comment = rejection.innerText().trim();
+        page.keyboard().press("Escape");
+        return comment;
     }
 
     public boolean isExportToExcelButtonVisible() {
@@ -501,6 +505,30 @@ public class UnitManagementPage extends BasePage {
             }
         }
         return names;
+    }
+
+    /** Click once only: retrying the action could change the direction again. */
+    @io.qameta.allure.Step("UI: click inventory sort {field} once")
+    public String clickInventorySort(String field) {
+        if (!List.of("name", "total").contains(field)) throw new IllegalArgumentException(field);
+        var response = page.waitForResponse(
+                r -> java.net.URI.create(r.url()).getPath().endsWith("/storages/inventory")
+                        && "GET".equals(r.request().method()),
+                () -> page.getByTestId("inventory-sort-" + field).click());
+        io.qameta.allure.Allure.addAttachment("Sort request and response", "application/json",
+                "{\"url\":\"" + response.url() + "\",\"status\":" + response.status()
+                        + ",\"body\":" + response.text() + "}", ".json");
+        org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
+        waitForInventoryTableSettled();
+        return URLDecoder.decode(response.url(), StandardCharsets.UTF_8);
+    }
+
+    /** Resource name text excludes badges and resolves the current column position. */
+    public List<String> getOrderedResourceNames() {
+        int column = columnIndexByHeader("Ресурс");
+        return stockTableBodyRows().all().stream()
+                .map(row -> row.locator("td").nth(column).locator("div").first().innerText().trim())
+                .toList();
     }
 
     public int indexOfResource(String resourceName) {

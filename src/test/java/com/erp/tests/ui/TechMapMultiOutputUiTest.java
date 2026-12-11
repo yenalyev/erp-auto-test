@@ -37,6 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Technological Maps") @Feature("REQ-MFG-MULTI-OUTPUT") @Issue("CPMA-568")
 public class TechMapMultiOutputUiTest extends BaseUITest {
     private TechMapMultiOutputFixture data;
+    private Long actualOutputShiftId;
 
     @BeforeMethod(alwaysRun = true)
     public void arrangeOwnResources() {
@@ -46,7 +47,116 @@ public class TechMapMultiOutputUiTest extends BaseUITest {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void cleanupOwnArtifacts() { if (data != null) data.cleanup(); }
+    public void cleanupOwnArtifacts() {
+        if (data == null) return;
+        try {
+            if (actualOutputShiftId != null) {
+                data.cleanupProductions();
+                var shifts = new ShiftFixture(testContext, apiExecutor);
+                long location = data.location.getId();
+                var deleted = shifts.deleteRaw(UserRole.ADMIN, actualOutputShiftId, location);
+                if (deleted.statusCode() == 400) {
+                    assertThat(deleted.jsonPath().getList("errors[0].messages", String.class))
+                            .containsExactly("Зміну не можна видалити якщо вона остання");
+                    assertThat(shifts.getAll(UserRole.ADMIN, location)).extracting(shift -> shift.getId())
+                            .containsExactly(actualOutputShiftId);
+                    Allure.addAttachment("Остання зміна на тестовій локації",
+                            "shift=" + actualOutputShiftId + ", location=" + location + ", локація архівується");
+                } else {
+                    assertThat(deleted.statusCode()).as(deleted.asString()).isIn(200, 204);
+                    assertThat(shifts.getAll(UserRole.ADMIN, location)).noneMatch(shift -> shift.getId().equals(actualOutputShiftId));
+                }
+            }
+        } finally {
+            actualOutputShiftId = null;
+            data.cleanup();
+        }
+    }
+
+    @Test @TestCaseId("TC-MFG-ADJ-UI-001") @Issue("CPMA-1212")
+    @Description("У формі техкарти дозволити фактичний випуск лише для брухту. Виготовити 3 заготовки і 0.18 кг брухту з 1 м труби. Повторно відкрити виготовлення, змінити запуски, залишити введену кількість і звірити payload та залишки.")
+    public void enterActualScrapInManufacturingForms() throws Exception {
+        data.pipeCuttingRequest(true);
+        new TechnologicalMapsListPage(page).openForStorage(data.location.getId());
+        var map = new TechnologicalMapFormPage(page).openCreate().selectType(TechnologicalMapFormPage.TYPE_PRODUCTION)
+                .fillName(data.marker + "-pipe-cutting-ui").selectBoundLocation(data.location.getName())
+                .selectInputResource(0, data.raw.getName()).fillInputAmount(0, "1")
+                .selectOutputResource(0, data.first.getName()).fillOutputAmount(0, "3")
+                .clickAddOutputRow().selectOutputResource(1, data.second.getName()).fillOutputAmount(1, "0.25");
+        var toggle = page.getByTestId("technological-map-output-row-1-adjustable");
+        toggle.click();
+        var confirmation = page.getByTestId("technological-map-output-adjustable-dialog");
+        assertThat(confirmation).containsText(data.second.getName().trim());
+        map.attachScreenshot("CPMA-1212 — підтвердження фактичного виходу брухту");
+        confirmation.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Дозволити")).click();
+        assertThat(toggle).isChecked();
+        var mapResponse = apiResponse(page.waitForResponse(value -> value.request().method().equals("POST")
+                && value.url().endsWith("/api/v1/technological-maps"), map::submit));
+        data.trackMap(mapResponse);
+        assertThat(mapResponse.statusCode()).as(mapResponse.asString()).isEqualTo(200);
+        data.source = mapResponse.as(TechnologicalMapResponse.class);
+        var savedMap = data.maps.getById(UserRole.ADMIN, data.source.getId(), data.location.getId());
+        assertThat(savedMap.getOutput()).filteredOn(row -> row.getResource().getId().equals(data.second.getId()))
+                .singleElement().satisfies(row -> assertThat(row.getAdjustableAmount()).isTrue());
+
+        data.seedStock();
+        var before = data.stock(data.location.getId());
+        var control = data.stock(data.control.getId());
+        var shifts = new ShiftFixture(testContext, apiExecutor);
+        long location = data.location.getId();
+        actualOutputShiftId = shifts.create(UserRole.ADMIN, location, shifts.uniqueRequest(data.marker + "-shift-")).getId();
+        var form = new ProductionCreateFormPage(page).open().ensureShiftSelected()
+                .selectProduct(data.first.getName()).selectTechMap(data.source.getName()).fillRuns("1");
+        String scrapField = "input[data-testid^='production-create-'][data-testid$='-output-" + data.second.getId();
+        var scrap = page.locator(scrapField + "-total']");
+        assertThat(scrap).hasValue("0.25");
+        assertAmount(form.outputAmount(data.first.getId()), 3);
+        scrap.fill("0.18");
+        assertThat(form.outputBatch(data.first.getId())).hasValue(Pattern.compile("\\S+"));
+        assertThat(page.locator(scrapField + "-batch-number']")).hasValue(Pattern.compile("\\S+"));
+        form.attachScreenshot("CPMA-1212 — 3 заготовки та 0.18 кг брухту до збереження");
+        var post = form.submitAndCapture();
+        var created = apiResponse(post);
+        data.trackProductions(created, location);
+        assertThat(created.statusCode()).as(created.asString()).isEqualTo(200);
+        assertActualOutputPayload(post, "0.18");
+        long id = created.jsonPath().getLong("[0].id");
+        data.assertPipeCutting(id, 1, new BigDecimal("0.18"), true);
+        data.assertPipeStock(before, 1, 0.18);
+        page.waitForCondition(form::isOnProductionJournal);
+
+        var edit = new ProductionUpdateFormPage(page).open(id, location);
+        var actual = page.getByTestId("production-update-output-" + data.second.getId() + "-total");
+        assertThat(actual).hasValue("0.18");
+        edit.fillRuns("2");
+        assertThat(actual).hasValue("0.18");
+        assertAmount(edit.outputAmount(data.first.getId()), 6);
+        edit.attachScreenshot("CPMA-1212 — після двох запусків фактичний брухт лишився 0.18 кг");
+        var put = edit.saveAndCapture(id, location);
+        assertThat(put.status()).as(put.text()).isEqualTo(200);
+        assertActualOutputPayload(put, "0.18");
+        data.assertPipeCutting(id, 2, new BigDecimal("0.18"), true);
+        data.assertPipeStock(before, 2, 0.18);
+        assertThat(data.stock(data.control.getId())).isEqualTo(control);
+        data.assertSiblingUnchanged();
+    }
+
+    private void assertActualOutputPayload(Response response, String expected) throws Exception {
+        var outputs = new ObjectMapper().readTree(response.request().postData()).at("/items/0/outputs");
+        Allure.addAttachment("UI payload, виходи", outputs.toPrettyString());
+        assertThat(outputs).hasSize(2);
+        boolean found = false;
+        for (var output : outputs) {
+            if (output.path("resourceId").asLong() == data.second.getId()) {
+                assertThat(output.path("totalAmount").decimalValue()).isEqualByComparingTo(expected);
+                found = true;
+            } else {
+                assertThat(output.path("resourceId").asLong()).isEqualTo(data.first.getId());
+                assertThat(output.has("totalAmount")).isFalse();
+            }
+        }
+        assertThat(found).isTrue();
+    }
 
     @Test @TestCaseId("TC-TM-MO-UI-008")
     @Description("Реальна форма: додати 10 виходів із різними дробовими межами ваги, перевірити помилку десятого рядка та вихід загальної ваги за суму меж; зберегти та заново відкрити всі 10 значень. API лише для arrange/readback.")

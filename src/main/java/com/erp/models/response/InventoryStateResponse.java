@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -14,5 +16,6 @@ import lombok.NoArgsConstructor;
 public class InventoryStateResponse {
     private Long storageId;
     private String state;
-    private String comment;
+    private Long inventoryId;
+    private List<InventoryEventResponse> events;
 }

@@ -27,14 +27,13 @@ public class LowValueWriteOffExportPage extends BasePage {
 
     @Step("Відкрити історію списань МШП")
     public LowValueWriteOffExportPage open() {
-        reload(() -> navigateTo(ConfigProvider.getBaseUrl() + LowValueWriteOffPage.HISTORY, "Списання МШП"));
-        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Списання МШП").setExact(true))).isVisible();
+        reload(() -> navigateTo(ConfigProvider.getBaseUrl() + LowValueWriteOffPage.HISTORY, "Журнал списань МШП"));
+        assertThat(page.getByTestId("low-value-write-off-filter-resource-name")).isVisible();
         return this;
     }
 
     public Locator exportButton() {
-        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
-                .setName("Експорт в Excel").setExact(true));
+        return page.getByTestId("low-value-write-off-export");
     }
 
     @Step("Застосувати пошук ресурсу: {value}")
@@ -51,15 +50,8 @@ public class LowValueWriteOffExportPage extends BasePage {
         return this;
     }
 
-    @Step("Обрати локацію: {name}")
-    public LowValueWriteOffExportPage toggleLocation(String name) {
-        Locator field = page.locator("div").filter(new Locator.FilterOptions()
-                .setHas(page.getByText("Локації", new Page.GetByTextOptions().setExact(true))))
-                .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.COMBOBOX))).last();
-        field.getByRole(AriaRole.COMBOBOX).click();
-        page.getByPlaceholder("Пошук...", new Page.GetByPlaceholderOptions().setExact(true)).fill(name);
-        reload(() -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(name).setExact(true)).click());
-        page.keyboard().press("Escape");
+    public LowValueWriteOffExportPage selectWorkspace(long id, String name) {
+        new LowValueWriteOffPage(page).selectWorkspace(id, name);
         return this;
     }
 
@@ -130,8 +122,7 @@ public class LowValueWriteOffExportPage extends BasePage {
     }
 
     private Response reload(Runnable action) {
-        var response = page.waitForResponse(r -> "GET".equals(r.request().method())
-                && URI.create(r.url()).getPath().endsWith("/api/v1/storages/inventory/low-value-resources"), action);
+        var response = page.waitForResponse(LowValueWriteOffPage::listResponse, action);
         org.assertj.core.api.Assertions.assertThat(response.status()).as("History reload: %s", response.url()).isEqualTo(200);
         return response;
     }

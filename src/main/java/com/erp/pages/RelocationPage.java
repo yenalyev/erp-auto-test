@@ -48,7 +48,7 @@ public class RelocationPage extends BasePage {
     private static final String CATEGORY_LABEL_TEXT = "Категорія";
     private static final java.util.regex.Pattern PRODUCT_LABEL_TEXT =
             java.util.regex.Pattern.compile("(?:Продукт|Виріб)");
-    private static final String EQUIPMENT_LABEL_TEXT = "Обладнання";
+    private static final String EQUIPMENT_LABEL_TEXT = "Майно";
     private static final String LOADING_TEXT = "Завантаження...";
     private static final String TABLE_CONTAINER_SELECTOR = "[data-slot='table-container']";
     private static final String PAGE_SIZE_STORAGE_PREFIX = "pageSize_";
@@ -537,7 +537,7 @@ public class RelocationPage extends BasePage {
 
     public RelocationPage selectEquipmentType() {
         Locator equipment = page.locator("[data-slot='toggle-group-item']")
-                .and(page.getByText("Обладнання", new Page.GetByTextOptions().setExact(true)));
+                .and(page.getByText("Майно", new Page.GetByTextOptions().setExact(true)));
         if (!"on".equals(equipment.getAttribute("data-state"))) {
             equipment.click();
         }

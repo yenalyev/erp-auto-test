@@ -23,7 +23,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Severity(SeverityLevel.CRITICAL)
 public class LowValueWriteOffExportUiTest extends BaseUITest {
     private static final UserRole SLOT = UserRole.DYNAMIC_GLOBAL_ACTOR;
-    private static final String CONTRACT = "Реальні UI-фільтри: resourceName, categoryIds, storageIds, fromDate/toDate, parentStorageId workspace. "
+    private static final String CONTRACT = "Пошук, категорії й період із журналу та локації з робочого простору. "
             + "GET low-value-resources/export повертає XLSX з окремими колонками «Причина списання» та «Примітки». ";
     private LowValueWriteOffExportFixture fixture;
     private UserFixture users;
@@ -99,12 +99,14 @@ public class LowValueWriteOffExportUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-MSHP-XLSX-UI-003")
-    @Description(CONTRACT + "Категорії з власними ресурсами; A та A+B через UI multiselect; порожня контрольна категорія.")
+    @Description(CONTRACT + "Точний XLSX для всіх локацій, потім для A і B; порожня контрольна категорія.")
     public void exportsCategoriesAndLocations() throws Exception {
-        var journal = journal("all").resource(fixture.marker).toggleCategory(fixture.categoryId).toggleLocation(fixture.a.getName());
-        verify(journal, "TC-MSHP-XLSX-UI-003 — категорія та A", a());
-        journal.toggleLocation(fixture.b.getName());
-        verify(journal, "TC-MSHP-XLSX-UI-003 — A OR B", both());
+        var journal = journal("all").resource(fixture.marker).toggleCategory(fixture.categoryId);
+        verify(journal, "TC-MSHP-XLSX-UI-003 — категорія та всі локації", both());
+        journal.selectWorkspace(fixture.a.getId(), fixture.a.getName());
+        verify(journal, "TC-MSHP-XLSX-UI-003 — категорія та локація A", a());
+        journal.selectWorkspace(fixture.b.getId(), fixture.b.getName());
+        verify(journal, "TC-MSHP-XLSX-UI-003 — категорія та локація B", b());
         journal.toggleCategory(fixture.categoryId).toggleCategory(fixture.controlCategoryId);
         verify(journal, "TC-MSHP-XLSX-UI-003 — контрольна категорія", List.of());
     }
@@ -120,11 +122,11 @@ public class LowValueWriteOffExportUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-MSHP-XLSX-UI-005")
-    @Description(CONTRACT + "Ресурс AND категорія AND локація AND період; справжній reset повертає повну історію workspace A.")
+    @Description(CONTRACT + "Ресурс, категорія й період у локації A; очищення фільтрів зберігає область локації A.")
     public void exportsCombinedAndResetFilters() throws Exception {
         var today = LocalDate.parse(LowValueWriteOffFixture.today());
-        var journal = journal(fixture.a.getId()).resource(fixture.second.getName()).toggleCategory(fixture.categoryId)
-                .toggleLocation(fixture.a.getName()).dates(today, today);
+        var journal = journal(fixture.b.getId()).selectWorkspace(fixture.a.getId(), fixture.a.getName())
+                .resource(fixture.second.getName()).toggleCategory(fixture.categoryId).dates(today, today);
         verify(journal, "TC-MSHP-XLSX-UI-005 — перетин фільтрів", one(fixture.clothOperation, fixture.a.getId()));
         journal.reset();
         verify(journal, "TC-MSHP-XLSX-UI-005 — скинуто фільтри", a());

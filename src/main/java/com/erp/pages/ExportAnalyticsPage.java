@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.utils.helpers.UiDownloadAssertions;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Download;
@@ -8,6 +9,8 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import lombok.extern.slf4j.Slf4j;
+
+import java.io.IOException;
 
 /** Page Object for /export-analytics */
 @Slf4j
@@ -60,6 +63,17 @@ public class ExportAnalyticsPage extends BasePage {
         return this;
     }
 
+    public ExportAnalyticsPage selectTechMapsExport() {
+        page.getByRole(AriaRole.MAIN).getByRole(AriaRole.COMBOBOX).click();
+        page.getByRole(AriaRole.OPTION,
+                new Page.GetByRoleOptions().setName("Технологічні карти").setExact(true)).click();
+        return this;
+    }
+
+    public byte[] downloadTechMapsWorkbook() throws IOException {
+        return UiDownloadAssertions.downloadXlsx(page, exportButton(), ApiEndpointDefinition.EXPORT_TECH_MAPS_GET);
+    }
+
     public ExportAnalyticsPage selectResourcesExport() {
         page.getByRole(AriaRole.MAIN).getByRole(AriaRole.COMBOBOX).click();
         page.getByRole(AriaRole.OPTION,
@@ -100,16 +114,18 @@ public class ExportAnalyticsPage extends BasePage {
     }
 
     public byte[] downloadRelocationsWorkbook(java.time.LocalDate start, java.time.LocalDate end, boolean batches) throws java.io.IOException {
-        var downloaded = new java.util.concurrent.atomic.AtomicReference<Download>();
-        var response = page.waitForResponse(r -> java.net.URI.create(r.url()).getPath()
-                        .endsWith("/api/v1/export-analytics/export-relocation"),
-                () -> downloaded.set(page.waitForDownload(() -> exportButton().click())));
-        org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
-        org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
-        var query = java.net.URI.create(response.url()).getQuery();
-        org.assertj.core.api.Assertions.assertThat(query.split("&")).containsExactlyInAnyOrder(
-                "start=" + start, "end=" + end, "include_batches=" + batches);
-        var download = downloaded.get();
+        var download = page.waitForDownload(() -> {
+            var response = page.waitForResponse(r -> java.net.URI.create(r.url()).getPath()
+                            .endsWith(com.erp.api.endpoints.ApiEndpointDefinition.EXPORT_RELOCATIONS_GET.getPath()),
+                    () -> exportButton().click());
+            var uri = java.net.URI.create(response.url());
+            io.qameta.allure.Allure.addAttachment("Invoice export HTTP UI",
+                    response.request().method() + " " + uri.getPath() + "?" + uri.getQuery() + " → " + response.status());
+            org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
+            org.assertj.core.api.Assertions.assertThat(response.request().method()).isEqualTo("GET");
+            org.assertj.core.api.Assertions.assertThat(uri.getQuery().split("&")).containsExactlyInAnyOrder(
+                    "start=" + start, "end=" + end, "include_batches=" + batches);
+        });
         UiDownloadAssertions.assertXlsxSuggestedName(download.suggestedFilename());
         byte[] bytes = java.nio.file.Files.readAllBytes(download.path());
         io.qameta.allure.Allure.addAttachment(download.suggestedFilename(),

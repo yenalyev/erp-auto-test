@@ -8,6 +8,8 @@
 
 Норми входів і виходів задаються на запуск техкарти. Наприклад, для `лист 1 → A 2 + B 3` три запуски списують 3 листи й оприбутковують A=6, B=9. API-представлення `amountOfTechMapRuns` і `outputs[{resourceId,batchNumber}]` підтверджене кодом; наявність коду не доводить розгортання на dev.
 
+Правила перерахунку за нормою застосовуються до рядків без явного коригування кількості. Введення фактичної кількості для окремого виходу описано у вимозі CPMA-1212. [Фактичний випуск за техкартою](REQ-PROD-ADJUSTABLE-AMOUNTS.md).
+
 ## Критерії приймання
 
 - AC-01: створення та повторне читання техкарти зберігають обидва виходи, їхні ресурси й незалежні норми; версіонування зберігає історію та не змінює сусідню карту.
@@ -33,6 +35,7 @@
 - AC-06 → TC-TM-MO-API-005 → `TechMapMultiOutputApiTest.concurrentCompatibleProductionKeepsBothOutputs`. Сумісні запити використовують автоматично запропоновані номери, конфліктні змагаються за один залишок.
 - AC-07 → TC-TM-MO-API-006 → `TechMapMultiOutputApiTest.foreignLocationWriteIsForbidden`.
 - AC-08 → `TC-TM-ADJ-API-005` і `TC-TM-ADJ-UI-005` перевіряють глобальний план. `TC-TM-ADJ-API-003` і `TC-TM-ADJ-UI-006` перевіряють виробничий план. `TC-TM-ADJ-UI-001` перевіряє історію, `TC-TM-ADJ-UI-003` пошук кінцевих карт, `TC-TM-ADJ-API-006` переміщення партій. Віртуальний склад і запобіжник обходу також покриті ізольованими backend-тестами.
+- AC-08 → `TC-TM-ADJ-API-007` → `TechMapAdjacentApiTest.resourceCalculatorExpandsSecondOutputUsingItsOwnRate`. Калькулятор показує обидва виходи й одну потребу в листах та використовує норму другого виходу, коли той входить до наступної карти.
 - AC-09 → TC-TM-MO-API-007 → `TechMapMultiOutputApiTest.editRunsKeepsBothBatchIdentities`.
 - AC-10 → TC-TM-MO-API-008 → `TechMapMultiOutputApiTest.defectUsesSelectedOutputBatchOnly`.
 - AC-11 → TC-TM-MO-API-009 → `TechMapMultiOutputApiTest.bothOutputsAppearInProductionAnalytics`. Вихід, витрати, поденна статистика, фільтр виробу та контрольна локація.

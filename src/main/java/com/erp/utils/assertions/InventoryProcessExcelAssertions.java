@@ -8,8 +8,8 @@ import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public final class InventoryProcessExcelAssertions {
-    static final int RESOURCE_COLUMN = 13;
-    private static final int DELTA_COLUMN = 16;
+    static final int RESOURCE_COLUMN = 12;
+    private static final int DELTA_COLUMN = 15;
     private InventoryProcessExcelAssertions() { }
     public record Difference(long processId, String resource, Double delta) { }
 

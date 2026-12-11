@@ -1,5 +1,6 @@
 package com.erp.pages;
 
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -34,6 +35,11 @@ public class ResourcesListPage extends BasePage {
 
     public ResourcesListPage(Page page) {
         super(page);
+    }
+
+    public ResourcesListPage open() {
+        navigateTo(ConfigProvider.getBaseUrl() + PATH, "Словник ресурсів (/resources)");
+        return waitForLoaded();
     }
 
     public ResourcesListPage open(long storageId) {
@@ -230,6 +236,22 @@ public class ResourcesListPage extends BasePage {
 
     public boolean isManualBatchAccounting(String resourceName) {
         return "checked".equals(batchAccountingSwitch(resourceName).getAttribute("data-state"));
+    }
+
+    public Locator manualBatchSwitch(long resourceId) {
+        return page.getByTestId("resources-row-" + resourceId + "-batch-selection");
+    }
+
+    public Locator batchScopeDialog() {
+        return page.getByRole(AriaRole.DIALOG);
+    }
+
+    public com.microsoft.playwright.Response confirmBatchScope(long locationId, long resourceId) {
+        String path = ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT.getPath(locationId, resourceId);
+        return page.waitForResponse(response -> response.url().endsWith(path) && response.request().method().equals("PUT"),
+                new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
+                () -> batchScopeDialog().getByRole(AriaRole.BUTTON,
+                        new Locator.GetByRoleOptions().setName("Застосувати").setExact(true)).click());
     }
 
     public ResourcesListPage setManualBatchAccounting(String resourceName, boolean enabled) {

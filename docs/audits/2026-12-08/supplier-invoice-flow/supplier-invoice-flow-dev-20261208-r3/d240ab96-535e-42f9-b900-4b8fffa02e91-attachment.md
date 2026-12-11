@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":51,"supplier":{"id":15686,"name":"invoice-import-control-loc_1796719235151_T1"},"number":"IP44f919609bb8-entered-status","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15687,"name":"IP44f919609bb8-service-loc_1796719240459_T1"}],"lines":[{"id":54,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP44f919609bb8 невідомо","unit":"шт.","accResourceId":"IP44f919609bb8 невідомо","amount":1,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":20,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:40:42.458486127Z","createdBy":"vector"}],"declared":1,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:40:42.450078178Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"NEEDS_IDENTIFICATION","lineIds":[54]}],"incompleteKits":[]}}
+```

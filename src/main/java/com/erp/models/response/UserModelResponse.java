@@ -20,8 +20,11 @@ public class UserModelResponse {
     private String firstName;
     private String lastName;
     private String rank;
+    private String businessUnit;
+    private String notes;
     private boolean enabled;
     @Builder.Default
     private List<AccessGrantSummaryResponse> grants = new ArrayList<>();
     private String createdTimestamp;
+    private String lastActivityAt;
 }
