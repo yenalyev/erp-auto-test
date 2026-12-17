@@ -41,6 +41,10 @@ public class ReceivedDateFixture extends RelocationFixture {
 
     @Step("Arrange: власні parent, sender, recipient, control, supplier та ресурси")
     public void prepareOwned() {
+        prepareOwned(false);
+    }
+
+    public void prepareOwned(boolean producedSenderBatch) {
         parent = own(storages.createRootStorage(marker + "-root"));
         sender = own(storages.createChildStorage(parent.getId(), marker + "-sender"));
         recipient = own(storages.createChildStorage(parent.getId(), marker + "-recipient"));
@@ -50,7 +54,7 @@ public class ReceivedDateFixture extends RelocationFixture {
         resources.fetchSharedUnit(1); resources.fetchSharedResourceCategory();
         product = resources.createUniqueResource(marker + "-product");
         untouchedProduct = resources.createUniqueResource(marker + "-untouched");
-        seedBatchOnStorage(sender.getId(), product.getId(), 100, marker + "-seed");
+        createExternalReceive(UserRole.ADMIN, sender.getId(), product.getId(), 100, marker + "-seed", producedSenderBatch);
         seedBatchOnStorage(control.getId(), product.getId(), 7, marker + "-control");
         seedBatchOnStorage(recipient.getId(), untouchedProduct.getId(), 11, marker + "-untouched");
         Allure.addAttachment("Owned receipt data", "locations=" + locations.stream().map(StorageResponse::getId).toList()

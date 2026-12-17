@@ -346,6 +346,20 @@ public class RelocationCreateOutputPage extends BasePage {
         return this;
     }
 
+    public RelocationCreateOutputPage toggleBatch(int row, java.util.UUID uuid) {
+        page.getByTestId("relocation-item-" + row + "-batch-" + uuid + "-toggle").click();
+        return this;
+    }
+
+    public Locator batchAmount(int row, java.util.UUID uuid) {
+        return page.getByTestId("relocation-item-" + row + "-batch-" + uuid + "-amount");
+    }
+
+    public RelocationCreateOutputPage fillBatchMaximum(int row, java.util.UUID uuid) {
+        page.getByTestId("relocation-item-" + row + "-batch-" + uuid + "-max").click();
+        return this;
+    }
+
     private Locator productRowNumberSpans() {
         return page.locator("span.text-sm.text-gray-400")
                 .filter(new Locator.FilterOptions().setHasText(java.util.regex.Pattern.compile("^\\d+\\.$")));
