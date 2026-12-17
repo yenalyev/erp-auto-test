@@ -199,7 +199,7 @@ public class ExpenseWriteOffUiTest extends BaseUITest {
         var two=f.body(2);two.put("description",f.marker+" excluded-ui");long other=f.create(two);
         try {
             openLocation();journal.filter("needle-ui");assertThat(journal.row(id)).isVisible();assertThat(journal.row(other)).hasCount(0);
-            var stats=page.getByTestId("expense-write-offs-statistics");assertThat(stats).containsText("Списань: 1");assertThat(stats).containsText("Позицій сировини: 1");assertThat(stats).containsText("Людино-годин: 1.5 год");
+            var stats=page.getByTestId("expense-write-offs-statistics");assertThat(stats).containsText("Списань: 1");assertThat(stats).containsText("Позицій ресурсів: 1");assertThat(stats).containsText("Людино-годин: 1.5 год");
             page.getByTestId("expense-write-offs-filter-resource-name").fill(f.raw.getName());
             attachScreenshot("TC-EXP-UI-004 — combined filter and summary");
             Download file=page.waitForDownload(()->page.getByTestId("expense-write-offs-export").click());
@@ -210,7 +210,7 @@ public class ExpenseWriteOffUiTest extends BaseUITest {
             page.waitForURL("**/inventory/low-value-write-offs");
             assertThat(page.getByTestId("low-value-write-off-filter-resource-name")).isVisible();
             attachScreenshot("TC-EXP-UI-004 — MShP description filter after completed navigation");
-            assertThat(page.getByText("Пошук за описом",new Page.GetByTextOptions().setExact(true))).isVisible();
+            assertThat(page.getByText("Пошук за причиною",new Page.GetByTextOptions().setExact(true))).isVisible();
         } finally {f.remove(id,f.a.getId());f.remove(other,f.a.getId());}f.assertBaseline();
     }
     @Test @TestCaseId("TC-EXP-UI-005")

@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="5" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T16:12:40 EET" name="Write-off UX" finished-at="2026-12-17T16:18:16 EET" duration-ms="335945">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T16:12:40 EET" name="Shared write-off journal contract" finished-at="2026-12-17T16:15:35 EET" duration-ms="174878">
+      <class name="com.erp.tests.ui.WriteOffUxUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:12:40 EET" name="baseTestClassSetup" finished-at="2026-12-17T16:12:40 EET" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepare()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:12:40 EET" name="prepare" finished-at="2026-12-17T16:13:16 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="35825" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepare -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:13:16 EET" name="testSetup" finished-at="2026-12-17T16:13:16 EET" duration-ms="223" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="expenseFiltersSummaryAndExcel()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:13:17 EET" name="expenseFiltersSummaryAndExcel" finished-at="2026-12-17T16:13:58 EET" duration-ms="41007" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-filter-categories-item-1\"]")
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-filter-categories-item-1\"]")
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.WriteOffJournalPage.category(WriteOffJournalPage.java:34)
+at com.erp.tests.ui.WriteOffUxUiTest.expenseFiltersSummaryAndExcel(WriteOffUxUiTest.java:86)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-8781872524184100275\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-filter-categories-item-1\"]")
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- expenseFiltersSummaryAndExcel -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:13:58 EET" name="uiTestTeardown" finished-at="2026-12-17T16:13:58 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:13:58 EET" name="testTeardown" finished-at="2026-12-17T16:13:58 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:13:58 EET" name="testSetup" finished-at="2026-12-17T16:13:58 EET" duration-ms="94" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullTextTooltips()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:13:58 EET" name="fullTextTooltips" finished-at="2026-12-17T16:14:11 EET" duration-ms="12723" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to contain regex: Списань:\s*1(?:\s|$)
+Received: Списань: 1Позицій ресурсів: 1Людино-годин: 1.5 год
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-statistics\"]")
+    9 × locator resolved to <div data-testid="expense-write-offs-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 1Позицій ресурсів: 1Людино-годин: 1.5 год"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to contain regex: Списань:\s*1(?:\s|$)
+Received: Списань: 1Позицій ресурсів: 1Людино-годин: 1.5 год
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-statistics\"]")
+    9 × locator resolved to <div data-testid="expense-write-offs-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 1Позицій ресурсів: 1Людино-годин: 1.5 год"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:58)
+at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:989)
+at com.erp.pages.WriteOffJournalPage.expect(WriteOffJournalPage.java:51)
+at com.erp.tests.ui.WriteOffUxUiTest.fullTextTooltips(WriteOffUxUiTest.java:131)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullTextTooltips -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:11 EET" name="uiTestTeardown" finished-at="2026-12-17T16:14:11 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:11 EET" name="testTeardown" finished-at="2026-12-17T16:14:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:11 EET" name="testSetup" finished-at="2026-12-17T16:14:11 EET" duration-ms="123" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="narrowFilterLayout()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:11 EET" name="narrowFilterLayout" finished-at="2026-12-17T16:14:24 EET" duration-ms="12878" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to contain regex: Списань:\s*0(?:\s|$)
+Received: Списань: 0Позицій ресурсів: 0Людино-годин: 0 год
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-statistics\"]")
+    2 × locator resolved to <div data-testid="expense-write-offs-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 2Позицій ресурсів: 2Людино-годин: 3 год"
+    7 × locator resolved to <div data-testid="expense-write-offs-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 0Позицій ресурсів: 0Людино-годин: 0 год"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to contain regex: Списань:\s*0(?:\s|$)
+Received: Списань: 0Позицій ресурсів: 0Людино-годин: 0 год
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"expense-write-offs-statistics\"]")
+    2 × locator resolved to <div data-testid="expense-write-offs-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 2Позицій ресурсів: 2Людино-годин: 3 год"
+    7 × locator resolved to <div data-testid="expense-write-offs-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 0Позицій ресурсів: 0Людино-годин: 0 год"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:58)
+at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:989)
+at com.erp.pages.WriteOffJournalPage.expect(WriteOffJournalPage.java:51)
+at com.erp.tests.ui.WriteOffUxUiTest.narrowFilterLayout(WriteOffUxUiTest.java:150)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- narrowFilterLayout -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:25 EET" name="uiTestTeardown" finished-at="2026-12-17T16:14:25 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:25 EET" name="testTeardown" finished-at="2026-12-17T16:14:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:25 EET" name="testSetup" finished-at="2026-12-17T16:14:25 EET" duration-ms="95" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reasonFiltersSummaryAndExcel()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:25 EET" name="reasonFiltersSummaryAndExcel" finished-at="2026-12-17T16:14:40 EET" duration-ms="15286" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to contain regex: Списань:\s*1(?:\s|$)
+Received: Списань: 1Позицій ресурсів: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"low-value-write-off-statistics\"]")
+    9 × locator resolved to <div data-testid="low-value-write-off-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 1Позицій ресурсів: 1"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to contain regex: Списань:\s*1(?:\s|$)
+Received: Списань: 1Позицій ресурсів: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"low-value-write-off-statistics\"]")
+    9 × locator resolved to <div data-testid="low-value-write-off-statistics" class="mt-4 flex flex-wrap gap-6 border-t pt-3 text-sm text-muted-foreground">…</div>
+      - unexpected value "Списань: 1Позицій ресурсів: 1"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:58)
+at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:989)
+at com.erp.pages.WriteOffJournalPage.expect(WriteOffJournalPage.java:51)
+at com.erp.tests.ui.WriteOffUxUiTest.lowVerify(WriteOffUxUiTest.java:108)
+at com.erp.tests.ui.WriteOffUxUiTest.reasonFiltersSummaryAndExcel(WriteOffUxUiTest.java:117)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reasonFiltersSummaryAndExcel -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:41 EET" name="uiTestTeardown" finished-at="2026-12-17T16:14:41 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:41 EET" name="testTeardown" finished-at="2026-12-17T16:14:41 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:41 EET" name="testSetup" finished-at="2026-12-17T16:14:41 EET" duration-ms="92" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sharedControlsAndCreation()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:41 EET" name="sharedControlsAndCreation" finished-at="2026-12-17T16:14:55 EET" duration-ms="13413" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Люди · люд-год").setExact(true))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Люди · люд-год").setExact(true))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.tests.ui.WriteOffUxUiTest.sharedControlsAndCreation(WriteOffUxUiTest.java:65)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sharedControlsAndCreation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:56 EET" name="uiTestTeardown" finished-at="2026-12-17T16:14:56 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:56 EET" name="testTeardown" finished-at="2026-12-17T16:14:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:14:56 EET" name="cleanup" finished-at="2026-12-17T16:15:35 EET" duration-ms="39197" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@7d9c45ee]" started-at="2026-12-17T16:15:35 EET" name="classTeardown" finished-at="2026-12-17T16:15:35 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.WriteOffUxUiTest -->
+    </test> <!-- Shared write-off journal contract -->
+    <test started-at="2026-12-17T16:15:35 EET" name="Adjacent export, tooltip and access regression" finished-at="2026-12-17T16:18:16 EET" duration-ms="160982">
+      <class name="com.erp.tests.ui.ExpenseWriteOffUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:12:32 EET" name="globalSetup" finished-at="2026-12-17T16:12:40 EET" duration-ms="8082" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:35 EET" name="baseTestClassSetup" finished-at="2026-12-17T16:15:35 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExpense()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:35 EET" name="prepareExpense" finished-at="2026-12-17T16:15:41 EET" duration-ms="5861" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExpense -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:41 EET" name="testSetup" finished-at="2026-12-17T16:15:41 EET" duration-ms="156" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionFiltersAndExcel()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:41 EET" name="descriptionFiltersAndExcel" finished-at="2026-12-17T16:15:54 EET" duration-ms="13084" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionFiltersAndExcel -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:55 EET" name="uiTestTeardown" finished-at="2026-12-17T16:15:55 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:55 EET" name="testTeardown" finished-at="2026-12-17T16:15:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:55 EET" name="testSetup" finished-at="2026-12-17T16:15:55 EET" duration-ms="131" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullDescriptionTooltip()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:15:55 EET" name="fullDescriptionTooltip" finished-at="2026-12-17T16:16:10 EET" duration-ms="14823" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullDescriptionTooltip -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:11 EET" name="uiTestTeardown" finished-at="2026-12-17T16:16:11 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:11 EET" name="testTeardown" finished-at="2026-12-17T16:16:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:11 EET" name="testSetup" finished-at="2026-12-17T16:16:11 EET" duration-ms="169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="deniedUserCannotOpenExpense()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:11 EET" name="deniedUserCannotOpenExpense" finished-at="2026-12-17T16:16:27 EET" duration-ms="15931" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deniedUserCannotOpenExpense -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:28 EET" name="uiTestTeardown" finished-at="2026-12-17T16:16:28 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:28 EET" name="testTeardown" finished-at="2026-12-17T16:16:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExpense()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:28 EET" name="cleanupExpense" finished-at="2026-12-17T16:16:41 EET" duration-ms="12773" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExpense -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:16:41 EET" name="classTeardown" finished-at="2026-12-17T16:16:41 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@73e4387]" started-at="2026-12-17T16:18:16 EET" name="globalTeardown" finished-at="2026-12-17T16:18:16 EET" duration-ms="330" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ExpenseWriteOffUiTest -->
+      <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:16:41 EET" name="baseTestClassSetup" finished-at="2026-12-17T16:16:41 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:16:41 EET" name="prepareExportData" finished-at="2026-12-17T16:17:10 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="28695" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:10 EET" name="testSetup" finished-at="2026-12-17T16:17:10 EET" duration-ms="314" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCategoriesAndLocations()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:10 EET" name="exportsCategoriesAndLocations" finished-at="2026-12-17T16:17:33 EET" duration-ms="23189" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCategoriesAndLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:35 EET" name="uiTestTeardown" finished-at="2026-12-17T16:17:35 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:35 EET" name="testTeardown" finished-at="2026-12-17T16:17:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:35 EET" name="testSetup" finished-at="2026-12-17T16:17:35 EET" duration-ms="168" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="enforcesHistoryReadPermission()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:35 EET" name="enforcesHistoryReadPermission" finished-at="2026-12-17T16:17:49 EET" duration-ms="13532" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enforcesHistoryReadPermission -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:50 EET" name="uiTestTeardown" finished-at="2026-12-17T16:17:50 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:50 EET" name="testTeardown" finished-at="2026-12-17T16:17:50 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:17:50 EET" name="cleanupExportData" finished-at="2026-12-17T16:18:16 EET" duration-ms="25878" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@4137aab0]" started-at="2026-12-17T16:18:16 EET" name="classTeardown" finished-at="2026-12-17T16:18:16 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffExportUiTest -->
+    </test> <!-- Adjacent export, tooltip and access regression -->
+  </suite> <!-- Write-off UX -->
+</testng-results>

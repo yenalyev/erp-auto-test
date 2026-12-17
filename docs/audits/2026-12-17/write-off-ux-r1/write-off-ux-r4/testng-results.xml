@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="10" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T16:17:48 EET" name="Write-off UX" finished-at="2026-12-17T16:24:15 EET" duration-ms="386882">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T16:17:48 EET" name="Shared write-off journal contract" finished-at="2026-12-17T16:21:18 EET" duration-ms="209882">
+      <class name="com.erp.tests.ui.WriteOffUxUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:17:48 EET" name="baseTestClassSetup" finished-at="2026-12-17T16:17:48 EET" duration-ms="68" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepare()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:17:48 EET" name="prepare" finished-at="2026-12-17T16:18:23 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="35462" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepare -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:18:23 EET" name="testSetup" finished-at="2026-12-17T16:18:24 EET" duration-ms="240" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="expenseFiltersSummaryAndExcel()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:18:24 EET" name="expenseFiltersSummaryAndExcel" finished-at="2026-12-17T16:18:52 EET" duration-ms="28026" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- expenseFiltersSummaryAndExcel -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:18:53 EET" name="uiTestTeardown" finished-at="2026-12-17T16:18:53 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:18:53 EET" name="testTeardown" finished-at="2026-12-17T16:18:53 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:18:53 EET" name="testSetup" finished-at="2026-12-17T16:18:53 EET" duration-ms="126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullTextTooltips()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:18:53 EET" name="fullTextTooltips" finished-at="2026-12-17T16:19:15 EET" duration-ms="22060" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullTextTooltips -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:16 EET" name="uiTestTeardown" finished-at="2026-12-17T16:19:16 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:16 EET" name="testTeardown" finished-at="2026-12-17T16:19:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:16 EET" name="testSetup" finished-at="2026-12-17T16:19:16 EET" duration-ms="105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="narrowFilterLayout()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:16 EET" name="narrowFilterLayout" finished-at="2026-12-17T16:19:55 EET" duration-ms="39133" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- narrowFilterLayout -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:56 EET" name="uiTestTeardown" finished-at="2026-12-17T16:19:56 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:56 EET" name="testTeardown" finished-at="2026-12-17T16:19:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:56 EET" name="testSetup" finished-at="2026-12-17T16:19:56 EET" duration-ms="151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reasonFiltersSummaryAndExcel()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:19:56 EET" name="reasonFiltersSummaryAndExcel" finished-at="2026-12-17T16:20:21 EET" duration-ms="25022" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reasonFiltersSummaryAndExcel -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:22 EET" name="uiTestTeardown" finished-at="2026-12-17T16:20:22 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:22 EET" name="testTeardown" finished-at="2026-12-17T16:20:22 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:22 EET" name="testSetup" finished-at="2026-12-17T16:20:22 EET" duration-ms="120" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sharedControlsAndCreation()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:22 EET" name="sharedControlsAndCreation" finished-at="2026-12-17T16:20:38 EET" duration-ms="15588" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sharedControlsAndCreation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:38 EET" name="uiTestTeardown" finished-at="2026-12-17T16:20:38 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:38 EET" name="testTeardown" finished-at="2026-12-17T16:20:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:20:38 EET" name="cleanup" finished-at="2026-12-17T16:21:18 EET" duration-ms="39151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.WriteOffUxUiTest@fb5aeed]" started-at="2026-12-17T16:21:18 EET" name="classTeardown" finished-at="2026-12-17T16:21:18 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.WriteOffUxUiTest -->
+    </test> <!-- Shared write-off journal contract -->
+    <test started-at="2026-12-17T16:21:18 EET" name="Adjacent export, tooltip and access regression" finished-at="2026-12-17T16:24:15 EET" duration-ms="176926">
+      <class name="com.erp.tests.ui.ExpenseWriteOffUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:17:38 EET" name="globalSetup" finished-at="2026-12-17T16:17:48 EET" duration-ms="9375" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:18 EET" name="baseTestClassSetup" finished-at="2026-12-17T16:21:18 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExpense()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:18 EET" name="prepareExpense" finished-at="2026-12-17T16:21:24 EET" duration-ms="6676" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExpense -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:24 EET" name="testSetup" finished-at="2026-12-17T16:21:24 EET" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionFiltersAndExcel()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:24 EET" name="descriptionFiltersAndExcel" finished-at="2026-12-17T16:21:36 EET" duration-ms="12028" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionFiltersAndExcel -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:38 EET" name="uiTestTeardown" finished-at="2026-12-17T16:21:38 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:38 EET" name="testTeardown" finished-at="2026-12-17T16:21:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:38 EET" name="testSetup" finished-at="2026-12-17T16:21:38 EET" duration-ms="123" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullDescriptionTooltip()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:38 EET" name="fullDescriptionTooltip" finished-at="2026-12-17T16:21:51 EET" duration-ms="13734" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullDescriptionTooltip -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:52 EET" name="uiTestTeardown" finished-at="2026-12-17T16:21:52 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:52 EET" name="testTeardown" finished-at="2026-12-17T16:21:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:52 EET" name="testSetup" finished-at="2026-12-17T16:21:52 EET" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="deniedUserCannotOpenExpense()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:21:52 EET" name="deniedUserCannotOpenExpense" finished-at="2026-12-17T16:22:06 EET" duration-ms="14072" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deniedUserCannotOpenExpense -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:22:08 EET" name="uiTestTeardown" finished-at="2026-12-17T16:22:08 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:22:08 EET" name="testTeardown" finished-at="2026-12-17T16:22:08 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExpense()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:22:08 EET" name="cleanupExpense" finished-at="2026-12-17T16:22:22 EET" duration-ms="14116" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExpense -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:22:22 EET" name="classTeardown" finished-at="2026-12-17T16:22:22 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ExpenseWriteOffUiTest@686cf8ad]" started-at="2026-12-17T16:24:15 EET" name="globalTeardown" finished-at="2026-12-17T16:24:15 EET" duration-ms="249" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ExpenseWriteOffUiTest -->
+      <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:22:22 EET" name="baseTestClassSetup" finished-at="2026-12-17T16:22:22 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:22:22 EET" name="prepareExportData" finished-at="2026-12-17T16:23:00 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="37977" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:00 EET" name="testSetup" finished-at="2026-12-17T16:23:00 EET" duration-ms="347" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCategoriesAndLocations()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:00 EET" name="exportsCategoriesAndLocations" finished-at="2026-12-17T16:23:27 EET" duration-ms="26634" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCategoriesAndLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:28 EET" name="uiTestTeardown" finished-at="2026-12-17T16:23:28 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:28 EET" name="testTeardown" finished-at="2026-12-17T16:23:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:28 EET" name="testSetup" finished-at="2026-12-17T16:23:29 EET" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="enforcesHistoryReadPermission()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:29 EET" name="enforcesHistoryReadPermission" finished-at="2026-12-17T16:23:42 EET" duration-ms="13446" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enforcesHistoryReadPermission -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:44 EET" name="uiTestTeardown" finished-at="2026-12-17T16:23:44 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:44 EET" name="testTeardown" finished-at="2026-12-17T16:23:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:23:44 EET" name="cleanupExportData" finished-at="2026-12-17T16:24:15 EET" duration-ms="30980" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@66e341e9]" started-at="2026-12-17T16:24:15 EET" name="classTeardown" finished-at="2026-12-17T16:24:15 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffExportUiTest -->
+    </test> <!-- Adjacent export, tooltip and access regression -->
+  </suite> <!-- Write-off UX -->
+</testng-results>

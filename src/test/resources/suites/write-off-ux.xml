@@ -1,0 +1,29 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Write-off UX" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Shared write-off journal contract">
+        <classes><class name="com.erp.tests.ui.WriteOffUxUiTest"/></classes>
+    </test>
+    <test name="Adjacent export, tooltip and access regression">
+        <classes>
+            <class name="com.erp.tests.ui.ExpenseWriteOffUiTest">
+                <methods>
+                    <include name="descriptionFiltersAndExcel"/>
+                    <include name="fullDescriptionTooltip"/>
+                    <include name="deniedUserCannotOpenExpense"/>
+                </methods>
+            </class>
+            <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest">
+                <methods>
+                    <include name="exportsCategoriesAndLocations"/>
+                    <include name="enforcesHistoryReadPermission"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

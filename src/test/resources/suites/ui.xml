@@ -18,7 +18,8 @@
         <classes><class name="com.erp.tests.ui.InvoiceNameExportUiTest"/></classes>
     </test>
     <test name="Expense write-off UI">
-        <classes><class name="com.erp.tests.ui.ExpenseWriteOffUiTest"/></classes>
+        <classes><class name="com.erp.tests.ui.ExpenseWriteOffUiTest"/>
+            <class name="com.erp.tests.ui.WriteOffUxUiTest"/></classes>
     </test>
     <test name="Battalion internal requests UI">
         <classes><class name="com.erp.tests.ui.BattalionInternalRequestUiTest"/></classes>

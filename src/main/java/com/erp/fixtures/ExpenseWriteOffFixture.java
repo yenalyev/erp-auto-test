@@ -37,10 +37,12 @@ public class ExpenseWriteOffFixture {
     public static String today() { return LocalDate.now(ZoneId.of("Europe/Kyiv")).toString(); }
 
     @Step("Prepare isolated expense locations, FIFO batches and control stock")
-    public void prepare() {
+    public void prepare() { prepare(false); }
+
+    public void prepare(boolean expenseControl) {
         assertThat(System.getProperty("env","dev")).isEqualTo("dev");
         resources.fetchSharedUnit(1); resources.fetchSharedResourceCategory();
-        a=location("a",true,false); b=location("control",false,false); external=location("supplier",false,true);
+        a=location("a",true,false); b=location("control",expenseControl,false); external=location("supplier",false,true);
         raw=resources.createUniqueResource(marker+"-raw");catalog.add(raw);manifest();
         second=resources.createUniqueResource(marker+"-second");catalog.add(second);manifest();
         context.set(ContextKey.RELOCATION_SUPPLIER_ID,external.getId());
@@ -68,6 +70,16 @@ public class ExpenseWriteOffFixture {
                 "workerQty",3,"durationInHours",0.5,"resources",List.of(line(raw.getId(),amount))));
     }
     public static Map<String,Object> line(long id,double amount) { return new LinkedHashMap<>(Map.of("resourceId",id,"amount",amount)); }
+    @Step("Change category of an owned expense resource")
+    public void changeCategory(ResourceResponse resource,long categoryId) {
+        assertThat(catalog).contains(resource);
+        var current=api.execute(ApiEndpointDefinition.RESOURCE_GET_BY_ID,UserRole.ADMIN,String.valueOf(resource.getId()));
+        assertThat(current.statusCode()).isEqualTo(200);
+        Map<String,Object> body=new LinkedHashMap<>(current.jsonPath().getMap(""));
+        body.put("measurementUnitId",resource.getUnit().getId());body.put("categoryId",categoryId);
+        assertThat(api.execute(ApiEndpointDefinition.RESOURCE_UPDATE_NAME,UserRole.ADMIN,body,resource.getId()).statusCode()).isEqualTo(200);
+        assertThat(api.execute(ApiEndpointDefinition.RESOURCE_GET_BY_ID,UserRole.ADMIN,String.valueOf(resource.getId())).jsonPath().getLong("category.id")).isEqualTo(categoryId);
+    }
     public Response post(UserRole role,Map<String,Object> body) { return post(role,body,null); }
     public Response post(UserRole role,Map<String,Object> body,byte[] file) {
         Response r=api.executeExpenseWriteOffCreate(role,body,file,marker+".png","image/png");
